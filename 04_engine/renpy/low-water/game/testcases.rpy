@@ -1,0 +1,398 @@
+﻿# 《低水位》原型自动化验收用例（Ren'Py 内置 test 框架，替换 SDK 模板的 default 用例）
+# 运行：renpy.sh 04_engine/renpy/low-water test <用例名>
+# 截图输出：04_engine/renpy/low-water/tests/screenshots/
+# 用例对应 00_docs/prototype-brief.md 的 PB 项，结果记录在 00_docs/phase7-report.md。
+
+# 冒烟：启动 → 主菜单 → 开始 → 开场警告
+testcase lw_t01_boot:
+    pause 2.0
+    screenshot "01-main-menu"
+    click "开始"
+    pause 1.0
+    assert screen "lw_cw_intro"
+    screenshot "02-cw-intro"
+
+
+# PB-05/06/09 路径 A（如实 / 高暴露）：1-03 全如实 → 状态 0 / 2 / 1；CW-02 默认跳过并显示摘要
+testcase lw_t02_honest:
+    $ _test.transition_timeout = 0.05
+    $ persistent.lw_cw04_mode = "play"
+    $ persistent.lw_prompt_cards = True
+    $ persistent.lw_timeout_skip = False
+    $ persistent.lw_cw02_allow_play = False
+    $ persistent.lw_cw02_summary = True
+    pause 1.5
+    click "开始"
+    pause 0.8
+    assert screen "lw_cw_intro"
+    click "开始前查看完整内容清单"
+    pause 0.5
+    assert screen "lw_cw_list"
+    screenshot "03-cw-list"
+    click "返回"
+    pause 0.5
+    assert screen "lw_cw_intro"
+    click "我准备好了，开始"
+    pause 0.8
+    assert screen "lw_scene_prompt_103"
+    screenshot "04-prompt-103"
+    click "继续"
+    pause 1.2
+    screenshot "04b-dialogue"
+    advance until screen "choice" timeout 20
+    pause 0.3
+    screenshot "05-choice-q1"
+    $ assert inkv_maintenance == 2 and inkv_exposure_sister == 0 and inkv_accuracy_sister == 0
+    click "在贴标签"
+    pause 0.3
+    advance until screen "choice" timeout 20
+    pause 0.3
+    screenshot "06-choice-q2"
+    click "中午的面"
+    pause 0.3
+    advance until screen "choice" timeout 20
+    pause 0.3
+    screenshot "07-choice-q3"
+    click "这周我想自己待着"
+    pause 0.3
+    advance until screen "lw_scene_prompt_cw02" timeout 30
+    pause 0.3
+    $ assert inkv_maintenance == 0 and inkv_exposure_sister == 2 and inkv_accuracy_sister == 1
+    screenshot "08-prompt-cw02"
+    click "按设置跳过（显示摘要）"
+    pause 0.5
+    advance until screen "lw_proto_end" timeout 20
+    pause 0.4
+    screenshot "09-proto-end"
+    $ assert inkv_maintenance == 0 and inkv_exposure_sister == 2 and inkv_accuracy_sister == 1
+    $ assert flag_cwc02_played == False and inkv_cw02_demo_seen == 1
+
+
+# PB-04/10 路径 B（表演 / 高维持成本）：选项收缩 + 无理解反馈；CW-02 允许播放路径
+testcase lw_t03_perform:
+    $ _test.transition_timeout = 0.05
+    $ persistent.lw_cw02_allow_play = True
+    $ persistent.lw_cw02_summary = True
+    $ persistent.lw_cw04_mode = "play"
+    pause 1.5
+    click "开始"
+    pause 0.8
+    assert screen "lw_cw_intro"
+    click "我准备好了，开始"
+    pause 0.8
+    assert screen "lw_scene_prompt_103"
+    click "继续"
+    pause 0.6
+    advance until screen "choice" timeout 20
+    click "没干嘛，看电视呢"
+    pause 0.3
+    advance until screen "choice" timeout 20
+    click "楼下的炒粉"
+    pause 0.3
+    advance until screen "choice" timeout 20
+    pause 0.3
+    $ assert inkv_maintenance == 4
+    screenshot "10-choice-q3-contracted"
+    click "「好。」"
+    pause 0.3
+    advance until screen "lw_scene_prompt_cw02" timeout 30
+    pause 0.3
+    screenshot "11-prompt-cw02-allow-play"
+    click "播放这段"
+    pause 0.5
+    advance until screen "lw_proto_end" timeout 20
+    pause 0.3
+    $ assert inkv_maintenance == 5 and inkv_exposure_sister == 0 and inkv_accuracy_sister == 0
+    $ assert flag_cwc02_played == True and inkv_cw02_demo_seen == 1
+
+
+# PB-07/08/11 跳过路径：1-03 在提示卡选择跳过（摘要卡）；CW-02 跳过且不看摘要；再验证「我现在需要离开」
+testcase lw_t04_skip_and_leave:
+    $ _test.transition_timeout = 0.05
+    $ persistent.lw_cw02_allow_play = False
+    $ persistent.lw_cw02_summary = False
+    $ persistent.lw_cw04_mode = "play"
+    $ persistent.lw_prompt_cards = True
+    $ persistent.lw_timeout_skip = False
+    pause 1.5
+    click "开始"
+    pause 0.8
+    assert screen "lw_cw_intro"
+    click "我准备好了，开始"
+    pause 0.8
+    assert screen "lw_scene_prompt_103"
+    click "跳过这段"
+    pause 0.5
+    screenshot "12-skipped-note-103"
+    $ assert inkv_maintenance == 2 and inkv_exposure_sister == 0
+    click "继续"
+    pause 0.6
+    advance until screen "lw_scene_prompt_cw02" timeout 20
+    pause 0.3
+    assert screen "lw_scene_prompt_cw02"
+    screenshot "13-prompt-cw02-no-summary"
+    click "按设置跳过（不看摘要）"
+    pause 0.5
+    advance until screen "lw_proto_end" timeout 20
+    pause 0.3
+    $ assert flag_cwc02_played == False and inkv_cw02_demo_seen == 1
+    $ assert inkv_maintenance == 2 and inkv_exposure_sister == 0 and inkv_accuracy_sister == 0
+    # 「我现在需要离开」：直接 Show 离开层，验证画面与返回
+    run Show("lw_leave")
+    pause 0.5
+    assert screen "lw_leave"
+    screenshot "14-leave"
+    click "继续刚才的地方"
+    pause 0.4
+    assert screen "lw_proto_end"
+
+
+# SET-01~15 设置面板与求助资源页：从主菜单打开设置、改字号/字体即时生效、恢复默认、资源页
+testcase lw_t05_settings:
+    $ _test.transition_timeout = 0.05
+    pause 1.5
+    click "阅读与内容设置"
+    pause 0.6
+    assert screen "lw_settings"
+    screenshot "15-settings"
+    click "150%"
+    pause 0.5
+    click "宋体"
+    pause 0.5
+    $ assert persistent.lw_font_scale == 150 and persistent.lw_font_choice == "serif"
+    screenshot "16-settings-150pct-serif"
+    click "100%"
+    pause 0.4
+    click "黑体"
+    pause 0.4
+    $ assert persistent.lw_font_scale == 100 and persistent.lw_font_choice == "sans"
+    click "返回"
+    pause 0.5
+    assert not screen "lw_settings"
+    click "求助资源"
+    pause 0.6
+    assert screen "lw_resources"
+    screenshot "17-resources"
+    click "返回"
+    pause 0.5
+    assert not screen "lw_resources"
+    screenshot "18-main-menu-after"
+
+
+# 设置面板下半部（音量、内容与安全选项）截图检查
+testcase lw_t06_settings_bottom:
+    $ _test.transition_timeout = 0.05
+    pause 1.5
+    click "阅读与内容设置"
+    pause 0.6
+    drag pos (1134, 200) to pos (1134, 600) steps 20
+    pause 0.6
+    screenshot "19-settings-scrolled"
+    drag pos (1134, 200) to pos (1134, 600) steps 20
+    pause 0.6
+    drag pos (1134, 200) to pos (1134, 600) steps 20
+    pause 0.6
+    drag pos (1134, 200) to pos (1134, 600) steps 20
+    pause 0.6
+    screenshot "20-settings-bottom"
+
+
+# CW-04 模式：设置「跳过并显示摘要」→ 提示卡不再出现，直接显示摘要卡
+testcase lw_t07_cw04_skip_summary:
+    $ _test.transition_timeout = 0.05
+    $ persistent.lw_cw04_mode = "skip_summary"
+    $ persistent.lw_prompt_cards = True
+    $ persistent.lw_cw02_allow_play = False
+    $ persistent.lw_cw02_summary = True
+    pause 1.5
+    click "开始"
+    pause 0.8
+    assert screen "lw_cw_intro"
+    click "我准备好了，开始"
+    pause 0.8
+    assert screen "lw_skipped_note"
+    screenshot "21-cw04-skip-summary"
+    $ assert inkv_maintenance == 2 and inkv_exposure_sister == 0 and inkv_accuracy_sister == 0
+    click "继续"
+    pause 0.5
+    advance until screen "lw_scene_prompt_cw02" timeout 20
+    pause 0.3
+    assert screen "lw_scene_prompt_cw02"
+
+
+# 场景前提示卡关闭：CW-04 直接进入正文（不弹提示卡）
+testcase lw_t08_prompt_cards_off:
+    $ _test.transition_timeout = 0.05
+    $ persistent.lw_cw04_mode = "play"
+    $ persistent.lw_prompt_cards = False
+    $ persistent.lw_cw02_allow_play = False
+    $ persistent.lw_cw02_summary = True
+    pause 1.5
+    click "开始"
+    pause 0.8
+    assert screen "lw_cw_intro"
+    click "我准备好了，开始"
+    pause 1.0
+    assert not screen "lw_scene_prompt_103"
+    screenshot "22-prompt-off-first-line"
+    advance until screen "choice" timeout 20
+    pause 0.3
+    $ assert inkv_maintenance == 2
+    screenshot "23-prompt-off-choice-q1"
+
+
+# PB-02 路径 R3 中途如实（表演 / 如实 / q3 拒绝）：终态 2 / 2 / 1（与 routes.py R3 一致）
+testcase lw_t10_midtruth:
+    $ _test.transition_timeout = 0.05
+    $ persistent.lw_cw04_mode = "play"
+    $ persistent.lw_prompt_cards = True
+    $ persistent.lw_timeout_skip = False
+    $ persistent.lw_cw02_allow_play = False
+    $ persistent.lw_cw02_summary = True
+    pause 1.5
+    click "开始"
+    pause 0.8
+    assert screen "lw_cw_intro"
+    click "我准备好了，开始"
+    pause 0.8
+    assert screen "lw_scene_prompt_103"
+    click "继续"
+    pause 0.6
+    advance until screen "choice" timeout 20
+    click "没干嘛，看电视呢"
+    pause 0.3
+    advance until screen "choice" timeout 20
+    click "中午的面"
+    pause 0.3
+    advance until screen "choice" timeout 20
+    click "这周我想自己待着"
+    pause 0.3
+    advance until screen "lw_scene_prompt_cw02" timeout 30
+    pause 0.3
+    $ assert inkv_maintenance == 2 and inkv_exposure_sister == 2 and inkv_accuracy_sister == 1
+    click "按设置跳过（显示摘要）"
+    pause 0.5
+    advance until screen "lw_proto_end" timeout 20
+    pause 0.3
+    $ assert inkv_maintenance == 2 and inkv_exposure_sister == 2 and inkv_accuracy_sister == 1
+    $ assert flag_cwc02_played == False
+
+
+# PB-02 路径 R4 q3 拒绝·低暴露（如实 / 撒谎 / q3 拒绝）：终态 2 / 1 / 0（与 routes.py R4 一致）
+testcase lw_t11_q3_decline_low_exposure:
+    $ _test.transition_timeout = 0.05
+    $ persistent.lw_cw04_mode = "play"
+    $ persistent.lw_prompt_cards = True
+    $ persistent.lw_timeout_skip = False
+    $ persistent.lw_cw02_allow_play = False
+    $ persistent.lw_cw02_summary = True
+    pause 1.5
+    click "开始"
+    pause 0.8
+    assert screen "lw_cw_intro"
+    click "我准备好了，开始"
+    pause 0.8
+    assert screen "lw_scene_prompt_103"
+    click "继续"
+    pause 0.6
+    advance until screen "choice" timeout 20
+    click "在贴标签"
+    pause 0.3
+    advance until screen "choice" timeout 20
+    click "楼下的炒粉"
+    pause 0.3
+    advance until screen "choice" timeout 20
+    click "这周我想自己待着"
+    pause 0.3
+    advance until screen "lw_scene_prompt_cw02" timeout 30
+    pause 0.3
+    $ assert inkv_maintenance == 2 and inkv_exposure_sister == 1 and inkv_accuracy_sister == 0
+    click "按设置跳过（显示摘要）"
+    pause 0.5
+    advance until screen "lw_proto_end" timeout 20
+    pause 0.3
+    $ assert inkv_maintenance == 2 and inkv_exposure_sister == 1 and inkv_accuracy_sister == 0
+    $ assert flag_cwc02_played == False
+
+
+# PB-02 路径 R5 q3 答应（如实 / 如实 / q3 答应）：终态 1 / 1 / 0（与 routes.py R5 一致）
+testcase lw_t12_q3_accept:
+    $ _test.transition_timeout = 0.05
+    $ persistent.lw_cw04_mode = "play"
+    $ persistent.lw_prompt_cards = True
+    $ persistent.lw_timeout_skip = False
+    $ persistent.lw_cw02_allow_play = False
+    $ persistent.lw_cw02_summary = True
+    pause 1.5
+    click "开始"
+    pause 0.8
+    assert screen "lw_cw_intro"
+    click "我准备好了，开始"
+    pause 0.8
+    assert screen "lw_scene_prompt_103"
+    click "继续"
+    pause 0.6
+    advance until screen "choice" timeout 20
+    click "在贴标签"
+    pause 0.3
+    advance until screen "choice" timeout 20
+    click "中午的面"
+    pause 0.3
+    advance until screen "choice" timeout 20
+    click "好。」"
+    pause 0.3
+    advance until screen "lw_scene_prompt_cw02" timeout 30
+    pause 0.3
+    $ assert inkv_maintenance == 1 and inkv_exposure_sister == 1 and inkv_accuracy_sister == 0
+    click "按设置跳过（显示摘要）"
+    pause 0.5
+    advance until screen "lw_proto_end" timeout 20
+    pause 0.3
+    $ assert inkv_maintenance == 1 and inkv_exposure_sister == 1 and inkv_accuracy_sister == 0
+    $ assert flag_cwc02_played == False
+
+
+# 复原所有 persistent 设置为出厂默认（跑完测试后收尾用）
+testcase lw_t99_reset_defaults:
+    $ persistent.lw_font_scale = 100
+    $ persistent.lw_line_spacing = 1.6
+    $ persistent.lw_font_choice = "sans"
+    $ persistent.lw_text_speed = 40
+    $ persistent.lw_auto_forward = 0
+    $ persistent.lw_reduce_motion = True
+    $ persistent.lw_skip_enabled = False
+    $ persistent.lw_cw02_allow_play = False
+    $ persistent.lw_cw02_summary = True
+    $ persistent.lw_cw04_mode = "play"
+    $ persistent.lw_prompt_cards = True
+    $ persistent.lw_timeout_skip = False
+    $ persistent.lw_dev_panel = False
+    $ lw_apply_accessibility()
+    $ assert persistent.lw_cw04_mode == "play" and persistent.lw_prompt_cards == True
+
+
+# 无障碍极端档：150% 字号 + 宋体 + 关提示卡 → 对话与选项仍完整可读（PB-12）
+testcase lw_t09_big_font:
+    $ _test.transition_timeout = 0.05
+    $ persistent.lw_font_scale = 150
+    $ persistent.lw_font_choice = "serif"
+    $ persistent.lw_line_spacing = 1.8
+    $ persistent.lw_cw04_mode = "play"
+    $ persistent.lw_prompt_cards = False
+    $ persistent.lw_cw02_allow_play = False
+    $ persistent.lw_cw02_summary = True
+    $ lw_apply_accessibility()
+    pause 1.5
+    click "开始"
+    pause 0.8
+    assert screen "lw_cw_intro"
+    screenshot "24-intro-150pct-serif"
+    click "我准备好了，开始"
+    pause 1.2
+    advance
+    pause 1.0
+    screenshot "25-dialogue-150pct-serif"
+    advance until screen "choice" timeout 25
+    pause 0.4
+    screenshot "26-choice-150pct-serif"
+

@@ -1,0 +1,9 @@
+Noto Serif SC — NotoSerifSC-Regular.otf
+=======================================
+来源（Source）: https://github.com/googlefonts/noto-cjk （Serif/SubsetOTF/SC/NotoSerifSC-Regular.otf）
+获取方式: jsDelivr CDN 镜像 cdn.jsdelivr.net/gh/googlefonts/noto-cjk@main/Serif/SubsetOTF/SC/NotoSerifSC-Regular.otf
+授权（License）: SIL Open Font License, Version 1.1（OFL-1.1）
+版权: Copyright 2017-2022 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
+      Noto is a trademark of Google LLC.
+说明: 本文件为授权说明存档；字体内 name 表已内嵌 OFL 授权信息。
+OFL 1.1 全文: https://openfontlicense.org/open-font-license-official-text/ （或见同目录 LICENSE-SourceHanSans.txt 的 OFL 1.1 通用条款）

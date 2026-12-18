@@ -1,0 +1,27 @@
+{
+  "key": "sample_scene",
+  "source": "01_narrative/ink/sample-scene.ink",
+  "sha256": "3ef6496ef340e14538d69ee4038d2e427c115514782d5fdcaa620d943262afd0",
+  "entry": "scene_start",
+  "knots": [
+    "scene_start",
+    "q1_truth",
+    "q1_act",
+    "q1_swallow",
+    "q2_start",
+    "q2_truth",
+    "q2_lie",
+    "q2_joke",
+    "q3_start",
+    "q3_decline",
+    "q3_yes",
+    "q3_maybe",
+    "scene_end"
+  ],
+  "scene_cw": [
+    "01",
+    "04"
+  ],
+  "cw_segments": [],
+  "has_cw02": false
+}

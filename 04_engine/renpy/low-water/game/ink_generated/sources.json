@@ -1,0 +1,54 @@
+{
+  "generator": "04_engine/tools/ink_build.mjs",
+  "scenes": [
+    {
+      "key": "sample_scene",
+      "ink": "01_narrative/ink/sample-scene.ink",
+      "ink_sha256": "3ef6496ef340e14538d69ee4038d2e427c115514782d5fdcaa620d943262afd0",
+      "json": "01_narrative/ink/sample-scene.json",
+      "json_sha256": "07c583b69f01b586d4a0796964141d7819b1340eb1a0383b3db12c9f76a26fd8",
+      "rpy": "04_engine/renpy/low-water/game/ink_generated/sample_scene.rpy",
+      "rpy_sha256": "0dae2911b0bc5c565a5640acce7faf01bce03884fae4464c3a6a7431d8d958f5",
+      "knots": [
+        "scene_start",
+        "q1_truth",
+        "q1_act",
+        "q1_swallow",
+        "q2_start",
+        "q2_truth",
+        "q2_lie",
+        "q2_joke",
+        "q3_start",
+        "q3_decline",
+        "q3_yes",
+        "q3_maybe",
+        "scene_end"
+      ],
+      "scene_cw": [
+        "01",
+        "04"
+      ],
+      "cw_segments": []
+    },
+    {
+      "key": "cw02_stub",
+      "ink": "01_narrative/ink/prototype/cw02-stub.ink",
+      "ink_sha256": "b8fa818341e8010bec792f87a3a3434a8d1b7277bec59a390ec54466eb185026",
+      "json": "01_narrative/ink/prototype/cw02-stub.json",
+      "json_sha256": "d20c4597ee8e43eac37420ff266724dcb6796b3eac658217e0e092cc65158b69",
+      "rpy": "04_engine/renpy/low-water/game/ink_generated/cw02_stub.rpy",
+      "rpy_sha256": "6a5eb459e302ed94642636eeb0a66ff71cf14d0a49fa5f7f5c71732d9075c98e",
+      "knots": [
+        "cw02_start"
+      ],
+      "scene_cw": [],
+      "cw_segments": [
+        {
+          "knot": "cw02_start",
+          "cat": "02",
+          "label": "ink_cw02_stub_cw02_start_cw1"
+        }
+      ]
+    }
+  ]
+}

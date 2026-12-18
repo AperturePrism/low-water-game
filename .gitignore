@@ -31,3 +31,5 @@ Thumbs.db
 # ===== 临时文件 =====
 *.tmp
 *.log
+# 原型测试截图（验收证据，保留在工作区，不入库）
+04_engine/renpy/low-water/tests/screenshots/

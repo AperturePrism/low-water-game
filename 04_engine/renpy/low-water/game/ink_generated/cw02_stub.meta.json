@@ -1,0 +1,18 @@
+{
+  "key": "cw02_stub",
+  "source": "01_narrative/ink/prototype/cw02-stub.ink",
+  "sha256": "b8fa818341e8010bec792f87a3a3434a8d1b7277bec59a390ec54466eb185026",
+  "entry": "cw02_start",
+  "knots": [
+    "cw02_start"
+  ],
+  "scene_cw": [],
+  "cw_segments": [
+    {
+      "knot": "cw02_start",
+      "cat": "02",
+      "label": "ink_cw02_stub_cw02_start_cw1"
+    }
+  ],
+  "has_cw02": true
+}

@@ -1,0 +1,163 @@
+#!/usr/bin/env node
+/**
+ * ink_build.mjs —— 《低水位》叙事构建流水线（Phase 7）
+ *
+ * 一条命令完成：
+ *   1) 用 inkjs 编译 01_narrative/ink/**.ink → 同名 .json（校验 ink 语法）
+ *   2) 用 ink2renpy.mjs 把受限 ink 子集转换为 Ren'Py 脚本 → 04_engine/renpy/low-water/game/ink_generated/
+ *   3) 汇总变量默认值 → ink_generated/ink_vars.rpy
+ *   4) 写 ink_generated/sources.json（源文件 sha256 + 产物 sha256，可复现比对）
+ *
+ * 用法：
+ *   node 04_engine/tools/ink_build.mjs
+ * 依赖：
+ *   inkjs —— 默认在 ~/Applications/inkjs/node_modules/inkjs（可用环境变量 INKJS_DIR 覆盖）
+ */
+
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import crypto from 'node:crypto';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { convertInk, parseInk } from './ink2renpy.mjs';
+
+const TOOLS_DIR = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(TOOLS_DIR, '../..');
+const OUT_DIR = path.join(ROOT, '04_engine/renpy/low-water/game/ink_generated');
+const INKJS_DIR = process.env.INKJS_DIR || path.join(os.homedir(), 'Applications/inkjs');
+const INKJS_FULL = path.join(INKJS_DIR, 'node_modules/inkjs/dist/ink-full.mjs');
+
+/** 叙事场景注册表：新增场景时在此登记（ink 路径相对仓库根，key 用作 Ren'Py 标签前缀） */
+const SCENES = [
+  { ink: '01_narrative/ink/sample-scene.ink', key: 'sample_scene' },
+  { ink: '01_narrative/ink/prototype/cw02-stub.ink', key: 'cw02_stub' },
+];
+
+function sha256(buf) {
+  return crypto.createHash('sha256').update(buf).digest('hex');
+}
+
+async function loadCompiler() {
+  if (!fs.existsSync(INKJS_FULL)) {
+    throw new Error(`找不到 inkjs（${INKJS_FULL}）。请确认 ~/Applications/inkjs 已安装，或设置环境变量 INKJS_DIR。`);
+  }
+  const mod = await import(pathToFileURL(INKJS_FULL).href);
+  return mod.Compiler;
+}
+
+function compileInk(Compiler, inkAbs) {
+  const text = fs.readFileSync(inkAbs, 'utf8');
+  let hadError = false;
+  const errors = [];
+  const compiler = new Compiler(text, {
+    sourceFilename: inkAbs,
+    errorHandler: (msg, type) => {
+      if (type === 2) {
+        hadError = true;
+        errors.push(msg);
+      } else {
+        console.warn(`[ink WARN] ${path.basename(inkAbs)}: ${msg}`);
+      }
+    },
+    fileHandler: {
+      ResolveInkFilename: (filename) => path.resolve(path.dirname(inkAbs), filename),
+      LoadInkFileContents: (fullFilename) => fs.readFileSync(fullFilename, 'utf8'),
+    },
+  });
+  const story = compiler.Compile();
+  if (!story || hadError) {
+    throw new Error(`ink 编译失败 ${path.basename(inkAbs)}:\n${errors.join('\n')}`);
+  }
+  return story.ToJson();
+}
+
+async function main() {
+  const Compiler = await loadCompiler();
+  fs.mkdirSync(OUT_DIR, { recursive: true });
+
+  const varDefs = new Map();
+  const sources = [];
+
+  for (const sc of SCENES) {
+    const inkAbs = path.join(ROOT, sc.ink);
+    if (!fs.existsSync(inkAbs)) throw new Error(`场景 ink 不存在: ${sc.ink}`);
+    const src = fs.readFileSync(inkAbs, 'utf8');
+    const srcSha = sha256(src);
+
+    // 1) ink 编译校验 + 输出 JSON（与 .ink 同目录）
+    const json = compileInk(Compiler, inkAbs);
+    const jsonAbs = inkAbs.replace(/\.ink$/i, '.json');
+    fs.writeFileSync(jsonAbs, json, 'utf8');
+
+    // 2) ink → Ren'Py
+    const res = convertInk(src, { key: sc.key, sourceRel: sc.ink, sourceSha: srcSha });
+    const rpyAbs = path.join(OUT_DIR, `${sc.key}.rpy`);
+    fs.writeFileSync(rpyAbs, res.code, 'utf8');
+    fs.writeFileSync(path.join(OUT_DIR, `${sc.key}.meta.json`), JSON.stringify(res.meta, null, 2) + '\n', 'utf8');
+
+    // 3) 变量汇总（同名必须同值）
+    for (const v of res.vars) {
+      if (varDefs.has(v.name) && varDefs.get(v.name) !== v.value) {
+        throw new Error(`变量 ${v.name} 在不同 ink 文件中默认值冲突: ${varDefs.get(v.name)} vs ${v.value}`);
+      }
+      varDefs.set(v.name, v.value);
+    }
+
+    // 额外静态校验：AST 中出现的所有 ink 变量都应已声明
+    const declared = new Set(res.vars.map((v) => v.name));
+    const ast = parseInk(src);
+    const used = new Set();
+    const scan = (stmts) => {
+      for (const st of stmts) {
+        if (st.type === 'logic') {
+          for (const m of st.expr.matchAll(/\b([A-Za-z_]\w*)\b/g)) used.add(m[1]);
+        } else if (st.type === 'if') {
+          for (const m of st.cond.matchAll(/\b([A-Za-z_]\w*)\b/g)) used.add(m[1]);
+          scan(st.then);
+          if (st.else) scan(st.else);
+        } else if (st.type === 'choice') scan(st.body);
+        else if (st.type === 'cwseg') {
+          scan(st.orig);
+          scan(st.summary);
+        }
+      }
+    };
+    for (const k of ast.knots) scan(k.stmts);
+    const kw = new Set(['true', 'false', 'and', 'or', 'not']);
+    const undeclared = [...used].filter((n) => !kw.has(n) && !declared.has(n));
+    if (undeclared.length) {
+      throw new Error(`${sc.ink} 使用了未声明的变量: ${undeclared.join(', ')}`);
+    }
+
+    sources.push({
+      key: sc.key,
+      ink: sc.ink,
+      ink_sha256: srcSha,
+      json: path.relative(ROOT, jsonAbs),
+      json_sha256: sha256(json),
+      rpy: path.relative(ROOT, rpyAbs),
+      rpy_sha256: sha256(res.code),
+      knots: res.meta.knots,
+      scene_cw: res.meta.scene_cw,
+      cw_segments: res.meta.cw_segments,
+    });
+    console.log(`[ink_build] ${sc.key}: ${sc.ink} -> ${path.relative(ROOT, rpyAbs)} (knots=${res.meta.knots.length}, cw=${res.meta.scene_cw.join('/') || '-'}, cw_segments=${res.meta.cw_segments.length})`);
+  }
+
+  // 4) ink_vars.rpy
+  const varLines = ['# GENERATED BY 04_engine/tools/ink_build.mjs — 勿手改；变量默认值汇总自 01_narrative/ink/**.ink', ''];
+  for (const [name, value] of varDefs) {
+    varLines.push(`default inkv_${name} = ${value}`);
+  }
+  varLines.push('');
+  const varFile = path.join(OUT_DIR, 'ink_vars.rpy');
+  fs.writeFileSync(varFile, varLines.join('\n'), 'utf8');
+  fs.writeFileSync(path.join(OUT_DIR, 'sources.json'), JSON.stringify({ generator: '04_engine/tools/ink_build.mjs', scenes: sources }, null, 2) + '\n', 'utf8');
+  console.log(`[ink_build] 变量 ${varDefs.size} 个 -> ${path.relative(ROOT, varFile)}`);
+  console.log('[ink_build] OK');
+}
+
+main().catch((e) => {
+  console.error(e && e.message ? e.message : e);
+  process.exit(1);
+});
