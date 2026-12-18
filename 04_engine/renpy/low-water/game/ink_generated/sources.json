@@ -37,7 +37,7 @@
       "json": "01_narrative/ink/prototype/cw02-stub.json",
       "json_sha256": "d20c4597ee8e43eac37420ff266724dcb6796b3eac658217e0e092cc65158b69",
       "rpy": "04_engine/renpy/low-water/game/ink_generated/cw02_stub.rpy",
-      "rpy_sha256": "6a5eb459e302ed94642636eeb0a66ff71cf14d0a49fa5f7f5c71732d9075c98e",
+      "rpy_sha256": "735b7b3804aa2f86142f291a2c7870c8af6ea4e0515fe291d57c3bfbc4b91e15",
       "knots": [
         "cw02_start"
       ],

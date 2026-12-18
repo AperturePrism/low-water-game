@@ -4,24 +4,26 @@
 
 ## 当前阶段
 
-**Phase 0 – Phase 6 已完成。停在 Phase 6 阶段门，等待用户确认四个关键决策（D-101 引擎选型 / D-102 美术风格 / D-103 结局数量 / D-104 是否命名疾病），确认后才进入 Phase 7 实际开发。**
+**Phase 7 首轮已完成：最小可玩循环原型可运行、可测试、可构建。等待用户睡醒验收（并追认 D-101 ~ D-104 代决）。**
 
-- 尚未写任何正式引擎代码（`04_engine/` 仅 `.gitkeep`）；尚未 git init / 配置 LFS（Phase 7 第一步）。
-- 尚未产出任何最终美术 / 音频资产；所有美术与音频内容为方向文档与需求。
-- 2026-12-19：Phase 0 已经用户确认（“Phase0没问题”）。
+- 2026-12-19：Phase 0 已经用户确认（“Phase0没问题”）；Phase 1–6 已完成。
+- 2026-12-19：用户睡前授权“我睡了 你自行决断 自己完整先做 我睡醒检验”→ 按推荐方案代决 **D-101 A Ren'Py 8.6.2 / D-102 A 摄影参考 + 有限色板背景、3D 转 2D 半身立绘 / D-103 B 7 结局 / D-104 A 不命名临床诊断**（均待追认），进入 Phase 7。
+- Phase 7 已交付（提交 `d1509ad`，`main`）：Ren'Py 工程 `04_engine/renpy/low-water/`（1-03《九点四十》最小循环 + 内容警告/跳过/摘要 + 设置最小集 + 离场屏 + F9 调试面板）、ink→Ren'Py 工具链、13 条自动化用例全过（28 断言、27 张截图）、`routes.py` 25 路径枚举 + 5 条代表路径对账、`verify_assets.py` 14 项通过、构建包 `05_builds/dist/low-water-0.1.0-prototype-{mac,pc}.zip`。
+- 验收报告：`00_docs/phase7-report.md`；运行方式：`05_builds/README.md`。
+- 尚未产出任何最终美术 / 音频资产（原型为纯色纸面 UI + 思源黑体/宋体；音频通道占位、`LW_AUDIO_AVAILABLE = False`）。
 
 ## 目录地图
 
 | 目录 | 用途 | 当前内容 |
 |---|---|---|
-| `00_docs/` | 立项、项目宪法、伦理边界、决策记录、规格 | `project-charter.md`、`ethics-guidelines.md`、`content-warning-plan.md`（v0.2）、`mechanism-spec.md`、`accessibility-spec.md`、`production-plan.md`、`asset-manifest.md`、`engine-spec.md`、`prototype-brief.md`、`decision-log.md` |
+| `00_docs/` | 立项、项目宪法、伦理边界、决策记录、规格、验收 | `project-charter.md`、`ethics-guidelines.md`、`content-warning-plan.md`（v0.2）、`mechanism-spec.md`、`accessibility-spec.md`、`production-plan.md`、`asset-manifest.md`（v0.2）、`engine-spec.md`、`prototype-brief.md`、`phase7-report.md`（v1.0）、`decision-log.md` |
 | `01_narrative/` | 世界观、角色、关系线、四幕大纲、分支表、结局表、示例场景 | `world-bible.md`、`characters.md`、`relationship-lines.md`、`four-act-outline.md`、`branch-map.md`、`endings.md`、`sample-scene.md` |
-| `01_narrative/ink/` | ink 正式叙事脚本与编译产物 | `sample-scene.ink` → `sample-scene.json`（示例场景 1-03） |
+| `01_narrative/ink/` | ink 正式叙事脚本与编译产物 | `sample-scene.ink` → `sample-scene.json`（示例场景 1-03）；`prototype/cw02-stub.ink`（CW-02 演示占位，非正式剧本） |
 | `01_narrative/prototypes/` | Twine 叙事沙盒（不进引擎工程） | `low-water-sandbox.twee` → `low-water-sandbox.html`（Harlowe 3，可直接用浏览器打开试玩） |
 | `02_art/` | 视觉方向、角色设定、场景/CG/UI 需求 | `visual-direction.md`（风格锚点前无最终资产） |
 | `03_audio/` | BGM / 环境音 / 音效需求 | `audio-plan.md`（无音频文件） |
-| `04_engine/` | 引擎工程与正式代码（**Phase 7 经用户确认后才开始**） | 仅 `.gitkeep` |
-| `05_builds/` | 构建产物（不入 Git） | 仅 `.gitkeep` |
+| `04_engine/` | 引擎工程与正式代码 | `renpy/low-water/`（Ren'Py 8.6.2 原型工程）、`tools/`（`ink2renpy.mjs`、`ink_build.mjs`、`verify_assets.py`、`routes.py`、`routes_enumerate.mjs`） |
+| `05_builds/` | 构建产物（不入 Git） | `README.md`（运行/构建/校验说明）；`dist/` 下 mac/pc 原型 zip（不入库） |
 | `06_reference/` | 竞品拆解、参考 | `competitor-analysis.md` |
 | `07_playtest/` | 试玩计划、问卷、模板 | `playtest-plan.md`、`playtest-questionnaire.md`、`round-TEMPLATE.md` |
 | `08_legal/` | 授权、顾问协议、合规材料 | 仅 `.gitkeep`（顾问协议待起草，V-04） |
@@ -44,7 +46,7 @@
 - ✅ Phase 4 内容警告与无障碍
 - ✅ Phase 5 制作计划与资产清单（含视觉方向、音频计划、试玩计划）
 - ✅ Phase 6 可试玩原型规格（`engine-spec.md` + `prototype-brief.md`）→ **⏸ 停下等待确认：引擎选型 / 美术风格 / 结局数量 / 是否命名疾病**
-- ⏳ Phase 7 实际开发启动（确认后）：LFS 配置 → V-01 spike → 最小循环 → 内容警告/跳过 → 资产导入校验 → 构建与验收
+- ✅ Phase 7 首轮完成（2026-12-19，代决后执行）：Git LFS 配置 → V-01/V-07 验证 → 最小循环 → 内容警告/跳过 → 自动化验收 → 构建（mac + pc）→ 验收报告 → **⏸ 等待用户睡醒验收并追认 D-101 ~ D-104；未完成项见 `phase7-report.md` 第 7 节**
 
 ## 本机工具（预装，不构成选型结论）
 

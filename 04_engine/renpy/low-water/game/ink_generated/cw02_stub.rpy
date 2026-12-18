@@ -1,7 +1,7 @@
 # GENERATED FROM 01_narrative/ink/prototype/cw02-stub.ink sha256=b8fa818341e8010bec792f87a3a3434a8d1b7277bec59a390ec54466eb185026 — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
 
 label ink_cw02_stub_cw02_start:
-    call cw_segment_begin("02")
+    call cw_segment_begin("02") from _lw_cw_cw02_stub_cw02_start_1
     if _cw_decision == "skip_summary":
         jump ink_cw02_stub_cw02_start_cw1_sum
     if _cw_decision == "skip_no_summary":
