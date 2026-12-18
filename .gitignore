@@ -1,0 +1,33 @@
+# ===== 操作系统 / 编辑器 =====
+.DS_Store
+Thumbs.db
+.obsidian/
+
+# ===== Ren'Py 生成物（04_engine/renpy/ 下任何工程）=====
+04_engine/renpy/**/game/cache/
+04_engine/renpy/**/game/saves/
+04_engine/renpy/**/*.rpyc
+04_engine/renpy/**/*.rpymc
+04_engine/renpy/**/*.bak
+04_engine/renpy/**/*.new
+04_engine/renpy/**/*.old
+04_engine/renpy/**/log.txt
+04_engine/renpy/**/errors.txt
+04_engine/renpy/**/traceback.txt
+04_engine/renpy/**/files.txt
+04_engine/renpy/**/image_cache.txt
+04_engine/renpy/**/save_dump.txt
+04_engine/renpy/**/dialogue.tab
+04_engine/renpy/**/dialogue.txt
+04_engine/renpy/**/strings.json
+04_engine/renpy/**/dist/
+04_engine/renpy/**/*.keystore
+
+# ===== 构建产物：不入 Git（仅保留 README 与 .gitkeep）=====
+05_builds/*
+!05_builds/.gitkeep
+!05_builds/README.md
+
+# ===== 临时文件 =====
+*.tmp
+*.log

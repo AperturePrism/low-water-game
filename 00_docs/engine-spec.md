@@ -1,0 +1,207 @@
+# 《低水位》引擎规格（Engine Spec）
+
+| 字段 | 内容 |
+|---|---|
+| 版本 | v0.1（Phase 6） |
+| 日期 | 2026-12-19 |
+| 状态 | **规格文档，不包含任何引擎工程代码**。`04_engine/` 当前仅有 `.gitkeep`。引擎选型（D-101）**待用户确认**，本文件按推荐方案 Ren'Py 编写；若用户选择其他方案，第 3、5、6 节需修订 |
+| 关联 | `00_docs/mechanism-spec.md`、`00_docs/accessibility-spec.md`、`00_docs/content-warning-plan.md`、`00_docs/prototype-brief.md`、`00_docs/production-plan.md`、`00_docs/decision-log.md`（D-101、V-01、V-07） |
+
+---
+
+## 1. 设计目标与非目标
+
+**目标**
+1. 叙事优先：文本是默认形态；新增/修改一场戏只需改 `01_narrative/ink/` 并在一条命令内完成“编译 → 转换 → 校验”。
+2. 引擎自带、开箱即用的视觉小说基础体验：存档/读档、回滚、文本历史、跳过已读、自动推进、文本速度与字号。
+3. 机制不显示数值；三轴只通过 ink 条件（选项收缩、对话变体）与极缓的声音变化体现。
+4. 分项内容警告、提示卡、跳过并显示摘要的完整实现，且跳过**不产生任何变量差异**。
+5. 跨平台：Windows / macOS / Linux 首版；Android 视需要后补；iOS 不承诺。
+6. 所有资产导入可校验（SHA-256）；构建可复现。
+
+**非目标**
+- 不做实时演出、场景探索、战斗、小游戏、配音系统（首版无配音）、在线功能、成就系统、云存档。
+- 不内置“好感度 / 理智值任何形式的计量条 / 多结局收集册显示数值”。
+- 不引入 articy:draft X（分支规模 34 场景 + 7 结局，文档 + ink 足够管理）。
+
+---
+
+## 2. 候选引擎对比矩阵
+
+| 维度（权重） | Ren'Py 8.6.2（首选） | Godot 4.8 + Dialogic | 自建 Web / 桌面外壳 + inkjs |
+|---|---|---|---|
+| VN 基础体验：存档/读档/回滚/历史/跳过已读/自动（高） | **内置，成熟**（5） | 需插件 + 自建，回滚基本不可得（2） | 全部自建（1） |
+| 文本与中文本地化支持（高） | 文本标签、字体、CJK 断行（待实测 V-07）（4） | 需自建文本排版（3） | 自建（2） |
+| 无障碍（字号、文字速度、self-voicing 读屏）（高） | 内置文字速度/字号体系、self-voicing（待实测）（4） | 需自建（2） | 需自建（2） |
+| ink 集成（高，V-01） | **非原生**：需“ink 子集转换器”或第三方 Python 运行时（见第 5 节）（2–3） | 有 inkgd / Dialogic 插件路线（4） | inkjs 原生运行时（5） |
+| 内容警告/跳过系统的可实现性（中） | 用 `screen` + `label` 完全可控（5） | 可实现（4） | 可实现（4） |
+| 授权/成本（中） | MIT 为主，免费商用（5） | MIT，免费商用（5） | 自建维护成本（4） |
+| 跨平台打包（中） | 一条命令出 Win/mac/Linux（5） | 需导出配置（4） | 需分别打包（2） |
+| 构建体积/性能（低） | 小、快（5） | 中（4） | 取决于外壳（3） |
+| 学习成本（低） | 低，脚本化（5） | 中，需 GDScript/场景（3） | 高（1） |
+| 风险 | V-01 集成是最大未知数 | 缺 VN QoL，工作量翻倍 | QoL 全自建，违背“叙事优先” |
+| **加权结论** | **首选（需解决 V-01）** | 备选：仅当用户确认“确实需要 Ren'Py 之外的能力” | 不推荐（仅备选） |
+
+> 规则（`project-charter.md` 11.2）：不得以“功能更多”为由推荐 Godot/Unity；若改选 Godot，须先回答“Ren'Py 哪里不够用”。目前唯一让 Godot 占优的维度是 **ink 原生运行时**——这正是 V-01 必须在 Phase 7 第 1 天用 spike 验证的原因；若 spike 失败且用户不接受转换器路线，再提请用户改选 Godot + inkgd（D-101 备选 B）。
+
+---
+
+## 3. 推荐方案：Ren'Py 8.6.2（本机已装 `~/Applications/renpy-8.6.2-sdk/`，`renpy.sh --version` = 8.6.2.26112614）
+
+> 预装不构成选型结论；**D-101 待用户确认**。
+
+---
+
+## 4. 运行时架构（Ren'Py 方案）
+
+```
+01_narrative/ink/*.ink ──(inkjs compile)──► *.json
+        │
+        └─(tools/ink2renpy.mjs：受限子集转换)──► 04_engine/renpy/low-water/game/ink_generated/*.rpy  （生成物，不手改）
+```
+
+- **单一事实来源**：`01_narrative/ink/*.ink`。任何人不得在引擎工程里另行维护一份平行剧情文本；引擎里的 `ink_generated/*.rpy` 是**生成物**，在文件头写 `# GENERATED FROM <ink 路径> sha256=<hash> — 勿手改`，并纳入 `.gitignore`？→ 否：为可构建性允许提交生成物，但 CI/构建前会重新生成并比对；不一致即失败。
+- **转换器职责**（`tools/ink2renpy.mjs`，Node，Phase 7 第 2 天交付）：
+  - 只支持 **受限 ink 子集**（白名单）：`VAR`、`= 赋值`、`knot` / `stitch`、`->` divert、`*` / `+` choice（含 `[]` 收束）、条件 `{cond: ... }` 与 `{cond: A | B}`、gather `-`、逻辑行 `~`、行内 `{}` 插值、`# tag`、`-> END`、`INCLUDE` 不用（单文件单场景）。
+  - **不启用**：`LIST`、tunnel、thread、函数调用、`EXTERNAL`、序列、state machine、随机（`~ RANDOM`）。这些若在 ink 中出现，转换器直接报错退出（`E_UNSUPPORTED`）。
+  - 映射规则：`VAR x = v` → `default inkv_x = v`；`knot` → `label ink_<knot>:`；choice → `menu:`；条件的选项收缩在生成时变成 `if` 包裹的 menu 项（与 ink 语义一致）；`# cw:xx` / `# cw-skip` / `# cw-summary` / `# cw-end` → 生成对应 `call cw_gate("xx")` 等调用。
+  - 转换产出可读的 `.rpy`，保留原 ink 行号注释便于排错。
+- **备选路径（若 spike 发现不可行）**：评估社区 Python ink runtime（需核实维护状态、许可证、对 ink 版本的兼容——**未验证**，不在规格中做任何承诺）；仍不行 → 提请用户改选 Godot + inkgd（D-101 B）。
+
+### V-01 spike（Phase 7 第 1 天，限时 0.5–1 天，在 `~/LowWaterSpike/` 临时目录做，不写 `04_engine/`）
+1. 新建空 Ren'Py 工程，把 `01_narrative/ink/sample-scene.ink` 走“inkjs 编译 → 转换器 → .rpy”生成，运行能完整走完 1-03 三段选择；
+2. 验证 5 条路径的终态变量与 `test-play.mjs` 一致（如实到底、全表演、中途如实、拒绝、答应）；
+3. 验证 CJK 字体渲染、字号 100%/175%、文字速度、回滚、历史、存档读档；
+4. 记录结果到 `decision-log.md`，结论：`V-01 = 通过（Ren'Py + ink2renpy）` 或 `失败 → 提请改选`。
+
+---
+
+## 5. 工程结构（Phase 7 确认后创建，本轮不创建）
+
+```
+04_engine/
+├── tools/
+│   ├── ink_build.mjs        # ink → json（调用 ~/Applications/inkjs 的 Compiler）→ ink2renpy → 生成 .rpy
+│   ├── ink2renpy.mjs        # 受限子集转换器
+│   ├── verify_assets.py     # 对照 00_docs/asset-manifest.md 校验导入文件 SHA-256
+│   └── routes.py            # 自动遍历：按规则走所有选择 → 覆盖 7 结局 + 全部 CW 分支
+└── renpy/
+    └── low-water/
+        ├── game/
+        │   ├── script.rpy           # 入口：title → cw_intro → 第一幕入口 → ending_router
+        │   ├── options.rpy          # 游戏名、版本、默认偏好、窗口/分辨率 1920×1080
+        │   ├── gui.rpy / screens.rpy# 按 02_art/visual-direction.md 第 5 节定制
+        │   ├── systems/
+        │   │   ├── cw.rpy           # 开场总警告、逐项清单、提示卡、跳过并显示摘要、flag 记录
+        │   │   ├── accessibility.rpy# SET-01~SET-19 映射、字号/行距/不透明度/减少动效
+        │   │   ├── audio_layers.rpy # BGM 三层叠加、maintenance 缓变规则、无缝环境循环
+        │   │   ├── ending_router.rpy# 调 ink 的 ending_router，映射到 7 个结局卡
+        │   │   └── dev_panel.rpy    # F9 调试面板（仅开发版；release 构建自动禁用）
+        │   ├── ink_generated/       # 生成物（按幕/场景分文件）
+        │   ├── fonts/               # OFL 字体 + 授权文件
+        │   ├── images/ audio/       # 来自 02_art/final、03_audio/final（导入时校验 hash）
+        │   └── tts/                 # self-voicing（可选验证）
+        ├── android.json / ios 配置（后置）
+        └── build/                   # .gitignore 排除
+```
+
+**命名约定**：ink knot 小写下划线；场景编号 = 幕-序号（`act1_s03`）；变量名与 `mechanism-spec.md` 一致（`maintenance`、`exposure_A` 等；转换后加 `inkv_` 前缀，仅引擎内部用）。
+**文件头生成标记**：`# GENERATED FROM 01_narrative/ink/xxx.ink sha256=...`。
+
+---
+
+## 6. 核心系统实现要点（Ren'Py 方案）
+
+### 6.1 基础体验（内置，仅需设置默认值）
+| 项 | 默认 | 说明 |
+|---|---|---|
+| 回滚 | 开启（Rollback） | 允许回退；不得因回退产生数值提示 |
+| 跳过已读 | 默认**关**（SET-13） | `config.allow_skipping` 与 `preferences.skip_unseen = False` |
+| 自动推进 | 关，可开 | 速度可调；遇选择停 |
+| 文本历史 | 开启 | `_history_list` |
+| 文本速度 | 中（≤ 40 字/秒），可调至“立即” | 默认不要太慢 |
+| 存档 | 20 页 × 6 槽 + 快速存档 | 存档缩略图保留 |
+| 跳过未读 | 禁用 | — |
+
+### 6.2 内容警告与跳过系统（`systems/cw.rpy`）
+- 入口：标题 → 开场总警告（`content-warning-plan.md` 第 5 节全文）→ 逐项清单（CW-01~CW-10，每项可勾“跳过此类”）→ 求助资源页（可选进入）→ 开始。
+- 场景前提示卡：ink 场景头 `# cw:04` → 进入场景前调用 `cw_gate("04")`：显示提示卡 A（继续 / 跳过并看摘要 / 去设置）。选择“跳过” → 跳到 `# cw-summary` 与 `# cw-end` 之间的摘要文本 → 继续下一场景；**不修改任何叙事变量**（除 `flag_cwc02_played` 不计入结局路由）。
+- CW-02（3-08）：默认跳过。开场清单中可主动选择“播放此场景”。播放与跳过的唯一差异：`flag_cwc02_played`（不参与结局路由）。
+- 常驻入口：任意时刻 `Esc` → “我现在需要离开”（暂停/退出到标题/静音/资源页）。
+- 超时自动跳过（C-05）：默认关；开启后提示卡全屏计时（低压力样式，无倒计时滴答声），超时自动走“跳过并看摘要”。
+
+### 6.3 机制落地
+- 三轴变量全部在 ink 内维护（`mechanism-spec.md` 第 1、2 节）；Ren'Py 不读取、不展示。
+- 选项收缩：在 ink 中写条件 choice；`ink2renpy` 生成条件 menu。
+- 隐藏反馈：对话变体、收缩旁白（`*（……的话，好像说不出来了）` 之类，按原文稿）。**无任何 UI 数字/进度条/图标**。
+- 结局路由：ink 的 `ending_router` 返回结局 ID → `ending_router.rpy` 显示对应结局卡。
+- 调试面板 F9（仅开发版）：显示 `maintenance / exposure_* / accuracy_* / weight_* / place / flags`，release 禁用（`config.developer` 判断）。
+
+### 6.4 音频层（`audio_layers.rpy`）
+- `play music` 不支持同轨叠加 → 用多个独立 channel：`renpy.music.register_channel("bgm_l1", mixer="music", loop=True)` 等 3 条 + `amb` 通道 + `sfx` 通道。
+- `maintenance` 变化 → 5 秒 `renpy.music.set_volume(..., delay=5.0)` 平滑调整 `bgm_l2` 至 −3 dB 或恢复；禁止瞬变。
+- 环境循环 OGG 无缝（Ren'Py 循环播放 OGG 需注意编码延迟；Phase 7 实测，若接缝可闻则用 WAV 或加 50ms 交叉淡入）。
+
+### 6.5 资产导入与 hash 校验
+1. 资产生成/交付 → `02_art/final/`、`03_audio/final/` → 在 `asset-manifest.md` 填 hash；
+2. `python3 04_engine/tools/verify_assets.py` 逐条比对 manifest 中的导入文件与工程内副本（不匹配 / 缺失即退出码 1）；
+3. 构建流水线：`ink_build → verify_assets → renpy lint → routes.py 自动遍历 → renpy distribute`；
+4. `.gitattributes`（LFS）：`*.png *.jpg *.psd *.tga *.wav *.mp3 *.ogg *.mp4 *.mov`；`.gitignore`：`04_engine/renpy/*/game/cache/`、`saves/`、`log.txt`、`traceback.txt`、`errors.txt`、`04_engine/renpy/*/*-dists/`、`build/`；`05_builds/` 的构建产物不入库。
+
+---
+
+## 7. 性能、平台与中文字体
+
+| 项 | 目标 |
+|---|---|
+| 分辨率/帧率 | 1920×1080，30–60 fps（VN 静态画面）；场景切换 ≤ 300 ms；启动 ≤ 5 s（SSD） |
+| 内存 | 常驻 ≤ 512 MB；立绘 ≤ 900×1350 PNG（L2/L3 图按需加载） |
+| 平台 | 首版：Windows 10+ x64、macOS 11+（Intel/Apple Silicon）、Linux x64；Android 后补；iOS 不承诺 |
+| 中文字体（V-07） | 正文字体（OFL，如 思源黑体 / 霞鹜文楷 二选一实测易读性）、标题衬线体、易读字体；**Phase 7 实测**：CJK 断行规则（Ren'Py 文本 style `language` 相关设置）、标点悬挂/避头尾、175% 字号下不溢出对话框、行距与字形覆盖（简体 GB2312 全覆盖 + 增补） |
+| self-voicing（读屏） | 实测 Ren'Py 自带 self-voicing 对中文文本的可用性；不可用则降级为“文本可复制 + 系统 TTS 说明”（记入 accessibility-spec 修订） |
+| 构建产物 | `05_builds/`（不入 Git）；记录版本号、构建时间、commit、校验清单 |
+
+---
+
+## 8. 自动遍历测试（`tools/routes.py`）
+- 在 Ren'Py 中以无人值守模式运行（`renpy.sh <proj> --command` 或内置 `config.developer` 脚本自动点选），按策略枚举选择：
+  1. 全“如实”路径 → 应到 E-C1 或 E-0C（以 ink 层 `test-play.mjs` 为准）；
+  2. 全“表演”路径 → E-A2 / E-B2 区间内某结局；
+  3. 逐条覆盖 7 个结局 + CW-02 播放/跳过两分支 + 3-05 硬编码收缩路径；
+- 输出：到达结局清单、未到达结局（失败）、不可达 label 清单（失败）、`flag_cwc02_played` 不影响结局路由的断言；
+- 与 `ink` 层遍历（`~/Applications/inkjs/test-play.mjs`）结果交叉比对。
+
+---
+
+## 9. 验收标准（原型 → 首版）
+- 机制 M-01 ~ M-09（`mechanism-spec.md` 第 8 节）全部通过；
+- 无障碍 A-01 ~ A-15（`accessibility-spec.md` 第 9 节）M 级全部通过；
+- 内容警告：跳过 3-08 与播放 3-08 的结论路由 100% 一致；跳过过的场景有摘要；跳过次数无任何负面后果；
+- 7 个结局均可由自动遍历到达；
+- `verify_assets` 通过；`renpy lint` 无 error；
+- 三个桌面平台各出一次构建，能在干净环境启动并完成 1-03。
+
+---
+
+## 10. 风险
+
+| ID | 风险 | 概率/影响 | 缓解 |
+|---|---|---|---|
+| R-E1 | V-01 ink→Ren'Py 转换器在受限子集外遇到需求（如 LIST） | 中/中 | 子集白名单够用（我们只用条件与变量）；需要时在 ink 中避开高级特性，写入写作规范 |
+| R-E2 | 社区 Python ink runtime 不可用/未维护 | — | 不依赖；仅在转换器路线失败时评估 |
+| R-E3 | 中文字体断行/175% 溢出 | 中/中 | Phase 7 第 1 天实测，锁定字体与 style |
+| R-E4 | OGG 循环接缝 | 低/低 | WAV 或交叉淡化 |
+| R-E5 | Ren'Py 版本升级破坏生成脚本 | 低/低 | 固定 8.6.2 版本；生成物可重现 |
+
+---
+
+## 11. 待确认与变更
+
+| 事项 | 状态 |
+|---|---|
+| D-101 引擎选型 | **待用户确认**（推荐 A Ren'Py；B Godot+Dialogic/inkgd 仅在确认“Ren'Py 不够用”或 V-01 spike 失败时考虑；C 自建+inkjs 不推荐） |
+| D-102 美术风格 / D-103 结局数量 / D-104 是否命名疾病 | 待用户确认（分别在 `visual-direction.md` / `endings.md` / `world-bible.md` 中按推荐方案暂写） |
+
+| 版本 | 日期 | 变更 |
+|---|---|---|
+| v0.1 | 2026-12-19 | Phase 6 初始版本（不含任何引擎工程代码） |
