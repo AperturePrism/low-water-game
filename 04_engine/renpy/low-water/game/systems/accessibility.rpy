@@ -17,6 +17,7 @@ init -5 python:
         "lw_prompt_cards": True,     # SET-14 场景前提示卡（CW-04 等；CW-02 不可关）
         "lw_timeout_skip": False,    # SET-15 提示卡 15 秒超时自动跳过（默认关）
         "lw_note_auto": True,        # SET-20「此刻手记」词条变化时自动翻开 1.6 秒（D-045；可关）
+        "lw_draft_audio": True,      # SET-21 音频草稿（AI 占位，D-055）：开 / 关（全程可无声）
         "lw_dev_panel": False,       # F9 调试面板开关（仅开发版可用）
     }
 
@@ -84,6 +85,13 @@ init python:
 
         # 关键：命名样式在 init 之后被修改后必须 rebuild 才会生效（官方文档 style.rebuild）。
         style.rebuild()
+
+        # 音频草稿开关（D-055）：关闭时立刻停掉全部草稿声音；开启后在下一场景切换处恢复。
+        if not bool(getattr(persistent, "lw_draft_audio", True)):
+            try:
+                lw_stop_draft_audio(fadeout=0.0)
+            except Exception:
+                pass
 
     def lw_apply_on_start():
         lw_apply_accessibility()
@@ -161,6 +169,7 @@ screen lw_settings():
                         spacing 10
                         text "音效（SFX）" size 23 color LW_INK min_width 230
                         bar value Preference("sound volume") xsize 400 yalign 0.5
+                    use lw_opt_row("音频草稿（AI 占位）", [("播放", True), ("关闭", False)], "lw_draft_audio")
 
                     text "内容与安全" size 26 color LW_ACCENT
 

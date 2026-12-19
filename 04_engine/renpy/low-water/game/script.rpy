@@ -17,6 +17,9 @@ label start:
     if _return == "leave":
         return
 
+    # 音频草稿占位（D-055）：原型 1-03 场景也播放 BGM-A 草稿（可设置关闭）
+    $ lw_sync_scene_audio("proto_103")
+
     # 1-03《九点四十》：维持成本选择 → 暴露节奏选择 → 被理解质量反馈
     call lw_play_scene_103
 
@@ -24,7 +27,8 @@ label start:
     "（原型演示：接下来是 CW-02 跳过机制的占位段落，不是正式剧情。）"
     call lw_play_cw02_demo
 
-    # 原型结束
+    # 原型结束：淡出草稿音频
+    $ lw_stop_all_audio()
     call screen lw_proto_end
     if _return == "restart":
         $ renpy.full_restart()

@@ -1,4 +1,4 @@
-# 《低水位》正式剧本试读流程（Phase 7.2 交互接入：第一幕 → 第三幕 3-06）
+# 《低水位》正式剧本试读流程（Phase 7.2 交互接入：第一幕 → 第三幕 3-07）
 # 数据来源：01_narrative/ink/act1、act2、act3（经 04_engine/tools/ink_build.mjs 转换 → game/ink_generated/）
 # 入口：主菜单「试读正式剧本」→ label lw_reading_start
 # 说明：本流程不改变既有原型入口（Start() → label start → 1-03 + CW-02 演示）；两者共用 L1 总警告与设置。
@@ -74,6 +74,11 @@ define LW_READING_SCENES = [
     {"key": "a3_04", "title": "3-04 关着的门", "cw": ["01"]},
     {"key": "a3_05", "title": "3-05 巡堤", "cw": ["01"]},
     {"key": "a3_06", "title": "3-06 水退了", "cw": ["01"]},
+    {
+        "key": "a3_07", "title": "3-07 空白的表", "cw": ["01", "04"],
+        "desc": "关系里的催促、条件式的关心与不理解：姐姐把那张表从冰箱上取下来放在饭桌上，问你上面哪几个勾是真的。",
+        "summary": "周六中午在姐姐家，姐姐把那张表从冰箱上取下来，问你“这上面哪几个勾是真的”。你给了她一个回答。",
+    },
 ]
 
 
@@ -149,9 +154,9 @@ screen lw_reading_end():
 
         text "试读结束" size 46 font LW_FONT_SERIF color LW_INK
 
-        text "你读完了第一幕 1-01 ～ 1-08、第二幕 2-01 ～ 2-09 与第三幕 3-01 ～ 3-06（共 22 个场景，1-03 沿用示例场景）。" size 24 color LW_INK
+        text "你读完了第一幕 1-01 ～ 1-08、第二幕 2-01 ～ 2-09 与第三幕 3-01 ～ 3-07（共 23 个场景，1-03 沿用示例场景）。" size 24 color LW_INK
 
-        text "第三幕其余场景与第四幕尚未接入；台词与故事线将由团队继续打磨。" size 24 color LW_INK
+        text "第四幕尚未接入；台词与故事线将由团队继续打磨。" size 24 color LW_INK
 
         text "这段试读里没有任何数值、进度条、图标或提示音出现。" size 22 color LW_INK_SOFT
 
@@ -165,6 +170,9 @@ screen lw_reading_end():
 # 单场景播放（带 CW 门）
 # ---------------------------------------------------------------------------
 label lw_reading_play(key, title, cw, desc, summary):
+
+    # 音频草稿：按场景键同步 BGM / 雨天环境（D-055；可在设置关闭）
+    $ lw_sync_scene_audio(key)
 
     # CW-04：遵循设置里的三档模式
     if "04" in cw and persistent.lw_cw04_mode == "skip_no_summary":
@@ -233,7 +241,9 @@ label lw_reading_start:
     call lw_reading_play("a3_04", "3-04 关着的门", ["01"], "", "")
     call lw_reading_play("a3_05", "3-05 巡堤", ["01"], "", "")
     call lw_reading_play("a3_06", "3-06 水退了", ["01"], "", "")
+    call lw_reading_play("a3_07", "3-07 空白的表", ["01", "04"], "关系里的催促、条件式的关心与不理解：姐姐把那张表从冰箱上取下来放在饭桌上，问你上面哪几个勾是真的。", "周六中午在姐姐家，姐姐把那张表从冰箱上取下来，问你“这上面哪几个勾是真的”。你给了她一个回答。")
 
+    $ lw_stop_all_audio()
     call screen lw_reading_end
     if _return == "restart":
         $ renpy.full_restart()

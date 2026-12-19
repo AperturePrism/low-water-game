@@ -545,11 +545,11 @@
     {
       "key": "a3_06",
       "ink": "01_narrative/ink/act3/3-06-receded.ink",
-      "ink_sha256": "cd21a01b15c7ede7a94168ff8dc234f44ac9392d93b5db968d2481ac4d2a4332",
+      "ink_sha256": "45f917aa759765dd3eba2997bfec4ef1ad49de7d4739cbe265d72d6033eb5373",
       "json": "01_narrative/ink/act3/3-06-receded.json",
-      "json_sha256": "aa07dd34ad14131e9679407dd46898baed8dc0d483e278e624ba9b8e38443b7f",
+      "json_sha256": "21d09b9350289564c1685a89c49349d360994b9ca4f773f584ba57629cbe9ad1",
       "rpy": "04_engine/renpy/low-water/game/ink_generated/a3_06.rpy",
-      "rpy_sha256": "9c679b9e9f2739cbe920fbe2c8d30ac9bcd2cf0618e7faf885b1775c5a20e0a8",
+      "rpy_sha256": "142b2e4c3136ba491178f6e764f7c67d0ea6166d1baada454dae585544a4e9b6",
       "knots": [
         "scene_start",
         "street",
@@ -562,6 +562,36 @@
       ],
       "scene_cw": [
         "01"
+      ],
+      "cw_segments": []
+    },
+    {
+      "key": "a3_07",
+      "ink": "01_narrative/ink/act3/3-07-blank-table.ink",
+      "ink_sha256": "54782a761c930567bcc77ea17d75c1e2df2fd0d73e0b6ad98fcaa344fc86f815",
+      "json": "01_narrative/ink/act3/3-07-blank-table.json",
+      "json_sha256": "3a1accdb491b0d774867bc8d0de0158de31f0be47ccbe9adcbf9eed658bd3195",
+      "rpy": "04_engine/renpy/low-water/game/ink_generated/a3_07.rpy",
+      "rpy_sha256": "ac55c6702ea7d3a2519547cce9b887d61099fa5858d535aad40c2804d03ba345",
+      "knots": [
+        "scene_start",
+        "door",
+        "lunch",
+        "table",
+        "choice",
+        "c_yes",
+        "c_yes_2",
+        "c_yes_1",
+        "c_yes_0",
+        "c_motive",
+        "c_deny",
+        "tail",
+        "departure",
+        "scene_end"
+      ],
+      "scene_cw": [
+        "01",
+        "04"
       ],
       "cw_segments": []
     }

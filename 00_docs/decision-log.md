@@ -494,6 +494,29 @@
 - **文档同步**：act3 README v0.7、asset-manifest v0.13、builds README v1.10、根 README、state-panel-proposal v1.2、mechanism-spec v0.4、engine-spec v0.3；`globals.ink` 与 `ink_vars.rpy` 未变。
 - **下一步**：3-07《空白的表》（A-3，[M][E][U]：①“是。”→ `exposure_A+1` + `accuracy_A` 判定；②“我只是不想让你失望。”→ `exposure_A+1`（高准确度；`exposure_A < 2` 时变体“我不是故意的”）；③“我没有。”→ `exposure_A` 保持、`accuracy_A-1`）。无新增用户待确认决策。
 
+### D-054 第三幕 3-07《空白的表》（A-3）落地 + 3-06 手记连续性修正
+- **日期**：2026-12-19｜**状态**：已实施并验证（用户“目前基本没问题 可以继续往下推了”“那继续往下写项目吧”→ 按 D-045 / D-051 / D-053 新密度续写 3-07；未改三轴、四幕结构与结局）
+- **依据**：`four-act-outline.md` 3-07《空白的表》（A-3，[M][E][U]）——沈青家周六午饭，冰箱上的体温/吃药记录表被取下来压在桌上；接 3-06 电话“明天周六过来吃饭 / 赵磊买了鱼”；地点澜庭六号楼，时间周六中午；cast 沈禾、沈青（赵磊买鱼不在场）。
+- **结构**：`3-07-blank-table.ink`，3,687 汉字，14 knots，192 路径 / 3 终态（`{M2,eA1,aA0}` / `{M2,eA1,aA2}` / `{M2,eA0,aA0}`，各 ×64），无新增变量（`ink_vars.rpy` 仍 24 个）。主选项恒为 3 项（后 2 项为条件双行）：①「是。」→ `exposure_A + 1`（clamp 3）→ `c_yes` 判定：`exposure_A >= 3 and maintenance <= 2` → `accuracy_A = max(accuracy_A, 2)`；否则 `exposure_A >= 2` → `accuracy_A = max(accuracy_A, 1)`；否则不变；② `exposure_A >= 2` 时「我只是不想让你失望。」/ `exposure_A < 2` 时「我不是故意的。」→ `exposure_A + 1`（clamp 3）+ `accuracy_A = max(accuracy_A, 2)` → `c_motive`；③「我没有。」→ `accuracy_A = max(0, accuracy_A - 1)` → `c_deny`（A-3 明定的唯一只降不升例外）。
+- **新密度**：6 处微选项（水果店青提 / 空手；换鞋摆鞋 / 看冰箱；吃鱼肚肉 / 拨碗边夹青菜；摞空碗端厨房 / 坐着没动；低头看格子 / 抬眼看姐姐的手；接保鲜盒 / 说不用了——结果姐姐仍挂到手腕上），全部零变量、零判定、全汇合、1–2 句回报；手记 3 组（`scene_start` / `table` / `tail`，`note_4/5` 恒空）+ `note_self` 四选一（只改旁白）；变体：`maintenance >= 4` 电梯里发虚、`flag_faked_ticks` 两版表上勾的写法（“提前打好 / 照片里描 / 没拍照的格子空着” vs “工整 / 空着并点小问号”）。
+- **3-06 连续性修正（D-054 附带）**：`3-06-receded.ink:190` 的 `note_1` 由“姐说明天中午过来”改为“明天中午去姐家”（与 3-06 电话“明天周六。过来吃饭”及 3-07 在姐姐家一致）；同步 `lw_gate8.mjs`、`testcases.rpy` t26 断言、act3 README；3-06 汉字 3,086→3,085，路径 / 终态不变（64 / 1），`a3_06.rpy` 已重编译。
+- **伦理自查**：表作为“被关心压成的物件”，不被写成病历展示或“答案”；姐姐不被写成反派；三个主选项都没有“正确答案”——“是”与“不想让你失望”都可能是真话，“我没有”也不被审判为坏；`accuracy_A - 1` 例外已在 mechanism-spec v0.5 与 §4 待顾问确认 ㊷ 标明（防“扣分感”）；无病名 / 药名 / 剂量 / 诊断细节，禁词扫描 0 命中；待顾问确认 ㊵–㊸（act3 README §4）。
+- **验证**：`ink_check` 25 文件 0 失败（全库正文 53,855 汉字）；`ink_paths` 3-07 192 路径 / 3 终态；`lw_gate9.mjs` 56 PASS / ALL PASS；`lw_gate8.mjs` 37 PASS / ALL PASS；Ren'Py lint 2,164 dialogue blocks / 53 menus / 42 screens；全量 31 用例 / 61 断言 / 69 截图通过（新增 t27 / t28 / t29，截图 `64`–`68`）。
+- **引擎与构建**：`ink_build.mjs` 登记 `a3_07` → `a3_07.rpy`（17,660 B）+ `a3_07.meta.json`；`reading_flow.rpy` 接入第 23 场景（章卡“3-01 ～ 3-07（试读）”，结束屏 23 场景）；`screens.rpy` 主菜单副标题“第一幕～第三幕（至 3-07）试读”；发行包 v1.11：mac 63,450,019 B `cbaeb9152c81696c5e2ac1d24d04a806fd45cb12fc66c6bba01c075977f9b9c1`、pc 69,280,088 B `7a6d066aeaa9137a49021352f953ce9a5c70213baa66527ff8d1a05aea3a9fa9`；`zipfile.testzip()` = None，mac 包解压实机启动无 traceback。
+- **文档同步**：act3 README v0.8（含 §13）、asset-manifest v0.14（99 项通过）、mechanism-spec v0.5、builds README v1.11、engine-spec v0.4、根 README。
+- **下一步**：3-08《坐在堤上的人》（CW-02 默认跳过）→ 3-09《最低的一格》（W-2）；用户人工体验本轮新增反馈（选项仍偏少、期望可见状态列表 / 玩家定义状态感受）另行整理为提案。
+
+### D-055 AI 音频草稿接入运行期占位（SET-21）
+- **日期**：2026-12-19｜**状态**：已实施并验证（用户“最后接入音频的草稿”；最终是否保留 AI 生成音频仍待用户 / 团队确认）
+- **来源**：`03_audio/drafts/ai-draft_bgm_dike_base.m4a`（NA-82，60 s BGM-A 基础层草稿）与 `ai-draft_amb_rain.wav`（NA-83，15.22 s 雨天环境草稿）。
+- **转码**：本机 `/opt/homebrew/bin/ffmpeg` 无 `libvorbis` 编码器，改用 `libmp3lame -q:a 4` 转 MP3；原始草稿保留在 `03_audio/drafts/`；派生运行期占位文件 `04_engine/renpy/low-water/game/audio/drafts/bgm_dike_a_draft.mp3`（1,006,634 B `11a0c9fa138e6cb7df41a328faea1efef52973781aa90db6a25486960f63f246`，60.0 s）与 `amb_rain_draft.mp3`（312,542 B `af292e67dbcb495ea1052925eb8d771fa4f771f590ff66999885ec4b1324b7d9`，15.22 s）。
+- **引擎接入**：`systems/audio_layers.rpy` 重写——`LW_AUDIO_AVAILABLE = False`（最终音频未导入）、`LW_AUDIO_DRAFT_AVAILABLE = True`、`LW_AUDIO_RAIN_SCENES = ("a2_03", "a3_03")`；`lw_draft_audio_enabled()` 读 `persistent.lw_draft_audio`；`lw_set_maintenance_layer(maintenance)` 草稿开启时对 `bgm_l2` 设 target（`maintenance >= 4` → 0.5，否则 1.0，delay 5 s）；`lw_sync_scene_audio(scene_key)` 进场景开 BGM 草稿、雨景开/关 `amb` 雨声、设置关闭则停草稿；`lw_stop_all_audio()` / `lw_stop_draft_audio(fadeout=0.0)`；阅读流程与原型 1-03 均接入起停。`systems/accessibility.rpy` 增 `lw_draft_audio`（SET-21，默认 True），设置页“画面与声音”新增「音频草稿（AI 占位）」；`testcases.rpy` t01 / t99 重置该偏好。
+- **偏差**：草稿停止为立即停止（因 rpytest 快进 `pause` 导致 fadeout 断言不稳定及草稿非正式资产），与正式音频“永不骤停”原则的偏差已在 `03_audio/audio-plan.md` v0.3 §8 记录；草稿为整轨近似（非真正三层叠加），仅作方向试听，不宣称“已完成配乐”。
+- **测试**：新增 t30 `lw_t30_audio_draft`（草稿开关、场景同步、雨景 amb、设置关闭停音）；全量 31 用例 / 61 断言 / 69 截图通过。
+- **资产登记**：manifest v0.14 新增 NA-94 / NA-95；§1.3 改为 NA-81 ～ NA-83、NA-94 ～ NA-95 非最终资产，全部标“AI 辅助草稿 · 占位 · 非最终资产”；`verify_assets.py` 99 项通过。
+- **待确认**：音频草稿默认开启是否可接受；最终是否保留草稿作为可关闭音轨；正式音频仍按 D-049 以人工 / 自录为主。
+
+
 ---
 
 ## 四、变更记录
@@ -528,3 +551,5 @@
 | 2026-12-19 | D-051 | 第三幕 3-05《巡堤》（B-3）按新密度落地：主选项 2 可选（“好”只作硬编码收缩旁路）+ 6 处微选项 + 手记 3 组 + `note_self` 四选一；3,673 汉字、128 路径 / 2 终态；试读 21 场景；新增 t24 / t25 → 26 用例 / 59 断言 / 61 截图全过；`lw_gate7` 31/0、`lw_chain7` 15,264 终态 / 0 越界；发行包 v1.9（mac `a5299b4…` / pc `a3e1d28…`）并实机启动验证；manifest v0.12（91 项）；act3 README v0.6；state-panel v1.1、mechanism-spec v0.3 |
 | 2026-12-19 | D-052 | Phase B 人工重绘发包任务书 `02_art/phase-b-brief.md` v1.0（BG-08a 开门 + 沈青 2 表情，7–9.5 人天）+ 群公告 `00_docs/group-announcement-2026-12-19.md` + 文档 / README 收尾；无新增用户待确认 |
 | 2026-12-19 | D-053 | 第三幕 3-06《水退了》[S] 呼吸口落地：无主选项 / 无结算、6 处微选项零变量 + 手记 3 组 + `note_self` 四选一（3,086 汉字、8 knots、64 路径 / 1 终态）；接入试读 22 场景 + t26，27 用例 / 60 断言 / 64 截图；`lw_gate8` 37 PASS、`lw_chain8` 终态不变 / 0 越界；发行包 v1.10 实机启动；manifest v0.13（94 项）+ builds v1.10 + state-panel v1.2 + mechanism v0.4 + engine-spec v0.3；无新增待确认 |
+| 2026-12-19 | D-054 | 第三幕 3-07《空白的表》（A-3）落地：3,687 汉字 / 14 knots / 192 路径 / 3 终态，主选项 3 项（① 是 → exposure_A+1 + accuracy_A 判定 2/1/0；② 不想让你失望 / 不是故意 → exposure_A+1 + accuracy_A=max(2)；③ 我没有 → accuracy_A−1 唯一例外）、6 处微选项零变量 + 手记 3 组 + `note_self`；3-06 `note_1` 修正为“明天中午去姐家”；接入试读 23 场景 + t27–t29，31 用例 / 61 断言 / 69 截图全过；`lw_gate9` 56 PASS；发行包 v1.11 实机启动；manifest v0.14（99 项）；act3 README v0.8 / mechanism-spec v0.5 / engine-spec v0.4 / builds README v1.11 / 根 README |
+| 2026-12-19 | D-055 | AI 音频草稿接入运行期占位：NA-82 BGM 60 s / NA-83 雨声 15.22 s → ffmpeg libmp3lame 转 MP3（NA-94 / NA-95）入 `game/audio/drafts/`；`audio_layers.rpy` 草稿开关 + `lw_sync_scene_audio` + maintenance 音量近似 + `lw_stop_all_audio`；SET-21 设置项「音频草稿（AI 占位）」默认开启；新增 t30；audio-plan v0.3 §8 偏差记录；仍全部标“AI 辅助草稿 · 占位 · 非最终资产”，最终是否保留待确认 |

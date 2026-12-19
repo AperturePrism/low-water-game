@@ -2,7 +2,7 @@
 
 | 字段 | 内容 |
 |---|---|
-| 版本 | v0.13（Phase 7.2 D-053：第三幕 3-06《水退了》[S] 落地——新增 NA-88（3-06 ink）/ NA-89（3-06 JSON）/ NA-90（`a3_06.rpy`）；NA-10（`sources.json`）随 ink_build 更新；`ink_vars.rpy` 不变（仍 24 变量）；27 用例 / 60 断言 / 64 截图基线） |
+| 版本 | v0.14（D-054 / D-055：3-07《空白的表》（A-3）落地——更新 NA-10（`sources.json`）/ NA-88～NA-90（3-06 重编译）；新增 NA-91（3-07 ink）/ NA-92（3-07 JSON）/ NA-93（`a3_07.rpy`）/ NA-94（BGM 草稿 MP3）/ NA-95（雨声草稿 MP3）；`ink_vars.rpy` 不变（仍 24 变量）；31 用例 / 61 断言 / 69 截图基线） |
 | 日期 | 2026-12-19 |
 | 状态 | **登记表**：已存在的叙事资产/原型已填 hash；计划中的美术/音频/UI 资产 **尚未产出**，路径为“计划路径”，hash 一律为 `—（未产出）`，**不编造任何 hash** |
 | 校验算法 | SHA-256（`shasum -a 256 <file>`） |
@@ -26,7 +26,7 @@
 | NA-07 | 生成物：示例场景 Ren'Py 脚本（勿手改，改 ink 后重跑 ink_build） | `04_engine/renpy/low-water/game/ink_generated/sample_scene.rpy` | 7,919 | `0dae2911b0bc5c565a5640acce7faf01bce03884fae4464c3a6a7431d8d958f5` | `04_engine/tools/ink_build.mjs` 由 NA-01 生成 | 派生自 NA-01 |
 | NA-08 | 生成物：CW-02 占位 Ren'Py 脚本（同上） | `04_engine/renpy/low-water/game/ink_generated/cw02_stub.rpy` | 1,151 | `735b7b3804aa2f86142f291a2c7870c8af6ea4e0515fe291d57c3bfbc4b91e15` | `04_engine/tools/ink_build.mjs` 由 NA-05 生成 | 派生自 NA-05 |
 | NA-09 | 生成物：ink 变量默认值（ink_vars.rpy） | `04_engine/renpy/low-water/game/ink_generated/ink_vars.rpy` | 807 | `d19fcc6de4895ebe616df4a321123e26bd804d99b737fa25d28cfe5a3cb63dab` | `04_engine/tools/ink_build.mjs` 生成 | 派生自 NA-01 / NA-05 |
-| NA-10 | 生成物：ink 源文件校验清单（sources.json） | `04_engine/renpy/low-water/game/ink_generated/sources.json` | 18,124 | `271c11930cf5fb096e3d6606cac1ac94616b628c4311a570f2e365975d566999` | `04_engine/tools/ink_build.mjs` 生成 | — |
+| NA-10 | 生成物：ink 源文件校验清单（sources.json） | `04_engine/renpy/low-water/game/ink_generated/sources.json` | 18,981 | `3b54a84ad2e946e408dd08a9d2499aab77d6a418baed259fca4b8f47da36f2d9` | `04_engine/tools/ink_build.mjs` 生成 | — |
 | FONT-01 | 正文黑体：思源黑体 CN Regular（Source Han Sans CN，SubsetOTF） | `04_engine/renpy/low-water/game/fonts/SourceHanSansCN-Regular.otf` | 8,429,224 | `e2bc8a2e7f37474b774fff8db758681ece40bb6947a90d571bce9dd60671a8e4` | Adobe `adobe-fonts/source-han-sans` release 分支（经 jsDelivr 获取，2026-12-19） | SIL OFL 1.1（原文见 FONT-LIC-01） |
 | FONT-02 | 标题衬线 / 易读宋体：思源宋体 CN Regular（Noto Serif SC，SubsetOTF） | `04_engine/renpy/low-water/game/fonts/NotoSerifSC-Regular.otf` | 11,625,800 | `e8f396decc1f0963a016a989c3d8852e863d1350996f573860a80767c83a1cd3` | Google / Adobe `googlefonts/noto-cjk` Serif/SubsetOTF/SC（经 jsDelivr 获取，2026-12-19） | SIL OFL 1.1（说明见 FONT-LIC-02） |
 | FONT-LIC-01 | 思源黑体授权文件（OFL 1.1 原文） | `04_engine/renpy/low-water/game/fonts/LICENSE-SourceHanSans.txt` | 4,463 | `fcac737e761ec63dbfbdce11030a1780161920d80315edba9c8beff1c2bac5a2` | Adobe | SIL OFL 1.1 |
@@ -101,9 +101,12 @@
 | NA-85 | ink 叙事脚本（3-05 巡堤（B-3）；D-051 新密度：硬编码收缩旁路 + 6 处微选项 + 此刻手记词条 + `note_self` 引用；3,673 汉字） | `01_narrative/ink/act3/3-05-patrol.ink` | 19,367 | `60b46ba3325b7d3cc5609fd53f37cb433e4b3fa4d598a97159fbdf047566c6df` | 本项目原创（Phase 7.2，D-051） | 项目自有 |
 | NA-86 | ink 编译产物（JSON，3-05 巡堤） | `01_narrative/ink/act3/3-05-patrol.json` | 19,789 | `8d0eb4d813e2e2a61311408665da71f04283dd530aa4ae23c601acf6c3a2ea9a` | inkjs Compiler 编译同名 ink（Node v22.23.2） | 派生自同名 ink |
 | NA-87 | 生成物：Ren'Py 脚本（3-05 巡堤，勿手改） | `04_engine/renpy/low-water/game/ink_generated/a3_05.rpy` | 16,452 | `d765d8ccdcb3036c6c95200562ea2b0c07c95d8ceee026dc08c34d68c4f8edc4` | `04_engine/tools/ink_build.mjs` 生成 | 派生自同名 ink |
-| NA-88 | ink 叙事脚本（3-06 水退了（[S] 呼吸口）；D-053 新密度：无主选项 / 无结算、6 处微选项零变量、手记 3 组 + `note_self` 四选一；3,086 汉字） | `01_narrative/ink/act3/3-06-receded.ink` | 14,571 | `cd21a01b15c7ede7a94168ff8dc234f44ac9392d93b5db968d2481ac4d2a4332` | 本项目原创（Phase 7.2，D-053） | 项目自有 |
-| NA-89 | ink 编译产物（JSON，3-06 水退了） | `01_narrative/ink/act3/3-06-receded.json` | 15,128 | `aa07dd34ad14131e9679407dd46898baed8dc0d483e278e624ba9b8e38443b7f` | inkjs Compiler 编译同名 ink（Node v22.23.2） | 派生自同名 ink |
-| NA-90 | 生成物：Ren'Py 脚本（3-06 水退了，勿手改） | `04_engine/renpy/low-water/game/ink_generated/a3_06.rpy` | 12,822 | `9c679b9e9f2739cbe920fbe2c8d30ac9bcd2cf0618e7faf885b1775c5a20e0a8` | `04_engine/tools/ink_build.mjs` 生成 | 派生自同名 ink |
+| NA-88 | ink 叙事脚本（3-06 水退了（[S] 呼吸口）；D-053 新密度：无主选项 / 无结算、6 处微选项零变量、手记 3 组 + `note_self` 四选一；D-054 连续性修正 note_1 →「明天中午去姐家」；3,085 汉字） | `01_narrative/ink/act3/3-06-receded.ink` | 14,568 | `45f917aa759765dd3eba2997bfec4ef1ad49de7d4739cbe265d72d6033eb5373` | 本项目原创（Phase 7.2，D-053 / D-054） | 项目自有 |
+| NA-89 | ink 编译产物（JSON，3-06 水退了） | `01_narrative/ink/act3/3-06-receded.json` | 15,125 | `21d09b9350289564c1685a89c49349d360994b9ca4f773f584ba57629cbe9ad1` | inkjs Compiler 编译同名 ink（Node v22.23.2） | 派生自同名 ink |
+| NA-90 | 生成物：Ren'Py 脚本（3-06 水退了，勿手改） | `04_engine/renpy/low-water/game/ink_generated/a3_06.rpy` | 12,819 | `142b2e4c3136ba491178f6e764f7c67d0ea6166d1baada454dae585544a4e9b6` | `04_engine/tools/ink_build.mjs` 生成 | 派生自同名 ink |
+| NA-91 | ink 叙事脚本（3-07 空白的表（A-3 分水岭）；D-054：主选项 3（含高准确度变体 ②）+ 6 处微选项零变量 + 手记 3 组 + `note_self` 四选一；① accuracy 判定 2/1/0；③ accuracy −1 例外；3,687 汉字 / 14 knots / 192 路径 3 终态） | `01_narrative/ink/act3/3-07-blank-table.ink` | 20,596 | `54782a761c930567bcc77ea17d75c1e2df2fd0d73e0b6ad98fcaa344fc86f815` | 本项目原创（Phase 7.2，D-054） | 项目自有 |
+| NA-92 | ink 编译产物（JSON，3-07 空白的表） | `01_narrative/ink/act3/3-07-blank-table.json` | 21,694 | `3a1accdb491b0d774867bc8d0de0158de31f0be47ccbe9adcbf9eed658bd3195` | inkjs Compiler 编译同名 ink（Node v22.23.2） | 派生自同名 ink |
+| NA-93 | 生成物：Ren'Py 脚本（3-07 空白的表，勿手改） | `04_engine/renpy/low-water/game/ink_generated/a3_07.rpy` | 17,660 | `ac55c6702ea7d3a2519547cce9b887d61099fa5858d535aad40c2804d03ba345` | `04_engine/tools/ink_build.mjs` 生成 | 派生自同名 ink |
 
 > 说明：
 > - `01_narrative/` 下的 Markdown 文档属于设计文档（非运行时资产），不在此表逐条登记；如需校验可由 Git 历史保证。
@@ -117,6 +120,7 @@
 > - v0.11：D-048 D-045 试点落地（3-04《关着的门》手记 + 5 处微选项，3,394→3,979 汉字）——NA-68（3-04 ink）/NA-69（3-04 JSON）/NA-70（a3_04.rpy）/NA-09（ink_vars.rpy，24 变量）/NA-10（sources.json）更新；`globals.ink` 增 `note_1..note_5` / `note_self` 导致全部 20 个场景 JSON 重编译（字节增加 213 B/个）；新增 NA-84（`systems/note_card.rpy`）；其余 ink / rpy 生成物 hash 未变；`verify_assets.py` 通过 88 项。
 > - v0.12：D-051 第三幕 3-05《巡堤》落地（3,673 汉字、9 knots、128 路径 / 2 终态）——新增 NA-85（3-05 ink）/ NA-86（3-05 JSON）/ NA-87（a3_05.rpy）；NA-10（sources.json，17,405 B）随 ink_build 更新；NA-70（a3_04.rpy）随 3-04 源 sha 刷新（18,461 B）；`ink_vars.rpy` 字节不变（仍 24 变量）；试读接入 21 场景（至 3-05）；26 用例 / 59 断言 / 61 截图基线。
 > - v0.13：D-053 第三幕 3-06《水退了》[S] 呼吸口落地（3,086 汉字、8 knots、64 路径 / 1 终态、零变量变化）——新增 NA-88（3-06 ink）/ NA-89（3-06 JSON）/ NA-90（a3_06.rpy）；NA-10（sources.json，18,124 B）随 ink_build 更新；`ink_vars.rpy` 字节不变（仍 24 变量）；试读接入 22 场景（至 3-06）；27 用例 / 60 断言 / 64 截图基线。
+> - v0.14：D-054 第三幕 3-07《空白的表》（A-3）落地（3,687 汉字、14 knots、192 路径 / 3 终态）——新增 NA-91（3-07 ink）/ NA-92（3-07 JSON）/ NA-93（a3_07.rpy）；NA-10（sources.json，18,981 B）、NA-88～NA-90（3-06 `note_1` 修正后重编译）更新；D-055 新增 NA-94（`bgm_dike_a_draft.mp3`）/ NA-95（`amb_rain_draft.mp3`）运行期占位；`ink_vars.rpy` 字节不变（仍 24 变量）；试读接入 23 场景（至 3-07）；31 用例 / 61 断言 / 69 截图基线。
 > - v0.9：D-044 写实回修第二批 + 3-04 落地（3-01 3,287→3,772、3-02 2,972→3,481 汉字，仅正文；新增 3-04《关着的门》3,394 汉字）——新增 NA-68（3-04 ink）/NA-69（3-04 JSON）/NA-70（a3_04.rpy）；NA-59（3-01 ink）/NA-60（3-02 ink）/NA-61（3-01 JSON）/NA-62（3-02 JSON）/NA-63（a3_01.rpy）/NA-64（a3_02.rpy）/NA-10（sources.json）随重编译更新；结构 / 变量 / 门槛 / 结算 / CW 未改 act1、act2；截图基线 52 张（新增 49～52）；合入美术子 Agent Phase A 情绪板草稿 NA-71～NA-80（10 张 PNG，AI 辅助 · 需人工重绘；原补编 NA-68～77 因编号顺延顺移为 71～80）；`verify_assets.py` 校验通过。
 > - 原型运行期没有图片 / 音频资产：主菜单、纸面对话框、选项、提示卡、设置面板均为引擎内纯色 + 字体绘制；音频通道已注册但 `LW_AUDIO_AVAILABLE = False`（no-op），因此 2.1–2.6 的资产仍为「未产出」。
 > - 原型验收截图（64 张，运行 `renpy.sh … test <用例>` 生成；含 D-038 试读流程 3 张、D-039 2-07～2-09 3 张、D-040 第三幕 5 张、D-041 3-03 4 张、D-044 3-04 4 张、D-048 3-04 手记 / 微选项 5 张、D-051 3-05 4 张、D-053 3-06 3 张）存于 `04_engine/renpy/low-water/tests/screenshots/`（D-044 后 52 张；04b / 10 / 15 三张以 100% 黑体默认档为基线），属测试证据，非运行时资产，不入本表。
@@ -138,15 +142,17 @@
 | NA-79 | 情绪板 AI 草稿（沈青立绘 brief · 半身） | `02_art/moodboard/ai-draft_sp_shen-qing.png` | 3,376,387 | `8a52c82da8e50b4c52714ef17e6ba4f94180909876af75df2fbf1cfb26a2df0d` | image_gen（seedream_5.5）· 2026-12-19 · AI 辅助 · 情绪板草稿 · 需人工重绘 | 项目内部情绪板使用；AI 辅助草稿，不得作为最终游戏资产 |
 | NA-80 | 情绪板 AI 草稿（许野立绘 brief · 半身） | `02_art/moodboard/ai-draft_sp_xu-ye.png` | 3,393,570 | `806c94a385904a4e44e18ad9d68962115d7ff39ddbce0a49b0bd520d2190dd44` | image_gen（seedream_5.5）· 2026-12-19 · AI 辅助 · 情绪板草稿 · 需人工重绘 | 项目内部情绪板使用；AI 辅助草稿，不得作为最终游戏资产 |
 
-### 1.3 跨媒介 AI 草稿（NA-81 ～ NA-83；非最终资产，D-046）
+### 1.3 跨媒介 AI 草稿（NA-81 ～ NA-83、NA-94 ～ NA-95；非最终资产，D-046 / D-055）
 
-> 来源：`02_art/video-drafts/`、`03_audio/drafts/`（主 Agent，2026-12-19，环境 `client:1044603:2319289411973820`）。**全部为 AI 辅助草稿**，只用于验证“后续素材也可以是视频 / 音频”的质感方向与引擎接入路径，**不得作为最终游戏资产、不进入运行期与发行包**；最终视频走 2.5D 分层微动 / 实拍，最终音频走人工编曲 / 自录或授权采样，详见 `00_docs/asset-roadmap.md`。
+> 来源：`02_art/video-drafts/`、`03_audio/drafts/`、`04_engine/renpy/low-water/game/audio/drafts/`（主 Agent，2026-12-19，环境 `client:1044603:2319289411973820`）。**全部为 AI 辅助草稿**，不得作为最终游戏资产。NA-81 视频草稿仅验证路线，不进入运行期。按用户要求（D-055），NA-82 / NA-83 的转码派生版 **NA-94（bgm_dike_a_draft.mp3）与 NA-95（amb_rain_draft.mp3）已作为运行期占位接入 Ren'Py 试读/原型**：可在「阅读与内容设置 → 音频草稿（AI 占位）」关闭，全程无声可通关；草稿为 BGM-A 单轨混音（无 L1/L2 分轨）、雨天环境仅 15.2 s 未做无缝验证，均非最终音频。最终视频走 2.5D 分层微动 / 实拍，最终音频走人工编曲 / 自录或授权采样并替换草稿，详见 `00_docs/asset-roadmap.md` 与 `03_audio/audio-plan.md`。
 
 | ID | 类型 | 路径 | 大小（bytes） | SHA-256 | 来源 / 作者 | 授权 |
 |---|---|---|---|---|---|---|
 | NA-81 | 视频草稿（AI 辅助 · 图生视频微动；BG-01 水位标尺晨 5.06 s / 1280×720 / 24 fps / HEVC+AAC） | `02_art/video-drafts/ai-draft_bg01_gauge-morning-loop.mp4` | 705,096 | `c1ae588824ca79507b29b57fe47f1d22f2c9bc63645578d29fe81319df92dd1a` | `video_generation`（seedance_2.0_fast，2026-12-19；参考情绪板 NA-71） | AI 辅助草稿 · 不得作为最终资产 |
 | NA-82 | 音频草稿（AI 辅助 · 音乐；BGM-A「堤上」L1+L2 方向草稿 60.0 s / m4a） | `03_audio/drafts/ai-draft_bgm_dike_base.m4a` | 1,457,965 | `28289ab742a9f0bbf8d79a8b2d241f80dbda284c2ffc999cfec672f76c512a31` | `text_to_music`（2026-12-19） | AI 辅助草稿 · 需人工重编曲 / 校听，不得作为最终资产 |
 | NA-83 | 音频草稿（AI 辅助 · 环境声；AMB-06 雨天方向草稿 15.2 s / WAV 44.1 kHz 16-bit 立体声） | `03_audio/drafts/ai-draft_amb_rain.wav` | 2,685,528 | `88049d2ae4bdbdfe3489944af0fd464321e6226f07ea6bd9c99efab0a4edfe17` | `text_to_audio_plus`（2026-12-19） | AI 辅助草稿 · 时长不足，仅试听，不得作为最终资产 |
+| NA-94 | 音频草稿 · 运行期占位派生版（AI 辅助 · 音乐；NA-82 转码为 MP3，BGM-A 草稿 60.0 s / 44.1 kHz 立体声） | `04_engine/renpy/low-water/game/audio/drafts/bgm_dike_a_draft.mp3` | 1,006,634 | `11a0c9fa138e6cb7df41a328faea1efef52973781aa90db6a25486960f63f246` | ffmpeg libmp3lame q4 由 NA-82 派生（2026-12-19）· AI 辅助草稿 · 占位 · 待人工重编曲 | AI 辅助草稿（运行期占位，可设置关闭；非最终资产） |
+| NA-95 | 音频草稿 · 运行期占位派生版（AI 辅助 · 环境声；NA-83 转码为 MP3，AMB-06 雨天草稿 15.2 s / 44.1 kHz 立体声） | `04_engine/renpy/low-water/game/audio/drafts/amb_rain_draft.mp3` | 312,542 | `af292e67dbcb495ea1052925eb8d771fa4f771f590ff66999885ec4b1324b7d9` | ffmpeg libmp3lame q4 由 NA-83 派生（2026-12-19）· AI 辅助草稿 · 占位 · 待人工重采样/重录 | AI 辅助草稿（运行期占位，可设置关闭；非最终资产） |
 
 ---
 
@@ -264,3 +270,4 @@
 | v0.11 | 2026-12-19 | D-048 D-045 试点：3-04「此刻手记」词条 + 玩家自述 + 5 处微选项（3,979 汉字）；全库 43,410 汉字；新增 NA-84（`systems/note_card.rpy`）；NA-68/69/70、NA-09/NA-10 与 20 个场景 JSON 更新（`globals.ink` 增 6 变量 → 24 变量）；24 用例 / 56 断言 / 57 截图基线；`verify_assets.py` 通过 88 项 |
 | v0.12 | 2026-12-19 | D-051 3-05《巡堤》落地（3,673 汉字；主选项硬编码收缩旁路 + 6 处微选项 + 手记 3 组 + note_self 四选一；128 路径 / 2 终态）——新增 NA-85 / NA-86 / NA-87；NA-10 更新（17,405 B）；`ink_vars.rpy` 不变（24 变量）；26 用例 / 59 断言 / 61 截图基线；试读 21 场景至 3-05；`verify_assets.py` 通过 |
 | v0.13 | 2026-12-19 | D-053 3-06《水退了》[S] 呼吸口落地（3,086 汉字、8 knots、64 路径 / 1 终态；无主选项 / 无结算、6 处微选项零变量、手记 3 组 + `note_self` 四选一；3,086 汉字；全库 50,169 汉字 / 24 文件）——新增 NA-88 / NA-89 / NA-90；NA-10 更新（18,124 B）；`ink_vars.rpy` 不变（24 变量）；27 用例 / 60 断言 / 64 截图基线；试读 22 场景至 3-06；`verify_assets.py` 通过 |
+| v0.14 | 2026-12-19 | D-054 3-07《空白的表》（A-3）落地（3,687 汉字、14 knots、192 路径 / 3 终态；6 处微选项零变量、手记 3 组 + `note_self` 四选一；全库 53,855 汉字 / 25 文件）——新增 NA-91 / NA-92 / NA-93；NA-10 更新（18,981 B）、NA-88～NA-90 更新（3-06 `note_1` 修正后重编译）；D-055 新增 NA-94 / NA-95（AI 草稿 MP3 运行期占位，可 SET-21 关闭）；`ink_vars.rpy` 不变（24 变量）；31 用例 / 61 断言 / 69 截图基线；试读 23 场景至 3-07；`verify_assets.py` 99 项通过 |

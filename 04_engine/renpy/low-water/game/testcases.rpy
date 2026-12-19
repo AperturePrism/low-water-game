@@ -19,6 +19,7 @@ testcase lw_t01_boot:
     $ persistent.lw_prompt_cards = True
     $ persistent.lw_timeout_skip = False
     $ persistent.lw_note_auto = True
+    $ persistent.lw_draft_audio = True
     $ persistent.lw_dev_panel = False
     $ lw_apply_accessibility()
     $ _test.transition_timeout = 0.05
@@ -493,6 +494,7 @@ testcase lw_t99_reset_defaults:
     $ persistent.lw_prompt_cards = True
     $ persistent.lw_timeout_skip = False
     $ persistent.lw_note_auto = True
+    $ persistent.lw_draft_audio = True
     $ persistent.lw_dev_panel = False
     $ lw_apply_accessibility()
     $ assert persistent.lw_cw04_mode == "play" and persistent.lw_prompt_cards == True
@@ -1187,7 +1189,7 @@ label lw_test_act3_receded_start:
     $ assert inkv_maintenance == 2 and inkv_exposure_B == 1 and inkv_flag_sank == True
     $ assert inkv_exposure_A == 0 and inkv_exposure_C == 0 and inkv_accuracy_A == 0 and inkv_accuracy_B == 0 and inkv_accuracy_C == 0
     $ assert inkv_weight_A == 0 and inkv_weight_B == 0 and inkv_weight_C == 0 and inkv_place == 0
-    $ assert lw_note_lines() == ["姐说明天中午过来", "滩涂露出来了", "鞋底沾了湿泥"]
+    $ assert lw_note_lines() == ["明天中午去姐家", "滩涂露出来了", "鞋底沾了湿泥"]
     $ assert inkv_note_self == "还撑得住"
     $ assert len(lw_note_lines()) <= 5 and all(len(x) <= 12 for x in lw_note_lines())
     $ assert not any(ch.isdigit() for x in (lw_note_lines() + [inkv_note_self]) for ch in x)
@@ -1232,3 +1234,240 @@ testcase lw_t26_act3_receded:
     click "（用肩膀夹着手机，弯腰把松开的鞋带系好。）"
     $ persistent.lw_note_auto = True
     advance until screen "main_menu" timeout 120
+
+
+# ===========================================================================
+# D-054 第三幕 3-07《空白的表》A 线分水岭
+#   t27：①「是。」（exposure_A 2→3，maintenance 2 → accuracy_A 2；三选项含高准确度变体）
+#   t28：②「我不是故意的。」低暴露变体（exposure_A 1→2，accuracy_A 2；flag_faked_ticks=False 叙述）
+#   t29：③「我没有。」（exposure_A 保持 2，accuracy_A 2→1；maintenance 4 变体）
+# ===========================================================================
+label lw_test_act3_blank_table_yes_start:
+    $ lw_apply_accessibility()
+    scene bg paper
+    $ inkv_maintenance = 2
+    $ inkv_exposure_A = 2
+    $ inkv_exposure_B = 1
+    $ inkv_exposure_C = 0
+    $ inkv_accuracy_A = 1
+    $ inkv_accuracy_B = 0
+    $ inkv_accuracy_C = 0
+    $ inkv_weight_A = 0
+    $ inkv_weight_B = 0
+    $ inkv_weight_C = 0
+    $ inkv_place = 0
+    $ inkv_flag_faked_ticks = True
+    $ lw_note_reset()
+    $ inkv_note_self = "说不清"
+    $ persistent.lw_note_auto = False
+    call expression "ink_a3_07_entry" from _lw_test_t27_07
+    $ assert inkv_exposure_A == 3 and inkv_accuracy_A == 2 and inkv_maintenance == 2
+    $ assert inkv_exposure_B == 1 and inkv_exposure_C == 0 and inkv_accuracy_B == 0 and inkv_accuracy_C == 0
+    $ assert inkv_flag_faked_ticks == True and inkv_note_self == "说不清"
+    $ assert lw_note_lines() == ["表还放在桌上", "姐没再问", "鱼还剩半条"]
+    $ assert len(lw_note_lines()) <= 5 and all(len(x) <= 12 for x in lw_note_lines())
+    $ assert not any(ch.isdigit() for x in (lw_note_lines() + [inkv_note_self]) for ch in x)
+    return
+
+testcase lw_t27_act3_blank_table_yes:
+    $ _test.transition_timeout = 0.05
+    $ persistent.lw_note_auto = False
+    pause 1.5
+    run Start("lw_test_act3_blank_table_yes_start")
+    pause 1.0
+    $ assert lw_note_lines() == ["周六中午", "电梯里有饭味", "澜庭六号楼"]
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（挑了一串青提，让老板娘称了。）"
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（换鞋的时候，抬眼看了看冰箱门。）"
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（低头把那块没刺的鱼肉吃了。）"
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（把面前的空碗摞起来，端去厨房。）"
+    advance until screen "choice" timeout 60
+    pause 0.2
+    $ assert lw_note_lines() == ["表从冰箱上取下来了", "姐的手压在纸上", "鱼还剩半条"]
+    click "（低下头，顺着格子一格一格看过去。）"
+    advance until screen "choice" timeout 60
+    pause 0.3
+    screenshot "64-t27-3-07-choice"
+    click "「是。」"
+    pause 0.3
+    advance
+    pause 0.4
+    screenshot "65-t27-3-07-yes"
+    $ assert inkv_exposure_A == 3 and inkv_maintenance == 2
+    advance until screen "choice" timeout 60
+    pause 0.2
+    $ assert inkv_exposure_A == 3 and inkv_accuracy_A == 2 and inkv_maintenance == 2
+    $ assert lw_note_lines() == ["表还放在桌上", "姐没再问", "鱼还剩半条"]
+    click "（伸手接过保鲜盒。）"
+    $ persistent.lw_note_auto = True
+    advance until screen "main_menu" timeout 120
+
+
+label lw_test_act3_blank_table_motive_start:
+    $ lw_apply_accessibility()
+    scene bg paper
+    $ inkv_maintenance = 3
+    $ inkv_exposure_A = 1
+    $ inkv_exposure_B = 1
+    $ inkv_exposure_C = 0
+    $ inkv_accuracy_A = 0
+    $ inkv_accuracy_B = 0
+    $ inkv_accuracy_C = 0
+    $ inkv_weight_A = 0
+    $ inkv_weight_B = 0
+    $ inkv_weight_C = 0
+    $ inkv_place = 0
+    $ inkv_flag_faked_ticks = False
+    $ lw_note_reset()
+    $ inkv_note_self = ""
+    $ persistent.lw_note_auto = False
+    call expression "ink_a3_07_entry" from _lw_test_t28_07
+    $ assert inkv_exposure_A == 2 and inkv_accuracy_A == 2 and inkv_maintenance == 3
+    $ assert inkv_exposure_B == 1 and inkv_flag_faked_ticks == False and inkv_note_self == ""
+    $ assert lw_note_lines() == ["表还放在桌上", "姐没再问", "鱼还剩半条"]
+    return
+
+testcase lw_t28_act3_blank_table_motive:
+    $ _test.transition_timeout = 0.05
+    $ persistent.lw_note_auto = False
+    pause 1.5
+    run Start("lw_test_act3_blank_table_motive_start")
+    pause 1.0
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（想起电话里那句“你别买东西”，空手上楼。）"
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（弯腰换拖鞋，把自己的鞋摆正。）"
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（把鱼肉拨到碗边，先夹了一筷子青菜。）"
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（坐在椅子上没动。）"
+    advance until screen "choice" timeout 60
+    pause 0.2
+    assert screen "choice"
+    click "（没有看表，抬眼看姐姐的手。）"
+    advance until screen "choice" timeout 60
+    pause 0.3
+    screenshot "66-t28-3-07-choice-motive"
+    click "「我不是故意的。」"
+    pause 0.3
+    advance
+    pause 0.4
+    screenshot "67-t28-3-07-motive"
+    $ assert inkv_exposure_A == 2 and inkv_accuracy_A == 2 and inkv_maintenance == 3
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "「不用了，你们留着晚上吃。」"
+    $ persistent.lw_note_auto = True
+    advance until screen "main_menu" timeout 120
+
+
+label lw_test_act3_blank_table_deny_start:
+    $ lw_apply_accessibility()
+    scene bg paper
+    $ inkv_maintenance = 4
+    $ inkv_exposure_A = 2
+    $ inkv_exposure_B = 1
+    $ inkv_exposure_C = 0
+    $ inkv_accuracy_A = 2
+    $ inkv_accuracy_B = 0
+    $ inkv_accuracy_C = 0
+    $ inkv_weight_A = 0
+    $ inkv_weight_B = 0
+    $ inkv_weight_C = 0
+    $ inkv_place = 0
+    $ inkv_flag_faked_ticks = False
+    $ lw_note_reset()
+    $ inkv_note_self = "不太行"
+    $ persistent.lw_note_auto = False
+    call expression "ink_a3_07_entry" from _lw_test_t29_07
+    $ assert inkv_exposure_A == 2 and inkv_accuracy_A == 1 and inkv_maintenance == 4
+    $ assert inkv_exposure_B == 1 and inkv_note_self == "不太行"
+    $ assert lw_note_lines() == ["表还放在桌上", "姐没再问", "鱼还剩半条"]
+    return
+
+testcase lw_t29_act3_blank_table_deny:
+    $ _test.transition_timeout = 0.05
+    $ persistent.lw_note_auto = False
+    pause 1.5
+    run Start("lw_test_act3_blank_table_deny_start")
+    pause 1.0
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（挑了一串青提，让老板娘称了。）"
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（换鞋的时候，抬眼看了看冰箱门。）"
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（低头把那块没刺的鱼肉吃了。）"
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（把面前的空碗摞起来，端去厨房。）"
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（低下头，顺着格子一格一格看过去。）"
+    advance until screen "choice" timeout 60
+    pause 0.3
+    click "「我没有。」"
+    pause 0.3
+    advance
+    pause 0.4
+    screenshot "68-t29-3-07-deny"
+    $ assert inkv_exposure_A == 2 and inkv_accuracy_A == 1 and inkv_maintenance == 4
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（伸手接过保鲜盒。）"
+    $ persistent.lw_note_auto = True
+    advance until screen "main_menu" timeout 120
+
+
+# ===========================================================================
+# D-055 音频草稿占位接入：BGM-A 草稿（bgm_l2）/ 雨天环境草稿（amb）/ 设置开关 / 离开即停
+# ===========================================================================
+label lw_test_audio_draft_start:
+    $ lw_apply_accessibility()
+    scene bg paper
+    $ persistent.lw_draft_audio = True
+    $ lw_sync_scene_audio("a1_01")
+    $ assert LW_AUDIO_DRAFT_AVAILABLE == True and LW_AUDIO_AVAILABLE == False
+    $ assert renpy.music.get_playing(channel="bgm_l2") == LW_AUDIO_DRAFT_FILES["bgm_dike_a"]
+    $ assert not renpy.music.get_playing(channel="amb")
+    $ lw_sync_scene_audio("a3_03")
+    $ assert renpy.music.get_playing(channel="amb") == LW_AUDIO_DRAFT_FILES["amb_rain"]
+    $ assert renpy.music.get_playing(channel="bgm_l2") == LW_AUDIO_DRAFT_FILES["bgm_dike_a"]
+    $ lw_sync_scene_audio("a3_07")
+    $ assert not renpy.music.get_playing(channel="amb")
+    $ persistent.lw_draft_audio = False
+    $ lw_apply_accessibility()
+    $ assert not renpy.music.get_playing(channel="bgm_l2") and not renpy.music.get_playing(channel="amb")
+    $ persistent.lw_draft_audio = True
+    $ lw_apply_accessibility()
+    $ lw_sync_scene_audio("a2_03")
+    $ assert renpy.music.get_playing(channel="bgm_l2") == LW_AUDIO_DRAFT_FILES["bgm_dike_a"]
+    $ assert renpy.music.get_playing(channel="amb") == LW_AUDIO_DRAFT_FILES["amb_rain"]
+    $ lw_set_maintenance_layer(4)
+    $ lw_set_maintenance_layer(2)
+    $ lw_stop_draft_audio()
+    $ assert not renpy.music.get_playing(channel="bgm_l2") and not renpy.music.get_playing(channel="amb")
+    $ lw_stop_all_audio()
+    return
+
+testcase lw_t30_audio_draft:
+    $ _test.transition_timeout = 0.05
+    $ persistent.lw_draft_audio = True
+    pause 1.5
+    run Start("lw_test_audio_draft_start")
+    pause 1.0
+    advance until screen "main_menu" timeout 120
+    $ persistent.lw_draft_audio = True

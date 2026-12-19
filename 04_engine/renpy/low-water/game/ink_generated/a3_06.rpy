@@ -1,4 +1,4 @@
-# GENERATED FROM 01_narrative/ink/act3/3-06-receded.ink sha256=cd21a01b15c7ede7a94168ff8dc234f44ac9392d93b5db968d2481ac4d2a4332 — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
+# GENERATED FROM 01_narrative/ink/act3/3-06-receded.ink sha256=45f917aa759765dd3eba2997bfec4ef1ad49de7d4739cbe265d72d6033eb5373 — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
 
 label ink_a3_06_scene_start:
     # tags: cw:01
@@ -117,7 +117,7 @@ label ink_a3_06_call:
 
 label ink_a3_06_tail:
     # tags: cw:01
-    $ inkv_note_1 = "姐说明天中午过来"
+    $ inkv_note_1 = "明天中午去姐家"
     $ inkv_note_2 = "滩涂露出来了"
     $ inkv_note_3 = "鞋底沾了湿泥"
     $ inkv_note_4 = ""

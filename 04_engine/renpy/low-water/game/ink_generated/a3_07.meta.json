@@ -1,0 +1,28 @@
+{
+  "key": "a3_07",
+  "source": "01_narrative/ink/act3/3-07-blank-table.ink",
+  "sha256": "54782a761c930567bcc77ea17d75c1e2df2fd0d73e0b6ad98fcaa344fc86f815",
+  "entry": "scene_start",
+  "knots": [
+    "scene_start",
+    "door",
+    "lunch",
+    "table",
+    "choice",
+    "c_yes",
+    "c_yes_2",
+    "c_yes_1",
+    "c_yes_0",
+    "c_motive",
+    "c_deny",
+    "tail",
+    "departure",
+    "scene_end"
+  ],
+  "scene_cw": [
+    "01",
+    "04"
+  ],
+  "cw_segments": [],
+  "has_cw02": false
+}

@@ -187,7 +187,7 @@ INCLUDE ../globals.ink
 
 === tail ===
 # cw:01
-~ note_1 = "姐说明天中午过来"
+~ note_1 = "明天中午去姐家"
 ~ note_2 = "滩涂露出来了"
 ~ note_3 = "鞋底沾了湿泥"
 ~ note_4 = ""

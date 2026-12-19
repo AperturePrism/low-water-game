@@ -2,9 +2,9 @@
 
 | 字段 | 内容 |
 |---|---|
-| 版本 | v0.3（2026-12-19：D-048 增补 Phase 7.2 已实现状态与 `note_card.rpy`；D-053 同步 3-06 接入状态；v0.1 Phase 6 原文保留为规格基线） |
+| 版本 | v0.4（2026-12-19：D-048 增补 Phase 7.2 已实现状态与 `note_card.rpy`；D-053 同步 3-06 接入状态；D-054 / D-055 同步 3-07 接入、23 场景、t27–t30 与 `audio_layers.rpy` 草稿接入；v0.1 Phase 6 原文保留为规格基线） |
 | 日期 | 2026-12-19 |
-| 状态 | v0.1 为 Phase 6 冻结规格（“不含引擎代码”的约束在 Phase 6 阶段门内有效，已由用户确认进入 Phase 7 后解除）。当前 Phase 7.2 已按本规格建成 Ren'Py 8.6.2 工程（`04_engine/renpy/low-water/`），已接入 22 场景（至 3-06《水退了》）、CW、无障碍、试读流程与 D-045「此刻手记」；D-051 新增 3-05 与 t24 / t25，D-053 新增 3-06 与 t26，全量 27 用例 / 60 断言 / 64 截图；下文 §1–§5 保留原规格语义，§6.3 增补实际落地说明 |
+| 状态 | v0.1 为 Phase 6 冻结规格（“不含引擎代码”的约束在 Phase 6 阶段门内有效，已由用户确认进入 Phase 7 后解除）。当前 Phase 7.2 已按本规格建成 Ren'Py 8.6.2 工程（`04_engine/renpy/low-water/`），已接入 23 场景（至 3-07《空白的表》）、CW、无障碍、试读流程与 D-045「此刻手记」；D-051 新增 3-05 与 t24 / t25，D-053 新增 3-06 与 t26，D-054 新增 3-07 与 t27–t29，D-055 新增音频草稿接入与 t30，全量 31 用例 / 61 断言 / 69 截图；下文 §1–§5 保留原规格语义，§6.3 / §6.4 增补实际落地说明 |
 | 关联 | `00_docs/mechanism-spec.md`、`00_docs/accessibility-spec.md`、`00_docs/content-warning-plan.md`、`00_docs/prototype-brief.md`、`00_docs/production-plan.md`、`00_docs/decision-log.md`（D-101、V-01、V-07） |
 
 ---
@@ -147,6 +147,7 @@
 - `play music` 不支持同轨叠加 → 用多个独立 channel：`renpy.music.register_channel("bgm_l1", mixer="music", loop=True)` 等 3 条 + `amb` 通道 + `sfx` 通道。
 - `maintenance` 变化 → 5 秒 `renpy.music.set_volume(..., delay=5.0)` 平滑调整 `bgm_l2` 至 −3 dB 或恢复；禁止瞬变。
 - 环境循环 OGG 无缝（Ren'Py 循环播放 OGG 需注意编码延迟；Phase 7 实测，若接缝可闻则用 WAV 或加 50ms 交叉淡入）。
+- **草稿占位（D-055，当前已接入）**：`LW_AUDIO_AVAILABLE = False`、`LW_AUDIO_DRAFT_AVAILABLE = True`；两个 MP3 草稿位于 `game/audio/drafts/`（NA-94 BGM 60 s、NA-95 雨声 15.22 s，ffmpeg `libmp3lame -q:a 4` 转码）；`lw_draft_audio_enabled()` 读 `persistent.lw_draft_audio`（SET-21，默认开）；`lw_sync_scene_audio(scene_key)` 进场景开 BGM 草稿、雨景（`a2_03` / `a3_03`）开 `amb` 雨声、关闭设置停全部草稿；`lw_set_maintenance_layer(maintenance)` 在草稿开启时对 `bgm_l2` 做 `maintenance>=4 → 0.5` 否则 `1.0`（delay 5 s）的整轨近似；`lw_stop_all_audio()` 退出试读 / 原型时调用。草稿为立即停止（`fadeout=0.0`），与正式“永不骤停”的偏差见 `03_audio/audio-plan.md` v0.3 §8。
 
 ### 6.5 资产导入与 hash 校验
 1. 资产生成/交付 → `02_art/final/`、`03_audio/final/` → 在 `asset-manifest.md` 填 hash；
@@ -173,7 +174,7 @@
 - 在 Ren'Py 中以无人值守模式运行（`renpy.sh <proj> --command` 或内置 `config.developer` 脚本自动点选），按策略枚举选择：
   1. 全“如实”路径 → 应到 E-C1 或 E-0C（以 ink 层 `test-play.mjs` 为准）；
   2. 全“表演”路径 → E-A2 / E-B2 区间内某结局；
-  3. 逐条覆盖 7 个结局 + CW-02 播放/跳过两分支 + 3-05 硬编码收缩路径 + 3-06 零变量微选项路径；
+  3. 逐条覆盖 7 个结局 + CW-02 播放/跳过两分支 + 3-05 硬编码收缩路径 + 3-06 零变量微选项路径 + 3-07 三分支（是 / 不想让你失望或不是故意 / 我没有）+ 音频草稿同步与 SET-21 开关；
 - 输出：到达结局清单、未到达结局（失败）、不可达 label 清单（失败）、`flag_cwc02_played` 不影响结局路由的断言；
 - 与 `ink` 层遍历（`~/Applications/inkjs/test-play.mjs`）结果交叉比对。
 
@@ -213,3 +214,4 @@
 | v0.1 | 2026-12-19 | Phase 6 初始版本（不含任何引擎工程代码） |
 | v0.2 | 2026-12-19 | D-048：更新状态为 Phase 7.2 已实现；§5 增 `reading_flow.rpy` / `note_card.rpy`；§6.3 增「此刻手记」实现说明、微选项、三轴只读不展示勘误 |
 | v0.3 | 2026-12-19 | D-053：3-06《水退了》[S] 接入试读（22 场景，至 3-06）；新增 t26，全量 27 用例 / 60 断言 / 64 截图；§8 遍历覆盖补 3-06 零变量微选项路径 |
+| v0.4 | 2026-12-19 | D-054 / D-055：3-07《空白的表》接入试读（23 场景，至 3-07）；新增 t27–t29（3-07 三分支）与 t30（音频草稿），全量 31 用例 / 61 断言 / 69 截图；§6.4 增补草稿接入实现（SET-21、`lw_sync_scene_audio`、maintenance 近似、立即停止偏差）；§8 遍历覆盖补 3-07 与音频草稿 |
