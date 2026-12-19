@@ -1,0 +1,25 @@
+{
+  "key": "a3_04",
+  "source": "01_narrative/ink/act3/3-04-closed-door.ink",
+  "sha256": "fd21845412a8ecda633dbd9b07624192ea1c11e8407af8c733712be10682359d",
+  "entry": "scene_start",
+  "knots": [
+    "scene_start",
+    "day_one",
+    "day_two",
+    "day_three",
+    "c_knock",
+    "c_knock_2",
+    "c_knock_1",
+    "c_knock_0",
+    "c_leave",
+    "c_wechat",
+    "tail",
+    "scene_end"
+  ],
+  "scene_cw": [
+    "01"
+  ],
+  "cw_segments": [],
+  "has_cw02": false
+}

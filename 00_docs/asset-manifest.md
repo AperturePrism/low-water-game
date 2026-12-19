@@ -2,7 +2,7 @@
 
 | 字段 | 内容 |
 |---|---|
-| 版本 | v0.8（Phase 7.2 写实回修第一批 D-043：第一幕 7 场 + 第二幕 9 场正文补写实——身体体感 / 医疗流程重量 / 粗糙口语；合计 27,702 汉字，+2,104；NA-10～NA-58 中涉及 act1/act2 的 ink / JSON / 生成 rpy 与 NA-10 随重编译更新；结构、变量与接入不变；截图基线 48 张重生成） |
+| 版本 | v0.9（Phase 7.2 D-044：写实回修第二批——3-01《涨水》3,772 汉字 / 3-02《占线》3,481 汉字补写实；新增 3-04《关着的门》（C-转折）3,394 汉字，NA-68/69/70 登记；NA-59～NA-64 与 NA-10 随重编译更新；试读流程接入第三幕 3-01～3-04（共 20 场景）；截图基线 52 张；另合入美术子 Agent Phase A 情绪板 AI 草稿 NA-71～NA-80（10 张，非最终资产，MB-01 状态更新）） |
 | 日期 | 2026-12-19 |
 | 状态 | **登记表**：已存在的叙事资产/原型已填 hash；计划中的美术/音频/UI 资产 **尚未产出**，路径为“计划路径”，hash 一律为 `—（未产出）`，**不编造任何 hash** |
 | 校验算法 | SHA-256（`shasum -a 256 <file>`） |
@@ -26,14 +26,14 @@
 | NA-07 | 生成物：示例场景 Ren'Py 脚本（勿手改，改 ink 后重跑 ink_build） | `04_engine/renpy/low-water/game/ink_generated/sample_scene.rpy` | 7,919 | `0dae2911b0bc5c565a5640acce7faf01bce03884fae4464c3a6a7431d8d958f5` | `04_engine/tools/ink_build.mjs` 由 NA-01 生成 | 派生自 NA-01 |
 | NA-08 | 生成物：CW-02 占位 Ren'Py 脚本（同上） | `04_engine/renpy/low-water/game/ink_generated/cw02_stub.rpy` | 1,151 | `735b7b3804aa2f86142f291a2c7870c8af6ea4e0515fe291d57c3bfbc4b91e15` | `04_engine/tools/ink_build.mjs` 由 NA-05 生成 | 派生自 NA-05 |
 | NA-09 | 生成物：ink 变量默认值（ink_vars.rpy） | `04_engine/renpy/low-water/game/ink_generated/ink_vars.rpy` | 654 | `4a58da523ff7b7de6ebcc84def77a7d49b7dd6139e66b2f5dbee25e22916494d` | `04_engine/tools/ink_build.mjs` 生成 | 派生自 NA-01 / NA-05 |
-| NA-10 | 生成物：ink 源文件校验清单（sources.json） | `04_engine/renpy/low-water/game/ink_generated/sources.json` | 15,837 | `a330b310c2b695ecea40e44962f636f9b5be3f00bb5796b3626820fb2afb8c8d` | `04_engine/tools/ink_build.mjs` 生成 | — |
+| NA-10 | 生成物：ink 源文件校验清单（sources.json） | `04_engine/renpy/low-water/game/ink_generated/sources.json` | 16,659 | `cda3f440c45ff2c7602854b71a61c385c46fea98e16ab280b5e75068a3b6ca97` | `04_engine/tools/ink_build.mjs` 生成 | — |
 | FONT-01 | 正文黑体：思源黑体 CN Regular（Source Han Sans CN，SubsetOTF） | `04_engine/renpy/low-water/game/fonts/SourceHanSansCN-Regular.otf` | 8,429,224 | `e2bc8a2e7f37474b774fff8db758681ece40bb6947a90d571bce9dd60671a8e4` | Adobe `adobe-fonts/source-han-sans` release 分支（经 jsDelivr 获取，2026-12-19） | SIL OFL 1.1（原文见 FONT-LIC-01） |
 | FONT-02 | 标题衬线 / 易读宋体：思源宋体 CN Regular（Noto Serif SC，SubsetOTF） | `04_engine/renpy/low-water/game/fonts/NotoSerifSC-Regular.otf` | 11,625,800 | `e8f396decc1f0963a016a989c3d8852e863d1350996f573860a80767c83a1cd3` | Google / Adobe `googlefonts/noto-cjk` Serif/SubsetOTF/SC（经 jsDelivr 获取，2026-12-19） | SIL OFL 1.1（说明见 FONT-LIC-02） |
 | FONT-LIC-01 | 思源黑体授权文件（OFL 1.1 原文） | `04_engine/renpy/low-water/game/fonts/LICENSE-SourceHanSans.txt` | 4,463 | `fcac737e761ec63dbfbdce11030a1780161920d80315edba9c8beff1c2bac5a2` | Adobe | SIL OFL 1.1 |
 | FONT-LIC-02 | 思源宋体授权说明（依据上游 OFL 1.1 整理） | `04_engine/renpy/low-water/game/fonts/LICENSE-NotoSerifSC.txt` | 755 | `f7a2a52fb8a7d4f01abe46b65e7dd9a3ac87b6e8c30759c7b1411f4b1e5567b6` | 本项目整理 | SIL OFL 1.1 |
 
 
-### 1.1 Phase 7.2 正式脚本（第一幕 1-01～1-08、第二幕 2-01～2-09、第三幕 3-01～3-03）登记
+### 1.1 Phase 7.2 正式脚本（第一幕 1-01～1-08、第二幕 2-01～2-09、第三幕 3-01～3-04）登记
 
 | ID | 类型 | 路径 | 大小（bytes） | SHA-256 | 来源 / 作者 | 授权 |
 |---|---|---|---|---|---|---|
@@ -85,15 +85,18 @@
 | NA-56 | 生成物：Ren'Py 脚本（2-07 两点十七分，勿手改） | `04_engine/renpy/low-water/game/ink_generated/a2_07.rpy` | 10,673 | `dfb9ea56dcd5f8b6300ec339992237805eb006ac188a18df8af86bcfb044d0b5` | `04_engine/tools/ink_build.mjs` 生成 | 派生自同名 ink |
 | NA-57 | 生成物：Ren'Py 脚本（2-08 提前的勾／表上的空格（A-转折），勿手改） | `04_engine/renpy/low-water/game/ink_generated/a2_08.rpy` | 13,971 | `4883c63fb90efedc52ede4909f29d8e51e4e997f06ff6690a4d700699b2698c1` | `04_engine/tools/ink_build.mjs` 生成 | 派生自同名 ink |
 | NA-58 | 生成物：Ren'Py 脚本（2-09 蝉（W-1 · 第二幕幕末），勿手改） | `04_engine/renpy/low-water/game/ink_generated/a2_09.rpy` | 9,707 | `c215431c4b745f9630ddb65dfae7293fea8c184c90b97c16a0afbdabd6b1b869` | `04_engine/tools/ink_build.mjs` 生成 | 派生自同名 ink |
-| NA-59 | ink 叙事脚本（3-01 涨水） | `01_narrative/ink/act3/3-01-flood.ink` | 15,820 | `8407f0233841dc7eaccaf2347845659968eacdc036bba2d8409512bffde791d3` | 本项目原创（Phase 7.2） | 项目自有 |
-| NA-60 | ink 叙事脚本（3-02 占线（[G] 选项收缩极端演示）） | `01_narrative/ink/act3/3-02-busy.ink` | 16,406 | `4baa22d907fb91359c8fb26bba89b8816ad1acc4e72d0efdda95cb988e590bd9` | 本项目原创（Phase 7.2） | 项目自有 |
-| NA-61 | ink 编译产物（JSON，3-01 涨水） | `01_narrative/ink/act3/3-01-flood.json` | 15,699 | `02ab4b9d467de76e2cbeb6b51ab6c5a076c6f4de1321b12d103e9a37ccf34170` | inkjs Compiler 编译同名 ink（Node v22.23.2） | 派生自同名 ink |
-| NA-62 | ink 编译产物（JSON，3-02 占线） | `01_narrative/ink/act3/3-02-busy.json` | 17,155 | `8d87e1a2de71845d5ebb8bfb4c8b6040e013620b01e8cb2f90f1199404404140` | inkjs Compiler 编译同名 ink（Node v22.23.2） | 派生自同名 ink |
-| NA-63 | 生成物：Ren'Py 脚本（3-01 涨水，勿手改） | `04_engine/renpy/low-water/game/ink_generated/a3_01.rpy` | 14,519 | `3a8f04560481c7f23f3e3d08fc2b8461b342ad2355470726478508b9f0018c87` | `04_engine/tools/ink_build.mjs` 生成 | 派生自同名 ink |
-| NA-64 | 生成物：Ren'Py 脚本（3-02 占线，勿手改） | `04_engine/renpy/low-water/game/ink_generated/a3_02.rpy` | 15,391 | `1a48dace8a669903545158c13182c2ebad642a32d62db20535ce23d22998f2f8` | `04_engine/tools/ink_build.mjs` 生成 | 派生自同名 ink |
+| NA-59 | ink 叙事脚本（3-01 涨水） | `01_narrative/ink/act3/3-01-flood.ink` | 17,639 | `25663b44c0b328c7214bb1e390d7a479e96d4a2e6a9af6272b75189428b9a128` | 本项目原创（Phase 7.2） | 项目自有 |
+| NA-60 | ink 叙事脚本（3-02 占线（[G] 选项收缩极端演示）） | `01_narrative/ink/act3/3-02-busy.ink` | 18,290 | `714b751f4e4b7a0a898b0cef6c48cc99685ee5b8f4614431668ef4e6f8ddad0c` | 本项目原创（Phase 7.2） | 项目自有 |
+| NA-61 | ink 编译产物（JSON，3-01 涨水） | `01_narrative/ink/act3/3-01-flood.json` | 17,553 | `460ba0eeafc4f27285cc3dd658163d4c805db5ee025ce76c18cc781454eba68c` | inkjs Compiler 编译同名 ink（Node v22.23.2） | 派生自同名 ink |
+| NA-62 | ink 编译产物（JSON，3-02 占线） | `01_narrative/ink/act3/3-02-busy.json` | 19,084 | `4ce630f76b5d8522e825f2d220bcda933e309a57e6c581d8fc999e5b26b65e37` | inkjs Compiler 编译同名 ink（Node v22.23.2） | 派生自同名 ink |
+| NA-63 | 生成物：Ren'Py 脚本（3-01 涨水，勿手改） | `04_engine/renpy/low-water/game/ink_generated/a3_01.rpy` | 16,349 | `71000e3ef8b542899ff54f3513587eaa6c0a4c19ff6bd1d29d07d281235c3426` | `04_engine/tools/ink_build.mjs` 生成 | 派生自同名 ink |
+| NA-64 | 生成物：Ren'Py 脚本（3-02 占线，勿手改） | `04_engine/renpy/low-water/game/ink_generated/a3_02.rpy` | 17,296 | `d9c6af377cbba4680ef59e26f1925e97176a3429b54ceb07686364d6695741b2` | `04_engine/tools/ink_build.mjs` 生成 | 派生自同名 ink |
 | NA-65 | ink 叙事脚本（3-03 四天（B-转折）；D-042 写实修订 4,239 汉字） | `01_narrative/ink/act3/3-03-four-days.ink` | 22,069 | `6583270bd544fb7fc9bd462450010dadf3f7c64e469b6ef6496af918bf564fef` | 本项目原创（Phase 7.2） | 项目自有 |
 | NA-66 | ink 编译产物（JSON，3-03 四天） | `01_narrative/ink/act3/3-03-four-days.json` | 21,374 | `10506b06ca0217336775ba293f3b4c9e8ccfbd11e61ac3ba6a32c2bc94c8db20` | inkjs Compiler 编译同名 ink（Node v22.23.2） | 派生自同名 ink |
 | NA-67 | 生成物：Ren'Py 脚本（3-03 四天，勿手改） | `04_engine/renpy/low-water/game/ink_generated/a3_03.rpy` | 19,186 | `6984d1739a390470449b34995a19b6ef10e9dcbb0e8180f57536c31848ae1cee` | `04_engine/tools/ink_build.mjs` 生成 | 派生自同名 ink |
+| NA-68 | ink 叙事脚本（3-04 关着的门（C-转折）；D-044 新增 3,394 汉字） | `01_narrative/ink/act3/3-04-closed-door.ink` | 17,894 | `fd21845412a8ecda633dbd9b07624192ea1c11e8407af8c733712be10682359d` | 本项目原创（Phase 7.2） | 项目自有 |
+| NA-69 | ink 编译产物（JSON，3-04 关着的门） | `01_narrative/ink/act3/3-04-closed-door.json` | 16,566 | `5e070d5d7f93b95d45e638695d5a37deda4bc4c11fca01bbf23e96e1631eee7f` | inkjs Compiler 编译同名 ink（Node v22.23.2） | 派生自同名 ink |
+| NA-70 | 生成物：Ren'Py 脚本（3-04 关着的门，勿手改） | `04_engine/renpy/low-water/game/ink_generated/a3_04.rpy` | 15,185 | `dc7da3dc4eb93fe27316e014c34ac92cddcb3d1ec286df34c873767f7d5697bb` | `04_engine/tools/ink_build.mjs` 生成 | 派生自同名 ink |
 
 > 说明：
 > - `01_narrative/` 下的 Markdown 文档属于设计文档（非运行时资产），不在此表逐条登记；如需校验可由 Git 历史保证。
@@ -103,8 +106,26 @@
 > - v0.6：新增 NA-65～NA-67（3-03 四天 的 ink / JSON / 生成 rpy）；NA-09/NA-10 随 ink_build 更新（NA-10 sources.json 为 15,837 字节）；试读流程接入第三幕 3-01～3-03（共 19 场景）；截图基线 48 张。
 > - v0.7：D-042 真实展现写实修订（3-03 正文 3,120→4,239 汉字；结构/变量/门槛不变）——NA-65（3-03 ink）/NA-66（JSON）/NA-67（a3_03.rpy）/NA-10（sources.json）随重编译更新；其余文件 hash 未变；截图基线 48 张重生成；`verify_assets.py` 校验通过。
 > - v0.8：D-043 写实回修第一批（第一幕 7 场 + 第二幕 9 场正文补写实，不改结构 / 变量 / 门槛 / 结算）——NA-11～NA-58（act1/act2 的 ink / JSON / 生成 rpy，共 48 行中按实际变化的行）与 NA-10（sources.json）随重编译更新；其余文件 hash 未变；截图基线 48 张重生成；`verify_assets.py` 校验通过。
+> - v0.9：D-044 写实回修第二批 + 3-04 落地（3-01 3,287→3,772、3-02 2,972→3,481 汉字，仅正文；新增 3-04《关着的门》3,394 汉字）——新增 NA-68（3-04 ink）/NA-69（3-04 JSON）/NA-70（a3_04.rpy）；NA-59（3-01 ink）/NA-60（3-02 ink）/NA-61（3-01 JSON）/NA-62（3-02 JSON）/NA-63（a3_01.rpy）/NA-64（a3_02.rpy）/NA-10（sources.json）随重编译更新；结构 / 变量 / 门槛 / 结算 / CW 未改 act1、act2；截图基线 52 张（新增 49～52）；合入美术子 Agent Phase A 情绪板草稿 NA-71～NA-80（10 张 PNG，AI 辅助 · 需人工重绘；原补编 NA-68～77 因编号顺延顺移为 71～80）；`verify_assets.py` 校验通过。
 > - 原型运行期没有图片 / 音频资产：主菜单、纸面对话框、选项、提示卡、设置面板均为引擎内纯色 + 字体绘制；音频通道已注册但 `LW_AUDIO_AVAILABLE = False`（no-op），因此 2.1–2.6 的资产仍为「未产出」。
-> - 原型验收截图（48 张，运行 `renpy.sh … test <用例>` 生成；含 D-038 试读流程 3 张、D-039 2-07～2-09 3 张、D-040 第三幕 5 张、D-041 3-03 4 张）存于 `04_engine/renpy/low-water/tests/screenshots/`（D-043 写实回修后 48 张重生成），属测试证据，非运行时资产，不入本表。
+> - 原型验收截图（52 张，运行 `renpy.sh … test <用例>` 生成；含 D-038 试读流程 3 张、D-039 2-07～2-09 3 张、D-040 第三幕 5 张、D-041 3-03 4 张、D-044 3-04 4 张）存于 `04_engine/renpy/low-water/tests/screenshots/`（D-044 后 52 张；04b / 10 / 15 三张以 100% 黑体默认档为基线），属测试证据，非运行时资产，不入本表。
+
+### 1.2 Phase A 情绪板 AI 草稿（NA-71 ～ NA-80；非最终资产，D-044 美术子 Agent 产出）
+
+> 来源：`02_art/moodboard/`（美术子 Agent `o_000bJBeIJxj`，Phase A，2026-12-19，环境 `client:1044603:2319289411973820`）。**全部为 AI 辅助 · 情绪板草稿 · 需人工重绘，不得作为最终游戏资产、不进入运行期**（`project-charter.md` 11.4）。子 Agent 的 `manifest-addendum.md` 原编号 NA-68～NA-77，因 NA-68～NA-70 已由 3-04《关着的门》（D-044）登记，合入时顺延为 **NA-71～NA-80**（同序）。另见 `02_art/moodboard/README.md`、`style-review.md`。
+
+| ID | 类型 | 路径 | 大小（bytes） | SHA-256 | 来源 / 作者 | 授权 |
+|---|---|---|---|---|---|---|
+| NA-71 | 情绪板 AI 草稿（BG-08 秀兰裁缝铺内 · 关门变体） | `02_art/moodboard/ai-draft_bg08_closed.png` | 3,871,783 | `196ca7b8ba8a7e6e6f05040b78b4443bcb77c6d6add4c3af059fea26bb0b1db6` | image_gen（seedream_5.5）· 2026-12-19 · AI 辅助 · 情绪板草稿 · 需人工重绘 | 项目内部情绪板使用；AI 辅助草稿，不得作为最终游戏资产 |
+| NA-72 | 情绪板 AI 草稿（CG-04《关着的门》） | `02_art/moodboard/ai-draft_cg04_closed-door.png` | 3,854,067 | `4210f4c5aa449775e3983b6744e2c9092050258361fb93cb503d9d3db72102cf` | image_gen（seedream_5.5）· 2026-12-19 · AI 辅助 · 情绪板草稿 · 需人工重绘 | 项目内部情绪板使用；AI 辅助草稿，不得作为最终游戏资产 |
+| NA-73 | 情绪板 AI 草稿（BG-07 堤下街） | `02_art/moodboard/ai-draft_bg07_dike-street.png` | 4,011,143 | `70b5caa0ee6faf288d362c4d9bc42edda1885b299865db2454377456cb4834b6` | image_gen（seedream_5.5）· 2026-12-19 · AI 辅助 · 情绪板草稿 · 需人工重绘 | 项目内部情绪板使用；AI 辅助草稿，不得作为最终游戏资产 |
+| NA-74 | 情绪板 AI 草稿（BG-01 安澜堤 · 水位标尺 · 晨） | `02_art/moodboard/ai-draft_bg01_gauge-morning.png` | 3,693,065 | `12fa3624c3b95b827bc7a32f3e20d018042132bec658f4db71553eed9efc335c` | image_gen（seedream_5.5）· 2026-12-19 · AI 辅助 · 情绪板草稿 · 需人工重绘 | 项目内部情绪板使用；AI 辅助草稿，不得作为最终游戏资产 |
+| NA-75 | 情绪板 AI 草稿（BG-08 秀兰裁缝铺内 · 开门） | `02_art/moodboard/ai-draft_bg08_open.png` | 3,576,652 | `bc703d5d31d7cb274611524f0cb096662c7249f51b7918fc4f19b62325111b57` | image_gen（seedream_5.5）· 2026-12-19 · AI 辅助 · 情绪板草稿 · 需人工重绘 | 项目内部情绪板使用；AI 辅助草稿，不得作为最终游戏资产 |
+| NA-76 | 情绪板 AI 草稿（CG-03《四天》） | `02_art/moodboard/ai-draft_cg03_four-days.png` | 3,242,201 | `02f9739c614494f8640f139bd0cdb3bb06d0b60bb19c88f76f77e7e7540f1504` | image_gen（seedream_5.5）· 2026-12-19 · AI 辅助 · 情绪板草稿 · 需人工重绘 | 项目内部情绪板使用；AI 辅助草稿，不得作为最终游戏资产 |
+| NA-77 | 情绪板 AI 草稿（林秀兰立绘 brief · 半身） | `02_art/moodboard/ai-draft_sp_lin.png` | 3,480,100 | `257ed4394ef75480fab3a5af4fe577d2d79be0bc8ecf5067a2b7e82b43d17204` | image_gen（seedream_5.5）· 2026-12-19 · AI 辅助 · 情绪板草稿 · 需人工重绘 | 项目内部情绪板使用；AI 辅助草稿，不得作为最终游戏资产 |
+| NA-78 | 情绪板 AI 草稿（沈禾立绘 brief · 半身） | `02_art/moodboard/ai-draft_sp_shen-he.png` | 2,733,453 | `a5a9b7f528516abd7e11d7fc4c29fb9fa2664eb9117e526e9ab261d3b8b7d526` | image_gen（seedream_5.5）· 2026-12-19 · AI 辅助 · 情绪板草稿 · 需人工重绘 | 项目内部情绪板使用；AI 辅助草稿，不得作为最终游戏资产 |
+| NA-79 | 情绪板 AI 草稿（沈青立绘 brief · 半身） | `02_art/moodboard/ai-draft_sp_shen-qing.png` | 3,376,387 | `8a52c82da8e50b4c52714ef17e6ba4f94180909876af75df2fbf1cfb26a2df0d` | image_gen（seedream_5.5）· 2026-12-19 · AI 辅助 · 情绪板草稿 · 需人工重绘 | 项目内部情绪板使用；AI 辅助草稿，不得作为最终游戏资产 |
+| NA-80 | 情绪板 AI 草稿（许野立绘 brief · 半身） | `02_art/moodboard/ai-draft_sp_xu-ye.png` | 3,393,570 | `806c94a385904a4e44e18ad9d68962115d7ff39ddbce0a49b0bd520d2190dd44` | image_gen（seedream_5.5）· 2026-12-19 · AI 辅助 · 情绪板草稿 · 需人工重绘 | 项目内部情绪板使用；AI 辅助草稿，不得作为最终游戏资产 |
 
 ---
 
@@ -177,7 +198,7 @@
 
 | ID | 说明 | 状态 | 规则 |
 |---|---|---|---|
-| MB-01 ~ | 情绪板 / 构图草图 / 色彩探索 | 未产出 | 若使用 AI 生成：文件名前缀 `ai-draft_`，本表登记“AI 辅助 / 不得作为最终资产”与生成工具、日期；不得用于真实人物肖像或受版权保护风格 |
+| MB-01 ~ | 情绪板 / 构图草图 / 色彩探索 | **已产出 10 张 AI 草稿（NA-71～NA-80，见 §1.2）；非最终资产，需人工重绘** | 若使用 AI 生成：文件名前缀 `ai-draft_`，本表登记“AI 辅助 / 不得作为最终资产”与生成工具、日期；不得用于真实人物肖像或受版权保护风格 |
 
 ### 2.7 字体与第三方资源（计划路径 `04_engine/<project>/fonts/`，Phase 7 确定）
 
@@ -217,3 +238,4 @@
 | v0.6 | 2026-12-19 | Phase 7.2 第三幕 3-03《四天》（D-041）：新增 NA-65～NA-67（3-03 四天 的 ink / JSON / 生成 rpy）；NA-09/NA-10 随 ink_build 更新（NA-10 sources.json 变更为 15,837 字节）；试读流程接入第三幕 3-01～3-03（共 19 场景）；截图基线 48 张 |
 | v0.7 | 2026-12-19 | D-042 真实展现校准：3-03《四天》写实修订（3,120→4,239 汉字；结构 / 变量 / 门槛 / 结算未动）；NA-65 / NA-66 / NA-67 / NA-10 随重编译更新；48 张截图基线重生成；`verify_assets.py` 通过 |
 | v0.8 | 2026-12-19 | D-043 写实回修第一批：第一幕 7 场 + 第二幕 9 场正文补写实（身体体感 / 医疗流程重量 / 粗糙口语），16 个 ink 合计 27,702 汉字（+2,104；全库 38,413）；结构 / 变量 / 门槛 / 结算 / CW 未动；NA-10 与 act1/act2 对应 NA 行随重编译更新；48 张截图基线重生成；`verify_assets.py` 通过 |
+| v0.9 | 2026-12-19 | D-044 写实回修第二批 + 第三幕 3-04《关着的门》（C-转折）：3-01 3,287→3,772、3-02 2,972→3,481 汉字（仅正文）；新增 3-04 ink 3,394 汉字及 NA-68/69/70；全库 22 个 ink 合计 42,801 汉字；试读流程 20 场景；截图基线 52 张（全量 23 用例 / 53 断言）；Phase A 情绪板 AI 草稿 NA-71～NA-80 合入（非最终资产）；`verify_assets.py` 通过 |

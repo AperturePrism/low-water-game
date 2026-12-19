@@ -398,11 +398,11 @@
     {
       "key": "a3_01",
       "ink": "01_narrative/ink/act3/3-01-flood.ink",
-      "ink_sha256": "8407f0233841dc7eaccaf2347845659968eacdc036bba2d8409512bffde791d3",
+      "ink_sha256": "25663b44c0b328c7214bb1e390d7a479e96d4a2e6a9af6272b75189428b9a128",
       "json": "01_narrative/ink/act3/3-01-flood.json",
-      "json_sha256": "02ab4b9d467de76e2cbeb6b51ab6c5a076c6f4de1321b12d103e9a37ccf34170",
+      "json_sha256": "460ba0eeafc4f27285cc3dd658163d4c805db5ee025ce76c18cc781454eba68c",
       "rpy": "04_engine/renpy/low-water/game/ink_generated/a3_01.rpy",
-      "rpy_sha256": "3a8f04560481c7f23f3e3d08fc2b8461b342ad2355470726478508b9f0018c87",
+      "rpy_sha256": "71000e3ef8b542899ff54f3513587eaa6c0a4c19ff6bd1d29d07d281235c3426",
       "knots": [
         "scene_start",
         "levee_morning",
@@ -427,11 +427,11 @@
     {
       "key": "a3_02",
       "ink": "01_narrative/ink/act3/3-02-busy.ink",
-      "ink_sha256": "4baa22d907fb91359c8fb26bba89b8816ad1acc4e72d0efdda95cb988e590bd9",
+      "ink_sha256": "714b751f4e4b7a0a898b0cef6c48cc99685ee5b8f4614431668ef4e6f8ddad0c",
       "json": "01_narrative/ink/act3/3-02-busy.json",
-      "json_sha256": "8d87e1a2de71845d5ebb8bfb4c8b6040e013620b01e8cb2f90f1199404404140",
+      "json_sha256": "4ce630f76b5d8522e825f2d220bcda933e309a57e6c581d8fc999e5b26b65e37",
       "rpy": "04_engine/renpy/low-water/game/ink_generated/a3_02.rpy",
-      "rpy_sha256": "1a48dace8a669903545158c13182c2ebad642a32d62db20535ce23d22998f2f8",
+      "rpy_sha256": "d9c6af377cbba4680ef59e26f1925e97176a3429b54ceb07686364d6695741b2",
       "knots": [
         "scene_start",
         "c1_short",
@@ -488,6 +488,33 @@
       "scene_cw": [
         "01",
         "07"
+      ],
+      "cw_segments": []
+    },
+    {
+      "key": "a3_04",
+      "ink": "01_narrative/ink/act3/3-04-closed-door.ink",
+      "ink_sha256": "fd21845412a8ecda633dbd9b07624192ea1c11e8407af8c733712be10682359d",
+      "json": "01_narrative/ink/act3/3-04-closed-door.json",
+      "json_sha256": "5e070d5d7f93b95d45e638695d5a37deda4bc4c11fca01bbf23e96e1631eee7f",
+      "rpy": "04_engine/renpy/low-water/game/ink_generated/a3_04.rpy",
+      "rpy_sha256": "dc7da3dc4eb93fe27316e014c34ac92cddcb3d1ec286df34c873767f7d5697bb",
+      "knots": [
+        "scene_start",
+        "day_one",
+        "day_two",
+        "day_three",
+        "c_knock",
+        "c_knock_2",
+        "c_knock_1",
+        "c_knock_0",
+        "c_leave",
+        "c_wechat",
+        "tail",
+        "scene_end"
+      ],
+      "scene_cw": [
+        "01"
       ],
       "cw_segments": []
     }

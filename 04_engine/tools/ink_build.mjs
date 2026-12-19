@@ -53,6 +53,7 @@ const SCENES = [
   { ink: '01_narrative/ink/act3/3-01-flood.ink', key: 'a3_01' },
   { ink: '01_narrative/ink/act3/3-02-busy.ink', key: 'a3_02' },
   { ink: '01_narrative/ink/act3/3-03-four-days.ink', key: 'a3_03' },
+  { ink: '01_narrative/ink/act3/3-04-closed-door.ink', key: 'a3_04' },
 ];
 
 /** 把 INCLUDE 指令按相对路径内联为纯文本（INCLUDE ../globals.ink）。仅用于转换器输入；inkjs 编译仍读原文件。 */

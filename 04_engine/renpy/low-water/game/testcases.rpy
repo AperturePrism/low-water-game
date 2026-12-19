@@ -4,7 +4,23 @@
 # 用例对应 00_docs/prototype-brief.md 的 PB 项，结果记录在 00_docs/phase7-report.md。
 
 # 冒烟：启动 → 主菜单 → 开始 → 开场警告
+# 首用例先把 persistent 偏好重置为默认（100% 黑体），保证全量或单跑都从确定状态开始（D-044）
 testcase lw_t01_boot:
+    $ persistent.lw_font_scale = 100
+    $ persistent.lw_line_spacing = 1.6
+    $ persistent.lw_font_choice = "sans"
+    $ persistent.lw_text_speed = 40
+    $ persistent.lw_auto_forward = 0
+    $ persistent.lw_reduce_motion = True
+    $ persistent.lw_skip_enabled = False
+    $ persistent.lw_cw02_allow_play = False
+    $ persistent.lw_cw02_summary = True
+    $ persistent.lw_cw04_mode = "play"
+    $ persistent.lw_prompt_cards = True
+    $ persistent.lw_timeout_skip = False
+    $ persistent.lw_dev_panel = False
+    $ lw_apply_accessibility()
+    $ _test.transition_timeout = 0.05
     pause 2.0
     screenshot "01-main-menu"
     click "开始"
@@ -775,3 +791,77 @@ testcase lw_t20_act3_sank:
     screenshot "48-t20-3-03-agree"
     $ assert inkv_maintenance == 1 and inkv_flag_sank == True and inkv_exposure_B == 0 and inkv_accuracy_B == 0
     advance until screen "main_menu" timeout 60
+
+
+# 第三幕 3-04《关着的门》C-转折冒烟（D-044）：exposure_C=1 / maintenance=2 → ① 敲门 → exposure_C 1→2，accuracy_C 判定 2
+label lw_test_act3_cdoor_start:
+    $ lw_apply_accessibility()
+    scene bg paper
+    $ inkv_maintenance = 2
+    $ inkv_exposure_A = 0
+    $ inkv_exposure_B = 0
+    $ inkv_exposure_C = 1
+    $ inkv_accuracy_A = 0
+    $ inkv_accuracy_B = 0
+    $ inkv_accuracy_C = 0
+    $ inkv_weight_A = 0
+    $ inkv_weight_B = 0
+    $ inkv_weight_C = 0
+    $ inkv_place = 0
+    $ inkv_flag_faked_ticks = False
+    $ inkv_flag_sank = False
+    call expression "ink_a3_04_entry" from _lw_test_t21_04
+    $ assert inkv_exposure_C == 2 and inkv_accuracy_C == 2 and inkv_maintenance == 2
+    return
+
+testcase lw_t21_act3_cdoor:
+    $ _test.transition_timeout = 0.05
+    pause 1.5
+    run Start("lw_test_act3_cdoor_start")
+    pause 1.0
+    # 3-04 关着的门：exposure_C=1 → 三个选项（① 敲门可见）
+    advance until screen "choice" timeout 60
+    pause 0.3
+    assert screen "choice"
+    screenshot "49-t21-3-04-choice"
+    click "（抬手，敲了三下门。）"
+    pause 0.5
+    screenshot "50-t21-3-04-door-open"
+    advance until screen "main_menu" timeout 120
+
+
+# 第三幕 3-04《关着的门》门槛与②走向（D-044）：exposure_C=0 → ① 不出现（收缩旁白“你连敲门的理由都想不出来。”）；「（没敲，转身走了。）」→ 无变化
+label lw_test_act3_cdoor_gate_start:
+    $ lw_apply_accessibility()
+    scene bg paper
+    $ inkv_maintenance = 2
+    $ inkv_exposure_A = 0
+    $ inkv_exposure_B = 0
+    $ inkv_exposure_C = 0
+    $ inkv_accuracy_A = 0
+    $ inkv_accuracy_B = 0
+    $ inkv_accuracy_C = 0
+    $ inkv_weight_A = 0
+    $ inkv_weight_B = 0
+    $ inkv_weight_C = 0
+    $ inkv_place = 0
+    $ inkv_flag_faked_ticks = False
+    $ inkv_flag_sank = False
+    call expression "ink_a3_04_entry" from _lw_test_t22_04
+    $ assert inkv_exposure_C == 0 and inkv_accuracy_C == 0 and inkv_exposure_B == 0 and inkv_exposure_A == 0 and inkv_maintenance == 2
+    return
+
+testcase lw_t22_act3_cdoor_gate:
+    $ _test.transition_timeout = 0.05
+    pause 1.5
+    run Start("lw_test_act3_cdoor_gate_start")
+    pause 1.0
+    # 3-04 关着的门：exposure_C=0 → ① 不出现，只剩 ② 与 ③ 两个选项
+    advance until screen "choice" timeout 60
+    pause 0.3
+    assert screen "choice"
+    screenshot "51-t22-3-04-choice-shrink"
+    click "（没敲，转身走了。）"
+    pause 0.5
+    screenshot "52-t22-3-04-leave"
+    advance until screen "main_menu" timeout 120
