@@ -126,16 +126,37 @@ screen lw_resources():
     vbox:
         xalign 0.5
         yalign 0.5
-        xsize 920
-        spacing 20
+        xsize 980
+        spacing 12
 
-        text "求助资源" size 40 font LW_FONT_SERIF color LW_INK
+        text "求助资源" size 38 font LW_FONT_SERIF color LW_INK
 
-        text "本原型尚未收录经本地化核实的具体热线号码（核实完成前不写入任何号码，避免给出失效或错误的信息）。" size 23 color LW_INK
+        text "如果你正在经历困难，或者只是需要有人听你说说话，下面是一些公开可查的求助渠道。" size 21 color LW_INK
+        text "（信息核实日期：2026-12-19；号码与服务时间可能调整，请以官方最新公布为准。本作品不提供医疗建议。）" size 18 color LW_INK_SOFT
 
-        text "如果你正在经历困难，或者只是需要有人听你说说话：可以拨打你所在地区由卫生健康部门公布的心理援助热线，或前往就近的医疗机构；如果情况紧急，请联系当地的紧急服务。" size 23 color LW_INK
+        vbox:
+            spacing 4
+            text "全国统一心理援助热线：12356" size 25 color LW_INK
+            text "国家卫生健康委协调设立的全国统一号码，提供心理咨询、心理疏导与心理危机干预；各地服务时间不同（多地 24 小时），接通后按语音提示转接所在地。" size 20 color LW_INK_SOFT
 
-        text "你不需要先证明自己“够严重”，才配得到帮助。" size 23 color LW_INK
+        vbox:
+            spacing 4
+            text "北京市心理援助热线：座机 800-810-1117 ／ 手机 010-82951332" size 25 color LW_INK
+            text "设在北京回龙观医院，24 小时全年无休；座机号码免费，手机拨打按普通通话计费。外地手机也可以拨打。" size 20 color LW_INK_SOFT
+
+        vbox:
+            spacing 4
+            text "希望24热线（希望SOS热线）：400-161-9995" size 25 color LW_INK
+            text "民间公益志愿者热线，以危机干预与生命教育为主，7×24 小时（据主办方公开资料）。" size 20 color LW_INK_SOFT
+
+        vbox:
+            spacing 4
+            text "12355 青少年服务台（共青团）：12355" size 25 color LW_INK
+            text "面向青少年提供心理疏导与法律咨询等公益服务；各地服务时间不同（部分 24 小时，部分为白天），也可通过“青听益站”网络平台留言或预约。" size 20 color LW_INK_SOFT
+
+        text "如果你或身边的人正处在紧急危险中，请立即拨打 110 或 120，或前往就近医院的急诊。" size 22 color LW_INK
+
+        text "你不需要先证明自己“够严重”，才配得到帮助。" size 22 color LW_ACCENT
 
         textbutton "返回" action Hide("lw_resources") style "lw_button"
 

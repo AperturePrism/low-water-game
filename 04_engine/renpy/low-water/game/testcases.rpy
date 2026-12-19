@@ -352,6 +352,115 @@ testcase lw_t12_q3_accept:
     $ assert flag_cwc02_played == False
 
 
+# PB-09 无障碍极端档 2：175% 字号 + 宋体 + 行距 1.8 → 对话与选项仍完整可读
+testcase lw_t13_font175:
+    $ _test.transition_timeout = 0.05
+    $ persistent.lw_font_scale = 175
+    $ persistent.lw_font_choice = "serif"
+    $ persistent.lw_line_spacing = 1.8
+    $ persistent.lw_cw04_mode = "play"
+    $ persistent.lw_prompt_cards = False
+    $ persistent.lw_cw02_allow_play = False
+    $ persistent.lw_cw02_summary = True
+    $ persistent.lw_text_speed = 0
+    $ lw_apply_accessibility()
+    $ assert style.say_dialogue.size == 42 and style.lw_choice_text.size == 42
+    pause 1.5
+    click "开始"
+    pause 0.8
+    assert screen "lw_cw_intro"
+    screenshot "27-intro-175pct-serif"
+    click "我准备好了，开始"
+    pause 1.2
+    advance
+    pause 1.2
+    screenshot "28-dialogue-175pct-serif"
+    advance until screen "choice" timeout 30
+    pause 0.4
+    screenshot "29-choice-175pct-serif"
+    $ persistent.lw_text_speed = 40
+    $ lw_apply_accessibility()
+
+
+# PB-08 基础体验：快存/快读往返、回滚还原变量、自动推进设置、文本历史、跳过已读默认关
+testcase lw_t14_pb08:
+    $ _test.transition_timeout = 0.05
+    $ persistent.lw_font_scale = 100
+    $ persistent.lw_font_choice = "sans"
+    $ persistent.lw_line_spacing = 1.6
+    $ persistent.lw_cw04_mode = "play"
+    $ persistent.lw_prompt_cards = True
+    $ persistent.lw_cw02_allow_play = False
+    $ persistent.lw_cw02_summary = True
+    $ persistent.lw_timeout_skip = False
+    $ persistent.lw_auto_forward = 0
+    $ persistent.lw_skip_enabled = False
+    $ lw_apply_accessibility()
+    pause 1.5
+    click "开始"
+    pause 0.8
+    assert screen "lw_cw_intro"
+    click "我准备好了，开始"
+    pause 0.8
+    assert screen "lw_scene_prompt_103"
+    click "继续"
+    pause 0.6
+    advance until screen "choice" timeout 20
+    pause 0.3
+    $ assert inkv_maintenance == 2
+    click "在贴标签"
+    pause 0.5
+    # 此时在 q1_truth 第一句对话（快捷栏可见）：maintenance 已由 2 → 1
+    $ assert inkv_maintenance == 1
+    assert screen "say"
+    # —— 文本历史 ——
+    click "历史"
+    pause 0.8
+    assert screen "history"
+    screenshot "32-history"
+    click "返回"
+    pause 0.8
+    assert not screen "history"
+    # —— 快存（QuickSave 不改变交互，用 run 触发；click 会等待交互变化而超时） ——
+    run QuickSave()
+    pause 0.9
+    $ assert renpy.can_load("quick-1")
+    # 继续走到 q2 选择，再选「楼下的炒粉」使 maintenance 2
+    advance until screen "choice" timeout 20
+    pause 0.3
+    $ assert inkv_maintenance == 1
+    click "楼下的炒粉"
+    pause 0.5
+    $ assert inkv_maintenance == 2
+    # —— 快读：回到快存时的对话（maintenance 1）；真实 UI 的「快读」会弹确认框，测试里用 confirm=False 直达 ——
+    run QuickLoad(confirm=False)
+    pause 1.8
+    $ assert inkv_maintenance == 1
+    assert screen "say"
+    screenshot "30-after-quickload"
+    # —— 回滚 1 次：从 q1_truth 第一句退回 q1 选择（maintenance 回到 2） ——
+    click "回退"
+    pause 0.6
+    assert screen "choice"
+    $ assert inkv_maintenance == 2
+    screenshot "31-after-rollback"
+    # —— 自动推进设置：慢=22 / 中=15 / 关=None ——
+    $ persistent.lw_auto_forward = 2
+    $ lw_apply_accessibility()
+    $ assert preferences.afm_enable == True and preferences.afm_time == 15
+    $ persistent.lw_auto_forward = 0
+    $ lw_apply_accessibility()
+    $ assert preferences.afm_enable == False
+    # —— 跳过已读：默认关；开启后只跳已读、不跳未读 ——
+    $ assert persistent.lw_skip_enabled == False and config.allow_skipping == False
+    $ persistent.lw_skip_enabled = True
+    $ lw_apply_accessibility()
+    $ assert config.allow_skipping == True and preferences.skip_unseen == False
+    $ persistent.lw_skip_enabled = False
+    $ lw_apply_accessibility()
+    $ assert config.allow_skipping == False
+
+
 # 复原所有 persistent 设置为出厂默认（跑完测试后收尾用）
 testcase lw_t99_reset_defaults:
     $ persistent.lw_font_scale = 100

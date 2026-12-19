@@ -18,13 +18,13 @@ screen lw_dev_panel():
 
             vbox:
                 spacing 2
-                text "DEV · F9 开关（仅开发版）" size 16 color "#E3B36B"
-                text "maintenance = [inkv_maintenance]" size 18 color "#E9E4D9"
-                text "exposure_sister = [inkv_exposure_sister]" size 18 color "#E9E4D9"
-                text "accuracy_sister = [inkv_accuracy_sister]" size 18 color "#E9E4D9"
-                text "_cw_decision = [_cw_decision]" size 18 color "#E9E4D9"
-                text "flag_cwc02_played = [flag_cwc02_played]" size 18 color "#E9E4D9"
-                text "cw02_demo_seen = [inkv_cw02_demo_seen]" size 18 color "#E9E4D9"
+                text "调试面板 · F9 开关（仅开发版可见）" size 16 color "#E3B36B"
+                text "维持成本 maintenance = [inkv_maintenance]" size 18 color "#E9E4D9"
+                text "姐姐·暴露节奏 exposure_sister = [inkv_exposure_sister]" size 18 color "#E9E4D9"
+                text "姐姐·被理解质量 accuracy_sister = [inkv_accuracy_sister]" size 18 color "#E9E4D9"
+                text "本段决定 _cw_decision = [_cw_decision]" size 18 color "#E9E4D9"
+                text "CW-02 已播放 flag_cwc02_played = [flag_cwc02_played]" size 18 color "#E9E4D9"
+                text "CW-02 占位段已走 cw02_demo_seen = [inkv_cw02_demo_seen]" size 18 color "#E9E4D9"
 
 
 init python:
