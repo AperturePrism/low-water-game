@@ -1,4 +1,4 @@
-# GENERATED FROM 01_narrative/ink/act4/4-02-ten-before.ink sha256=8656900fbce9cc4eda737dc2e0fe994291e8eee745d8075c368f1163e9358f79 — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
+# GENERATED FROM 01_narrative/ink/act4/4-02-ten-before.ink sha256=ce71620e9c6b247280d8002c3409618d40c781e4257d8cc63d0baa94c1fa9e6f — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
 
 label ink_a4_02_scene_start:
     # tags: cw:01
@@ -142,6 +142,7 @@ label ink_a4_02_b_choice:
     "许野看着你，没催。"
     menu:
         "「每天十点前发个‘在’字。我去不了也说一声。」":
+            $ inkv_flag_b2_pact = True
             $ inkv_place = inkv_place + 1
             if inkv_place > 2:
                 $ inkv_place = 2

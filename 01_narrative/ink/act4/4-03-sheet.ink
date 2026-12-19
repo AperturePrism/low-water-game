@@ -3,11 +3,11 @@
 // act: 4  |  place: 洪闸巷 5 号楼 3 楼单间 / 门口  |  cast: 沈禾、沈青
 // time: 九月初 · 周六 10:05 ～ 10:45（接 4-02 周四晚后两天；4-01 周二上午后四天）
 // axes: main_line == "A" 完整展开，主选项 3 个恒显：
-//         ①「（把门打开。）姐，进来坐会儿吧。不过今天别收我屋子。」→ exposure_A +1（clamp 3）→ 门口坐一会儿，第一次不谈计划，谈“最近怎么样”；
+//         ①「（把门打开。）姐，进来坐会儿吧。不过今天别收我屋子。」→ flag_a3_open = true；exposure_A +1（clamp 3）→ 门口坐一会儿，第一次不谈计划，谈“最近怎么样”；
 //         ②「（把门打开。）……也还好。」→ 无变化；
 //         ③「（手放在门把上，没有拧。）……我没事。被单你放门口吧。」→ maintenance +1（clamp 5）。
 //       其他主线（B / C / 空）走简略背景场景（n_door → n_back）：无主选项，零变量变化。
-//       accuracy_* / weight_* / place / main_line / flag_* 均不改；无 accuracy 判定（理解质量只在 3-07 结算）。
+//       accuracy_* / weight_* / place / main_line 均不改；仅新增 flag_a3_open（E-A1 / 4-05 入口，D-071）；无 accuracy 判定（理解质量只在 3-07 结算）。
 // gates: 无硬门槛；仅按 main_line 分流（3-09 已锁定，不重算）。
 // 版本: 叙述变体按 maintenance >= 4（起床 / 说话时身上发虚）、accuracy_A >= 2（姐姐这回更早接住自己那句“你听姐说”）；
 //       note_self 四选一只在 tail 引用，只改一句身体感。
@@ -124,6 +124,7 @@ INCLUDE ../globals.ink
 # cw:01
 # cw:04
 * [（把门打开。）「姐，进来坐会儿吧。不过今天别收我屋子。」]
+    ~ flag_a3_open = true
     ~ exposure_A = exposure_A + 1
     { exposure_A > 3:
         ~ exposure_A = 3

@@ -136,8 +136,8 @@ style window:
     yalign 1.0
     ysize None
 
-    background Solid("#EFEAE0F5")
-    padding (110, 30, 110, 56)
+    background Solid("#F1ECE2F0")
+    padding (104, 24, 104, 52)
 
 style namebox:
     xalign 0.5
@@ -207,10 +207,21 @@ style input:
 screen choice(items):
     style_prefix "choice"
 
+    $ _lw_choice_paper = lw_choice_on_paper()
+
     vbox:
+        if _lw_choice_paper:
+            xalign 0.5
+            yalign 0.46
+        else:
+            xalign 0.0
+            xoffset 56
+            yalign 0.46
+
         for i in items:
             button:
                 action i.action
+                xalign (0.5 if _lw_choice_paper else 0.0)
                 text i.caption style "lw_choice_text"
 
 
@@ -220,20 +231,20 @@ style choice_button_text is button_text
 
 style choice_vbox:
     xalign 0.5
-    ypos gui.scale(270)
-    yanchor 0.5
+    yalign 0.46
+    spacing 14
 
-    spacing gui.choice_spacing
-
-## 《低水位》选项：纸面色块 + 墨色字；hover 时浮起一层暖色（唯一被允许的“提示”来自文本本身）。
+## 《低水位》选项（D-070）：半透明纸面色块（86%），宽度按文字自适应并封顶 720px；
+## 有背景图时靠左排（x=56），让出右侧立绘面部；纸面场景居中。hover 时暖色加深到 96%。
 style choice_button is default:
-    background Solid("#EFEAE0F2")
-    hover_background Solid("#DCCBA4")
-    selected_idle_background Solid("#EFEAE0F2")
-    selected_hover_background Solid("#DCCBA4")
-    xsize 960
-    xalign 0.5
-    padding (40, 16, 40, 16)
+    background Solid("#F4EFE3DC")
+    hover_background Solid("#DCCBA4F5")
+    selected_idle_background Solid("#F4EFE3DC")
+    selected_hover_background Solid("#DCCBA4F5")
+    xminimum 440
+    xmaximum 720
+    xalign 0.0
+    padding (30, 13, 34, 13)
 
 style choice_button_text is default:
     font "fonts/SourceHanSansCN-Regular.otf"
@@ -266,19 +277,22 @@ screen quick_menu():
 
     if quick_menu:
 
-        hbox:
-            style_prefix "quick"
-            style "quick_menu"
+        frame:
+            style "quick_menu_frame"
 
-            textbutton _("我现在需要离开") action [ Function(lw_stop_all_audio), Show("lw_leave") ] text_size 18
-            textbutton _("阅读与内容") action Show("lw_settings") text_size 18
-            textbutton _("回退") action Rollback()
-            textbutton _("历史") action ShowMenu('history')
-            textbutton _("快进") action Skip() alternate Skip(fast=True, confirm=True)
-            textbutton _("自动") action Preference("auto-forward", "toggle")
-            textbutton _("存档") action ShowMenu('save')
-            textbutton _("快存") action QuickSave()
-            textbutton _("快读") action QuickLoad()
+            hbox:
+                style_prefix "quick"
+                style "quick_menu"
+
+                textbutton _("我现在需要离开") action [ Function(lw_stop_all_audio), Show("lw_leave") ] text_size 18
+                textbutton _("阅读与内容") action Show("lw_settings") text_size 18
+                textbutton _("回退") action Rollback()
+                textbutton _("历史") action ShowMenu('history')
+                textbutton _("快进") action Skip() alternate Skip(fast=True, confirm=True)
+                textbutton _("自动") action Preference("auto-forward", "toggle")
+                textbutton _("存档") action ShowMenu('save')
+                textbutton _("快存") action QuickSave()
+                textbutton _("快读") action QuickLoad()
 
 
 ## This code ensures that the quick_menu screen is displayed in-game, whenever
@@ -291,15 +305,28 @@ style quick_menu is hbox
 style quick_button is default
 style quick_button_text is button_text
 
-style quick_menu:
+style quick_menu_frame is frame:
     xalign 0.5
     yalign 1.0
+    background Solid("#F4EFE3D6")
+    padding (26, 8, 26, 8)
+    xmargin 0
+    ymargin 0
+
+style quick_menu:
+    spacing 18
 
 style quick_button:
     properties gui.button_properties("quick_button")
+    padding (6, 2, 6, 2)
 
 style quick_button_text:
     properties gui.text_properties("quick_button")
+    size 18
+    color "#4A453D"
+    hover_color "#1C2B2C"
+    selected_color "#1C2B2C"
+    insensitive_color "#9A9488"
 
 
 ################################################################################
@@ -361,10 +388,19 @@ style navigation_button_text is gui_button_text
 
 style navigation_button:
     size_group "navigation"
-    properties gui.button_properties("navigation_button")
+    background None
+    hover_background Solid("#CFC4AE")
+    selected_background Solid("#C4BBA8")
+    padding (16, 9, 16, 9)
+    xsize 224
 
 style navigation_button_text:
-    properties gui.text_properties("navigation_button")
+    font "fonts/NotoSerifSC-Regular.otf"
+    size 24
+    color "#4A453D"
+    hover_color "#23211F"
+    selected_color "#1C2B2C"
+    insensitive_color "#8E897E"
 
 
 ## Main Menu screen ############################################################
@@ -378,59 +414,65 @@ screen main_menu():
     ## This ensures that any other menu screen is replaced.
     tag menu
 
-    ## 《低水位》标题页：夜墨底 + 一条“低水位线”，无动效、无循环动画。
-    add Solid("#1B2527")
-    add Solid("#223237") ypos 478 xsize 1280 ysize 242
-    add Solid("#3C5459") ypos 476 xsize 1280 ysize 3
+    ## 《低水位》标题页（D-070）：与内页一致的纸面主题——左侧目录纸带 + 右侧标题与“低水位线”。
+    $ _lw_scene_count = len(LW_READING_SCENES)
+    $ _lw_last_scene = LW_READING_SCENES[-1]["title"] if LW_READING_SCENES else ""
+    $ _lw_version = config.version
 
-    ## This empty frame darkens the main menu.
-    frame:
-        style "main_menu_frame"
+    add Solid("#E9E4D9")
+    add Solid("#DDD5C6") xsize 286 ysize 720
+    add Solid("#B9AE9A") xpos 286 xsize 2 ysize 720
 
-    ## The use statement includes another screen inside this one. The actual
-    ## contents of the main menu are in the navigation screen.
-    use navigation
+    ## 右侧下方的“低水位线”：细线 + 一小段水位标记（静态，无动效）。
+    add Solid("#CFC6B4") xpos 372 ypos 566 xsize 808 ysize 1
+    add Solid("#4F6E72") xpos 372 ypos 563 xsize 148 ysize 4
+    text "低水位线" xpos 372 ypos 578 size 17 color "#7B7568"
+    text "水位低，不是没有水。" xpos 1096 ypos 578 xanchor 1.0 size 17 color "#7B7568"
 
     vbox:
-        xpos 0.30
-        ypos 118
-        xmaximum 840
-        spacing 12
+        style_prefix "lw_main_nav"
+        xpos 30
+        yalign 0.5
+        spacing 4
 
-        text "低水位" size 104 font "fonts/NotoSerifSC-Regular.otf" color "#EDE8DD"
-        text "一个关于“带着不会消失的东西继续生活”的故事" size 26 color "#A9B7B6"
+        textbutton "开始" action Start()
+        textbutton "试读正式剧本" action Start("lw_reading_start")
+        textbutton "读取存档" action ShowMenu("load")
+        textbutton "设置" action ShowMenu("preferences")
+        textbutton "阅读与内容设置" action Show("lw_settings")
+        textbutton "求助资源" action Show("lw_resources")
+        textbutton "退出" action Quit(confirm=False)
+
+    vbox:
+        xpos 372
+        ypos 104
+        xmaximum 820
+        spacing 14
+
+        text "低水位" size 112 font "fonts/NotoSerifSC-Regular.otf" color "#23211F"
+        text "一个关于“带着不会消失的东西继续生活”的故事" size 27 color "#4F4A42"
+        null height 8
+        add Solid("#B9AE9A") xsize 64 ysize 2
         null height 6
-        text "互动叙事 · 原型 0.1.0-prototype · 非完整作品" size 20 color "#7F9192"
-        text "含示例场景 1-03 原型，以及第一幕～第三幕（至 3-07）试读" size 20 color "#7F9192"
+        text "互动叙事 · 原型 [_lw_version] · 非完整作品" size 20 color "#6E685C"
+        text "含示例场景 1-03 原型，以及第一幕～第四幕（至 [_lw_last_scene]）试读 · 共 [_lw_scene_count] 个场景" size 20 color "#6E685C"
 
 
-style main_menu_frame is empty
-style main_menu_vbox is vbox
-style main_menu_text is gui_text
-style main_menu_title is main_menu_text
-style main_menu_version is main_menu_text
+style lw_main_nav_button is default:
+    background None
+    hover_background Solid("#CFC4AE")
+    selected_background Solid("#C4BBA8")
+    padding (18, 10, 18, 10)
+    xsize 224
 
-style main_menu_frame:
-    xsize gui.scale(280)
-    yfill True
-
-    background "gui/overlay/main_menu.png"
-
-style main_menu_vbox:
-    xalign 1.0
-    xoffset gui.scale(-20)
-    xmaximum gui.scale(800)
-    yalign 1.0
-    yoffset gui.scale(-20)
-
-style main_menu_text:
-    properties gui.text_properties("main_menu", accent=True)
-
-style main_menu_title:
-    properties gui.text_properties("title")
-
-style main_menu_version:
-    properties gui.text_properties("version")
+style lw_main_nav_button_text is default:
+    font "fonts/NotoSerifSC-Regular.otf"
+    size 25
+    color "#4A453D"
+    hover_color "#23211F"
+    selected_color "#1C2B2C"
+    insensitive_color "#8E897E"
+    xalign 0.0
 
 
 ## Game Menu screen ############################################################
@@ -450,6 +492,10 @@ screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
         add gui.main_menu_background
     else:
         add gui.game_menu_background
+
+    ## D-070：纸面目录纸带 + 细分隔线（与主菜单一致）
+    add Solid("#DDD5C6") xsize 280 ysize 720
+    add Solid("#B9AE9A") xpos 280 xsize 2 ysize 720
 
     frame:
         style "game_menu_outer_frame"
@@ -502,7 +548,7 @@ screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
 
     use navigation
 
-    textbutton _("Return"):
+    textbutton _("返回"):
         style "return_button"
 
         action Return()
@@ -527,22 +573,22 @@ style return_button is navigation_button
 style return_button_text is navigation_button_text
 
 style game_menu_outer_frame:
-    bottom_padding gui.scale(30)
-    top_padding gui.scale(120)
+    bottom_padding gui.scale(24)
+    top_padding gui.scale(108)
 
-    background "gui/overlay/game_menu.png"
+    background None
 
 style game_menu_navigation_frame:
     xsize gui.scale(280)
     yfill True
 
 style game_menu_content_frame:
-    left_margin gui.scale(40)
+    left_margin gui.scale(36)
     right_margin gui.scale(20)
-    top_margin gui.scale(10)
+    top_margin gui.scale(8)
 
 style game_menu_viewport:
-    xsize gui.scale(920)
+    xsize gui.scale(900)
 
 style game_menu_vscrollbar:
     unscrollable gui.unscrollable
@@ -551,18 +597,19 @@ style game_menu_side:
     spacing gui.scale(10)
 
 style game_menu_label:
-    xpos gui.scale(50)
-    ysize gui.scale(120)
+    xpos gui.scale(46)
+    ysize gui.scale(104)
 
 style game_menu_label_text:
-    size gui.scale(50)
-    color gui.accent_color
+    font "fonts/NotoSerifSC-Regular.otf"
+    size gui.scale(44)
+    color "#4F6E72"
     yalign 0.5
 
 style return_button:
     xpos gui.navigation_xpos
     yalign 1.0
-    yoffset gui.scale(-30)
+    yoffset gui.scale(-26)
 
 
 ## About screen ################################################################
@@ -580,20 +627,20 @@ screen about():
     ## This use statement includes the game_menu screen inside this one.
     ## The vbox child is then included inside the viewport inside the
     ## game_menu screen.
-    use game_menu(_("About"), scroll="viewport"):
+    use game_menu(_("关于"), scroll="viewport"):
 
         style_prefix "about"
 
         vbox:
 
             label "[config.name!t]"
-            text _("Version [config.version!t]\n")
+            text _("版本 [config.version!t]\n")
 
             ## gui.about is usually set in options.rpy.
             if gui.about:
                 text "[gui.about!t]\n"
 
-            text _("Made with {a=https://www.renpy.org/}Ren'Py{/a} [renpy.version_only].\n\n[renpy.license!t]")
+            text _("使用 {a=https://www.renpy.org/}Ren'Py{/a} [renpy.version_only] 制作。\n\n[renpy.license!t]")
 
 
 style about_label is gui_label
@@ -617,19 +664,19 @@ screen save():
 
     tag menu
 
-    use file_slots(_("Save"))
+    use file_slots(_("存档"))
 
 
 screen load():
 
     tag menu
 
-    use file_slots(_("Load"))
+    use file_slots(_("读取存档"))
 
 
 screen file_slots(title):
 
-    default page_name_value = FilePageNameInputValue(pattern=_("Page {}"), auto=_("Automatic saves"), quick=_("Quick saves"))
+    default page_name_value = FilePageNameInputValue(pattern=_("第 {} 页"), auto=_("自动存档"), quick=_("快速存档"))
 
     use game_menu(title):
 
@@ -671,7 +718,7 @@ screen file_slots(title):
 
                         add FileScreenshot(slot) xalign 0.5
 
-                        text FileTime(slot, format=_("{#file_time}%A, %B %d %Y, %H:%M"), empty=_("empty slot")):
+                        text FileTime(slot, format=_("{#file_time}%Y年%m月%d日 %H:%M"), empty=_("空存档位")):
                             style "slot_time_text"
 
                         text FileSaveName(slot):
@@ -762,7 +809,7 @@ screen preferences():
 
     tag menu
 
-    use game_menu(_("Preferences"), scroll="viewport"):
+    use game_menu(_("偏好设置"), scroll="viewport"):
 
         vbox:
 
@@ -773,16 +820,16 @@ screen preferences():
 
                     vbox:
                         style_prefix "radio"
-                        label _("Display")
-                        textbutton _("Window") action Preference("display", "window")
-                        textbutton _("Fullscreen") action Preference("display", "fullscreen")
+                        label _("显示")
+                        textbutton _("窗口模式") action Preference("display", "window")
+                        textbutton _("全屏") action Preference("display", "fullscreen")
 
                 vbox:
                     style_prefix "check"
-                    label _("Skip")
-                    textbutton _("Unseen Text") action Preference("skip", "toggle")
-                    textbutton _("After Choices") action Preference("after choices", "toggle")
-                    textbutton _("Transitions") action InvertSelected(Preference("transitions", "toggle"))
+                    label _("跳过")
+                    textbutton _("未读文本") action Preference("skip", "toggle")
+                    textbutton _("选项后继续") action Preference("after choices", "toggle")
+                    textbutton _("转场效果") action InvertSelected(Preference("transitions", "toggle"))
 
                 ## Additional vboxes of type "radio_pref" or "check_pref" can be added here, to
                 ## add additional creator-defined preferences.
@@ -795,46 +842,46 @@ screen preferences():
 
                 vbox:
 
-                    label _("Text Speed")
+                    label _("文字速度")
 
                     bar value Preference("text speed")
 
-                    label _("Auto-Forward Time")
+                    label _("自动推进时间")
 
                     bar value Preference("auto-forward time")
 
                 vbox:
 
                     if config.has_music:
-                        label _("Music Volume")
+                        label _("音乐音量")
 
                         hbox:
                             bar value Preference("music volume")
 
                     if config.has_sound:
 
-                        label _("Sound Volume")
+                        label _("音效音量")
 
                         hbox:
                             bar value Preference("sound volume")
 
                             if config.sample_sound:
-                                textbutton _("Test") action Play("sound", config.sample_sound)
+                                textbutton _("试听") action Play("sound", config.sample_sound)
 
 
                     if config.has_voice:
-                        label _("Voice Volume")
+                        label _("语音音量")
 
                         hbox:
                             bar value Preference("voice volume")
 
                             if config.sample_voice:
-                                textbutton _("Test") action Play("voice", config.sample_voice)
+                                textbutton _("试听") action Play("voice", config.sample_voice)
 
                     if config.has_music or config.has_sound or config.has_voice:
                         null height gui.pref_spacing
 
-                        textbutton _("Mute All"):
+                        textbutton _("全部静音"):
                             action Preference("all mute", "toggle")
                             style "mute_all_button"
 
@@ -925,7 +972,7 @@ screen history():
     ## Avoid predicting this screen, as it can be very large.
     predict False
 
-    use game_menu(_("History"), scroll=("vpgrid" if gui.history_height else "viewport"), yinitial=1.0, spacing=gui.history_spacing):
+    use game_menu(_("历史"), scroll=("vpgrid" if gui.history_height else "viewport"), yinitial=1.0, spacing=gui.history_spacing):
 
         style_prefix "history"
 
@@ -952,7 +999,7 @@ screen history():
                     substitute False
 
         if not _history_list:
-            label _("The dialogue history is empty.")
+            label _("还没有对话记录。")
 
 
 ## This determines what tags are allowed to be displayed on the history
@@ -983,6 +1030,9 @@ style history_name:
 style history_name_text:
     min_width gui.history_name_width
     textalign gui.history_name_xalign
+    color "#4F6E72"
+    font "fonts/NotoSerifSC-Regular.otf"
+    size 22
 
 style history_text:
     xpos gui.history_text_xpos
@@ -1200,8 +1250,8 @@ screen confirm(message, yes_action, no_action):
                 xalign 0.5
                 spacing gui.scale(100)
 
-                textbutton _("Yes") action yes_action
-                textbutton _("No") action no_action
+                textbutton _("确定") action yes_action
+                textbutton _("取消") action no_action
 
     ## Right-click and escape answer "no".
     key "game_menu" action no_action
@@ -1214,14 +1264,27 @@ style confirm_button is gui_medium_button
 style confirm_button_text is gui_medium_button_text
 
 style confirm_frame:
-    background Frame([ "gui/confirm_frame.png", "gui/frame.png"], gui.confirm_frame_borders, tile=gui.frame_tile)
-    padding gui.confirm_frame_borders.padding
+    background Solid("#F4EFE3")
+    padding (48, 36, 48, 36)
     xalign .5
     yalign .5
 
 style confirm_prompt_text:
     textalign 0.5
     layout "subtitle"
+    color "#23211F"
+
+style confirm_button is default:
+    background Solid("#DDD5C4")
+    hover_background Solid("#C4B89E")
+    padding (28, 10, 28, 10)
+
+style confirm_button_text is default:
+    font "fonts/SourceHanSansCN-Regular.otf"
+    size 24
+    color "#23211F"
+    hover_color "#23211F"
+    xalign 0.5
 
 style confirm_button:
     properties gui.button_properties("confirm_button")

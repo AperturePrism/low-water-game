@@ -1,0 +1,30 @@
+{
+  "key": "a4_05",
+  "source": "01_narrative/ink/act4/4-05-the-catch.ink",
+  "sha256": "9c9dfb3fbdfcd80d332e9377f12e4321325201d130b8cf984294cc46ab2f110e",
+  "entry": "scene_start",
+  "knots": [
+    "scene_start",
+    "a_start",
+    "a_caught",
+    "a_tail",
+    "ax_start",
+    "ax_tail",
+    "b_start",
+    "b_tail",
+    "bx_start",
+    "bx_tail",
+    "c_start",
+    "c_tail",
+    "cx_start",
+    "cx_work",
+    "cx_pass",
+    "cx_tail",
+    "scene_end"
+  ],
+  "scene_cw": [
+    "01"
+  ],
+  "cw_segments": [],
+  "has_cw02": false
+}

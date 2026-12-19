@@ -1,4 +1,4 @@
-# GENERATED FROM 01_narrative/ink/act4/4-03-sheet.ink sha256=f9badaf0788f06ba52d6834f818efdc1583941203ea76ef7a749f70f376bca00 — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
+# GENERATED FROM 01_narrative/ink/act4/4-03-sheet.ink sha256=69fe5bea37d1901b3c9608db204c81d0904442e01bb806782c622b6904a4f7d2 — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
 
 label ink_a4_03_scene_start:
     # tags: cw:01 cw:04
@@ -65,6 +65,7 @@ label ink_a4_03_a_choice:
     # tags: cw:01 cw:04
     menu:
         "（把门打开。）「姐，进来坐会儿吧。不过今天别收我屋子。」":
+            $ inkv_flag_a3_open = True
             $ inkv_exposure_A = inkv_exposure_A + 1
             if inkv_exposure_A > 3:
                 $ inkv_exposure_A = 3

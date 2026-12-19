@@ -26,24 +26,24 @@ define config.check_conflicting_properties = True
 
 ## An accent color used throughout the interface to label and highlight
 ## text.
-define gui.accent_color = "#8FA3A6"
+define gui.accent_color = "#4F6E72"
 
 ## The color used for a text button when it is neither selected nor hovered.
-define gui.idle_color = "#A9A399"
+define gui.idle_color = "#5A554C"
 
 ## The small color is used for small text, which needs to be
 ## brighter/darker to achieve the same effect.
-define gui.idle_small_color = "#9C968A"
+define gui.idle_small_color = "#5A554C"
 
 ## The color that is used for buttons and bars that are hovered.
-define gui.hover_color = "#E3B36B"
+define gui.hover_color = "#8A5A2B"
 
 ## The color used for a text button when it is selected but not focused.
 ## A button is selected if it is the current screen or preference value.
-define gui.selected_color = "#F2EFE6"
+define gui.selected_color = "#1C2B2C"
 
 ## The color used for a text button when it cannot be selected.
-define gui.insensitive_color = "#55555580"
+define gui.insensitive_color = "#8E897E99"
 
 ## Colors used for the portions of bars that are not filled in. These are
 ## not used directly, but are used when re-generating bar image files.
@@ -52,7 +52,7 @@ define gui.hover_muted_color = "#006e75"
 
 ## The colors used for dialogue and menu choice text.
 define gui.text_color = "#23211F"
-define gui.interface_text_color = "#EDE8DD"
+define gui.interface_text_color = "#23211F"
 
 
 ## Fonts and Font Sizes ########################################################
@@ -88,8 +88,8 @@ define gui.title_text_size = gui.scale(64)
 ## Main and Game Menus #########################################################
 
 ## The images used for the main and game menus.
-define gui.main_menu_background = Solid("#1B2527")
-define gui.game_menu_background = Solid("#1B2527")
+define gui.main_menu_background = Solid("#E9E4D9")
+define gui.game_menu_background = Solid("#E9E4D9")
 
 
 ## Dialogue ####################################################################
@@ -190,7 +190,7 @@ define gui.confirm_button_text_xalign = 0.5
 define gui.page_button_borders = Borders(gui.scale(10), gui.scale(4), gui.scale(10), gui.scale(4))
 
 define gui.quick_button_borders = Borders(gui.scale(10), gui.scale(4), gui.scale(10), gui.scale(0))
-define gui.quick_button_text_size = gui.scale(14)
+define gui.quick_button_text_size = gui.scale(18)
 define gui.quick_button_text_idle_color = "#5A554C"
 define gui.quick_button_text_hover_color = "#23211F"
 define gui.quick_button_text_selected_color = "#23211F"

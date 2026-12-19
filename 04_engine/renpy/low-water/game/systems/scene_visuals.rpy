@@ -1,4 +1,4 @@
-# 《低水位》场景画面（D-056 Phase B AI 生成临时美术 + D-066 全素材接入 + D-068 4-03 沈青立绘扩用 + D-069 素材扩充包与 4-04）
+# 《低水位》场景画面（D-056 Phase B AI 生成临时美术 + D-066 全素材接入 + D-068 4-03 沈青立绘扩用 + D-069 素材扩充包与 4-04 + D-071 4-05）
 #
 # 资产（均为 AI 生成 · demo 临时资产 · 后续打磨逐步替换，D-060）：
 #   images/bg/bg_01_dike_morning.png      BG-01a 安澜堤·晨 · 1920×1080（+ video/bg01_dike_morning_loop.webm 微动循环）
@@ -13,6 +13,8 @@
 #   images/chars/shenqing_warm/worried.png  沈青立绘 900×1350 透明底（Phase B 画师稿/清洁版）
 #   images/chars/ch_linxiulan_calm.png   林秀兰立绘 900×1350 透明底（AI 生成 · demo 临时资产）
 #   images/chars/ch_xuye_calm.png        许野立绘 900×1350 透明底（AI 生成 · demo 临时资产）
+#   images/bg/bg_10_bus_stop_rain.png     BG-10 堤下街口公交站·傍晚小雨（4-05 A/A-X）· 1920×1080
+#   video/bg10_bus_stop_rain_loop.webm    BG-10 静帧经 ffmpeg zoompan 生成的 5.0 s / 1280×720 / 24fps / VP9 静音微动循环
 #   video/bg01_gauge_morning_loop.webm   水位标尺·涨水晨（NA-81，5.06 s / 1280×720 / VP9 静音循环）
 #   video/*_loop.webm（新增 6 段）         AI 静帧 + ffmpeg 程序化微动循环，5.0 s / 1280×720 / 24fps / VP9 静音
 #
@@ -36,6 +38,7 @@ image bg_tailor_workbench = Movie(play="video/bg08_workbench_loop.webm", loop=Tr
 image bg_sister_home = "images/bg/bg_09_sister_home.png"
 image bg_tailor_open = "images/bg/bg_08_tailor_open.png"
 image bg_gauge_morning = Movie(play="video/bg01_gauge_morning_loop.webm", loop=True)
+image bg_bus_stop_rain = Movie(play="video/bg10_bus_stop_rain_loop.webm", loop=True)
 image shenqing warm = "images/chars/shenqing_warm.png"
 image shenqing worried = "images/chars/shenqing_worried.png"
 image linxiulan calm = "images/chars/ch_linxiulan_calm.png"
@@ -203,6 +206,43 @@ init python:
                 renpy.show("linxiulan calm", at_list=[lw_sprite_right])
             elif label_name in ("ink_a4_04_tail", "ink_a4_04_n_back", "ink_a4_04_scene_end"):
                 renpy.hide("linxiulan")
+
+        elif k == "a4_05":
+            # 4-05 入口是纸面公共开场；进入 A/B/C 分支后按地点切入对应背景与立绘（D-071）。
+            if label_name == "ink_a4_05_a_start":
+                lw_swap_bg("bg_bus_stop_rain")
+                renpy.show("shenqing warm", at_list=[lw_sprite_right])
+            elif label_name == "ink_a4_05_ax_start":
+                lw_swap_bg("bg_bus_stop_rain")
+            elif label_name == "ink_a4_05_a_caught":
+                lw_swap_bg("bg_bus_stop_rain")
+                renpy.show("shenqing warm", at_list=[lw_sprite_right])
+            elif label_name == "ink_a4_05_a_tail":
+                lw_swap_bg("bg_room_night")
+                renpy.hide("shenqing")
+            elif label_name == "ink_a4_05_ax_tail":
+                lw_swap_bg("bg_bus_stop_rain")
+            elif label_name in ("ink_a4_05_b_start", "ink_a4_05_bx_start"):
+                lw_swap_bg("bg_alley_night")
+                renpy.show("xuye calm", at_list=[lw_sprite_right])
+            elif label_name == "ink_a4_05_bx_tail":
+                renpy.hide("xuye")
+            elif label_name == "ink_a4_05_c_start":
+                lw_swap_bg("bg_tailor_workbench")
+                renpy.show("linxiulan calm", at_list=[lw_sprite_right])
+            elif label_name == "ink_a4_05_cx_work":
+                lw_swap_bg("bg_tailor_workbench")
+                renpy.show("linxiulan calm", at_list=[lw_sprite_right])
+            elif label_name == "ink_a4_05_cx_pass":
+                lw_swap_bg("bg_tailor_closed")
+                renpy.show("linxiulan calm", at_list=[lw_sprite_right])
+            elif label_name == "ink_a4_05_cx_tail":
+                renpy.hide("linxiulan")
+            elif label_name == "ink_a4_05_scene_end":
+                renpy.hide("shenqing")
+                renpy.hide("xuye")
+                renpy.hide("linxiulan")
+                lw_swap_bg("bg paper")
 
     def lw_visual_label_callback(label, abnormal=False):
         try:

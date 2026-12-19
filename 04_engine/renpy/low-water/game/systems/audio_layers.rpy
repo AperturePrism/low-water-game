@@ -37,6 +37,7 @@ init 1 python:
         "amb_night_low": "audio/drafts/amb_night_low_draft.mp3",
         "sfx_sewing": "audio/drafts/sfx_sewing_draft.mp3",
         "sfx_buttons": "audio/drafts/sfx_buttons_draft.mp3",
+        "sfx_rain_umbrella": "audio/drafts/sfx_rain_umbrella_draft.mp3",
     }
 
     # 场景 → BGM 草稿（默认 BGM-A；关系/裁缝铺/姐姐家场景用 BGM-B）
@@ -51,6 +52,7 @@ init 1 python:
         "a4_01": "bgm_rel_b",
         "a4_03": "bgm_rel_b",
         "a4_04": "bgm_rel_b",
+        "a4_05": "bgm_rel_b",
     }
 
     # 场景 → 环境草稿（每个场景至多一条；雨 > 巷夜 > 裁缝铺 > 江堤 > 夜晚）
@@ -74,6 +76,16 @@ init 1 python:
     }
     # 雨天环境草稿出现场景（兼容旧常量；2-03《梅雨》、3-03《四天》）
     LW_AUDIO_RAIN_SCENES = ("a2_03", "a3_03")
+    # 场景内按 label 切换环境（4-05 同一场景内 A/B/C 三地分流，D-071）
+    LW_AUDIO_AMBIENCE_LABELS = {
+        "ink_a4_05_a_start": "amb_rain",
+        "ink_a4_05_ax_start": "amb_rain",
+        "ink_a4_05_b_start": "amb_alley_night",
+        "ink_a4_05_bx_start": "amb_alley_night",
+        "ink_a4_05_c_start": "amb_tailor",
+        "ink_a4_05_cx_work": "amb_tailor",
+        "ink_a4_05_cx_pass": "amb_tailor",
+    }
     # 场景内中途起雨的 label（3-01《涨水》：「傍晚五点半，天忽然黑下来，下了一阵急雨」）
     LW_AUDIO_RAIN_LABELS = ("ink_a3_01_rain_and_umbrella",)
 
@@ -81,6 +93,9 @@ init 1 python:
     LW_AUDIO_SFX_LABELS = {
         "ink_a4_01_stay": "sfx_sewing",
         "ink_a4_04_c_take": "sfx_buttons",
+        "ink_a4_05_a_caught": "sfx_rain_umbrella",
+        "ink_a4_05_c_tail": "sfx_sewing",
+        "ink_a4_05_cx_work": "sfx_sewing",
     }
 
     # 场景内语音草稿（AI 合成音色；挂在台词所在 knot 开头，该 knot 第一句即对应台词）
@@ -96,6 +111,9 @@ init 1 python:
     # 台词不在 knot 第一句时，按台词原文触发语音（4-02 许野“每天十点前……”在 4 段叙述之后）
     LW_VOICE_TEXT_CUES = {
         "「每天十点前，你发我一个‘在’字。我回你一个‘嗯’。别的什么都不用说。」": "audio/voice/v_xu_a402_rule.mp3",
+        "「你不想说就不说。我送你到巷口，到了你上去，我在这儿站一会儿再走。」": "audio/voice/v_shen_a405_catch.mp3",
+        "「你姐那些话，你听不进去就不听。可你要是哪天自己的话也听不进去了，记得跟我说一声。我不劝你，我就陪你骂两句。」": "audio/voice/v_xu_a405_catch.mp3",
+        "「你不用好起来，我才能叫你。你不好，也可以来。」": "audio/voice/v_lin_a405_catch.mp3",
     }
 
     def lw_draft_audio_enabled():
@@ -204,6 +222,11 @@ init 1 python:
             if renpy.music.get_playing(channel="amb") != rain_file:
                 renpy.music.play(rain_file, channel="amb", loop=True, fadein=1.5)
                 store.lw_current_amb_key = "amb_rain"
+
+        amb_label_key = LW_AUDIO_AMBIENCE_LABELS.get(label_name)
+        if amb_label_key and store.lw_current_amb_key != amb_label_key:
+            renpy.music.play(LW_AUDIO_DRAFT_FILES[amb_label_key], channel="amb", loop=True, fadein=1.5)
+            store.lw_current_amb_key = amb_label_key
 
         sfx_key = LW_AUDIO_SFX_LABELS.get(label_name)
         if sfx_key:

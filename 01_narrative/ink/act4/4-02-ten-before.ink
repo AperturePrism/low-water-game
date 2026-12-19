@@ -3,11 +3,11 @@
 // act: 4  |  place: 洪闸巷 5 号楼 → 7 号楼一楼门口 → 巷口炒粉摊  |  cast: 沈禾、许野（六点 猫）
 // time: 九月初 · 周四 21:35 ～ 22:10（接 4-01 周二上午；隔了一天）
 // axes: main_line == "B" 完整展开，主选项 3 个恒显：
-//         ①「每天十点前发个‘在’字。我去不了也说一声。」→ place +1（clamp 2）→ 约定生效；
+//         ①「每天十点前发个‘在’字。我去不了也说一声。」→ flag_b2_pact = true；place +1（clamp 2）→ 约定生效；
 //         ②「我可能记不住。」→ 无变化；
 //         ③「一路顺风。」→ 无变化。
 //       其他主线（A / C / 空）走简略背景场景（n_walk → n_door → n_back）：无主选项，零变量变化。
-//       maintenance / exposure_* / accuracy_* / weight_* / main_line / flag_* 均不改。
+//       maintenance / exposure_* / accuracy_* / weight_* / main_line 均不改；仅新增 flag_b2_pact（E-B1 / 4-05 入口，D-071）。
 // gates: 无硬门槛；仅按 main_line 分流（3-09 已锁定，不重算）。
 // D-045 新密度：
 //   「此刻手记」：B 线 scene_start / b_stall / b_tail 三组（note_4 / note_5 恒空），tail 的 note_self 四选一引用；
@@ -246,6 +246,7 @@ INCLUDE ../globals.ink
 许野看着你，没催。
 
 * [「每天十点前发个‘在’字。我去不了也说一声。」]
+    ~ flag_b2_pact = true
     ~ place = place + 1
     { place > 2:
         ~ place = 2
@@ -486,7 +487,7 @@ INCLUDE ../globals.ink
 === scene_end ===
 // ---- 隐性结算（玩家不可见） ----
 // B 线（main_line == "B"）主选项 3 个恒显：
-//   ①「每天十点前发个‘在’字。我去不了也说一声。」→ place +1（clamp 2）→ b_pact；约定生效，只多一条最低限度，不是奖励。
+//   ①「每天十点前发个‘在’字。我去不了也说一声。」→ flag_b2_pact = true；place +1（clamp 2）→ b_pact；约定生效，只多一条最低限度，不是奖励。
 //   ②「我可能记不住。」→ 无变化 → b_forget；许野不生气、不催。
 //   ③「一路顺风。」→ 无变化 → b_farewell；许野不劝、不追问，仍在 b_tail 回“嗯”。
 //   三个走向在 b_tail 汇合；exposure_* / accuracy_* / weight_* / maintenance / main_line / flag_* 均不改；无 accuracy / exposure 判定。

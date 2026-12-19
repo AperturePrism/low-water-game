@@ -161,3 +161,4 @@
 | v0.5 | 2026-12-19 | D-060 / D-061：全 AI 音频 demo 口径（不设人工编曲 / 配音 / 混音，逐步替换）；新增参考文档 `03_audio/audio-replacement-research.md`（实测草稿峰值超标、工具对比、自动管线、R0–R6 路线）；现有 NA-94 / NA-95 仍为运行期草稿，R1 起处理峰值与循环 |
 | v0.6 | 2026-12-20 | D-063 / D-065：R1 落地（`audio_pipeline.py` 处理 NA-94 / NA-95：无缝 + 响度 / 真峰值达标）；§8 补 R1 数据与 D-060 标注口径 / SET-21 新文案 |
 | v0.7 | 2026-12-20 | D-069：音频扩充包落地（BGM-B、4 环境、2 SFX、7 语音；BGM-C 被版权相似性检查拦截未重试）；新增 §7.5；SET-22 角色语音独立开关 |
+| v0.8 | 2026-12-20 | D-071：音频扩充包 v2——4-05 三条核心台词语音（沈青 / 许野 / 林秀兰，虚构合成音色，loudnorm I=-16:TP=-1.5，SET-22 可关）+ 雨落伞面 SFX（`sfx_rain_umbrella_draft.mp3`，loudnorm I=-20:TP=-3）+ 按 knot 的 `LW_AUDIO_AMBIENCE_LABELS` 环境切换（`amb_rain` / `amb_alley_night` / `amb_tailor`）；运行期语音 7 → 10 条、SFX 2 → 3 条、草稿音频 9 → 10 条 |

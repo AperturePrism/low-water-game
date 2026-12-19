@@ -495,6 +495,7 @@ testcase lw_t99_reset_defaults:
     $ persistent.lw_timeout_skip = False
     $ persistent.lw_note_auto = True
     $ persistent.lw_draft_audio = True
+    $ persistent.lw_draft_voice = True
     $ persistent.lw_dev_panel = False
     $ lw_apply_accessibility()
     $ assert persistent.lw_cw04_mode == "play" and persistent.lw_prompt_cards == True
@@ -1967,10 +1968,12 @@ label lw_test_ten_before_start:
     $ inkv_main_line = "B"
     $ inkv_place = 1
     $ inkv_flag_sank = False
+    $ inkv_flag_b2_pact = False
     $ lw_note_reset()
     $ inkv_note_self = "还撑得住"
     call expression "ink_a4_02_entry" from _lw_test_t38_04
     $ assert inkv_place == 2 and inkv_main_line == "B" and inkv_w1_pick == "B"
+    $ assert inkv_flag_b2_pact == True
     $ assert inkv_weight_A == 2 and inkv_weight_B == 3 and inkv_weight_C == 1
     $ assert inkv_maintenance == 2 and inkv_exposure_A == 1 and inkv_exposure_B == 2 and inkv_exposure_C == 1
     $ assert inkv_accuracy_A == 1 and inkv_accuracy_B == 1 and inkv_accuracy_C == 1
@@ -2038,10 +2041,12 @@ label lw_test_ten_before_other_start:
     $ inkv_main_line = "A"
     $ inkv_place = 1
     $ inkv_flag_sank = True
+    $ inkv_flag_b2_pact = False
     $ lw_note_reset()
     $ inkv_note_self = ""
     call expression "ink_a4_02_entry" from _lw_test_t39_04
     $ assert inkv_place == 1 and inkv_main_line == "A" and inkv_w1_pick == "A"
+    $ assert inkv_flag_b2_pact == False
     $ assert inkv_weight_A == 4 and inkv_weight_B == 1 and inkv_weight_C == 0
     $ assert inkv_maintenance == 3 and inkv_exposure_A == 1 and inkv_exposure_B == 1 and inkv_exposure_C == 0
     $ assert inkv_accuracy_A == 1 and inkv_accuracy_B == 0 and inkv_accuracy_C == 1
@@ -2098,9 +2103,11 @@ label lw_test_one_sheet_start:
     $ inkv_flag_sank = False
     $ inkv_flag_a1_hesitated = False
     $ inkv_flag_cwc02_played = False
+    $ inkv_flag_a3_open = False
     $ lw_note_reset()
     $ inkv_note_self = "还撑得住"
     call expression "ink_a4_03_entry" from _lw_test_t40_04
+    $ assert inkv_flag_a3_open == True
     $ assert inkv_exposure_A == 2 and inkv_maintenance == 2 and inkv_place == 1
     $ assert inkv_main_line == "A" and inkv_w1_pick == "A"
     $ assert inkv_exposure_B == 1 and inkv_exposure_C == 0 and inkv_accuracy_A == 2 and inkv_accuracy_B == 0 and inkv_accuracy_C == 0
@@ -2179,9 +2186,11 @@ label lw_test_one_sheet_other_start:
     $ inkv_main_line = "B"
     $ inkv_place = 1
     $ inkv_flag_sank = True
+    $ inkv_flag_a3_open = False
     $ lw_note_reset()
     $ inkv_note_self = ""
     call expression "ink_a4_03_entry" from _lw_test_t41_04
+    $ assert inkv_flag_a3_open == False
     $ assert inkv_maintenance == 3 and inkv_exposure_A == 1 and inkv_exposure_B == 2 and inkv_exposure_C == 0
     $ assert inkv_accuracy_A == 1 and inkv_accuracy_B == 0 and inkv_accuracy_C == 0
     $ assert inkv_weight_A == 4 and inkv_weight_B == 1 and inkv_weight_C == 0
@@ -2247,6 +2256,10 @@ label lw_test_workbench_take_start:
     $ inkv_flag_faked_ticks = False
     $ inkv_flag_cwc02_played = False
     $ inkv_flag_a1_hesitated = False
+    $ inkv_flag_a3_open = False
+    $ inkv_flag_b2_pact = False
+    $ inkv_flag_e0_happened = False
+    $ inkv_e0_tail = ""
     $ lw_note_reset()
     $ inkv_note_self = "还撑得住"
     call expression "ink_a4_04_entry" from _lw_test_t42_04
@@ -2335,6 +2348,10 @@ label lw_test_workbench_gate_fail_start:
     $ inkv_flag_faked_ticks = False
     $ inkv_flag_cwc02_played = False
     $ inkv_flag_a1_hesitated = False
+    $ inkv_flag_a3_open = False
+    $ inkv_flag_b2_pact = False
+    $ inkv_flag_e0_happened = False
+    $ inkv_e0_tail = ""
     $ lw_note_reset()
     $ inkv_note_self = "不太行"
     call expression "ink_a4_04_entry" from _lw_test_t43_04
@@ -2409,6 +2426,10 @@ label lw_test_workbench_other_start:
     $ inkv_flag_faked_ticks = False
     $ inkv_flag_cwc02_played = False
     $ inkv_flag_a1_hesitated = False
+    $ inkv_flag_a3_open = False
+    $ inkv_flag_b2_pact = False
+    $ inkv_flag_e0_happened = False
+    $ inkv_e0_tail = ""
     $ lw_note_reset()
     $ inkv_note_self = "说不清"
     call expression "ink_a4_04_entry" from _lw_test_t44_04
@@ -2552,6 +2573,14 @@ label lw_test_asset_expand_start:
     $ assert renpy.music.get_playing(channel="voice_ai") == "audio/voice/v_lin_a404_decline.mp3", renpy.music.get_playing(channel="voice_ai")
     $ lw_stop_voice()
 
+    # D-071 4-05 新增：公交站小雨背景 / 微动循环 / 3 条核心语音 / 雨伞音效
+    $ assert renpy.loadable("images/bg/bg_10_bus_stop_rain.png")
+    $ assert renpy.loadable("video/bg10_bus_stop_rain_loop.webm")
+    $ assert renpy.loadable("audio/voice/v_shen_a405_catch.mp3")
+    $ assert renpy.loadable("audio/voice/v_xu_a405_catch.mp3")
+    $ assert renpy.loadable("audio/voice/v_lin_a405_catch.mp3")
+    $ assert renpy.loadable("audio/drafts/sfx_rain_umbrella_draft.mp3")
+
     # 截图：洪闸巷夜微动背景 + 许野立绘
     $ lw_apply_scene_visual("a4_02")
     $ lw_visual_on_label("ink_a4_02_b_stall")
@@ -2573,3 +2602,456 @@ testcase lw_t45_asset_expand:
     advance until screen "main_menu" timeout 120
     $ persistent.lw_draft_audio = True
     $ persistent.lw_draft_voice = True
+
+# ===========================================================================
+# D-071 第四幕 4-05《接住 / 没有发生》：E-0 触发点（A/B/C 接住版 + X 版）
+#   t46 A 接住（沈青·公交站小雨 / 语音 / 环境雨声）
+#   t47 B 接住（许野·洪闸巷夜）
+#   t48 C 接住（林秀兰·裁缝铺工作台）
+#   t49 A-X（maintenance=4：门槛失败收缩为 X，无核心台词、无 E-0）
+#   t50 4-05 素材与音频自检（新背景/微动循环/3 条语音/雨伞音效/环境分流/开关）
+#   t51 v1.19 UI/UX 纸面菜单行查（主菜单 / 读取存档 / 偏好设置 / 确认框）
+# ===========================================================================
+label lw_test_catch_a_start:
+    $ lw_apply_accessibility()
+    $ lw_apply_scene_visual("a4_05")
+    $ persistent.lw_draft_audio = True
+    $ persistent.lw_draft_voice = True
+    $ persistent.lw_prompt_cards = True
+    $ persistent.lw_cw04_mode = "play"
+    $ persistent.lw_note_auto = False
+    $ inkv_maintenance = 2
+    $ inkv_exposure_A = 3
+    $ inkv_exposure_B = 1
+    $ inkv_exposure_C = 1
+    $ inkv_accuracy_A = 2
+    $ inkv_accuracy_B = 1
+    $ inkv_accuracy_C = 1
+    $ inkv_weight_A = 4
+    $ inkv_weight_B = 1
+    $ inkv_weight_C = 1
+    $ inkv_w1_pick = "A"
+    $ inkv_main_line = "A"
+    $ inkv_place = 2
+    $ inkv_flag_a3_open = True
+    $ inkv_flag_b2_pact = False
+    $ inkv_flag_c3_took = False
+    $ inkv_flag_sank = False
+    $ inkv_flag_faked_ticks = False
+    $ inkv_flag_cwc02_played = False
+    $ inkv_flag_a1_hesitated = False
+    $ inkv_flag_e0_happened = False
+    $ inkv_e0_tail = ""
+    $ lw_note_reset()
+    $ inkv_note_self = "还撑得住"
+    $ lw_sync_scene_audio("a4_05")
+    call expression "ink_a4_05_entry" from _lw_test_t46_05
+    $ assert inkv_e0_tail == "A" and inkv_flag_e0_happened == True
+    $ assert inkv_maintenance == 2 and inkv_exposure_A == 3 and inkv_exposure_B == 1 and inkv_exposure_C == 1
+    $ assert inkv_accuracy_A == 2 and inkv_accuracy_B == 1 and inkv_accuracy_C == 1
+    $ assert inkv_weight_A == 4 and inkv_weight_B == 1 and inkv_weight_C == 1
+    $ assert inkv_main_line == "A" and inkv_w1_pick == "A" and inkv_place == 2
+    $ assert inkv_flag_a3_open == True and inkv_flag_b2_pact == False and inkv_flag_c3_took == False
+    $ assert not renpy.showing("shenqing") and not renpy.showing("xuye") and not renpy.showing("linxiulan")
+    $ assert lw_note_lines() == ["巷口 蓝伞还撑着", "三楼灯亮了", "她站了一会儿才走"]
+    return
+
+
+testcase lw_t46_act4_catch_a:
+    $ _test.transition_timeout = 0.05
+    $ persistent.lw_draft_audio = True
+    $ persistent.lw_draft_voice = True
+    $ persistent.lw_note_auto = False
+    pause 1.5
+    run Start("lw_test_catch_a_start")
+    pause 1.0
+    $ assert renpy.showing("bg paper")
+    advance until screen "choice" timeout 60
+    pause 0.3
+    $ assert lw_note_lines() == ["傍晚 下起小雨", "医院门口没上去", "3 路站牌下没带伞"]
+    $ assert renpy.showing("bg_bus_stop_rain") and renpy.showing("shenqing warm")
+    $ assert renpy.music.get_playing(channel="amb") == LW_AUDIO_DRAFT_FILES["amb_rain"]
+    screenshot "92-t46-4-05-a-start"
+    click "（往站牌里侧缩了缩，看雨落在地上。）"
+    advance until screen "choice" timeout 60
+    pause 0.3
+    $ assert renpy.showing("shenqing warm") and renpy.showing("bg_bus_stop_rain")
+    screenshot "92b-t46-4-05-a-micro2"
+    click "（把脚边那只纸袋往自己这边挪了挪，空出半步站位。）"
+    advance until screen "choice" timeout 60
+    pause 0.3
+    $ assert renpy.showing("shenqing warm") and renpy.showing("bg_bus_stop_rain")
+    assert screen "choice"
+    screenshot "92c-t46-4-05-a-catch-choice"
+    click "「嗯。」"
+    advance until screen "choice" timeout 60
+    pause 0.3
+    $ assert renpy.showing("shenqing warm") and renpy.showing("bg_bus_stop_rain")
+    screenshot "93-t46-4-05-a-bus"
+    click "（把额头靠在车窗上，闭了一会儿眼睛。）"
+    advance until screen "choice" timeout 60
+    pause 0.3
+    $ assert lw_note_lines() == ["巷口 蓝伞还撑着", "三楼灯亮了", "她站了一会儿才走"]
+    $ assert renpy.showing("bg_room_night") and not renpy.showing("shenqing")
+    screenshot "94-t46-4-05-a-tail"
+    click "（把帆布包挂在门后，去烧了一壶水。）"
+    $ persistent.lw_note_auto = True
+    advance until screen "main_menu" timeout 120
+    $ persistent.lw_draft_audio = True
+    $ persistent.lw_draft_voice = True
+
+
+label lw_test_catch_b_start:
+    $ lw_apply_accessibility()
+    $ lw_apply_scene_visual("a4_05")
+    $ persistent.lw_draft_audio = True
+    $ persistent.lw_draft_voice = True
+    $ persistent.lw_prompt_cards = True
+    $ persistent.lw_cw04_mode = "play"
+    $ persistent.lw_note_auto = False
+    $ inkv_maintenance = 2
+    $ inkv_exposure_A = 1
+    $ inkv_exposure_B = 3
+    $ inkv_exposure_C = 1
+    $ inkv_accuracy_A = 1
+    $ inkv_accuracy_B = 2
+    $ inkv_accuracy_C = 1
+    $ inkv_weight_A = 1
+    $ inkv_weight_B = 4
+    $ inkv_weight_C = 1
+    $ inkv_w1_pick = "B"
+    $ inkv_main_line = "B"
+    $ inkv_place = 1
+    $ inkv_flag_a3_open = False
+    $ inkv_flag_b2_pact = True
+    $ inkv_flag_c3_took = False
+    $ inkv_flag_sank = False
+    $ inkv_flag_faked_ticks = False
+    $ inkv_flag_cwc02_played = False
+    $ inkv_flag_a1_hesitated = False
+    $ inkv_flag_e0_happened = False
+    $ inkv_e0_tail = ""
+    $ lw_note_reset()
+    $ inkv_note_self = "还撑得住"
+    $ lw_sync_scene_audio("a4_05")
+    call expression "ink_a4_05_entry" from _lw_test_t47_05
+    $ assert inkv_e0_tail == "B" and inkv_flag_e0_happened == True
+    $ assert inkv_maintenance == 2 and inkv_exposure_A == 1 and inkv_exposure_B == 3 and inkv_exposure_C == 1
+    $ assert inkv_accuracy_A == 1 and inkv_accuracy_B == 2 and inkv_accuracy_C == 1
+    $ assert inkv_weight_A == 1 and inkv_weight_B == 4 and inkv_weight_C == 1
+    $ assert inkv_main_line == "B" and inkv_w1_pick == "B" and inkv_place == 1
+    $ assert inkv_flag_a3_open == False and inkv_flag_b2_pact == True and inkv_flag_c3_took == False
+    $ assert lw_note_lines() == ["炒粉端上来 烫嘴", "煎蛋煎得有点老", "十点差五分 手机亮了一下"]
+    return
+
+
+testcase lw_t47_act4_catch_b:
+    $ _test.transition_timeout = 0.05
+    $ persistent.lw_draft_audio = True
+    $ persistent.lw_draft_voice = True
+    $ persistent.lw_note_auto = False
+    pause 1.5
+    run Start("lw_test_catch_b_start")
+    pause 1.0
+    advance until screen "choice" timeout 60
+    pause 0.3
+    $ assert lw_note_lines() == ["九月底 晚上九点多", "姐来了一趟又走了", "炒粉摊的热气扑脸"]
+    $ assert renpy.showing("bg_alley_night") and renpy.showing("xuye calm")
+    $ assert renpy.music.get_playing(channel="amb") == LW_AUDIO_DRAFT_FILES["amb_alley_night"]
+    click "（拿筷子拨了拨桌上的醋瓶。）"
+    advance until screen "choice" timeout 60
+    pause 0.3
+    assert screen "choice"
+    screenshot "95-t47-4-05-b-choice"
+    $ assert renpy.showing("xuye calm")
+    click "（接过筷子，在碗沿上磕了磕。）"
+    advance until screen "choice" timeout 60
+    pause 0.3
+    screenshot "95b-t47-4-05-b-response"
+    click "「谢谢。」"
+    advance until screen "choice" timeout 60
+    pause 0.3
+    $ assert lw_note_lines() == ["炒粉端上来 烫嘴", "煎蛋煎得有点老", "十点差五分 手机亮了一下"]
+    $ assert renpy.showing("bg_alley_night") and renpy.showing("xuye calm")
+    screenshot "96-t47-4-05-b-tail"
+    click "（把碗往自己这边拉了拉，没接话。）"
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（把碗里最后那口粉吃完了。）"
+    $ persistent.lw_note_auto = True
+    advance until screen "main_menu" timeout 120
+    $ persistent.lw_draft_audio = True
+    $ persistent.lw_draft_voice = True
+
+
+label lw_test_catch_c_start:
+    $ lw_apply_accessibility()
+    $ lw_apply_scene_visual("a4_05")
+    $ persistent.lw_draft_audio = True
+    $ persistent.lw_draft_voice = True
+    $ persistent.lw_prompt_cards = True
+    $ persistent.lw_cw04_mode = "play"
+    $ persistent.lw_note_auto = False
+    $ inkv_maintenance = 1
+    $ inkv_exposure_A = 1
+    $ inkv_exposure_B = 1
+    $ inkv_exposure_C = 3
+    $ inkv_accuracy_A = 1
+    $ inkv_accuracy_B = 1
+    $ inkv_accuracy_C = 2
+    $ inkv_weight_A = 1
+    $ inkv_weight_B = 1
+    $ inkv_weight_C = 4
+    $ inkv_w1_pick = "C"
+    $ inkv_main_line = "C"
+    $ inkv_place = 2
+    $ inkv_flag_a3_open = False
+    $ inkv_flag_b2_pact = False
+    $ inkv_flag_c3_took = True
+    $ inkv_flag_sank = False
+    $ inkv_flag_faked_ticks = False
+    $ inkv_flag_cwc02_played = False
+    $ inkv_flag_a1_hesitated = False
+    $ inkv_flag_e0_happened = False
+    $ inkv_e0_tail = ""
+    $ lw_note_reset()
+    $ inkv_note_self = "还撑得住"
+    $ lw_sync_scene_audio("a4_05")
+    call expression "ink_a4_05_entry" from _lw_test_t48_05
+    $ assert inkv_e0_tail == "C" and inkv_flag_e0_happened == True
+    $ assert inkv_maintenance == 1 and inkv_exposure_A == 1 and inkv_exposure_B == 1 and inkv_exposure_C == 3
+    $ assert inkv_accuracy_A == 1 and inkv_accuracy_B == 1 and inkv_accuracy_C == 2
+    $ assert inkv_weight_A == 1 and inkv_weight_B == 1 and inkv_weight_C == 4
+    $ assert inkv_main_line == "C" and inkv_w1_pick == "C" and inkv_place == 2
+    $ assert inkv_flag_a3_open == False and inkv_flag_b2_pact == False and inkv_flag_c3_took == True
+    $ assert lw_note_lines() == ["下午四点 分完两盒扣子", "中午吃了雪菜稀饭", "手里有十一块钱"]
+    return
+
+
+testcase lw_t48_act4_catch_c:
+    $ _test.transition_timeout = 0.05
+    $ persistent.lw_draft_audio = True
+    $ persistent.lw_draft_voice = True
+    $ persistent.lw_note_auto = False
+    pause 1.5
+    run Start("lw_test_catch_c_start")
+    pause 1.0
+    advance until screen "choice" timeout 60
+    pause 0.3
+    $ assert lw_note_lines() == ["九月底 周一早上", "铺子里一股旧布味", "后门钥匙在兜里"]
+    $ assert renpy.showing("bg_tailor_workbench") and renpy.showing("linxiulan calm")
+    $ assert renpy.music.get_playing(channel="amb") == LW_AUDIO_DRAFT_FILES["amb_tailor"]
+    click "（在门口站了一会儿，才抬手推门。）"
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（低下头，把第一颗扣子捏起来。）"
+    advance until screen "choice" timeout 60
+    pause 0.3
+    assert screen "choice"
+    screenshot "97-t48-4-05-c-choice"
+    $ assert renpy.showing("linxiulan calm") and renpy.showing("bg_tailor_workbench")
+    click "「嗯。」"
+    advance until screen "choice" timeout 60
+    pause 0.3
+    $ assert lw_note_lines() == ["下午四点 分完两盒扣子", "中午吃了雪菜稀饭", "手里有十一块钱"]
+    $ assert renpy.showing("linxiulan calm")
+    screenshot "98-t48-4-05-c-tail"
+    click "（端着碗，坐到门槛边上去吃。）"
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（把围裙叠好，挂回门后的钉子上。）"
+    $ persistent.lw_note_auto = True
+    advance until screen "main_menu" timeout 120
+    $ persistent.lw_draft_audio = True
+    $ persistent.lw_draft_voice = True
+
+
+label lw_test_catch_ax_start:
+    $ lw_apply_accessibility()
+    $ lw_apply_scene_visual("a4_05")
+    $ persistent.lw_draft_audio = True
+    $ persistent.lw_draft_voice = True
+    $ persistent.lw_prompt_cards = True
+    $ persistent.lw_cw04_mode = "play"
+    $ persistent.lw_note_auto = False
+    $ inkv_maintenance = 4
+    $ inkv_exposure_A = 3
+    $ inkv_exposure_B = 1
+    $ inkv_exposure_C = 1
+    $ inkv_accuracy_A = 2
+    $ inkv_accuracy_B = 1
+    $ inkv_accuracy_C = 1
+    $ inkv_weight_A = 4
+    $ inkv_weight_B = 1
+    $ inkv_weight_C = 1
+    $ inkv_w1_pick = "A"
+    $ inkv_main_line = "A"
+    $ inkv_place = 1
+    $ inkv_flag_a3_open = True
+    $ inkv_flag_b2_pact = False
+    $ inkv_flag_c3_took = False
+    $ inkv_flag_sank = False
+    $ inkv_flag_faked_ticks = False
+    $ inkv_flag_cwc02_played = False
+    $ inkv_flag_a1_hesitated = False
+    $ inkv_flag_e0_happened = True
+    $ inkv_e0_tail = "旧值"
+    $ lw_note_reset()
+    $ inkv_note_self = "不太行"
+    $ lw_sync_scene_audio("a4_05")
+    call expression "ink_a4_05_entry" from _lw_test_t49_05
+    $ assert inkv_e0_tail == "X" and inkv_flag_e0_happened == False
+    $ assert inkv_maintenance == 4 and inkv_exposure_A == 3 and inkv_exposure_B == 1 and inkv_exposure_C == 1
+    $ assert inkv_accuracy_A == 2 and inkv_accuracy_B == 1 and inkv_accuracy_C == 1
+    $ assert inkv_weight_A == 4 and inkv_weight_B == 1 and inkv_weight_C == 1
+    $ assert inkv_main_line == "A" and inkv_w1_pick == "A" and inkv_place == 1
+    $ assert lw_note_lines() == ["车上 玻璃起雾", "站台已经看不见了", "手机里那句“到家说一声”"]
+    return
+
+
+testcase lw_t49_act4_catch_ax:
+    $ _test.transition_timeout = 0.05
+    $ persistent.lw_draft_audio = True
+    $ persistent.lw_draft_voice = True
+    $ persistent.lw_note_auto = False
+    pause 1.5
+    run Start("lw_test_catch_ax_start")
+    pause 1.0
+    advance until screen "choice" timeout 60
+    pause 0.3
+    $ assert lw_note_lines() == ["傍晚 小雨", "3 路站牌下", "蓝伞在马路对面"]
+    $ assert renpy.showing("bg_bus_stop_rain") and not renpy.showing("shenqing")
+    $ assert renpy.music.get_playing(channel="amb") == LW_AUDIO_DRAFT_FILES["amb_rain"]
+    screenshot "99-t49-4-05-a-x"
+    click "（往站牌后头退了半步，让开溅起来的泥水。）"
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "「随便。」"
+    advance until screen "choice" timeout 60
+    pause 0.3
+    $ assert lw_note_lines() == ["车上 玻璃起雾", "站台已经看不见了", "手机里那句“到家说一声”"]
+    click "（把手机调成静音，塞回兜里。）"
+    $ persistent.lw_note_auto = True
+    advance until screen "main_menu" timeout 120
+    $ persistent.lw_draft_audio = True
+    $ persistent.lw_draft_voice = True
+
+
+label lw_test_catch_assets_start:
+    $ lw_apply_accessibility()
+    $ persistent.lw_draft_audio = True
+    $ persistent.lw_draft_voice = True
+    $ lw_apply_scene_visual("a4_05")
+    $ lw_sync_scene_audio("a4_05")
+    $ assert renpy.loadable("images/bg/bg_10_bus_stop_rain.png")
+    $ assert renpy.loadable("video/bg10_bus_stop_rain_loop.webm")
+    $ assert renpy.loadable("audio/voice/v_shen_a405_catch.mp3")
+    $ assert renpy.loadable("audio/voice/v_xu_a405_catch.mp3")
+    $ assert renpy.loadable("audio/voice/v_lin_a405_catch.mp3")
+    $ assert renpy.loadable("audio/drafts/sfx_rain_umbrella_draft.mp3")
+    $ assert LW_AUDIO_BGM_SCENES["a4_05"] == "bgm_rel_b"
+    $ lw_visual_on_label("ink_a4_05_a_start")
+    $ assert renpy.showing("bg_bus_stop_rain") and renpy.showing("shenqing warm")
+    $ lw_audio_on_label("ink_a4_05_a_start")
+    $ assert renpy.music.get_playing(channel="amb") == LW_AUDIO_DRAFT_FILES["amb_rain"]
+    $ lw_visual_on_label("ink_a4_05_a_caught")
+    $ assert renpy.showing("bg_bus_stop_rain") and renpy.showing("shenqing warm")
+    $ lw_audio_on_label("ink_a4_05_a_caught")
+    $ assert renpy.music.get_playing(channel="sfx_daily") == LW_AUDIO_DRAFT_FILES["sfx_rain_umbrella"]
+    $ lw_visual_on_label("ink_a4_05_a_tail")
+    $ assert renpy.showing("bg_room_night") and not renpy.showing("shenqing")
+    $ lw_visual_on_label("ink_a4_05_b_start")
+    $ assert renpy.showing("bg_alley_night") and renpy.showing("xuye calm")
+    $ lw_audio_on_label("ink_a4_05_b_start")
+    $ assert renpy.music.get_playing(channel="amb") == LW_AUDIO_DRAFT_FILES["amb_alley_night"]
+    $ lw_visual_on_label("ink_a4_05_bx_tail")
+    $ assert not renpy.showing("xuye")
+    $ lw_visual_on_label("ink_a4_05_c_start")
+    $ assert renpy.showing("bg_tailor_workbench") and renpy.showing("linxiulan calm")
+    $ lw_audio_on_label("ink_a4_05_c_start")
+    $ assert renpy.music.get_playing(channel="amb") == LW_AUDIO_DRAFT_FILES["amb_tailor"]
+    $ lw_visual_on_label("ink_a4_05_cx_pass")
+    $ assert renpy.showing("bg_tailor_closed") and renpy.showing("linxiulan calm")
+    $ lw_visual_on_label("ink_a4_05_cx_tail")
+    $ assert not renpy.showing("linxiulan")
+    $ lw_audio_on_label("ink_a4_05_c_tail")
+    $ assert renpy.music.get_playing(channel="sfx_daily") == LW_AUDIO_DRAFT_FILES["sfx_sewing"]
+    $ lw_voice_on_text("「你不想说就不说。我送你到巷口，到了你上去，我在这儿站一会儿再走。」")
+    $ assert renpy.music.get_playing(channel="voice_ai") == "audio/voice/v_shen_a405_catch.mp3"
+    $ lw_stop_voice()
+    $ lw_voice_on_text("「你姐那些话，你听不进去就不听。可你要是哪天自己的话也听不进去了，记得跟我说一声。我不劝你，我就陪你骂两句。」")
+    $ assert renpy.music.get_playing(channel="voice_ai") == "audio/voice/v_xu_a405_catch.mp3"
+    $ lw_stop_voice()
+    $ lw_voice_on_text("「你不用好起来，我才能叫你。你不好，也可以来。」")
+    $ assert renpy.music.get_playing(channel="voice_ai") == "audio/voice/v_lin_a405_catch.mp3"
+    $ lw_stop_voice()
+    $ persistent.lw_draft_voice = False
+    $ lw_apply_accessibility()
+    $ lw_voice_on_text("「你不用好起来，我才能叫你。你不好，也可以来。」")
+    $ assert not renpy.music.get_playing(channel="voice_ai")
+    $ persistent.lw_draft_voice = True
+    $ lw_apply_scene_visual("a4_05")
+    $ lw_sync_scene_audio("a4_05")
+    $ lw_visual_on_label("ink_a4_05_a_start")
+    $ lw_visual_on_label("ink_a4_05_a_caught")
+    $ lw_audio_on_label("ink_a4_05_a_start")
+    $ lw_voice_on_text("「你不想说就不说。我送你到巷口，到了你上去，我在这儿站一会儿再走。」")
+    "（素材接入自检：公交站小雨微动循环 + 沈青立绘 + 4-05 核心语音）"
+    $ lw_stop_all_audio()
+    return
+
+
+testcase lw_t50_act4_catch_assets:
+    $ _test.transition_timeout = 0.05
+    $ persistent.lw_draft_audio = True
+    $ persistent.lw_draft_voice = True
+    pause 1.5
+    run Start("lw_test_catch_assets_start")
+    pause 1.0
+    $ assert renpy.showing("bg_bus_stop_rain") and renpy.showing("shenqing warm")
+    $ assert renpy.music.get_playing(channel="voice_ai") == "audio/voice/v_shen_a405_catch.mp3"
+    screenshot "100-t50-4-05-busstop"
+    advance until screen "main_menu" timeout 60
+    $ persistent.lw_draft_audio = True
+    $ persistent.lw_draft_voice = True
+
+
+label lw_test_ui_menus_start:
+    $ lw_apply_accessibility()
+    scene bg paper
+    $ persistent.lw_draft_audio = False
+    call screen confirm(_("确定要返回标题吗？"), Return("yes"), Return("no"))
+    return
+
+
+testcase lw_t51_ui_paper_menus:
+    $ _test.transition_timeout = 0.05
+    $ persistent.lw_font_scale = 100
+    $ persistent.lw_line_spacing = 1.6
+    $ persistent.lw_font_choice = "sans"
+    $ persistent.lw_reduce_motion = True
+    $ lw_apply_accessibility()
+    pause 1.5
+    screenshot "101-t51-main-menu"
+    click "读取存档"
+    pause 0.8
+    assert screen "load"
+    screenshot "102-t51-load"
+    click "返回"
+    pause 0.6
+    assert screen "main_menu"
+    click "设置"
+    pause 0.8
+    assert screen "preferences"
+    screenshot "103-t51-preferences"
+    click "返回"
+    pause 0.6
+    assert screen "main_menu"
+    run Start("lw_test_ui_menus_start")
+    pause 0.8
+    assert screen "confirm"
+    screenshot "104-t51-confirm"
+    click "取消"
+    pause 0.6
+    advance until screen "main_menu" timeout 30
+    $ persistent.lw_draft_audio = True
