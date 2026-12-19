@@ -1065,7 +1065,7 @@ testcase lw_t24_act3_patrol:
     $ assert lw_note_lines() == ["手电光扫过水面", "风里有水腥气", "水尺露着半截"] and inkv_exposure_B == 1
     # 堤顶词条已整组改写，打开便签截图
     click "此刻"
-    pause 0.4
+    pause 1.0
     assert screen "lw_note_card"
     screenshot "57-t24-3-05-note-dike"
     click "合上"
@@ -1531,3 +1531,105 @@ testcase lw_t31_phase_b_art:
     pause 0.3
     $ assert not renpy.showing("shenqing")
     advance until screen "main_menu" timeout 120
+
+
+# ===========================================================================
+# D-059 第三幕 3-08《坐在堤上的人》（CW-02 · 默认跳过并显示摘要）
+#   t32：默认设置（lw_cw02_allow_play=False）→ 提示卡只有“按设置跳过（显示摘要）”→ 摘要句 → 手记 → 零变量差异、flag_cwc02_played=False
+#   t33：设置允许播放（lw_cw02_allow_play=True，weight_B=2）→ 提示卡出现“播放这段”→ 原文（许野坐下）→ 同一手记/零变量差异、flag_cwc02_played=True
+# ===========================================================================
+label lw_test_cw02_skip_start:
+    $ lw_apply_accessibility()
+    scene bg paper
+    $ persistent.lw_draft_audio = False
+    $ persistent.lw_prompt_cards = True
+    $ persistent.lw_cw02_allow_play = False
+    $ persistent.lw_cw02_summary = True
+    $ persistent.lw_cw04_mode = "play"
+    $ persistent.lw_note_auto = False
+    $ inkv_maintenance = 2
+    $ inkv_exposure_A = 0
+    $ inkv_exposure_B = 0
+    $ inkv_exposure_C = 0
+    $ inkv_accuracy_A = 0
+    $ inkv_accuracy_B = 0
+    $ inkv_accuracy_C = 0
+    $ inkv_weight_A = 0
+    $ inkv_weight_B = 0
+    $ inkv_weight_C = 0
+    $ inkv_place = 0
+    $ lw_note_reset()
+    $ inkv_note_self = ""
+    $ flag_cwc02_played = False
+    call lw_reading_play("a3_08", "3-08 坐在堤上的人", ["01", "02"], "“撑不下去”的念头（不含任何方法或过程描写）。按你的设置，这段默认跳过并显示一句摘要。", "那一晚你在堤上坐了很久。后来有人来了。") from _lw_test_t32_cw02
+    $ assert flag_cwc02_played == False
+    $ assert inkv_maintenance == 2 and inkv_exposure_A == 0 and inkv_exposure_B == 0 and inkv_exposure_C == 0
+    $ assert inkv_accuracy_A == 0 and inkv_accuracy_B == 0 and inkv_accuracy_C == 0
+    $ assert inkv_weight_A == 0 and inkv_weight_B == 0 and inkv_weight_C == 0 and inkv_place == 0
+    $ assert lw_note_lines() == ["在堤上坐了很久", "旁边有人坐下来", "没问你怎么了"]
+    $ assert len(lw_note_lines()) <= 5 and all(len(x) <= 12 for x in lw_note_lines())
+    $ assert inkv_note_self == ""
+    return
+
+testcase lw_t32_cw02_scene_skip:
+    $ _test.transition_timeout = 0.05
+    pause 1.5
+    run Start("lw_test_cw02_skip_start")
+    pause 1.0
+    advance until screen "lw_scene_prompt_cw02" timeout 30
+    pause 0.2
+    assert screen "lw_scene_prompt_cw02"
+    screenshot "72-t32-cw02-prompt-default"
+    click "按设置跳过（显示摘要）"
+    pause 1.2
+    screenshot "73-t32-cw02-summary"
+    advance
+    pause 0.3
+    advance until screen "main_menu" timeout 120
+
+
+label lw_test_cw02_play_start:
+    $ lw_apply_accessibility()
+    scene bg paper
+    $ persistent.lw_draft_audio = False
+    $ persistent.lw_prompt_cards = True
+    $ persistent.lw_cw02_allow_play = True
+    $ persistent.lw_cw02_summary = True
+    $ persistent.lw_cw04_mode = "play"
+    $ persistent.lw_note_auto = False
+    $ inkv_maintenance = 2
+    $ inkv_exposure_A = 0
+    $ inkv_exposure_B = 1
+    $ inkv_exposure_C = 0
+    $ inkv_accuracy_A = 0
+    $ inkv_accuracy_B = 0
+    $ inkv_accuracy_C = 0
+    $ inkv_weight_A = 0
+    $ inkv_weight_B = 2
+    $ inkv_weight_C = 0
+    $ inkv_place = 0
+    $ lw_note_reset()
+    $ inkv_note_self = ""
+    $ flag_cwc02_played = False
+    call lw_reading_play("a3_08", "3-08 坐在堤上的人", ["01", "02"], "“撑不下去”的念头（不含任何方法或过程描写）。按你的设置，这段默认跳过并显示一句摘要。", "那一晚你在堤上坐了很久。后来有人来了。") from _lw_test_t33_cw02
+    $ assert flag_cwc02_played == True
+    $ assert inkv_maintenance == 2 and inkv_exposure_A == 0 and inkv_exposure_B == 1 and inkv_exposure_C == 0
+    $ assert inkv_accuracy_A == 0 and inkv_accuracy_B == 0 and inkv_accuracy_C == 0
+    $ assert inkv_weight_A == 0 and inkv_weight_B == 2 and inkv_weight_C == 0 and inkv_place == 0
+    $ assert lw_note_lines() == ["在堤上坐了很久", "旁边有人坐下来", "没问你怎么了"]
+    $ assert inkv_note_self == ""
+    return
+
+testcase lw_t33_cw02_scene_play:
+    $ _test.transition_timeout = 0.05
+    pause 1.5
+    run Start("lw_test_cw02_play_start")
+    pause 1.0
+    advance until screen "lw_scene_prompt_cw02" timeout 30
+    pause 0.2
+    assert screen "lw_scene_prompt_cw02"
+    screenshot "74-t33-cw02-prompt-allow"
+    click "播放这段"
+    pause 0.4
+    screenshot "75-t33-cw02-play-start"
+    advance until screen "main_menu" timeout 240

@@ -2,7 +2,7 @@
 
 | 字段 | 内容 |
 |---|---|
-| 版本 | v0.15（D-056 / D-057 / D-058：Phase B 美术 AI 辅助稿经用户确认作为**临时首版运行期美术**——新增 NA-96～NA-98（运行期 3 PNG：BG-08a / 沈青 warm / 沈青 worried）、NA-99（`systems/scene_visuals.rpy`）、NA-100～NA-107（`02_art/phase-b-deliverables/` 交付包 4 张清洁版 + 4 张标注预览）；§1.3 增补运行期美术说明；音频草稿确认默认保留（D-057，SET-21 默认开）；全量 32 用例 / 61 断言 / 72 截图基线；发行包 v1.12） |
+| 版本 | v0.16（D-059：第三幕 3-08《坐在堤上的人》（CW-02 · 默认跳过并显示摘要）落地——新增 NA-108（3-08 ink）/ NA-109（3-08 JSON）/ NA-110（`a3_08.rpy`）；NA-10 `sources.json` 更新；试读 24 场景（至 3-08）；全量 34 用例 / 63 断言 / 76 截图基线；发行包 v1.13；v0.15 的 D-056～D-058 内容保留） |
 | 日期 | 2026-12-19 |
 | 状态 | **登记表**：已存在的叙事资产/原型已填 hash；计划中的美术/音频/UI 资产 **尚未产出**，路径为“计划路径”，hash 一律为 `—（未产出）`，**不编造任何 hash** |
 | 校验算法 | SHA-256（`shasum -a 256 <file>`） |
@@ -26,7 +26,7 @@
 | NA-07 | 生成物：示例场景 Ren'Py 脚本（勿手改，改 ink 后重跑 ink_build） | `04_engine/renpy/low-water/game/ink_generated/sample_scene.rpy` | 7,919 | `0dae2911b0bc5c565a5640acce7faf01bce03884fae4464c3a6a7431d8d958f5` | `04_engine/tools/ink_build.mjs` 由 NA-01 生成 | 派生自 NA-01 |
 | NA-08 | 生成物：CW-02 占位 Ren'Py 脚本（同上） | `04_engine/renpy/low-water/game/ink_generated/cw02_stub.rpy` | 1,151 | `735b7b3804aa2f86142f291a2c7870c8af6ea4e0515fe291d57c3bfbc4b91e15` | `04_engine/tools/ink_build.mjs` 由 NA-05 生成 | 派生自 NA-05 |
 | NA-09 | 生成物：ink 变量默认值（ink_vars.rpy） | `04_engine/renpy/low-water/game/ink_generated/ink_vars.rpy` | 807 | `d19fcc6de4895ebe616df4a321123e26bd804d99b737fa25d28cfe5a3cb63dab` | `04_engine/tools/ink_build.mjs` 生成 | 派生自 NA-01 / NA-05 |
-| NA-10 | 生成物：ink 源文件校验清单（sources.json） | `04_engine/renpy/low-water/game/ink_generated/sources.json` | 18,981 | `3b54a84ad2e946e408dd08a9d2499aab77d6a418baed259fca4b8f47da36f2d9` | `04_engine/tools/ink_build.mjs` 生成 | — |
+| NA-10 | 生成物：ink 源文件校验清单（sources.json） | `04_engine/renpy/low-water/game/ink_generated/sources.json` | 19,723 | `8a8636cc00b098741bac79a885c65beaf2c03ac0d7b907b406f2f9ace05e87ec` | `04_engine/tools/ink_build.mjs` 生成 | — |
 | FONT-01 | 正文黑体：思源黑体 CN Regular（Source Han Sans CN，SubsetOTF） | `04_engine/renpy/low-water/game/fonts/SourceHanSansCN-Regular.otf` | 8,429,224 | `e2bc8a2e7f37474b774fff8db758681ece40bb6947a90d571bce9dd60671a8e4` | Adobe `adobe-fonts/source-han-sans` release 分支（经 jsDelivr 获取，2026-12-19） | SIL OFL 1.1（原文见 FONT-LIC-01） |
 | FONT-02 | 标题衬线 / 易读宋体：思源宋体 CN Regular（Noto Serif SC，SubsetOTF） | `04_engine/renpy/low-water/game/fonts/NotoSerifSC-Regular.otf` | 11,625,800 | `e8f396decc1f0963a016a989c3d8852e863d1350996f573860a80767c83a1cd3` | Google / Adobe `googlefonts/noto-cjk` Serif/SubsetOTF/SC（经 jsDelivr 获取，2026-12-19） | SIL OFL 1.1（说明见 FONT-LIC-02） |
 | FONT-LIC-01 | 思源黑体授权文件（OFL 1.1 原文） | `04_engine/renpy/low-water/game/fonts/LICENSE-SourceHanSans.txt` | 4,463 | `fcac737e761ec63dbfbdce11030a1780161920d80315edba9c8beff1c2bac5a2` | Adobe | SIL OFL 1.1 |
@@ -175,6 +175,10 @@
 | NA-106 | 交付包 · 标注预览（沈青 warm 压字） | `02_art/phase-b-deliverables/labeled_preview/ch_shenqing_warm_ai-assisted_900x1350_labeled.png` | 1,344,293 | `4f8609d6d92853f2b35f37343c97f3ec130c76ed0559826cc9d4186dc79aa6db` | 画师子 Agent Phase B（AI 辅助，2026-12-19） | AI 辅助稿 · 标注预览（不进运行期） |
 | NA-107 | 交付包 · 标注预览（沈青 worried 压字） | `02_art/phase-b-deliverables/labeled_preview/ch_shenqing_worried_ai-assisted_900x1350_labeled.png` | 1,344,567 | `aef7c194f52b9322272e692f26048fd21e1d149b5248b13cce28d12a0a9e22c9` | 画师子 Agent Phase B（AI 辅助，2026-12-19） | AI 辅助稿 · 标注预览（不进运行期） |
 
+| NA-108 | ink 叙事脚本（3-08 坐在堤上的人；D-059：CW-02 · 默认跳过并显示摘要；`# cw:02 # cw-skip`；后到的人按 weight_A/B/C 当前最高者分 A 姐姐 / B 许野 / C 林秀兰 / 未成线老陈四变体；无选项、零变量改动；1,605 汉字 / 2 knots / 1 路径 1 终态） | `01_narrative/ink/act3/3-08-person-on-dike.ink` | 9,040 | `4465c1fbe8fe2a61db0d59e6c7866eebe69b59f77c2680cae26665bd775d02ab` | 主 Agent（D-059，2026-12-19；待叙事顾问审读） | 项目原创文本 |
+| NA-109 | ink 编译产物（JSON，3-08 坐在堤上的人） | `01_narrative/ink/act3/3-08-person-on-dike.json` | 7,808 | `faa8866241b997d42b79160e3943ad9ea691c59580d818372b07bb3e39284259` | inkjs Compiler 编译同名 ink（Node v22.23.2） | 派生自同名 ink |
+| NA-110 | 生成物：Ren'Py 脚本（3-08 坐在堤上的人，勿手改；含 `# cw-skip` 原文段 / 摘要段） | `04_engine/renpy/low-water/game/ink_generated/a3_08.rpy` | 7,187 | `f6e1a14be2701df04762b6d63d87dd9f430af03127f3093fb8670bb5d1984d6f` | `04_engine/tools/ink_build.mjs` 生成 | 派生自同名 ink |
+
 ---
 
 ## 2. 计划中但尚未产出的资产（状态：未产出）
@@ -293,3 +297,4 @@
 | v0.13 | 2026-12-19 | D-053 3-06《水退了》[S] 呼吸口落地（3,086 汉字、8 knots、64 路径 / 1 终态；无主选项 / 无结算、6 处微选项零变量、手记 3 组 + `note_self` 四选一；3,086 汉字；全库 50,169 汉字 / 24 文件）——新增 NA-88 / NA-89 / NA-90；NA-10 更新（18,124 B）；`ink_vars.rpy` 不变（24 变量）；27 用例 / 60 断言 / 64 截图基线；试读 22 场景至 3-06；`verify_assets.py` 通过 |
 | v0.14 | 2026-12-19 | D-054 3-07《空白的表》（A-3）落地（3,687 汉字、14 knots、192 路径 / 3 终态；6 处微选项零变量、手记 3 组 + `note_self` 四选一；全库 53,855 汉字 / 25 文件）——新增 NA-91 / NA-92 / NA-93；NA-10 更新（18,981 B）、NA-88～NA-90 更新（3-06 `note_1` 修正后重编译）；D-055 新增 NA-94 / NA-95（AI 草稿 MP3 运行期占位，可 SET-21 关闭）；`ink_vars.rpy` 不变（24 变量）；31 用例 / 61 断言 / 69 截图基线；试读 23 场景至 3-07；`verify_assets.py` 99 项通过 |
 | v0.15 | 2026-12-19 | D-056 Phase B 美术 AI 辅助稿作为临时首版运行期美术接入：新增 NA-96 / NA-97 / NA-98（`game/images/` 3 PNG）与 NA-99（`systems/scene_visuals.rpy`）；新增 §1.4 登记交付包 NA-100～NA-107（清洁版 4 + 标注预览 4，清洁版与运行期逐字节一致）；§1.3 增补运行期美术说明；D-057 音频草稿默认保留（NA-94 / NA-95 不变，SET-21 默认开）；D-058 确认 3-07 ③ `accuracy_A−1` 保留、3-06 `note_1` 修正；全量 32 用例 / 61 断言 / 72 截图基线；试读 23 场景（2-02 / 2-06 带 BG-08a、3-07 带沈青立绘）；NA-99 与新增资产 `verify_assets.py` 校验通过 |
+| v0.16 | 2026-12-19 | D-059 第三幕 3-08《坐在堤上的人》（CW-02，默认跳过并显示摘要）落地：新增 NA-108（ink，1,605 汉字 / 2 knots / 1 路径 1 终态 / 零变量改动）、NA-109（JSON）、NA-110（`a3_08.rpy`）；NA-10 `sources.json` 更新（19,723 B）；`reading_flow.rpy` 接入 `# cw-skip` 模板 B（默认跳过 → 摘要 → 与播放路径零变量差异），试读 24 场景（至 3-08）；全量 34 用例 / 63 断言 / 76 截图（新增 t32 默认跳过 `72`～`73`、t33 允许播放 `74`～`75`）；`verify_assets` 114 项通过；发行包 v1.13 |

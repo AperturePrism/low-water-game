@@ -545,6 +545,18 @@
 - **落地**：本轮无需改 ink / ink_vars；t27–t29、`lw_gate9.mjs`（56 PASS）、`lw_gate8.mjs`（37 PASS）与全量 32 用例保持通过。后续 3-08 需把 CW-02 专用播放 / 跳过门（模板 B、默认跳过并显示摘要、`lw_cw02_allow_play`）接入试读流程，再进入 3-09。
 
 
+### D-059 第三幕 3-08《坐在堤上的人》（CW-02 · 默认跳过并显示摘要）落地
+- **日期**：2026-12-19｜**状态**：已实施并验证（承 D-058“后面的按你推荐来做”）
+- **ink 正文**：`01_narrative/ink/act3/3-08-person-on-dike.ink`（1,605 汉字 / 2 knots / 1 路径 1 终态 / 0 选项 / 零变量改动）。周六深夜，沈禾独自上安澜堤，坐在水尺旁石阶最上头（明确“离水面还隔着好几级，没有往下走”），只写“不想再撑下去了”的念头本身，并写明“它没有形状，也没有下一步”；不含任何方法、过程、工具或画面。随后有人在她旁边坐下，不问“你怎么了”，不讲道理、不说“会好的”；沈禾在路灯亮透时自己站起来，对方送到巷口停住。后到的人按当前权重静态分四个变体（不改变量）：`weight_A >= 1` 且最高 → 沈青（把薄外套搭在她肩上，“姐不问你”）；`weight_B >= 1` 且最高 → 许野（递一瓶拧松盖的水，“我也坐会儿”）；`weight_C >= 1` 且最高 → 林秀兰（倒半盖热水，“坐吧。我不催你”）；三者皆 0 → 巡堤老陈（关手电、听小收音机，“堤上夜里风硬”）。四者都不是拯救者。
+- **CW-02 标记与路径**：`scene_start` 顶部 `# cw:02 # cw:01 # cw-skip`（cw:02 放最前，确保转换器取到分类 02）→ `# cw-summary`「那一晚你在堤上坐了很久。后来有人来了。」→ `# cw-end` → 共用收束与手记 `note_1/2/3 = 在堤上坐了很久 / 旁边有人坐下来 / 没问你怎么了`（`note_4/5` 恒空，无 `note_self`）→ `scene_end`。`ink_paths.mjs` 验证 1 条路径、1 终态、无变量变化；跳过 / 播放两路径零变量差异，仅 `flag_cwc02_played` 由 `cw_segment_begin("02")` 在播放原文时置 True，不影响任何结局。
+- **试读接入**：`reading_flow.rpy` 新增 `a3_08` 登记与 `# cw-skip` 模板 B：`if "02" in cw` → `call screen lw_scene_prompt_cw02` → `$ _cw_decision = _return` → `call expression "ink_a3_08_entry"`（生成脚本按 `_cw_decision` 跳原文 / 摘要 / 直接汇合）；默认设置 `lw_cw02_allow_play=False`、`lw_cw02_summary=True`（设置页 SET-13 原三档不变），提示卡只有“按设置跳过（显示摘要）”；允许播放时出现“播放这段”。第三幕章卡改 `3-01 ～ 3-08（试读）`，试读结束屏改“共 24 个场景”；`LW_READING_SCENES` 增加 `a3_08`。画面保持 `bg paper`（无新美术）。
+- **新增测试**：t32 `lw_t32_cw02_scene_skip`（默认设置 → 提示卡截图 `72`、摘要句截图 `73`；断言 `flag_cwc02_played == False`、全部 ink 轴不变、手记三行、`note_self` 为空）；t33 `lw_t33_cw02_scene_play`（`lw_cw02_allow_play=True`、`weight_B=2` → 提示卡出现“播放这段”截图 `74`、原文首句截图 `75`，通读全文到主菜单；断言 `flag_cwc02_played == True`、所有轴不变含 `exposure_B=1 / weight_B=2`、手记三行）。顺带把 t24 打开便签后的 `pause 0.4` 调到 `1.0`（原截图受文字淡入时序影响偶发 134 像素差），并重建 `57-t24-3-05-note-dike.png` 基线；`15`–`20` 设置页基线沿用 D-056 重建版。
+- **验收**：`ink_check` 26 文件通过、总正文 55,460 汉字；`ink_paths` 3-08 [OK]；`lint` 通过（2,217 dialogue blocks / 53 menus / 4 images / 42 screens）；全量 **34 用例（t01–t33 + t99）/ 63 断言 / 76 截图**全部 PASSED；`verify_assets` 114 项通过（manifest v0.16 新增 NA-108 / NA-109 / NA-110，NA-10 `sources.json` 更新）。
+- **构建**：v1.13（mac 69,380,930 B `900a3b65…` / pc 75,211,485 B `4dc4434f…`），zip 完整性通过，包内含 `ink_generated/a3_08.rpy`，不含 `game/testcases.rpy`；mac 解压实机启动 10 s 存活、无 traceback。文档同步：`asset-manifest.md` v0.16、`engine-spec.md` v0.6、`05_builds/README.md` v1.13、根 `README.md`、`01_narrative/ink/act3/README.md` v1.0（§15）。
+- **伦理自查**：3-08 只写念头、不写方法 / 过程 / 工具 / 画面；不把涨水 / 黑水写成内心对应物；默认跳过且跳过路径不经过原文；摘要后与 3-09 共用同一收束；四位后到者均不扮演拯救者、不问“你怎么了”、不讲道理；不导向任何坏结局。仍列**待叙事顾问审读**（V-04 未闭环）。
+- **下一步**：3-09《最低的一格》（W-2：撑不住之后想到谁 → 姐姐 / 许野 / 林师傅 / 谁也没想到，与 W-1 合计锁定 `main_line`，平局取 W-2）→ 第四幕。
+
+
 ---
 
 ## 四、变更记录
@@ -584,3 +596,4 @@
 | 2026-12-19 | D-056 | Phase B 画师子 Agent AI 辅助稿经用户确认“先采用这份”作为**临时首版运行期美术**接入：清洁版 NA-96（BG-08a 3,037,550 B）/ NA-97（沈青 warm 1,434,856 B）/ NA-98（worried 1,437,746 B）入 `game/images/`，新增 `systems/scene_visuals.rpy`（NA-99）；2-02 / 2-06 显示 BG-08a，3-07 按 warm → worried → warm → 隐藏；初版立绘按 1920×1080 缩 0.70 裁头，改按 1280×720 `xalign 0.80 / yalign 1.0 / zoom 0.52`；设置页加 AI 辅助稿说明；t31 修正超时后 PASSED；全量 32 用例 / 61 断言 / 72 截图、lint 4 images、`verify_assets` 111 项（manifest v0.15，NA-96～NA-107）、发行包 v1.12（mac `2b67b433…` 69,362,280 B / pc `0677ccf1…` 75,192,889 B）实机启动无 traceback；charter v0.3 / ethics v0.3 / engine-spec v0.5 / builds README v1.12 / 根 README / act3 README v0.9 / Phase B README 附记 |
 | 2026-12-19 | D-057 | 用户确认“音频默认保留”：AI 音频草稿 NA-94 / NA-95 继续作为运行期占位，SET-21「音频草稿（AI 占位）」默认开启不变、可关闭；audio-plan v0.4、asset-manifest v0.15 §1.3、engine-spec v0.5 §6.4、charter v0.3 §11.5 同步；非最终配乐口径不变 |
 | 2026-12-19 | D-058 | 用户“后面的按你推荐来做”确认：3-07 ③ `accuracy_A−1` 保留（仍列待顾问确认 ㊷）、3-06 `note_1`「明天中午去姐家」修正接受；后续按推荐推进 3-08《坐在堤上的人》（CW-02 默认跳过）→ 3-09《最低的一格》（W-2）→ 第四幕；本轮无 ink 改动，测试 / 构建随 D-056 一并通过 |
+| 2026-12-19 | D-059 | 第三幕 3-08《坐在堤上的人》（CW-02）落地：ink 1,605 汉字 / 2 knots / 1 路径 1 终态 / 零变量改动，只写“不想再撑下去”的念头、无方法无过程，四变体后到者（沈青 / 许野 / 林秀兰 / 老陈）均不拯救；`reading_flow.rpy` 接入 `# cw-skip` 模板 B（默认跳过并显示摘要，允许播放才显示“播放这段”）；新增 t32 / t33，t24 截图等待 0.4→1.0 稳定，全量 34 用例 / 63 断言 / 76 截图、lint 2,217 dialogue blocks / 4 images、`verify_assets` 114 项（manifest v0.16，NA-108～NA-110）、发行包 v1.13（mac `900a3b65…` 69,380,930 B / pc `4dc4434f…` 75,211,485 B）实机无 traceback；engine-spec v0.6 / builds README v1.13 / act3 README v1.0 / 根 README 同步 |

@@ -1,6 +1,6 @@
 # 05_builds · 构建产物与运行说明
 
-版本：`v1.12`（`0.1.0-prototype`；Phase 7 最小可玩循环原型 + Phase 7.1 加固 + Phase 7.2 交互接入「试读正式剧本」，含第一幕～第三幕 3-07；D-056 接入 Phase B 临时首版美术——BG-08a 用于 2-02《改裤脚》/ 2-06《灰线》，沈青立绘 warm / worried 用于 3-07《空白的表》（`systems/scene_visuals.rpy` + t31；均标 AI 辅助稿 · 非人工重绘终稿）；D-057 确认 AI 音频草稿默认保留（NA-94 BGM 60 s / NA-95 雨声 15.22 s，SET-21 默认开、可关闭）；D-058 确认 3-07 ③ `accuracy_A−1` 保留、3-06 `note_1` 修正；前序 D-054 3-07、D-055 音频草稿、D-050 `guisupport.rpy` 修复）｜生成日期：2026-12-19｜对应 `main`：D-056 / D-057 / D-058 收尾提交（见 `git log`）
+版本：`v1.13`（`0.1.0-prototype`；Phase 7 最小可玩循环原型 + Phase 7.1 加固 + Phase 7.2 交互接入「试读正式剧本」，含第一幕～第三幕 3-08；D-059 新增 3-08《坐在堤上的人》（CW-02 · 默认跳过并显示摘要，`# cw-skip` 模板 B；后到者按权重静态分沈青 / 许野 / 林秀兰 / 老陈四变体，零变量差异）；D-056 接入 Phase B 临时首版美术——BG-08a 用于 2-02 / 2-06，沈青立绘 warm / worried 用于 3-07（`systems/scene_visuals.rpy` + t31）；D-057 确认 AI 音频草稿默认保留（SET-21 默认开、可关闭）；D-058 确认 3-07 ③ `accuracy_A−1` 保留、3-06 `note_1` 修正）｜生成日期：2026-12-19｜对应 `main`：D-059 收尾提交（见 `git log`）
 
 > `05_builds/dist/` 下的 zip 为构建产物，按 `.gitignore` **不入 Git**（仅保留本 README / `.gitkeep`）。换机后按下方“重新构建”一条命令可复现。
 
@@ -8,8 +8,8 @@
 
 | 文件 | 大小（bytes） | SHA-256 | 说明 |
 |---|---|---|---|
-| `low-water-0.1.0-prototype-mac.zip` | 69,362,280 | `2b67b43386605f8a7083525482a979ee90ac22959d8f6d6bce94aafadf198325` | macOS 应用包 `low-water.app`（显示名「低水位」，未签名、未公证；v1.12 已实机解压启动验证，无 traceback；含 `game/images/` 3 张临时首版 AI 辅助美术） |
-| `low-water-0.1.0-prototype-pc.zip` | 75,192,889 | `0677ccf1ae8a409f20e552e1684a156bc67afd86ae96d912dad444eadf53f793` | PC 包：Windows（`low-water.exe`）+ Linux（`low-water.sh`）；含同批 `game/images/` 3 张临时首版 AI 辅助美术 |
+| `low-water-0.1.0-prototype-mac.zip` | 69,380,930 | `900a3b65ce89ed5113ed3cb837fc248bce42679f23c8639fccfe53c979aa10a0` | macOS 应用包 `low-water.app`（显示名「低水位」，未签名、未公证；v1.13 已实机解压启动验证，无 traceback；含 3-08 与 `game/images/` 3 张临时首版 AI 辅助美术） |
+| `low-water-0.1.0-prototype-pc.zip` | 75,211,485 | `4dc4434fd58b5436ce9bf27643b2e5f7189cc41214877027963895ff6ced6a17` | PC 包：Windows（`low-water.exe`）+ Linux（`low-water.sh`）；含 3-08 与同批 `game/images/` 3 张临时首版 AI 辅助美术 |
 
 校验命令（macOS）：
 
@@ -26,7 +26,7 @@ shasum -a 256 low-water-0.1.0-prototype-*.zip
 1. 解压 `low-water-0.1.0-prototype-mac.zip`，得到 `low-water.app`。
 2. 双击运行。因包未签名/未公证，若系统提示“无法验证开发者”，请右键 `low-water.app` →「打开」→ 再点「打开」（或终端执行 `xattr -dr com.apple.quarantine low-water.app`）。
 3. 首次进入：主菜单「开始」→ 开场总警告（可看完整清单）→「按推荐设置开始 / 我准备好了，开始」→ 1-03 提示卡 → 正文。
-4. 试读正式剧本：主菜单「试读正式剧本」→ 章节卡（第一幕 1-01～1-08 / 第二幕 2-01～2-09 / 第三幕 3-01～3-07，共 23 场景，可按序或任选）→ 逐场试读；涉及 CW 场景先出提示卡（CW-07 2-07 首现，3-03 四天同走 CW-07 模板 A、可跳过只看摘要；3-02 占线走 CW-04 三档；3-04 关着的门、3-05 巡堤、3-06 水退了、3-07 空白的表仅 CW-01 基本质地，直接播放；3-04 / 3-05 / 3-06 / 3-07 已接入 D-045 / D-051 / D-053 / D-054 新密度：手记词条 + 玩家自述 + 不改变量的微选项；3-05 为 6 处微选项 + 主选项 2 个可选（“好”只作硬编码收缩旁白）+ `note_self` 四选一引用；3-06 为 [S] 呼吸口：无主选项 / 无结算、6 处微选项零变量 + 手记 3 组 + `note_self` 四选一；3-07 为三主选项 + `accuracy_A` 判定 / 唯一 −1 例外 + 6 处微选项 + 手记 3 组 + `note_self` 四选一）。进入试读场景自动播放 BGM 草稿（NA-94），雨景 2-03 / 3-03 叠加雨声草稿（NA-95）；可在设置「画面与声音」→「音频草稿（AI 占位）」关闭（D-057 默认保留开启，可随时关）。**临时首版美术（D-056，AI 辅助稿）**：2-02《改裤脚》与 2-06《灰线》进入时显示 BG-08a 秀兰裁缝铺·内（开门）；3-07《空白的表》显示沈青立绘（午饭 warm → 问“你是不是一直在骗姐” worried → 尾段 warm → 离场隐藏）；其余场景保持 `bg paper`。设置页底部有说明：“本试玩版背景与角色立绘为 AI 辅助稿（首版临时美术，非人工重绘终稿）；音频为 AI 草稿占位。”
+4. 试读正式剧本：主菜单「试读正式剧本」→ 章节卡（第一幕 1-01～1-08 / 第二幕 2-01～2-09 / 第三幕 3-01～3-08，共 24 场景，可按序或任选）→ 逐场试读；涉及 CW 场景先出提示卡（CW-07 2-07 首现，3-03 四天同走 CW-07 模板 A、可跳过只看摘要；3-02 占线走 CW-04 三档；3-04 关着的门、3-05 巡堤、3-06 水退了、3-07 空白的表仅 CW-01 基本质地，直接播放；3-04 / 3-05 / 3-06 / 3-07 已接入 D-045 / D-051 / D-053 / D-054 新密度：手记词条 + 玩家自述 + 不改变量的微选项；3-05 为 6 处微选项 + 主选项 2 个可选（“好”只作硬编码收缩旁白）+ `note_self` 四选一引用；3-06 为 [S] 呼吸口：无主选项 / 无结算、6 处微选项零变量 + 手记 3 组 + `note_self` 四选一；3-07 为三主选项 + `accuracy_A` 判定 / 唯一 −1 例外 + 6 处微选项 + 手记 3 组 + `note_self` 四选一；3-08《坐在堤上的人》为 CW-02 模板 B：默认跳过并显示一句摘要「那一晚你在堤上坐了很久。后来有人来了。」，只有在「阅读与内容设置」里选“允许播放（仍会先询问）”后提示卡才出现“播放这段”；播放原文按当前权重分沈青 / 许野 / 林秀兰 / 老陈四变体，跳过与播放零变量差异；3-08 无选项，保持 `bg paper`）。进入试读场景自动播放 BGM 草稿（NA-94），雨景 2-03 / 3-03 叠加雨声草稿（NA-95）；可在设置「画面与声音」→「音频草稿（AI 占位）」关闭（D-057 默认保留开启，可随时关）。**临时首版美术（D-056，AI 辅助稿）**：2-02《改裤脚》与 2-06《灰线》进入时显示 BG-08a 秀兰裁缝铺·内（开门）；3-07《空白的表》显示沈青立绘（午饭 warm → 问“你是不是一直在骗姐” worried → 尾段 warm → 离场隐藏）；其余场景保持 `bg paper`。设置页底部有说明：“本试玩版背景与角色立绘为 AI 辅助稿（首版临时美术，非人工重绘终稿）；音频为 AI 草稿占位。”
 
 **Windows**
 1. 解压 `low-water-0.1.0-prototype-pc.zip` 到任意目录。
@@ -64,7 +64,7 @@ python3 04_engine/tools/verify_assets.py
 ~/Applications/renpy-8.6.2-sdk/renpy.sh ~/Applications/renpy-8.6.2-sdk/launcher distribute "$PWD/04_engine/renpy/low-water" --package pc  --destination "$PWD/05_builds/dist" --no-update
 ```
 
-自动化验收（32 条用例，截图输出到 `04_engine/renpy/low-water/tests/screenshots/`）：
+自动化验收（34 条用例，截图输出到 `04_engine/renpy/low-water/tests/screenshots/`）：
 
 ```bash
 for t in lw_t01_boot lw_t02_honest lw_t03_perform lw_t04_skip_and_leave lw_t05_settings \
@@ -74,7 +74,8 @@ for t in lw_t01_boot lw_t02_honest lw_t03_perform lw_t04_skip_and_leave lw_t05_s
          lw_t19_act3_turn lw_t20_act3_sank lw_t21_act3_cdoor lw_t22_act3_cdoor_gate \
          lw_t23_note_card lw_t24_act3_patrol lw_t25_act3_patrol_silent lw_t26_act3_receded \
          lw_t27_act3_blank_table_yes lw_t28_act3_blank_table_motive lw_t29_act3_blank_table_deny \
-         lw_t30_audio_draft lw_t31_phase_b_art lw_t99_reset_defaults; do
+         lw_t30_audio_draft lw_t31_phase_b_art lw_t32_cw02_scene_skip lw_t33_cw02_scene_play \
+         lw_t99_reset_defaults; do
   ~/Applications/renpy-8.6.2-sdk/renpy.sh "$PWD/04_engine/renpy/low-water" test "$t" | tail -1
 done
 ```
@@ -84,16 +85,16 @@ done
 ## 4. 验收结果摘要
 
 - PB-01 ~ PB-12：**通过 10 项**；**部分通过 2 项**（PB-10 离开屏无单独一键静音、当前用设置页主音量条，资源页已核实填入；PB-12 已补 macOS 发行包解压后实机启动验证（D-050 / D-051，两次均进入主菜单、无 `traceback.txt`），但 app 仍未签名、Windows / Linux 未做双击实机记录）。逐项证据见 `00_docs/phase7-report.md` v1.1 与 `07_playtest/bug-log.md` BUG-001。
-- 自动化用例：32 条（t01~t31 + t99）全部 PASSED，61 条断言，72 张验收截图（含 t23 的手记 / 微选项 5 张，t24 / t25 的 3-05 `57`～`60` 4 张，t26 的 3-06 `61`～`63` 3 张，t27–t29 的 3-07 `64`～`68` 5 张，t31 的 2-02 背景 / 3-07 沈青立绘 `69`～`71` 3 张；设置页 `15`–`20` 因新增 AI 辅助稿说明行已重建基线；t27–t29 直接调用 ink label 仍为纸面底，不受立绘影响）。
-- `renpy lint`：通过（2,171 dialogue blocks / 53 menus / 4 images / 42 screens，0 error）。
+- 自动化用例：34 条（t01~t33 + t99）全部 PASSED，63 条断言，76 张验收截图（含 t23 的手记 / 微选项 5 张，t24 / t25 的 3-05 `57`～`60` 4 张，t26 的 3-06 `61`～`63` 3 张，t27–t29 的 3-07 `64`～`68` 5 张，t31 的 2-02 背景 / 3-07 沈青立绘 `69`～`71` 3 张，t32 / t33 的 3-08 默认跳过与允许播放 `72`～`75` 4 张；设置页 `15`–`20` 因新增 AI 辅助稿说明行已重建基线；`57` 因便签打开后等待由 0.4 s 调到 1.0 s 重建基线；t27–t29 直接调用 ink label 仍为纸面底，不受立绘影响）。
+- `renpy lint`：通过（2,217 dialogue blocks / 53 menus / 4 images / 42 screens，0 error）。
 - `routes.py`：ink 叶子路径 25 条；R1–R5 五条代表路径终态与 Ren'Py 实测一致。
-- `verify_assets.py`：校验通过 111 项、失败 0（见 `00_docs/asset-manifest.md` v0.15；新增运行期 NA-96～NA-99 与交付包 NA-100～NA-107）。
+- `verify_assets.py`：校验通过 114 项、失败 0（见 `00_docs/asset-manifest.md` v0.16；含 NA-96～NA-107 与 3-08 的 NA-108～NA-110）。
 - 构建环境：Ren'Py 8.6.2.26112614，macOS，本机外部 SDK `~/Applications/renpy-8.6.2-sdk/`。
 
 ## 5. 已知限制与待确认项
 
 1. macOS 包**未签名、未公证**，`CFBundleIdentifier` 仍为模板默认 `com.domain.game`（正式发试玩包前应改为 `com.lowwater.game` 并处理签名）。
-2. macOS 解压后的 `.app` 已实机启动验证通过（D-050 修 `guisupport.rpy` 的 `gui7` 导入后、D-051 接入 3-05 后、D-053 接入 3-06 后、D-054 / D-055 后的 v1.11、D-056 后的 v1.12 最终包，均进入主菜单且无 `traceback.txt`）；Windows / Linux 包尚未实机双击启动。
+2. macOS 解压后的 `.app` 已实机启动验证通过（D-050 修 `guisupport.rpy` 的 `gui7` 导入后、D-051 接入 3-05 后、D-053 接入 3-06 后、D-054 / D-055 后的 v1.11、D-056 后的 v1.12、D-059 后的 v1.13 最终包，均进入主菜单且无 `traceback.txt`）；Windows / Linux 包尚未实机双击启动。
 3. 未构建 Android / iOS / Web。
 4. 无最终音频 / 美术资产：`LW_AUDIO_AVAILABLE = False`；仅接入 AI 音频草稿占位（NA-94 `bgm_dike_a_draft.mp3` / NA-95 `amb_rain_draft.mp3`，位于 `game/audio/drafts/`；D-057 用户确认默认保留，SET-21 默认开、可关闭；立即停止与维护层整轨近似见 `03_audio/audio-plan.md` v0.4 §8）；美术为 **AI 辅助稿 · 临时首版运行期美术（D-056，非人工重绘终稿）**：BG-08a（2-02 / 2-06）与沈青 warm / worried（3-07），其余场景仍为纯色纸面 UI + 开源字体；已知缺陷（worried 原图轻微遮罩接缝、BG 3.04 MB 超 2 MB 目标、PSD 近似分层）留待人工重绘替换。
 5. 求助资源页已填入 2026-12-19 核实的热线条目（12356、北京市心理援助热线、希望24热线、12355、紧急 110/120；来源见 `06_reference/crisis-resources.md`，每次发版前复核）；分级 16+ 拟议未复核（V-06）；叙事顾问未引入（V-04）。
@@ -118,3 +119,4 @@ done
 | v1.10 | 2026-12-19 | D-053 接入 3-06《水退了》[S] 呼吸口（无主选项 / 无结算、6 处微选项零变量 + 手记 3 组 + `note_self` 四选一；3,086 汉字 / 8 knots / 64 路径 / 1 终态）后重建：新校验和（mac `aaf020d…` / pc `02f77e5…`）；试读第三幕 3-01～3-06（共 22 场景）；27 条用例 / 60 断言 / 64 截图（新增 t26 与 `61`～`63`）；lint 2,038 dialogue blocks / 46 menus / 42 screens；asset-manifest v0.13（94 项通过）；mac 包实机解压启动无 traceback |
 | v1.11 | 2026-12-19 | D-054 3-07《空白的表》（A-3）接入 + 3-06 `note_1` 修正 + D-055 音频草稿占位后重建：新校验和（mac `cbaeb915…` 63,450,019 B / pc `7a6d066a…` 69,280,088 B）；试读第三幕 3-01～3-07（共 23 场景）；31 条用例 / 61 断言 / 69 截图（新增 t27–t30 与 `64`～`68`，重建 `01`/`18`/`15`/`16`/`19`/`20` 基线）；lint 2,164 dialogue blocks / 53 menus / 42 screens；asset-manifest v0.14（99 项通过）；mac 包实机解压启动无 traceback |
 | v1.12 | 2026-12-19 | D-056 Phase B 临时首版 AI 辅助美术接入（`scene_visuals.rpy`：BG-08a 于 2-02 / 2-06，沈青 warm / worried 于 3-07；立绘按 1280×720 缩放 0.52 修正裁切；设置页增 AI 辅助稿说明）+ D-057 音频草稿默认保留 + D-058 3-07 ③ / 3-06 `note_1` 确认后重建：新校验和（mac `2b67b433…` 69,362,280 B / pc `0677ccf1…` 75,192,889 B）；试读第三幕 3-01～3-07（共 23 场景）；32 条用例 / 61 断言 / 72 截图（新增 t31 与 `69`～`71`，重建 `15`–`20` 基线）；lint 2,171 dialogue blocks / 53 menus / 4 images / 42 screens；asset-manifest v0.15（111 项通过）；mac 包实机解压启动无 traceback |
+| v1.13 | 2026-12-19 | D-059 3-08《坐在堤上的人》（CW-02 · 默认跳过并显示摘要）接入后重建：新校验和（mac `900a3b65…` 69,380,930 B / pc `4dc4434f…` 75,211,485 B）；试读第三幕 3-01～3-08（共 24 场景）；34 条用例 / 63 断言 / 76 截图（新增 t32 / t33 与 `72`～`75`，重建 `57` 基线）；lint 2,217 dialogue blocks / 53 menus / 4 images / 42 screens；asset-manifest v0.16（114 项通过，新增 NA-108～NA-110）；mac 包实机解压启动无 traceback |

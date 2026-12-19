@@ -1,0 +1,19 @@
+{
+  "key": "a3_08",
+  "source": "01_narrative/ink/act3/3-08-person-on-dike.ink",
+  "sha256": "4465c1fbe8fe2a61db0d59e6c7866eebe69b59f77c2680cae26665bd775d02ab",
+  "entry": "scene_start",
+  "knots": [
+    "scene_start",
+    "scene_end"
+  ],
+  "scene_cw": [],
+  "cw_segments": [
+    {
+      "knot": "scene_start",
+      "cat": "02",
+      "label": "ink_a3_08_scene_start_cw1"
+    }
+  ],
+  "has_cw02": true
+}

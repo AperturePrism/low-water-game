@@ -1,4 +1,4 @@
-# 《低水位》正式剧本试读流程（Phase 7.2 交互接入：第一幕 → 第三幕 3-07）
+# 《低水位》正式剧本试读流程（Phase 7.2 交互接入：第一幕 → 第三幕 3-08）
 # 画面（D-056）：试读进入场景时调用 lw_apply_scene_visual(key)；2-02 / 2-06 用 BG-08a（AI 辅助稿 · 首版临时美术），3-07 沈青立绘按剧情节点显示。
 # 数据来源：01_narrative/ink/act1、act2、act3（经 04_engine/tools/ink_build.mjs 转换 → game/ink_generated/）
 # 入口：主菜单「试读正式剧本」→ label lw_reading_start
@@ -14,6 +14,8 @@
 #   · 第三幕 3-05《巡堤》（仅 CW-01 基本质地）：直接播放，不弹提示卡（D-051）。
 #   · 第三幕 3-06《水退了》（[S]，仅 CW-01 基本质地）：直接播放，不弹提示卡（D-053）。
 #   · 没有 CW-03/04/07 的场景（仅 CW-01 基本质地）：直接播放，不弹提示卡。
+#   · 第三幕 3-08《坐在堤上的人》（CW-01 + CW-02，模板 B）：默认跳过并显示摘要（不经过原文）；
+#     只有设置中允许播放（lw_cw02_allow_play=True）才会出现“播放这段”；两路径零变量差异，仅 flag_cwc02_played 不同。
 #   · 跳过任何场景都只换一句摘要，不改变 ink 变量（与播放路径共用同一入口之后的变量状态为零）。
 
 define LW_READING_SCENES = [
@@ -79,6 +81,11 @@ define LW_READING_SCENES = [
         "key": "a3_07", "title": "3-07 空白的表", "cw": ["01", "04"],
         "desc": "关系里的催促、条件式的关心与不理解：姐姐把那张表从冰箱上取下来放在饭桌上，问你上面哪几个勾是真的。",
         "summary": "周六中午在姐姐家，姐姐把那张表从冰箱上取下来，问你“这上面哪几个勾是真的”。你给了她一个回答。",
+    },
+    {
+        "key": "a3_08", "title": "3-08 坐在堤上的人", "cw": ["01", "02"],
+        "desc": "“撑不下去”的念头（不含任何方法或过程描写）。按你的设置，这段默认跳过并显示一句摘要。",
+        "summary": "那一晚你在堤上坐了很久。后来有人来了。",
     },
 ]
 
@@ -155,7 +162,7 @@ screen lw_reading_end():
 
         text "试读结束" size 46 font LW_FONT_SERIF color LW_INK
 
-        text "你读完了第一幕 1-01 ～ 1-08、第二幕 2-01 ～ 2-09 与第三幕 3-01 ～ 3-07（共 23 个场景，1-03 沿用示例场景）。" size 24 color LW_INK
+        text "你读完了第一幕 1-01 ～ 1-08、第二幕 2-01 ～ 2-09 与第三幕 3-01 ～ 3-08（共 24 个场景，1-03 沿用示例场景）。" size 24 color LW_INK
 
         text "第四幕尚未接入；台词与故事线将由团队继续打磨。" size 24 color LW_INK
 
@@ -177,6 +184,15 @@ label lw_reading_play(key, title, cw, desc, summary):
 
     # 音频草稿：按场景键同步 BGM / 雨天环境（D-055；可在设置关闭）
     $ lw_sync_scene_audio(key)
+
+    # CW-02（模板 B）：默认跳过并显示摘要；只有设置允许播放时才出现“播放这段”。
+    # 跳过 / 播放都调用同一个 ink 入口，由生成脚本里的 # cw-skip 段决定走原文、摘要还是直接汇合；
+    # 两路径零变量差异，仅 cw_segment_begin("02") 在播放时置 flag_cwc02_played。
+    if "02" in cw:
+        call screen lw_scene_prompt_cw02
+        $ _cw_decision = _return
+        call expression "ink_" + key + "_entry" from _lw_reading_call_cw02
+        return
 
     # CW-04：遵循设置里的三档模式
     if "04" in cw and persistent.lw_cw04_mode == "skip_no_summary":
@@ -237,7 +253,7 @@ label lw_reading_start:
     call lw_reading_play("a2_08", "2-08 提前的勾", ["01", "04"], "关系里的催促、条件式的关心与不理解：姐姐没打招呼来换被单，在床边看见了床头墙上的那张表。", "周六上午，姐姐提着排骨和被单来了，看见了床头墙上的那张表。你给了她一个回答。")
     call lw_reading_play("a2_09", "2-09 蝉", ["01"], "", "")
 
-    call screen lw_chapter_card("第三幕　维持策略失效", "3-01 ～ 3-07（试读）")
+    call screen lw_chapter_card("第三幕　维持策略失效", "3-01 ～ 3-08（试读）")
 
     call lw_reading_play("a3_01", "3-01 涨水", ["01"], "", "")
     call lw_reading_play("a3_02", "3-02 占线", ["01", "04"], "关系里的催促与条件式的关心：涨水的第四天，姐姐从早到晚打来四通电话，问水、问饭、问“你今天到底怎么样”。", "涨水的第四天，姐姐打来四通电话。你回了几句话，自己都记不清是哪几句。")
@@ -246,6 +262,7 @@ label lw_reading_start:
     call lw_reading_play("a3_05", "3-05 巡堤", ["01"], "", "")
     call lw_reading_play("a3_06", "3-06 水退了", ["01"], "", "")
     call lw_reading_play("a3_07", "3-07 空白的表", ["01", "04"], "关系里的催促、条件式的关心与不理解：姐姐把那张表从冰箱上取下来放在饭桌上，问你上面哪几个勾是真的。", "周六中午在姐姐家，姐姐把那张表从冰箱上取下来，问你“这上面哪几个勾是真的”。你给了她一个回答。")
+    call lw_reading_play("a3_08", "3-08 坐在堤上的人", ["01", "02"], "“撑不下去”的念头（不含任何方法或过程描写）。按你的设置，这段默认跳过并显示一句摘要。", "那一晚你在堤上坐了很久。后来有人来了。")
 
     $ lw_stop_all_audio()
     call screen lw_reading_end

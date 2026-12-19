@@ -594,6 +594,27 @@
         "04"
       ],
       "cw_segments": []
+    },
+    {
+      "key": "a3_08",
+      "ink": "01_narrative/ink/act3/3-08-person-on-dike.ink",
+      "ink_sha256": "4465c1fbe8fe2a61db0d59e6c7866eebe69b59f77c2680cae26665bd775d02ab",
+      "json": "01_narrative/ink/act3/3-08-person-on-dike.json",
+      "json_sha256": "faa8866241b997d42b79160e3943ad9ea691c59580d818372b07bb3e39284259",
+      "rpy": "04_engine/renpy/low-water/game/ink_generated/a3_08.rpy",
+      "rpy_sha256": "f6e1a14be2701df04762b6d63d87dd9f430af03127f3093fb8670bb5d1984d6f",
+      "knots": [
+        "scene_start",
+        "scene_end"
+      ],
+      "scene_cw": [],
+      "cw_segments": [
+        {
+          "knot": "scene_start",
+          "cat": "02",
+          "label": "ink_a3_08_scene_start_cw1"
+        }
+      ]
     }
   ]
 }
