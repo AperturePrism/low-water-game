@@ -1,6 +1,6 @@
 # 05_builds · 构建产物与运行说明
 
-版本：`0.1.0-prototype`（Phase 7 最小可玩循环原型 + Phase 7.1 加固 + Phase 7.2 交互接入「试读正式剧本」，含第一幕～第三幕 3-03）｜生成日期：2026-12-19｜对应 `main`：Phase 7.2 第三幕 3-03《四天》（D-041，见 `git log`）
+版本：`0.1.0-prototype`（Phase 7 最小可玩循环原型 + Phase 7.1 加固 + Phase 7.2 交互接入「试读正式剧本」，含第一幕～第三幕 3-03，3-03 为 D-042 真实展现写实修订版）｜生成日期：2026-12-19｜对应 `main`：Phase 7.2 D-042 真实展现校准 + 3-03《四天》写实修订（见 `git log`）
 
 > `05_builds/dist/` 下的 zip 为构建产物，按 `.gitignore` **不入 Git**（仅保留本 README / `.gitkeep`）。换机后按下方“重新构建”一条命令可复现。
 
@@ -8,8 +8,8 @@
 
 | 文件 | 大小（bytes） | SHA-256 | 说明 |
 |---|---|---|---|
-| `low-water-0.1.0-prototype-mac.zip` | 61,942,582 | `05c1e255de553452b1d328576d64eaa455092d8f6476aca550f8386f80997bc1` | macOS 应用包 `low-water.app`（显示名「低水位」，未签名、未公证） |
-| `low-water-0.1.0-prototype-pc.zip` | 67,772,463 | `3b319ec5c094f12c87e2f6a8943659f4b9df447d3727b839c24022c90852fd9a` | PC 包：Windows（`low-water.exe`）+ Linux（`low-water.sh`） |
+| `low-water-0.1.0-prototype-mac.zip` | 61,947,227 | `01dfedf7fff55b53eb3de513514cdb1c66eb3834e281ca901ea90f16dc685b33` | macOS 应用包 `low-water.app`（显示名「低水位」，未签名、未公证） |
+| `low-water-0.1.0-prototype-pc.zip` | 67,779,598 | `1503eaf4455ef61053ff11064fce34a235f4791e21e5c73a0b3403bfcc13b3ec` | PC 包：Windows（`low-water.exe`）+ Linux（`low-water.sh`） |
 
 校验命令（macOS）：
 
@@ -81,9 +81,9 @@ done
 
 - PB-01 ~ PB-12：**通过 10 项**；**部分通过 2 项**（PB-10 离开屏无单独一键静音、当前用设置页主音量条，资源页已核实填入；PB-12 未对解压后的 `.app` 做双击实机启动记录、app 未签名）。逐项证据见 `00_docs/phase7-report.md` v1.1。
 - 自动化用例：21 条（t01~t20 + t99）全部 PASSED，51 条断言，48 张验收截图。
-- `renpy lint`：通过（1,558 dialogue blocks / 27 menus / 39 screens，0 error）。
+- `renpy lint`：通过（1,568 dialogue blocks / 27 menus / 39 screens，0 error）。
 - `routes.py`：ink 叶子路径 25 条；R1–R5 五条代表路径终态与 Ren'Py 实测一致。
-- `verify_assets.py`：校验通过 71 项、失败 0（见 `00_docs/asset-manifest.md` v0.6）。
+- `verify_assets.py`：校验通过 71 项、失败 0（见 `00_docs/asset-manifest.md` v0.7）。
 - 构建环境：Ren'Py 8.6.2.26112614，macOS，本机外部 SDK `~/Applications/renpy-8.6.2-sdk/`。
 
 ## 5. 已知限制与待确认项
@@ -103,3 +103,4 @@ done
 | v1.2 | 2026-12-19 | Phase 7.2 第二幕收尾重建（D-039）：新校验和（mac `5833870…` / pc `ccfa422…`）、试读含 2-07～2-09（共 16 场景、CW-07 提示卡）、17 条用例 / 42 断言 / 39 截图、asset-manifest v0.4（62 项） |
 | v1.3 | 2026-12-19 | Phase 7.2 第三幕开篇重建（D-040）：新校验和（mac `361d405…` / pc `0920b10…`）、试读含第三幕 3-01《涨水》与 3-02《占线》（共 18 场景；3-02 走 CW-04 三档）、19 条用例 / 49 断言 / 44 截图、asset-manifest v0.5（68 项） |
 | v1.4 | 2026-12-19 | Phase 7.2 第三幕 3-03《四天》重建（D-041）：新校验和（mac `05c1e25…` / pc `3b319ec…`）、试读含第三幕 3-01～3-03（共 19 场景；3-03 走 CW-07 提示卡模板 A）、21 条用例 / 51 断言 / 48 截图、asset-manifest v0.6（71 项） |
+| v1.5 | 2026-12-19 | D-042 真实展现校准 · 3-03《四天》写实修订后重建：新校验和（mac `01dfedf…` / pc `1503eaf…`）；3-03 4,239 汉字（结构/变量未变）；1,568 dialogue blocks；21 条用例 / 51 断言 / 48 截图；asset-manifest v0.7（71 项） |

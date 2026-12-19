@@ -4,7 +4,7 @@
 
 ## 当前阶段
 
-**Phase 7（最小可玩循环原型）+ Phase 7.1（加固）已完成：可运行、可测试、可构建；D-101 ~ D-104 已获用户追认。Phase 7.2 正式叙事脚本扩容进行中：第一幕 8 场景完成并二轮扩写，第二幕 2-01～2-09 完成（A 线转折 2-08、关系重心 W-1 2-09），第三幕 3-01《涨水》、3-02《占线》、3-03《四天》（B-转折：三走向 + `accuracy_B` 判定 + `flag_sank`）已写完，并已通过主菜单「试读正式剧本」接入 Ren'Py（第一幕～第三幕 3-03 可直接点选游玩，共 19 场景）。**
+**Phase 7（最小可玩循环原型）+ Phase 7.1（加固）已完成：可运行、可测试、可构建；D-101 ~ D-104 已获用户追认。Phase 7.2 正式叙事脚本扩容进行中：第一幕 8 场景完成并二轮扩写，第二幕 2-01～2-09 完成（A 线转折 2-08、关系重心 W-1 2-09），第三幕 3-01《涨水》、3-02《占线》、3-03《四天》（B-转折：三走向 + `accuracy_B` 判定 + `flag_sank`；已按 D-042 做写实修订）已写完，并已通过主菜单「试读正式剧本」接入 Ren'Py（第一幕～第三幕 3-03 可直接点选游玩，共 19 场景）。**
 
 - 2026-12-19：Phase 0 用户确认（“Phase0没问题”）；Phase 1–6 完成。
 - 2026-12-19：用户睡前授权“我睡了 你自行决断 自己完整先做 我睡醒检验”→ 代决 **D-101 A Ren'Py 8.6.2 / D-102 A 摄影参考 + 有限色板背景、3D 转 2D 半身立绘 / D-103 B 7 结局 / D-104 A 不命名临床诊断**；用户随后回复“按你计划执行”→ **追认 D-101 ~ D-104** 并批准 Phase 7.1 加固。
@@ -16,7 +16,7 @@
 
 | 目录 | 用途 | 当前内容 |
 |---|---|---|
-| `00_docs/` | 立项、项目宪法、伦理边界、决策记录、规格、验收 | `project-charter.md`、`ethics-guidelines.md`、`content-warning-plan.md`（v0.2）、`mechanism-spec.md`、`accessibility-spec.md`、`production-plan.md`、`asset-manifest.md`（v0.6）、`engine-spec.md`、`prototype-brief.md`、`phase7-report.md`（v1.1）、`decision-log.md` |
+| `00_docs/` | 立项、项目宪法、伦理边界、决策记录、规格、验收 | `project-charter.md`、`ethics-guidelines.md`（v0.2 真实展现校准）、`content-warning-plan.md`（v0.2）、`mechanism-spec.md`、`accessibility-spec.md`、`production-plan.md`、`asset-manifest.md`（v0.7）、`engine-spec.md`、`prototype-brief.md`、`phase7-report.md`（v1.1）、`decision-log.md` |
 | `01_narrative/` | 世界观、角色、关系线、四幕大纲、分支表、结局表、示例场景 | `world-bible.md`、`characters.md`、`relationship-lines.md`、`four-act-outline.md`、`branch-map.md`、`endings.md`、`sample-scene.md` |
 | `01_narrative/ink/` | ink 正式叙事脚本与编译产物 | `globals.ink`（15 个全局变量）；`act1/`（1-01～1-08，7 个正式场景 + 1-03 `sample-scene.ink`）；`act2/`（2-01～2-09）；`act3/`（3-01～3-03）；`prototype/cw02-stub.ink`（CW-02 演示占位，非正式剧本）；各目录 README 含场景表/门槛/连续性/伦理自查 |
 | `01_narrative/prototypes/` | Twine 叙事沙盒（不进引擎工程） | `low-water-sandbox.twee` → `low-water-sandbox.html`（Harlowe 3，可直接用浏览器打开试玩） |
@@ -55,7 +55,8 @@
 - ✅ Phase 7.2 交互接入（2026-12-19，D-038）：ink 转换器扩展 + 13 个正式场景注册进 Ren'Py + `reading_flow.rpy` 试读流程（主菜单「试读正式剧本」：1-01～1-08 → 2-01～2-06）；16 用例 / 39 断言全过；重建 mac/pc 发行包
 - ✅ 第二幕 2-07《两点十七分》+ 2-08《提前的勾／表上的空格》（A 线转折：双版本、① 说实话门槛、`accuracy_A` 判定 2/1/0）+ 2-09《蝉》（W-1，幕末）完成第二幕（2026-12-19，D-039）：act2 现有 2-01～2-09（15,337 汉字、26 路径；全库 18 个 ink 文件 25,811 汉字）；变量 `+1` 处统一加 clamp；试读接入 2-07～2-09（CW-07 提示卡）；新增 `lw_t16_act2_tail_smoke`，17 用例 / 42 断言 / 39 截图全过；详见 `01_narrative/ink/act2/README.md` v0.4 与 D-039
 - ✅ 第三幕 3-01《涨水》（[S] + `exposure_B` 首次机会：许野来图书馆帮忙后台阶闲坐，①「我看见了。……就是不想点开。」→ `exposure_B+1`，D-040 落实用户采纳的推荐 A）+ 3-02《占线》（[G] 选项收缩第一次极端演示：姐姐一天四通电话；`maintenance>=4` 四处隐藏“解释 / 设限 / 如实”并给收缩旁白，`maintenance==5` 四通电话各只剩 1 个选项；`accuracy_A>=2` 只改第四通如实台词）（2026-12-19，D-040）：act3 现有 3-01～3-02（6,259 汉字、57 路径；全库 20 个 ink 文件 32,070 汉字）；整合串联 3,024 终态 0 越界，`exposure_B` ∈ {0,1}；试读接入第三幕（章节卡“第三幕　维持策略失效”，共 18 场景）；新增 t17、t18，19 用例 / 49 断言 / 44 截图全过；详见 `01_narrative/ink/act3/README.md` v0.1 与 D-040
-- ✅ 第三幕 3-03《四天》（**B-转折**：①「我不能再这样待下去了。」需 `exposure_B >= 1`（且 `maintenance <= 3`）→ `exposure_B+1` + `accuracy_B` 判定 2/1/0；②「嗯。挺好的。」→ `maintenance-1` + `flag_sank=true`；③ 拿起外套下楼 → `exposure_B+1`；`exposure_B == 0` 时原位“你张了张嘴，没出声。”；`accuracy_A >= 2` 时周六“只发一条消息”→ 周日才开始 11 通未接来电；CW 01/07 提示卡）（2026-12-19，D-041）：act3 现有 3-01～3-03（9,379 汉字、59 路径；全库 21 个 ink 文件 35,190 汉字）；整合串联 6,888 终态 0 越界，`exposure_B` ∈ {0,1,2}、`accuracy_B` ∈ {0,1,2}；试读接入第三幕 3-01～3-03（共 19 场景）；新增 t19、t20，21 用例 / 51 断言 / 48 截图全过；详见 `01_narrative/ink/act3/README.md` v0.2 与 D-041
+- ✅ 第三幕 3-03《四天》（**B-转折**：①「我不能再这样待下去了。」需 `exposure_B >= 1`（且 `maintenance <= 3`）→ `exposure_B+1` + `accuracy_B` 判定 2/1/0；②「嗯。挺好的。」→ `maintenance-1` + `flag_sank=true`；③ 拿起外套下楼 → `exposure_B+1`；`exposure_B == 0` 时原位“你张了张嘴，没出声。”；`accuracy_A >= 2` 时周六“只发一条消息”→ 周日才开始 11 通未接来电；CW 01/07 提示卡）（2026-12-19，D-041）：act3 现有 3-01～3-03（10,498 汉字、59 路径；全库 21 个 ink 文件 36,309 汉字）；整合串联 6,888 终态 0 越界，`exposure_B` ∈ {0,1,2}、`accuracy_B` ∈ {0,1,2}；试读接入第三幕 3-01～3-03（共 19 场景）；新增 t19、t20，21 用例 / 51 断言 / 48 截图全过；详见 `01_narrative/ink/act3/README.md` v0.3 与 D-041
+- ✅ 真实展现校准（**D-042**，用户指示“伦理自查太保守，既然作为真实体验，就应该真实展现”）：`ethics-guidelines.md` v0.2 新增 §4.10 反过度净化（R1–R8 硬红线不动）；3-03 正文写实修订 3,120 → 4,239 汉字（结构 / 变量 / 门槛 / 结算未动）：镜子写身体与闪过的念头（“别让姐看见”、药盒还在 5 号楼）、四天写时间与气味、许野少一点“正确答案”多一点笨拙；禁用词扫描校准为只拦诊断名 / 药名 / 贬义 / 自伤方法词
 - ⏳ 下一步：第三幕 3-04《关着的门》（C-转折，接林秀兰“下周三那包扣子”：铺子连着三天没开，她在门口站了四十分钟；① 需 `exposure_C >= 1` → `exposure_C+1` + `accuracy_C` 判定；② 没敲，回去了 → 无变化；③ 发微信没回 → 不变）→ 3-05《巡堤》/《十月去云南》（B-3：① 收缩不可选，② → `exposure_B+1`）→ 3-06《水退了》→ 3-07《空白的表》（A-3）→ 3-08《坐在堤上的人》（CW-02 默认跳过）→ 3-09《最低的一格》（W-2）；第二幕 2-01～2-06 与第一幕字数缺口继续补；音频 / 美术资产导入；PB-10 一键静音与 PB-12 实机双击验收
 
 ## 本机工具（预装，不构成选型结论）

@@ -463,11 +463,11 @@
     {
       "key": "a3_03",
       "ink": "01_narrative/ink/act3/3-03-four-days.ink",
-      "ink_sha256": "008c193b1eb9d4dc44fde1f37564120aa9f3de345ddd937f6f2b269f4ee2f3bd",
+      "ink_sha256": "6583270bd544fb7fc9bd462450010dadf3f7c64e469b6ef6496af918bf564fef",
       "json": "01_narrative/ink/act3/3-03-four-days.json",
-      "json_sha256": "7d886bc806c9d589f52fd987b643f366ed38dca3c3f887f34e6f29aaf297d9de",
+      "json_sha256": "10506b06ca0217336775ba293f3b4c9e8ccfbd11e61ac3ba6a32c2bc94c8db20",
       "rpy": "04_engine/renpy/low-water/game/ink_generated/a3_03.rpy",
-      "rpy_sha256": "dca2de0ab77c7ac575cc2be9821a8d18ae3ac7f9ee4e1c3712fc9b831cc1d708",
+      "rpy_sha256": "6984d1739a390470449b34995a19b6ef10e9dcbb0e8180f57536c31848ae1cee",
       "knots": [
         "scene_start",
         "day_one",

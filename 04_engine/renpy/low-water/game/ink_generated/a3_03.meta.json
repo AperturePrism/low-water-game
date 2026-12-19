@@ -1,7 +1,7 @@
 {
   "key": "a3_03",
   "source": "01_narrative/ink/act3/3-03-four-days.ink",
-  "sha256": "008c193b1eb9d4dc44fde1f37564120aa9f3de345ddd937f6f2b269f4ee2f3bd",
+  "sha256": "6583270bd544fb7fc9bd462450010dadf3f7c64e469b6ef6496af918bf564fef",
   "entry": "scene_start",
   "knots": [
     "scene_start",
