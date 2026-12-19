@@ -541,6 +541,29 @@
         "01"
       ],
       "cw_segments": []
+    },
+    {
+      "key": "a3_06",
+      "ink": "01_narrative/ink/act3/3-06-receded.ink",
+      "ink_sha256": "cd21a01b15c7ede7a94168ff8dc234f44ac9392d93b5db968d2481ac4d2a4332",
+      "json": "01_narrative/ink/act3/3-06-receded.json",
+      "json_sha256": "aa07dd34ad14131e9679407dd46898baed8dc0d483e278e624ba9b8e38443b7f",
+      "rpy": "04_engine/renpy/low-water/game/ink_generated/a3_06.rpy",
+      "rpy_sha256": "9c679b9e9f2739cbe920fbe2c8d30ac9bcd2cf0618e7faf885b1775c5a20e0a8",
+      "knots": [
+        "scene_start",
+        "street",
+        "dike",
+        "mudline",
+        "flat",
+        "call",
+        "tail",
+        "scene_end"
+      ],
+      "scene_cw": [
+        "01"
+      ],
+      "cw_segments": []
     }
   ]
 }

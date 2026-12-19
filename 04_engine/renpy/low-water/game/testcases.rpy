@@ -1158,3 +1158,77 @@ testcase lw_t25_act3_patrol_silent:
     click "（回头看了一眼巷口那盏路灯。）"
     $ persistent.lw_note_auto = True
     advance until screen "main_menu" timeout 120
+
+
+# ===========================================================================
+# D-053 第三幕 3-06《水退了》[S] 呼吸口
+#   无主选项、无结算；6 处微选项零变量；此刻手记 3 组词条；note_self 四选一引用；maintenance >= 4 起身变体
+# ===========================================================================
+label lw_test_act3_receded_start:
+    $ lw_apply_accessibility()
+    scene bg paper
+    $ inkv_maintenance = 2
+    $ inkv_exposure_A = 0
+    $ inkv_exposure_B = 1
+    $ inkv_exposure_C = 0
+    $ inkv_accuracy_A = 0
+    $ inkv_accuracy_B = 0
+    $ inkv_accuracy_C = 0
+    $ inkv_weight_A = 0
+    $ inkv_weight_B = 0
+    $ inkv_weight_C = 0
+    $ inkv_place = 0
+    $ inkv_flag_faked_ticks = False
+    $ inkv_flag_sank = True
+    $ lw_note_reset()
+    $ inkv_note_self = "还撑得住"
+    $ persistent.lw_note_auto = False
+    call expression "ink_a3_06_entry" from _lw_test_t26_06
+    $ assert inkv_maintenance == 2 and inkv_exposure_B == 1 and inkv_flag_sank == True
+    $ assert inkv_exposure_A == 0 and inkv_exposure_C == 0 and inkv_accuracy_A == 0 and inkv_accuracy_B == 0 and inkv_accuracy_C == 0
+    $ assert inkv_weight_A == 0 and inkv_weight_B == 0 and inkv_weight_C == 0 and inkv_place == 0
+    $ assert lw_note_lines() == ["姐说明天中午过来", "滩涂露出来了", "鞋底沾了湿泥"]
+    $ assert inkv_note_self == "还撑得住"
+    $ assert len(lw_note_lines()) <= 5 and all(len(x) <= 12 for x in lw_note_lines())
+    $ assert not any(ch.isdigit() for x in (lw_note_lines() + [inkv_note_self]) for ch in x)
+    return
+
+testcase lw_t26_act3_receded:
+    $ _test.transition_timeout = 0.05
+    $ persistent.lw_note_auto = False
+    pause 1.5
+    run Start("lw_test_act3_receded_start")
+    pause 1.0
+    $ assert lw_note_lines() == ["天刚亮", "风扇停了一夜", "楼下有扫地的声音"]
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（拎起门口的垃圾袋，下楼时顺手带下去。）"
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（在早点摊买一根油条，边走边吃。）"
+    # 上堤：警戒线撤了，水尺泥线与滩涂出现
+    advance until screen "choice" timeout 60
+    pause 0.2
+    $ assert lw_note_lines() == ["警戒线撤了", "水尺上有一道泥线", "滩涂露出来了"]
+    click "（伸手摸了一下铁链上那个解下来的结。）"
+    pause 0.3
+    click "此刻"
+    pause 0.4
+    assert screen "lw_note_card"
+    screenshot "61-t26-3-06-note-dike"
+    click "合上"
+    pause 0.3
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（用指头比了比水尺上的泥线。）"
+    pause 1.2
+    screenshot "62-t26-3-06-mudline"
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（弯腰捡起一只螺壳。）"
+    advance until screen "choice" timeout 60
+    pause 0.3
+    screenshot "63-t26-3-06-call"
+    click "（用肩膀夹着手机，弯腰把松开的鞋带系好。）"
+    $ persistent.lw_note_auto = True
+    advance until screen "main_menu" timeout 120

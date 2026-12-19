@@ -4,7 +4,7 @@
 
 ## 当前阶段
 
-**Phase 7（最小可玩循环原型）+ Phase 7.1（加固）已完成：可运行、可测试、可构建；D-101 ~ D-104 已获用户追认。Phase 7.2 正式叙事脚本扩容进行中：第一幕 8 场景完成并二轮扩写，第二幕 2-01～2-09 完成（A 线转折 2-08、关系重心 W-1 2-09），第三幕 3-01《涨水》、3-02《占线》、3-03《四天》（B-转折）、3-04《关着的门》（C-转折）、3-05《巡堤》（B-3，D-051 按新密度：硬编码收缩旁路 + 6 处微选项 + 手记 3 组 + `note_self` 四选一）已写完；全部已通过主菜单「试读正式剧本」接入 Ren'Py（第一幕～第三幕 3-05，共 21 场景、全库 47,083 汉字）。D-045 / D-046 已获批（D-048 / D-049）：3-04 / 3-05 已落地「此刻手记」非数值词条 + 玩家自述 + 微选项；D-050 修复发行包 `guisupport.rpy` 的 `gui7` 启动崩溃并实机验证；全量 26 用例 / 59 断言 / 61 截图通过，发行包 v1.9（mac 62,068,900 B `a5299b4a…` / pc 67,897,549 B `a3e1d286…`）；Phase B 人工重绘发包任务书 `02_art/phase-b-brief.md` 已产出。**
+**Phase 7（最小可玩循环原型）+ Phase 7.1（加固）已完成：可运行、可测试、可构建；D-101 ~ D-104 已获用户追认。Phase 7.2 正式叙事脚本扩容进行中：第一幕 8 场景完成并二轮扩写，第二幕 2-01～2-09 完成（A 线转折 2-08、关系重心 W-1 2-09），第三幕 3-01《涨水》、3-02《占线》、3-03《四天》（B-转折）、3-04《关着的门》（C-转折）、3-05《巡堤》（B-3，D-051 按新密度：硬编码收缩旁路 + 6 处微选项 + 手记 3 组 + `note_self` 四选一）、3-06《水退了》（[S] 呼吸口，D-053：无主选项 / 无结算 + 6 处微选项零变量 + 手记 3 组 + `note_self` 四选一）已写完；全部已通过主菜单「试读正式剧本」接入 Ren'Py（第一幕～第三幕 3-06，共 22 场景、全库 50,169 汉字）。D-045 / D-046 已获批（D-048 / D-049）：3-04 / 3-05 / 3-06 已落地「此刻手记」非数值词条 + 玩家自述 + 微选项；D-050 修复发行包 `guisupport.rpy` 的 `gui7` 启动崩溃并实机验证；全量 27 用例 / 60 断言 / 64 截图通过，发行包 v1.10（mac 62,092,416 B `aaf020db…` / pc 67,924,542 B `02f77e53…`）；Phase B 人工重绘发包任务书 `02_art/phase-b-brief.md` 已产出。**
 
 - 2026-12-19：Phase 0 用户确认（“Phase0没问题”）；Phase 1–6 完成。
 - 2026-12-19：用户睡前授权“我睡了 你自行决断 自己完整先做 我睡醒检验”→ 代决 **D-101 A Ren'Py 8.6.2 / D-102 A 摄影参考 + 有限色板背景、3D 转 2D 半身立绘 / D-103 B 7 结局 / D-104 A 不命名临床诊断**；用户随后回复“按你计划执行”→ **追认 D-101 ~ D-104** 并批准 Phase 7.1 加固。
@@ -16,9 +16,9 @@
 
 | 目录 | 用途 | 当前内容 |
 |---|---|---|
-| `00_docs/` | 立项、项目宪法、伦理边界、决策记录、规格、验收 | `project-charter.md`（v0.2）、`ethics-guidelines.md`（v0.2 真实展现校准）、`content-warning-plan.md`（v0.2）、`mechanism-spec.md`（v0.3）、`accessibility-spec.md`（v0.2）、`state-panel-proposal.md`（v1.1 已采纳）、`asset-roadmap.md`（v1.1 已拍板）、`production-plan.md`、`asset-manifest.md`（v0.11）、`engine-spec.md`（v0.2）、`prototype-brief.md`、`phase7-report.md`（v1.1）、`decision-log.md` |
+| `00_docs/` | 立项、项目宪法、伦理边界、决策记录、规格、验收 | `project-charter.md`（v0.2）、`ethics-guidelines.md`（v0.2 真实展现校准）、`content-warning-plan.md`（v0.2）、`mechanism-spec.md`（v0.4）、`accessibility-spec.md`（v0.2）、`state-panel-proposal.md`（v1.2 已采纳）、`asset-roadmap.md`（v1.1 已拍板）、`production-plan.md`、`asset-manifest.md`（v0.13）、`engine-spec.md`（v0.3）、`prototype-brief.md`、`phase7-report.md`（v1.1）、`decision-log.md` |
 | `01_narrative/` | 世界观、角色、关系线、四幕大纲、分支表、结局表、示例场景 | `world-bible.md`、`characters.md`、`relationship-lines.md`、`four-act-outline.md`、`branch-map.md`、`endings.md`、`sample-scene.md` |
-| `01_narrative/ink/` | ink 正式叙事脚本与编译产物 | `globals.ink`（24 个全局变量）；`act1/`（1-01～1-08，7 个正式场景 + 1-03 `sample-scene.ink`）；`act2/`（2-01～2-09）；`act3/`（3-01～3-05；3-04 / 3-05 含 D-045 / D-051 手记 + 微选项新密度）；`prototype/cw02-stub.ink`（CW-02 演示占位，非正式剧本）；各目录 README 含场景表/门槛/连续性/伦理自查 |
+| `01_narrative/ink/` | ink 正式叙事脚本与编译产物 | `globals.ink`（24 个全局变量）；`act1/`（1-01～1-08，7 个正式场景 + 1-03 `sample-scene.ink`）；`act2/`（2-01～2-09）；`act3/`（3-01～3-06；3-04 / 3-05 / 3-06 含 D-045 / D-051 / D-053 手记 + 微选项新密度）；`prototype/cw02-stub.ink`（CW-02 演示占位，非正式剧本）；各目录 README 含场景表/门槛/连续性/伦理自查 |
 | `01_narrative/prototypes/` | Twine 叙事沙盒（不进引擎工程） | `low-water-sandbox.twee` → `low-water-sandbox.html`（Harlowe 3，可直接用浏览器打开试玩） |
 | `02_art/` | 视觉方向、角色设定、场景/CG/UI 需求 | `visual-direction.md`、`art-agent-brief.md`、`phase-b-brief.md`（Phase B 人工重绘发包任务书 v1.0：BG-08 开门 + 沈青）、`moodboard/`（10 张 `ai-draft_` 情绪板 AI 草稿 + 风格评审）、`video-drafts/`（1 条 AI 微动草稿） |
 | `03_audio/` | BGM / 环境音 / 音效需求 | `audio-plan.md`、`drafts/`（NA-82 BGM / NA-83 雨天环境 AI 草稿，均非最终资产） |
@@ -62,7 +62,8 @@
 - ✅ **人工体验反馈落地（D-045 → D-048，2026-12-19）**：用户“那就全按推荐来”批准 → `00_docs/state-panel-proposal.md` v1.0；3-04《关着的门》试点完成——`globals.ink` 增 `note_1..note_5` / `note_self`（24 变量）；3-04 写 6 组手记词条 + 5 处不改变量的微选项（3,394→3,979 汉字）；新增 `systems/note_card.rpy`（NA-84）：右上角折角便签「此刻」（点击 / `H` / 手柄 Y）、词条变化自动翻开 1.6 秒（SET-20 可关）、「我现在……」三词卡 / 自由写 ≤12 字 / 留空；无数字、无条形、无色义、无图标、无提示音；`lw_gate6` 59 断言全过、`lw_chain6` 9,184 终态不变；全量 24 用例 / 56 断言 / 57 截图通过；发行包 v1.8（mac `3120da8…` / pc `2e24959…`）；文档同步 mechanism-spec v0.2 / project-charter v0.2 / engine-spec v0.2 / accessibility-spec v0.2 / act3 README v0.5 / asset-manifest v0.11
 - ✅ **后续素材路线（D-046 → D-049，2026-12-19）**：用户“那就全按推荐来”拍板 R1–R6 → `00_docs/asset-roadmap.md` v1.1：静态图 F1 先人工重绘 BG-08 开门 + 沈青锚点；视频 V-A 2.5D 分层微动 + V-B 实拍空镜混用，首版先做 2 条微动；音频人工 / 自录为主、AI 只需方向参考；不全程配音（仅可选 1–2 条道具级语音）；接入顺序先音频 → 静态图 → 视频。首批 AI 草稿 NA-81（BG-01 水位标尺微动 5.06 s mp4）、NA-82（BGM-A 草稿 60 s m4a）、NA-83（雨天环境草稿 15.2 s WAV）已登记 `asset-manifest.md` v0.11，全部标“AI 辅助草稿 · 不得作为最终资产”
 - ✅ **D-050 发行包启动修复 + D-051 3-05《巡堤》落地 + D-052 文档收尾（2026-12-19）**：用户“你直接打开我看看”暴露 mac 发行包 `guisupport.rpy` 无条件导入 SDK `gui7` → 改为存在才导入（`07_playtest/bug-log.md` BUG-001），解压启动无 traceback；用户“目前基本没问题 可以继续往下推了”后 3-05《巡堤》按新密度落地（3,673 汉字、9 knots、128 路径 / 2 终态；②「你去吧，我留在这儿。」→ `exposure_B+1`、③（没说话。）无变化、“好”只作硬编码收缩旁白；6 处微选项零变量；手记 3 组 + `note_self` 四选一），接入试读 21 场景，新增 t24 / t25，全量 26 用例 / 59 断言 / 61 截图通过；`lw_gate7` 31 PASS、`lw_chain7` 15,264 终态 / 0 越界；重建发行包 v1.9 并实机启动验证；`02_art/phase-b-brief.md`（Phase B 发包任务书）与 `00_docs/group-announcement-2026-12-19.md`（群公告）产出；文档同步：D-050 / D-051 / D-052、manifest v0.12（91 项通过）、builds README v1.9、act3 README v0.6。
-- ⏳ 下一步：3-06《水退了》（[S]）→ 3-07《空白的表》（A-3）→ 3-08《坐在堤上的人》（CW-02 默认跳过）→ 3-09《最低的一格》（W-2）；素材按 D-049 顺序：音频草稿试听 / 人工自录接入 → Phase B 发包启动（BG-08 开门 + 沈青）→ 其余 19 场回补手记 / 微选项；第二幕 2-01～2-06 与第一幕字数缺口继续补；PB-10 一键静音与 PB-12 Windows/Linux 实机双击
+- ✅ **D-053 3-06《水退了》[S] 呼吸口落地 + 收尾（2026-12-19）**：用户“那继续往下写项目吧”后按新密度写 3-06（3,086 汉字、8 knots、64 路径 / 1 终态、零变量变化；无主选项 / 无结算、6 处微选项 + 手记 3 组 + `note_self` 四选一；沙袋撤离、水尺泥线、滩涂回照、沈青“明天周六过来吃饭”接 3-07），接入试读 22 场景并新增 t26，全量 27 用例 / 60 断言 / 64 截图通过；`lw_gate8` 37 PASS、`lw_chain8` 终态不变 / 0 越界；全库 24 文件 50,169 汉字；`verify_assets.py` 94 项通过（manifest v0.13）；重建发行包 v1.10 并 mac 实机启动验证；文档同步：act3 README v0.7、builds README v1.10、state-panel v1.2、mechanism-spec v0.4、engine-spec v0.3、D-053。
+- ⏳ 下一步：3-07《空白的表》（A-3）→ 3-08《坐在堤上的人》（CW-02 默认跳过）→ 3-09《最低的一格》（W-2）；素材按 D-049 顺序：音频草稿试听 / 人工自录接入 → Phase B 发包启动（BG-08 开门 + 沈青）→ 其余 18 场回补手记 / 微选项；第二幕 2-01～2-06 与第一幕字数缺口继续补；PB-10 一键静音与 PB-12 Windows/Linux 实机双击
 
 ## 本机工具（预装，不构成选型结论）
 

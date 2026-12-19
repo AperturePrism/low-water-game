@@ -1,0 +1,21 @@
+{
+  "key": "a3_06",
+  "source": "01_narrative/ink/act3/3-06-receded.ink",
+  "sha256": "cd21a01b15c7ede7a94168ff8dc234f44ac9392d93b5db968d2481ac4d2a4332",
+  "entry": "scene_start",
+  "knots": [
+    "scene_start",
+    "street",
+    "dike",
+    "mudline",
+    "flat",
+    "call",
+    "tail",
+    "scene_end"
+  ],
+  "scene_cw": [
+    "01"
+  ],
+  "cw_segments": [],
+  "has_cw02": false
+}
