@@ -585,3 +585,114 @@ testcase lw_t16_act2_tail_smoke:
     pause 0.4
     $ assert inkv_weight_B == 2 and inkv_weight_A == 0 and inkv_weight_C == 0
     advance until screen "main_menu" timeout 40
+
+
+# Phase 7.2 第三幕开篇冒烟（D-040）：3-01《涨水》① → exposure_B +1；3-02《占线》M=2 走 解释 / 解释 / 设限 / 如实（accuracy_A=0，维持策略失效）
+label lw_test_act3_start:
+    $ lw_apply_accessibility()
+    scene bg paper
+    $ inkv_maintenance = 2
+    $ inkv_exposure_A = 0
+    $ inkv_exposure_B = 0
+    $ inkv_exposure_C = 0
+    $ inkv_accuracy_A = 0
+    $ inkv_accuracy_C = 0
+    $ inkv_weight_A = 0
+    $ inkv_weight_B = 0
+    $ inkv_weight_C = 0
+    $ inkv_place = 0
+    $ inkv_flag_faked_ticks = True
+    call expression "ink_a3_01_entry" from _lw_test_t17_01
+    call expression "ink_a3_02_entry" from _lw_test_t17_02
+    return
+
+testcase lw_t17_act3_smoke:
+    $ _test.transition_timeout = 0.05
+    pause 1.5
+    run Start("lw_test_act3_start")
+    pause 1.0
+    # 3-01 涨水：maintenance=2 → 三个选项（①「我看见了……」可见）
+    advance until screen "choice" timeout 40
+    pause 0.3
+    assert screen "choice"
+    screenshot "40-t17-3-01-choice"
+    click "「我看见了。……就是不想点开。」"
+    pause 0.5
+    $ assert inkv_exposure_B == 1
+    # 3-02 占线 第一通（maintenance=2 → 三个选项）：走“解释”
+    advance until screen "choice" timeout 40
+    pause 0.3
+    assert screen "choice"
+    screenshot "41-t17-3-02-call1-choice"
+    click "「姐，馆里不淹。沙袋都垒到胸口了，老吴一个人看不过来。」"
+    pause 0.3
+    # 第二通：再走“解释”
+    advance until screen "choice" timeout 40
+    pause 0.3
+    assert screen "choice"
+    click "「姐，馆里真没事。书都在二楼，沙袋也垒好了。你不用过来。」"
+    pause 0.3
+    # 第三通：走“设限”（姐姐说“姐不打了”，10 分钟后微信找补）
+    advance until screen "choice" timeout 40
+    pause 0.3
+    assert screen "choice"
+    click "「姐，我知道你担心。可你一天打四五个电话，我别的什么也干不了。」"
+    pause 0.3
+    # 第四通（她还是打来了）：如实 → accuracy_A=0 → 姐姐进入“修理 / 更急”的回应
+    advance until screen "choice" timeout 40
+    pause 0.3
+    assert screen "choice"
+    screenshot "42-t17-3-02-call4-choice"
+    click "「姐，我这两天其实……不太好。说不上来哪儿不好。就是提不起劲。」"
+    pause 0.4
+    $ assert inkv_exposure_B == 1 and inkv_maintenance == 2 and inkv_exposure_A == 0
+    advance until screen "main_menu" timeout 60
+
+
+# 第三幕 3-02 选项收缩极端演示（D-040）：maintenance=5 → 四通电话各只剩 1 个选项
+label lw_test_act3_shrink_start:
+    $ lw_apply_accessibility()
+    scene bg paper
+    $ inkv_maintenance = 5
+    $ inkv_exposure_A = 2
+    $ inkv_exposure_B = 1
+    $ inkv_exposure_C = 1
+    $ inkv_accuracy_A = 0
+    $ inkv_accuracy_C = 0
+    $ inkv_weight_A = 0
+    $ inkv_weight_B = 0
+    $ inkv_weight_C = 0
+    $ inkv_place = 0
+    $ inkv_flag_faked_ticks = True
+    call expression "ink_a3_02_entry" from _lw_test_t18_02
+    return
+
+testcase lw_t18_act3_shrink:
+    $ _test.transition_timeout = 0.05
+    pause 1.5
+    run Start("lw_test_act3_shrink_start")
+    pause 1.0
+    # 第一通：maintenance=5 → 只剩「嗯。我去一趟就回。」
+    advance until screen "choice" timeout 40
+    pause 0.3
+    assert screen "choice"
+    screenshot "43-t18-3-02-shrink-call1"
+    click "「嗯。我去一趟就回。」"
+    pause 0.3
+    advance until screen "choice" timeout 40
+    pause 0.3
+    click "「吃了。真吃了。玉米还有一根。」"
+    pause 0.3
+    advance until screen "choice" timeout 40
+    pause 0.3
+    click "「不用了。房东阿姨在楼下。有事她会喊我。」"
+    pause 0.3
+    # 第四通：只剩「嗯。挺好的。」
+    advance until screen "choice" timeout 40
+    pause 0.3
+    assert screen "choice"
+    screenshot "44-t18-3-02-shrink-call4"
+    click "「嗯。挺好的。」"
+    pause 0.4
+    $ assert inkv_maintenance == 5 and inkv_exposure_B == 1
+    advance until screen "main_menu" timeout 60

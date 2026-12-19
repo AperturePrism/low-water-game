@@ -1,0 +1,34 @@
+{
+  "key": "a3_02",
+  "source": "01_narrative/ink/act3/3-02-busy.ink",
+  "sha256": "4baa22d907fb91359c8fb26bba89b8816ad1acc4e72d0efdda95cb988e590bd9",
+  "entry": "scene_start",
+  "knots": [
+    "scene_start",
+    "c1_short",
+    "c1_explain",
+    "c1_listen",
+    "call2",
+    "c2_short",
+    "c2_explain",
+    "c2_quiet",
+    "call2_after",
+    "call3",
+    "c3_short",
+    "c3_boundary",
+    "call4",
+    "call4_again",
+    "call4_ask",
+    "c4_perform",
+    "c4_honest",
+    "c4_silent",
+    "tail",
+    "scene_end"
+  ],
+  "scene_cw": [
+    "01",
+    "04"
+  ],
+  "cw_segments": [],
+  "has_cw02": false
+}

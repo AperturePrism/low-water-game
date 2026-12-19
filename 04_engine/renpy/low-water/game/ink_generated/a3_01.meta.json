@@ -1,0 +1,27 @@
+{
+  "key": "a3_01",
+  "source": "01_narrative/ink/act3/3-01-flood.ink",
+  "sha256": "8407f0233841dc7eaccaf2347845659968eacdc036bba2d8409512bffde791d3",
+  "entry": "scene_start",
+  "knots": [
+    "scene_start",
+    "levee_morning",
+    "library_arrive",
+    "moving_books",
+    "noon_street",
+    "xuye_arrives",
+    "books_with_xuye",
+    "rain_and_umbrella",
+    "pause_steps",
+    "b_honest",
+    "b_busy",
+    "b_silent",
+    "tail",
+    "scene_end"
+  ],
+  "scene_cw": [
+    "01"
+  ],
+  "cw_segments": [],
+  "has_cw02": false
+}
