@@ -18,6 +18,7 @@ testcase lw_t01_boot:
     $ persistent.lw_cw04_mode = "play"
     $ persistent.lw_prompt_cards = True
     $ persistent.lw_timeout_skip = False
+    $ persistent.lw_note_auto = True
     $ persistent.lw_dev_panel = False
     $ lw_apply_accessibility()
     $ _test.transition_timeout = 0.05
@@ -491,6 +492,7 @@ testcase lw_t99_reset_defaults:
     $ persistent.lw_cw04_mode = "play"
     $ persistent.lw_prompt_cards = True
     $ persistent.lw_timeout_skip = False
+    $ persistent.lw_note_auto = True
     $ persistent.lw_dev_panel = False
     $ lw_apply_accessibility()
     $ assert persistent.lw_cw04_mode == "play" and persistent.lw_prompt_cards == True
@@ -793,7 +795,7 @@ testcase lw_t20_act3_sank:
     advance until screen "main_menu" timeout 60
 
 
-# 第三幕 3-04《关着的门》C-转折冒烟（D-044）：exposure_C=1 / maintenance=2 → ① 敲门 → exposure_C 1→2，accuracy_C 判定 2
+# 第三幕 3-04《关着的门》C-转折冒烟（D-044；D-045 起含 5 处微选项 + 此刻手记词条）：exposure_C=1 / maintenance=2 → ① 敲门 → exposure_C 1→2，accuracy_C 判定 2
 label lw_test_act3_cdoor_start:
     $ lw_apply_accessibility()
     scene bg paper
@@ -812,14 +814,28 @@ label lw_test_act3_cdoor_start:
     $ inkv_flag_sank = False
     call expression "ink_a3_04_entry" from _lw_test_t21_04
     $ assert inkv_exposure_C == 2 and inkv_accuracy_C == 2 and inkv_maintenance == 2
+    $ assert lw_note_lines() == ["屋里一股潮气", "手里空了", "她说“怕就对了”"]
     return
 
 testcase lw_t21_act3_cdoor:
     $ _test.transition_timeout = 0.05
+    $ persistent.lw_note_auto = False
     pause 1.5
     run Start("lw_test_act3_cdoor_start")
     pause 1.0
-    # 3-04 关着的门：exposure_C=1 → 三个选项（① 敲门可见）
+    # 3-04 关着的门（D-045 微选项 1~4 在前，主选项在后）：exposure_C=1 → 主选项 3 个（① 敲门可见）
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（把包带在手腕上绕了一圈。）"
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（凑近看了一眼门缝。）"
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（顺着她的话，往卷帘门上看了一眼。）"
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（抬头看了一眼堤上的水尺。）"
     advance until screen "choice" timeout 60
     pause 0.3
     assert screen "choice"
@@ -827,10 +843,14 @@ testcase lw_t21_act3_cdoor:
     click "（抬手，敲了三下门。）"
     pause 0.5
     screenshot "50-t21-3-04-door-open"
+    # tail 的微选项 5
+    advance until screen "choice" timeout 120
+    pause 0.2
+    click "（在门口又站了一会儿。）"
     advance until screen "main_menu" timeout 120
 
 
-# 第三幕 3-04《关着的门》门槛与②走向（D-044）：exposure_C=0 → ① 不出现（收缩旁白“你连敲门的理由都想不出来。”）；「（没敲，转身走了。）」→ 无变化
+# 第三幕 3-04《关着的门》门槛与②走向（D-044；D-045 起含微选项）：exposure_C=0 → ① 不出现（收缩旁白“你连敲门的理由都想不出来。”）；「（没敲，转身走了。）」→ 无变化
 label lw_test_act3_cdoor_gate_start:
     $ lw_apply_accessibility()
     scene bg paper
@@ -849,14 +869,28 @@ label lw_test_act3_cdoor_gate_start:
     $ inkv_flag_sank = False
     call expression "ink_a3_04_entry" from _lw_test_t22_04
     $ assert inkv_exposure_C == 0 and inkv_accuracy_C == 0 and inkv_exposure_B == 0 and inkv_exposure_A == 0 and inkv_maintenance == 2
+    $ assert lw_note_lines() == ["包里那包扣子", "水又退了一指", "堤上坐到天黑"]
     return
 
 testcase lw_t22_act3_cdoor_gate:
     $ _test.transition_timeout = 0.05
+    $ persistent.lw_note_auto = False
     pause 1.5
     run Start("lw_test_act3_cdoor_gate_start")
     pause 1.0
-    # 3-04 关着的门：exposure_C=0 → ① 不出现，只剩 ② 与 ③ 两个选项
+    # 3-04 关着的门：先过 4 处微选项，再到主选项（exposure_C=0 → ① 不出现，只剩 ② 与 ③ 两个选项）
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（把包往肩上挪了挪。）"
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（退后一步，看了看旁边的杂货铺。）"
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（没接话，把帆布包往身后挪了挪。）"
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（把帆布包换了个肩。）"
     advance until screen "choice" timeout 60
     pause 0.3
     assert screen "choice"
@@ -864,4 +898,110 @@ testcase lw_t22_act3_cdoor_gate:
     click "（没敲，转身走了。）"
     pause 0.5
     screenshot "52-t22-3-04-leave"
+    advance until screen "choice" timeout 120
+    pause 0.2
+    click "（回头看了一眼堤上的水尺。）"
+    advance until screen "main_menu" timeout 120
+
+
+# ===========================================================================
+# D-045 试点：3-04《关着的门》「此刻手记」+ 微选项（非数值词条 + 玩家自述）
+# ===========================================================================
+label lw_test_note_pilot_start:
+    $ lw_apply_accessibility()
+    scene bg paper
+    $ inkv_maintenance = 2
+    $ inkv_exposure_A = 0
+    $ inkv_exposure_B = 0
+    $ inkv_exposure_C = 1
+    $ inkv_accuracy_A = 0
+    $ inkv_accuracy_B = 0
+    $ inkv_accuracy_C = 0
+    $ inkv_weight_A = 0
+    $ inkv_weight_B = 0
+    $ inkv_weight_C = 0
+    $ inkv_place = 0
+    $ inkv_flag_faked_ticks = False
+    $ inkv_flag_sank = False
+    $ lw_note_reset()
+    call expression "ink_a3_04_entry" from _lw_test_t23_04
+    $ assert inkv_exposure_C == 2 and inkv_accuracy_C == 2 and inkv_maintenance == 2
+    $ assert lw_note_lines() == ["屋里一股潮气", "手里空了", "她说“怕就对了”"]
+    $ assert inkv_note_self == "还行"
+    $ assert len(lw_note_lines()) <= 5 and all(len(x) <= 12 for x in lw_note_lines())
+    $ assert not any(ch.isdigit() for x in (lw_note_lines() + [inkv_note_self]) for ch in x)
+    return
+
+testcase lw_t23_note_card:
+    $ _test.transition_timeout = 0.05
+    $ persistent.lw_note_auto = False
+    pause 1.5
+    run Start("lw_test_note_pilot_start")
+    pause 1.0
+    # 1) 场景开始三行词条已由 ink 写入
+    $ assert lw_note_lines() == ["昨晚没睡实", "包里那包扣子", "手有点凉"]
+    # 1b) 无障碍极端档：175% 字号 + 宋体，便签撑开不截断
+    $ persistent.lw_font_scale = 175
+    $ persistent.lw_font_choice = "serif"
+    $ lw_apply_accessibility()
+    pause 0.3
+    click "此刻"
+    pause 0.4
+    assert screen "lw_note_card"
+    screenshot "53b-t23-note-card-175"
+    click "合上"
+    pause 0.3
+    $ persistent.lw_font_scale = 100
+    $ persistent.lw_font_choice = "sans"
+    $ lw_apply_accessibility()
+    pause 0.3
+    # 2) 点右上角「此刻」打开便签（无数字 / 无条 / 无好坏色）
+    click "此刻"
+    pause 0.4
+    assert screen "lw_note_card"
+    screenshot "53-t23-note-card-start"
+    # 3) 玩家自述：点词卡「不太行」→ 再自由写「还行」→ 写下
+    click "不太行"
+    pause 0.2
+    $ assert inkv_note_self == "不太行"
+    $ lw_note_self_buf = "还行"
+    pause 0.2
+    click "写下"
+    pause 0.2
+    $ assert inkv_note_self == "还行"
+    screenshot "54-t23-note-card-self"
+    click "合上"
+    pause 0.3
+    assert not screen "lw_note_card"
+    # 4) 微选项（只回报观察 / 身体动作，不改任何变量）
+    advance until screen "choice" timeout 60
+    pause 0.2
+    screenshot "55-t23-micro-choice"
+    click "（把包带在手腕上绕了一圈。）"
+    $ assert lw_note_lines() == ["昨晚没睡实", "包里那包扣子", "手有点凉"] and inkv_exposure_C == 1 and inkv_maintenance == 2
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（凑近看了一眼门缝。）"
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（顺着她的话，往卷帘门上看了一眼。）"
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（抬头看了一眼堤上的水尺。）"
+    $ assert inkv_exposure_C == 1 and inkv_maintenance == 2 and inkv_accuracy_C == 0
+    # 5) 主选项 ① 敲门 → 词条整组改写 → 自动翻开 1.6 秒截图
+    $ persistent.lw_note_auto = True
+    advance until screen "choice" timeout 60
+    pause 0.3
+    click "（抬手，敲了三下门。）"
+    advance until eval lw_note_flash_alive() timeout 60
+    pause 0.1
+    screenshot "56-t23-note-flash"
+    $ assert lw_note_lines() == ["屋里一股潮气", "手里空了", "她说“怕就对了”"]
+    $ assert not any(ch.isdigit() for x in (lw_note_lines() + [inkv_note_self]) for ch in x)
+    $ persistent.lw_note_auto = True
+    # 6) tail 微选项 5，读完回标题
+    advance until screen "choice" timeout 120
+    pause 0.2
+    click "（在门口又站了一会儿。）"
     advance until screen "main_menu" timeout 120

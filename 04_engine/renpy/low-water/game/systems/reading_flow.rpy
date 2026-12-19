@@ -190,6 +190,7 @@ label lw_reading_play(key, title, cw, desc, summary):
 label lw_reading_start:
 
     $ lw_apply_accessibility()
+    $ lw_note_reset()
     scene bg paper
 
     # L1 开场总警告（与原型入口共用）

@@ -429,6 +429,29 @@
   3. 游戏内求助资源仍以 `06_reference/crisis-resources.md`（官方来源 + 核实日期）为准；GMI《紧急帮助》只做交叉核对。
 - **产出**：`06_reference/gmi-reference-map.md`（来源、本地版本、许可、三条边界、页面地图、交叉核对发现、引用格式、维护）；`06_reference/crisis-resources.md` 增“交叉参考（D-047）”——号码清单一致；12356 服务时间 GMI 写“24 小时”我方按国卫医政函〔2024〕259 号保守写“各地不同，多地 24 小时、原则上每日不少于 18 小时”，保留我方表述；GMI 另列的“启明灯”400-652-5580 暂不写入游戏。
 - **未改**：GMI 本地仓库只读未动；《低水位》ink / 引擎 / 测试 / 构建未改；D-045（状态手记 + 微选项）与 D-046 R1–R6 仍待用户确认。
+### D-048 D-045 获批并落地：3-04《关着的门》「此刻手记」非数值词条 + 玩家自述 + 微选项试点
+- **日期**：2026-12-19｜**状态**：已执行（D-045 全部按推荐获批；试点已写入 ink / Ren'Py / 测试 / 构建；文档同步完成）｜**用户原话**：“那就全按推荐来”
+- **批准范围**：D-045 Q1–Q6 全部推荐项——Q1 方案 A「此刻手记」（非数值词条 + 玩家自述）；Q2 要玩家自述；Q3 选择后自动翻开 1.6 秒、可在设置关；Q4 方案 1「微选项 + 主选项」；Q5 先 3-04 试点；Q6 试点后 3-05 按新密度（主 3 + 微 4–6）。方案 B（显示状态数值 / 三轴面板）不采纳，宪法原则 6 与 mechanism-spec §3/§6 的“不显示数值”红线不变，仅增补“非数值手记”限定。
+- **ink（叙事资产）**：
+  1. `01_narrative/ink/globals.ink` 新增 `VAR note_1 … note_5 = ""`、`VAR note_self = ""`（共 24 变量；`ink_vars.rpy` 24 个 `inkv_` 默认值）。
+  2. `01_narrative/ink/act3/3-04-closed-door.ink`：`scene_start` 设 `note_1="昨晚没睡实"` / `note_2="包里那包扣子"` / `note_3="手有点凉"`；6 个节点整组改写手记（`c_knock_2` → `屋里一股潮气 / 手里空了 / 她说“怕就对了”`；`c_knock_1` → `屋里一股潮气 / 手里空了 / 她说“开半天是一半天”`；`c_knock_0` → `扣子还在包里 / 门又关上了`；`c_leave` → `包里那包扣子 / 水又退了一指 / 堤上坐到天黑`；`c_wechat` → `包里那包扣子 / 手机没响 / 手指有点僵`；`note_4` / `note_5` 预留给后续场景）。`tail` 在「今日休息」四字朝墙后按 `note_self` 四选一引用一句（还撑得住 / 不太行 / 说不清 / 留空或其它），不评价、不判定。5 处微选项（`* [...]` + `-` 汇合、无 `~`、无判定、1–2 句回报）：① `scene_start` 出口绕包带 / 挪包上肩；② `day_one` 无声后看门缝 / 看杂货铺；③ `day_two` 闲话后看卷帘门红纸 / 挪包不接话；④ `day_three` 四十分钟后看水尺 / 换肩；⑤ `tail` 木牌朝墙后门口再站一会儿 / 回头看水尺。3,394 → 3,979 汉字（+585）；变量门槛 / 主走向 / 结算 / CW 未动。注：ink 条件块不支持 `- else if`，`note_self` 四选一改为嵌套 `{... - else: { ... }}`。
+  3. 编译与走查：`node 04_engine/tools/ink_check.mjs` 22 文件 0 失败（全库正文 43,410 汉字；3-04 choices 12）；`ink_build.mjs` 重生成 `a3_04.rpy` 18,461 B、`ink_vars.rpy`、`sources.json`、meta；`/tmp/lw_gate6.mjs` **59 PASS / 0 FAIL**（微选项逐项零变量变化 checked ≥ 20）；`/tmp/lw_chain6.mjs` 3-04 **27,596 路径 / 9,184 终态 / 0 越界**，`exposure_C` {0: 2,296；1: 4,592；2: 2,296}、`accuracy_C` {0: 3,444；1: 4,180；2: 1,560}、`maintenance` 分布与 D-044 完全一致；禁用词新增文本 0 命中；手记词条最长 11 字。
+- **Ren'Py（引擎）**：
+  1. 新增 `game/systems/note_card.rpy`（NA-84）：`lw_note_overlay`（zorder 90，右上角折角便签「此刻」，点击 / `H` / 手柄 Y）；`config.interact_callbacks` 比对 `inkv_note_1..5` 签名，变化且 `lw_note_auto` 开 → `lw_note_flash_box` 浮出旧词条（划线）+ 新词条 1.6 秒（`lw_reduce_motion` 开时不做淡入）；`lw_note_card`（modal、xsize 680，词条区 `viewport` 滚动：100% 滚动条隐藏、175% 显示，标题 / 词条 / 三词卡 / 输入框 / 写下 / 留空 / 合上均不截断）；`lw_note_self_buf` 写入 `inkv_note_self`；`H` 从 `hide_windows` 解绑。
+  2. `systems/accessibility.rpy`：`LW_SETTING_DEFAULTS` 增 `lw_note_auto=True`（SET-20）；设置页「阅读与内容设置」增「「此刻」手记自动翻开」开 / 关；输入框字体 / 字号随 `lw_apply_accessibility` 同步。
+  3. `systems/reading_flow.rpy`：`lw_reading_start` 调 `lw_note_reset()`。
+  4. `game/testcases.rpy`：t01 / t99 重置 `persistent.lw_note_auto=True`；t21 / t22 适配 5 处微选项（测试内 `lw_note_auto=False` 保证截图确定）；新增 `lw_t23_note_card`（初始词条 / 175% 便签截图 / 三词卡 / 自由写“还行” / 微选项零变量变化 / 自动翻开词条变化 / 无数字断言）。**因新增右上角折角入口，旧截图基线全部重生成**；t23 新增 `53-t23-note-card-start.png`、`53b-t23-note-card-175.png`、`54-t23-note-card-self.png`、`55-t23-micro-choice.png`、`56-t23-note-flash.png`。
+- **验证与构建**：Ren'Py lint 通过（1,836 dialogue blocks / 33 menus / 42 screens，0 error）；全量 **24 用例（t01–t23 + t99）/ 56 断言 / 57 截图基线全过**（逐用例单进程，/tmp/lw_tests.log `ALLDONE`，无非零 EXIT）；`verify_assets.py` **校验通过 88 项**、失败 0；重建 `05_builds/dist/`：mac 62,031,082 B `3120da8e3c76acf53c87fac6be162450c9299f8c76d48908a0814a984ad5c0c3`、pc 67,862,081 B `2e24959cdb46b5d173954361a3efb8366560444506233f63db96fe1e6b001b14`（均 `zipfile.testzip()` 通过、不含 testcases / tests）。
+- **文档同步**：`00_docs/state-panel-proposal.md` v1.0（已采纳 + §4.6 / §6.2 落地对照 + §9 实施记录）；`mechanism-spec.md` v0.2（§3 变量 + “手记不是轴”硬规则、§6 三项反馈手段 + 禁止项、§8.1、§10 M-10 / M-11）；`project-charter.md` v0.2（机制红线与 §8 非数值手记限定）；`engine-spec.md` v0.2；`accessibility-spec.md` v0.2（SET-20、手记排版 / 175% 视口、A-16 / A-17）；`01_narrative/ink/act3/README.md` v0.5（场景表、§4 ㉚–㉜、§10）；`00_docs/asset-manifest.md` v0.11（新增 NA-84；NA-09 / NA-10 / 20 个场景 JSON / NA-68–70 随重编译更新，88 项通过）；`05_builds/README.md` v1.8；根 `README.md`。
+- **伦理口径**：手记只写处境词（昨晚没睡实 / 手有点凉 / 屋里一股潮气 / 手机没响），不是病名、症状清单或诊断；不由三轴反推、不反向改三轴；玩家自述不参与任何判定；无“你该振作 / 好多了”评价；无数字、进度、红绿、图标、提示音；无自伤 / 药名 / 剂量 / 诊断词；`note_self` 的“不太行”写为“腿有些发沉……等那阵乏劲儿过去”而非怪物化 / 死亡惩罚。新增待顾问确认 ㉚–㉜（act3 README §4）。
+- **未做 / 留后**：3-05 起按新密度写（待用户试玩试点后确认文风）；其余 19 场回补手记 / 微选项；手记音效（有意不做）；手柄 Y / 屏幕阅读器 TTS 实机验证。
+
+### D-049 D-046 获批：素材路线 R1–R6 全部按推荐拍板
+- **日期**：2026-12-19｜**状态**：已拍板（路线确认；Phase B 人工重绘发包任务书、音频草稿试听 / 接入尚未执行）｜**用户原话**：“那就全按推荐来”
+- **拍板结果（`00_docs/asset-roadmap.md` v1.1 §10）**：R1 静态图 F1 人工重绘风格锚点（先 BG-08 秀兰裁缝铺开门 + 沈青，15–22 人天；情绪板只作参考不转最终）；R2 视频 V-A 2.5D 分层微动 + V-B 实拍过场混用；R3 首版先做 2 条微动（章节卡空镜后补）；R4 音频以人工 / 自录为主，AI 草稿只作方向参考；R5 首版不全程配音，仅可选 1–2 条道具级语音（如电话留言）；R6 接入顺序先音频（BGM L1/L2 + 2 条环境）→ 再静态图（BG-08 / 沈青）→ 最后视频。
+- **含义**：NA-81（BG-01 微动草稿）/ NA-82（BGM 草稿）/ NA-83（雨天环境草稿）继续只作试听与方向，不得直接上线；最终静态 / 视频 / 音频资产仍未产出。音频先行需先接 `audio_layers.rpy` 与 `LW_AUDIO_AVAILABLE`，但需等人工 / 自录音频到位或另行确认试听草稿接入方式。
+- **文档**：`00_docs/asset-roadmap.md` v1.1（版本 / 状态 / §10 用户答复列 / §11 版本记录）；根 `README.md`。
+
 ---
 
 ## 四、变更记录
@@ -457,3 +480,5 @@
 | 2026-12-19 | D-045 | 委托方人工体验第 01 轮反馈登记（`07_playtest/round-00-client-manual-01.md`）+ 提案 `00_docs/state-panel-proposal.md` v0.1：状态清单推荐“此刻手记”（非数值词条 + 玩家自述，不碰三轴）+ 选项密度推荐“微选项 + 主选项”双层，先 3-04 试点；**待用户确认，未改引擎 / ink** |
 | 2026-12-19 | D-046 | `00_docs/asset-roadmap.md` v1.0（静态 / 视频 / 音频 / 动态 UI 四类路线与 Ren'Py 接入约束）+ 首批 AI 草稿 NA-81 视频微动（705,096 B mp4）/ NA-82 BGM 草稿（60 s m4a）/ NA-83 雨天环境草稿（15.2 s WAV）；manifest v0.10（87 项通过）；audio-plan v0.2；`.gitattributes` 增 m4a / aac；均标“AI 辅助草稿 · 不得作为最终资产” |
 | 2026-12-19 | D-047 | 采纳 GMI（精神疾病指南，https://gmi.aprism.top / 本地 `repo/GMI/`，CC BY-NC-SA 4.0）为后续文档参考源：`06_reference/gmi-reference-map.md`（只参考不抄正文；R1–R8 红线不变）；`crisis-resources.md` 增交叉参考（号码一致，12356 服务时间保留我方官方口径） |
+| 2026-12-19 | D-048 | D-045 获批（“那就全按推荐来”）并落地 3-04 试点：手记词条（`note_1..5` / `note_self`，24 变量）+ 5 处微选项（3,394→3,979 汉字；结构/门槛/结算未动）；新增 `systems/note_card.rpy`（NA-84）与 SET-20；`lw_gate6` 59/59、`lw_chain6` 9,184 终态不变；24 用例 / 56 断言 / 57 截图全过；发行包 v1.8；state-panel-proposal v1.0 / mechanism-spec v0.2 / charter v0.2 / engine-spec v0.2 / accessibility-spec v0.2 / act3 README v0.5 / manifest v0.11 |
+| 2026-12-19 | D-049 | D-046 获批（“那就全按推荐来”）：R1–R6 全部按推荐拍板（F1 人工重绘 BG-08 + 沈青；V-A 微动 + V-B 实拍过场；首版 2 条微动；音频人工/自录为主；不全程配音仅道具级语音；先音频→静态图→视频）；`asset-roadmap.md` v1.1 |

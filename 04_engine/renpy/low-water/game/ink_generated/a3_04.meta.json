@@ -1,7 +1,7 @@
 {
   "key": "a3_04",
   "source": "01_narrative/ink/act3/3-04-closed-door.ink",
-  "sha256": "fd21845412a8ecda633dbd9b07624192ea1c11e8407af8c733712be10682359d",
+  "sha256": "4f0530b3e846ce5090ec6d62eab9345d62128a4be66c4386674d0a3f35757060",
   "entry": "scene_start",
   "knots": [
     "scene_start",

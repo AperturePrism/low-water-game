@@ -16,6 +16,7 @@ init -5 python:
         "lw_cw04_mode": "play",      # SET-13 CW-04：play / skip_summary / skip_no_summary
         "lw_prompt_cards": True,     # SET-14 场景前提示卡（CW-04 等；CW-02 不可关）
         "lw_timeout_skip": False,    # SET-15 提示卡 15 秒超时自动跳过（默认关）
+        "lw_note_auto": True,        # SET-20「此刻手记」词条变化时自动翻开 1.6 秒（D-045；可关）
         "lw_dev_panel": False,       # F9 调试面板开关（仅开发版可用）
     }
 
@@ -42,6 +43,10 @@ init python:
             f = "fonts/SourceHanSansCN-Regular.otf"
         style.say_dialogue.font = f
         style.lw_choice_text.font = f
+
+        # 「此刻手记」自由输入框（D-045）：字号 / 字体随全局设置
+        style.lw_note_input.font = f
+        style.lw_note_input.size = int(round(22 * scale))
 
         # 文字速度
         preferences.text_cps = int(persistent.lw_text_speed)
@@ -138,6 +143,7 @@ screen lw_settings():
                     use lw_opt_row("文字速度", [("很慢", 15), ("慢", 25), ("中", 40), ("快", 60), ("很快", 90), ("立即显示", 0)], "lw_text_speed")
                     use lw_opt_row("自动推进", [("关", 0), ("慢", 1), ("中", 2), ("快", 3)], "lw_auto_forward")
                     use lw_opt_row("跳过已读文本", [("开", True), ("关", False)], "lw_skip_enabled")
+                    use lw_opt_row("「此刻」手记自动翻开", [("开", True), ("关", False)], "lw_note_auto")
 
                     text "画面与声音" size 26 color LW_ACCENT
 

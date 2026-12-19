@@ -2,7 +2,7 @@
 
 | 字段 | 内容 |
 |---|---|
-| 版本 | v0.10（Phase 7.2 D-046：新增 §1.3 跨媒介 AI 草稿 NA-81～NA-83——1 条视频微动草稿（mp4）+ 2 条音频草稿（BGM m4a / 雨天环境 WAV）；`.gitattributes` 增 `.m4a` / `.aac` 走 LFS；均已标“AI 辅助草稿 · 不得作为最终资产”；静态图/音频/视频最终资产仍未产出） |
+| 版本 | v0.11（Phase 7.2 D-048：D-045 试点 3-04「此刻手记」+ 微选项——新增 NA-84（`systems/note_card.rpy`）；NA-68/69/70 与全部 20 个场景 JSON、NA-09/NA-10 随重编译更新；24 用例 / 56 断言 / 57 截图基线；`verify_assets.py` 通过 88 项） |
 | 日期 | 2026-12-19 |
 | 状态 | **登记表**：已存在的叙事资产/原型已填 hash；计划中的美术/音频/UI 资产 **尚未产出**，路径为“计划路径”，hash 一律为 `—（未产出）`，**不编造任何 hash** |
 | 校验算法 | SHA-256（`shasum -a 256 <file>`） |
@@ -25,8 +25,8 @@
 | NA-06 | ink 编译产物（CW-02 占位 JSON） | `01_narrative/ink/prototype/cw02-stub.json` | 717 | `d20c4597ee8e43eac37420ff266724dcb6796b3eac658217e0e092cc65158b69` | inkjs Compiler 编译 NA-05（Node v22.23.2） | 派生自 NA-05 |
 | NA-07 | 生成物：示例场景 Ren'Py 脚本（勿手改，改 ink 后重跑 ink_build） | `04_engine/renpy/low-water/game/ink_generated/sample_scene.rpy` | 7,919 | `0dae2911b0bc5c565a5640acce7faf01bce03884fae4464c3a6a7431d8d958f5` | `04_engine/tools/ink_build.mjs` 由 NA-01 生成 | 派生自 NA-01 |
 | NA-08 | 生成物：CW-02 占位 Ren'Py 脚本（同上） | `04_engine/renpy/low-water/game/ink_generated/cw02_stub.rpy` | 1,151 | `735b7b3804aa2f86142f291a2c7870c8af6ea4e0515fe291d57c3bfbc4b91e15` | `04_engine/tools/ink_build.mjs` 由 NA-05 生成 | 派生自 NA-05 |
-| NA-09 | 生成物：ink 变量默认值（ink_vars.rpy） | `04_engine/renpy/low-water/game/ink_generated/ink_vars.rpy` | 654 | `4a58da523ff7b7de6ebcc84def77a7d49b7dd6139e66b2f5dbee25e22916494d` | `04_engine/tools/ink_build.mjs` 生成 | 派生自 NA-01 / NA-05 |
-| NA-10 | 生成物：ink 源文件校验清单（sources.json） | `04_engine/renpy/low-water/game/ink_generated/sources.json` | 16,659 | `cda3f440c45ff2c7602854b71a61c385c46fea98e16ab280b5e75068a3b6ca97` | `04_engine/tools/ink_build.mjs` 生成 | — |
+| NA-09 | 生成物：ink 变量默认值（ink_vars.rpy） | `04_engine/renpy/low-water/game/ink_generated/ink_vars.rpy` | 807 | `d19fcc6de4895ebe616df4a321123e26bd804d99b737fa25d28cfe5a3cb63dab` | `04_engine/tools/ink_build.mjs` 生成 | 派生自 NA-01 / NA-05 |
+| NA-10 | 生成物：ink 源文件校验清单（sources.json） | `04_engine/renpy/low-water/game/ink_generated/sources.json` | 16,659 | `b96aace75c79384be9038723842fce8b164eee255cd574b5007624e0360c205d` | `04_engine/tools/ink_build.mjs` 生成 | — |
 | FONT-01 | 正文黑体：思源黑体 CN Regular（Source Han Sans CN，SubsetOTF） | `04_engine/renpy/low-water/game/fonts/SourceHanSansCN-Regular.otf` | 8,429,224 | `e2bc8a2e7f37474b774fff8db758681ece40bb6947a90d571bce9dd60671a8e4` | Adobe `adobe-fonts/source-han-sans` release 分支（经 jsDelivr 获取，2026-12-19） | SIL OFL 1.1（原文见 FONT-LIC-01） |
 | FONT-02 | 标题衬线 / 易读宋体：思源宋体 CN Regular（Noto Serif SC，SubsetOTF） | `04_engine/renpy/low-water/game/fonts/NotoSerifSC-Regular.otf` | 11,625,800 | `e8f396decc1f0963a016a989c3d8852e863d1350996f573860a80767c83a1cd3` | Google / Adobe `googlefonts/noto-cjk` Serif/SubsetOTF/SC（经 jsDelivr 获取，2026-12-19） | SIL OFL 1.1（说明见 FONT-LIC-02） |
 | FONT-LIC-01 | 思源黑体授权文件（OFL 1.1 原文） | `04_engine/renpy/low-water/game/fonts/LICENSE-SourceHanSans.txt` | 4,463 | `fcac737e761ec63dbfbdce11030a1780161920d80315edba9c8beff1c2bac5a2` | Adobe | SIL OFL 1.1 |
@@ -50,19 +50,19 @@
 | NA-21 | ink 叙事脚本（2-04 外号（B-1）） | `01_narrative/ink/act2/2-04-nickname.ink` | 8,350 | `ca52703239da05f16be07a19e412932e36a12b9287396cbb44c54ee242eb7e22` | 本项目原创（Phase 7.2） | 项目自有 |
 | NA-22 | ink 叙事脚本（2-05 家宴（A-2）） | `01_narrative/ink/act2/2-05-family-feast.ink` | 13,144 | `ce0153b94f693f4b7ad253b357d336d575a097834f1febc441b253aaf58ec02f` | 本项目原创（Phase 7.2） | 项目自有 |
 | NA-23 | ink 叙事脚本（2-06 灰线（C-2）） | `01_narrative/ink/act2/2-06-chalk-line.ink` | 8,376 | `94fc50323f7eb687e1fb1956cd425fd3d6cdd90fc300e94beee567f73a8702f0` | 本项目原创（Phase 7.2） | 项目自有 |
-| NA-24 | ink 编译产物（JSON，1-01 水位标尺） | `01_narrative/ink/act1/1-01-water-gauge.json` | 7,400 | `4e66a001980a469dec4c99ce5ec64fb56260eeabe8fbe0fac2796d2a260ded43` | inkjs Compiler 编译同名 ink（Node v22.23.2） | 派生自同名 ink |
-| NA-25 | ink 编译产物（JSON，1-02 索书号） | `01_narrative/ink/act1/1-02-call-number.json` | 7,965 | `707a3fc40653b1f7da5025474aecfe5a3ec704084283cf65e9af20119b3a22b2` | inkjs Compiler 编译同名 ink（Node v22.23.2） | 派生自同名 ink |
-| NA-26 | ink 编译产物（JSON，1-04 巷口） | `01_narrative/ink/act1/1-04-alley-mouth.json` | 7,004 | `b0e0d295d55580009ee336ba1d5fba19a75746a3ebb25a590874b4132765e72d` | inkjs Compiler 编译同名 ink（Node v22.23.2） | 派生自同名 ink |
-| NA-27 | ink 编译产物（JSON，1-05 下周三） | `01_narrative/ink/act1/1-05-next-wednesday.json` | 7,093 | `bb0192064246713e352dc43dd2812a1e30f05201182d54958f5eea295df0215b` | inkjs Compiler 编译同名 ink（Node v22.23.2） | 派生自同名 ink |
-| NA-28 | ink 编译产物（JSON，1-06 周日的饭（A-1）） | `01_narrative/ink/act1/1-06-sunday-dinner.json` | 12,791 | `923dc430a5737534e9e1d06cf23dd4877b6d042c881045fddb35cf03fc2f0b3f` | inkjs Compiler 编译同名 ink（Node v22.23.2） | 派生自同名 ink |
-| NA-29 | ink 编译产物（JSON，1-07 退水的滩涂） | `01_narrative/ink/act1/1-07-exposed-mudflat.json` | 5,991 | `e1723cb42c246755af4f37dfde219e8f3020e98ff49c87c357342b148a9aa2bc` | inkjs Compiler 编译同名 ink（Node v22.23.2） | 派生自同名 ink |
-| NA-30 | ink 编译产物（JSON，1-08 第一格） | `01_narrative/ink/act1/1-08-first-notch.json` | 4,839 | `49f143d3128521b1584850dda33fb27e3a0fa082c3500c3bcc6c49a172e7a14f` | inkjs Compiler 编译同名 ink（Node v22.23.2） | 派生自同名 ink |
-| NA-31 | ink 编译产物（JSON，2-01 表） | `01_narrative/ink/act2/2-01-the-table.json` | 7,518 | `41f6d003038c3785ad6e37c1de7c0651cf6b76c4db4973e4530ade43c9875ae4` | inkjs Compiler 编译同名 ink（Node v22.23.2） | 派生自同名 ink |
-| NA-32 | ink 编译产物（JSON，2-02 改裤脚（C-1）） | `01_narrative/ink/act2/2-02-hem.json` | 8,130 | `4fc3334376853a243848eee30558fdeda1ac86d7db32c5482dd28f95e01aa5dd` | inkjs Compiler 编译同名 ink（Node v22.23.2） | 派生自同名 ink |
-| NA-33 | ink 编译产物（JSON，2-03 梅雨） | `01_narrative/ink/act2/2-03-plum-rain.json` | 6,878 | `ee8fb4c5a651359c42c58aa03d335e093911b84d5969c5bbec41ca99b8847e55` | inkjs Compiler 编译同名 ink（Node v22.23.2） | 派生自同名 ink |
-| NA-34 | ink 编译产物（JSON，2-04 外号（B-1）） | `01_narrative/ink/act2/2-04-nickname.json` | 8,996 | `18d96c296c6a794b78928ebcc47e4be7b53cff8dd401f98dfde9452e52b40938` | inkjs Compiler 编译同名 ink（Node v22.23.2） | 派生自同名 ink |
-| NA-35 | ink 编译产物（JSON，2-05 家宴（A-2）） | `01_narrative/ink/act2/2-05-family-feast.json` | 13,479 | `75fefe63d571d79e3935e07ba1a198ecedd17dc67e8ce717a58fd1bfa3a7ac4c` | inkjs Compiler 编译同名 ink（Node v22.23.2） | 派生自同名 ink |
-| NA-36 | ink 编译产物（JSON，2-06 灰线（C-2）） | `01_narrative/ink/act2/2-06-chalk-line.json` | 7,573 | `cb2a39bc7ec6ae3c831cdc3aac95328d0e8fb97ca0b5ddfdb448b0215246653c` | inkjs Compiler 编译同名 ink（Node v22.23.2） | 派生自同名 ink |
+| NA-24 | ink 编译产物（JSON，1-01 水位标尺） | `01_narrative/ink/act1/1-01-water-gauge.json` | 7,613 | `8dd2dcab020c302183592128e80beece7c5066879bf443e46b2c43fdd3cb1674` | inkjs Compiler 编译同名 ink（Node v22.23.2） | 派生自同名 ink |
+| NA-25 | ink 编译产物（JSON，1-02 索书号） | `01_narrative/ink/act1/1-02-call-number.json` | 8,178 | `96ffb9b2350d1482ea1d1d927d1195c26550671f39c3ab5e6f9951f2b364207b` | inkjs Compiler 编译同名 ink（Node v22.23.2） | 派生自同名 ink |
+| NA-26 | ink 编译产物（JSON，1-04 巷口） | `01_narrative/ink/act1/1-04-alley-mouth.json` | 7,217 | `57e2ffa5783807d780ef730279c3369397b48b07c74c3b1fad6730d360a54724` | inkjs Compiler 编译同名 ink（Node v22.23.2） | 派生自同名 ink |
+| NA-27 | ink 编译产物（JSON，1-05 下周三） | `01_narrative/ink/act1/1-05-next-wednesday.json` | 7,306 | `898f3004bf257f8b74cf581f2eeb3e0a2c6226c08280a7ab6dd8c293328958ca` | inkjs Compiler 编译同名 ink（Node v22.23.2） | 派生自同名 ink |
+| NA-28 | ink 编译产物（JSON，1-06 周日的饭（A-1）） | `01_narrative/ink/act1/1-06-sunday-dinner.json` | 13,004 | `462759c573ebd79b19f7a5ebdbd5d6e99f3b44aef8c3d368f6c16afbf55c1ee4` | inkjs Compiler 编译同名 ink（Node v22.23.2） | 派生自同名 ink |
+| NA-29 | ink 编译产物（JSON，1-07 退水的滩涂） | `01_narrative/ink/act1/1-07-exposed-mudflat.json` | 6,204 | `0c2359be6c6b252270366cb04e8796ddbf496148ef94db289c4fdca843d32b53` | inkjs Compiler 编译同名 ink（Node v22.23.2） | 派生自同名 ink |
+| NA-30 | ink 编译产物（JSON，1-08 第一格） | `01_narrative/ink/act1/1-08-first-notch.json` | 5,052 | `14d07f2f20776493636e178cc72dad5683bd441ba0092adac8705ef57e2e8dad` | inkjs Compiler 编译同名 ink（Node v22.23.2） | 派生自同名 ink |
+| NA-31 | ink 编译产物（JSON，2-01 表） | `01_narrative/ink/act2/2-01-the-table.json` | 7,731 | `17a56de812a4d55c404fd648916bf056cdd82b44ddfd42caf42b3cdcc985a8db` | inkjs Compiler 编译同名 ink（Node v22.23.2） | 派生自同名 ink |
+| NA-32 | ink 编译产物（JSON，2-02 改裤脚（C-1）） | `01_narrative/ink/act2/2-02-hem.json` | 8,343 | `965dd5ea4048433a4719df16463e7970b10859b822edefb4fcec5bcc811c5679` | inkjs Compiler 编译同名 ink（Node v22.23.2） | 派生自同名 ink |
+| NA-33 | ink 编译产物（JSON，2-03 梅雨） | `01_narrative/ink/act2/2-03-plum-rain.json` | 7,091 | `33cb4ce8a705e931f2913b2769da826de97eb4ba58bbb926714c2b8173a59a0d` | inkjs Compiler 编译同名 ink（Node v22.23.2） | 派生自同名 ink |
+| NA-34 | ink 编译产物（JSON，2-04 外号（B-1）） | `01_narrative/ink/act2/2-04-nickname.json` | 9,209 | `5de4b7636ce7e6c035d1dc9e26832b4f799ba2e3c019b730917d7b1ff68c664d` | inkjs Compiler 编译同名 ink（Node v22.23.2） | 派生自同名 ink |
+| NA-35 | ink 编译产物（JSON，2-05 家宴（A-2）） | `01_narrative/ink/act2/2-05-family-feast.json` | 13,692 | `252d0c67d97a949d646e82bd7f4fcc7c7e17649cc844ac012153cef9b794a216` | inkjs Compiler 编译同名 ink（Node v22.23.2） | 派生自同名 ink |
+| NA-36 | ink 编译产物（JSON，2-06 灰线（C-2）） | `01_narrative/ink/act2/2-06-chalk-line.json` | 7,786 | `126275ab39f59837494545c336bbc557f88e3ee3e162b6b2e3de7d5a019105ec` | inkjs Compiler 编译同名 ink（Node v22.23.2） | 派生自同名 ink |
 | NA-37 | 生成物：Ren'Py 脚本（1-01 水位标尺，勿手改） | `04_engine/renpy/low-water/game/ink_generated/a1_01.rpy` | 7,068 | `c1f8218721ab4a703d0e2cb064598b97b671fe6579b9d2607a652d5a9bc3089d` | `04_engine/tools/ink_build.mjs` 生成 | 派生自同名 ink |
 | NA-38 | 生成物：Ren'Py 脚本（1-02 索书号，勿手改） | `04_engine/renpy/low-water/game/ink_generated/a1_02.rpy` | 7,528 | `d742c00273ccd1e176d685977a4aa54e2df66ec60e7891f0da6ee78bc6d38b79` | `04_engine/tools/ink_build.mjs` 生成 | 派生自同名 ink |
 | NA-39 | 生成物：Ren'Py 脚本（1-04 巷口，勿手改） | `04_engine/renpy/low-water/game/ink_generated/a1_04.rpy` | 6,390 | `d9d1b6774a91ebbde9367fad7a82d1e111a4cf84fe55ea59bd5c1875053c15e4` | `04_engine/tools/ink_build.mjs` 生成 | 派生自同名 ink |
@@ -79,24 +79,25 @@
 | NA-50 | ink 叙事脚本（2-07 两点十七分） | `01_narrative/ink/act2/2-07-two-seventeen.ink` | 11,537 | `6415402045e5bebe210cac74e71beb0446340b4fefb670fd2e8b697258366a08` | 本项目原创（Phase 7.2） | 项目自有 |
 | NA-51 | ink 叙事脚本（2-08 提前的勾／表上的空格（A-转折）） | `01_narrative/ink/act2/2-08-early-tick.ink` | 15,951 | `7d835b918b4c07ce92e53e203344192be1057a293d77bdbca7bd64bf5ebe9ba3` | 本项目原创（Phase 7.2） | 项目自有 |
 | NA-52 | ink 叙事脚本（2-09 蝉（W-1 · 第二幕幕末）） | `01_narrative/ink/act2/2-09-cicada.ink` | 10,358 | `28e912029e12be8b591e7c701dee37d719dbc18ceabe7415004dbc2e158a17af` | 本项目原创（Phase 7.2） | 项目自有 |
-| NA-53 | ink 编译产物（JSON，2-07 两点十七分） | `01_narrative/ink/act2/2-07-two-seventeen.json` | 11,294 | `cb9ba0eafe326426ca4402cbc7643eef1a412125f05aceca8f3e463511463d51` | inkjs Compiler 编译同名 ink（Node v22.23.2） | 派生自同名 ink |
-| NA-54 | ink 编译产物（JSON，2-08 提前的勾／表上的空格（A-转折）） | `01_narrative/ink/act2/2-08-early-tick.json` | 16,951 | `2735327c3e563c8ec66cefbcd060d643d47cc1af6a5bdd8ce835a3efe7ff556a` | inkjs Compiler 编译同名 ink（Node v22.23.2） | 派生自同名 ink |
-| NA-55 | ink 编译产物（JSON，2-09 蝉（W-1 · 第二幕幕末）） | `01_narrative/ink/act2/2-09-cicada.json` | 10,991 | `3a43e6b12433777c80ab7a18df7e65e56890cd27670aeca6047473469c8b1bb8` | inkjs Compiler 编译同名 ink（Node v22.23.2） | 派生自同名 ink |
+| NA-53 | ink 编译产物（JSON，2-07 两点十七分） | `01_narrative/ink/act2/2-07-two-seventeen.json` | 11,507 | `f260480667ce2ed4c2e2f653d588a05e9f669c366007d612baf1126be110f75e` | inkjs Compiler 编译同名 ink（Node v22.23.2） | 派生自同名 ink |
+| NA-54 | ink 编译产物（JSON，2-08 提前的勾／表上的空格（A-转折）） | `01_narrative/ink/act2/2-08-early-tick.json` | 17,164 | `a25f619302d856b0bf4d8fbf4f7f127fabf6cf169413cad1ab04eba6e8660073` | inkjs Compiler 编译同名 ink（Node v22.23.2） | 派生自同名 ink |
+| NA-55 | ink 编译产物（JSON，2-09 蝉（W-1 · 第二幕幕末）） | `01_narrative/ink/act2/2-09-cicada.json` | 11,204 | `180217fa50e42e64fc4384cde6823c540a2889b8678d70e736e3f9974e128c60` | inkjs Compiler 编译同名 ink（Node v22.23.2） | 派生自同名 ink |
 | NA-56 | 生成物：Ren'Py 脚本（2-07 两点十七分，勿手改） | `04_engine/renpy/low-water/game/ink_generated/a2_07.rpy` | 10,673 | `dfb9ea56dcd5f8b6300ec339992237805eb006ac188a18df8af86bcfb044d0b5` | `04_engine/tools/ink_build.mjs` 生成 | 派生自同名 ink |
 | NA-57 | 生成物：Ren'Py 脚本（2-08 提前的勾／表上的空格（A-转折），勿手改） | `04_engine/renpy/low-water/game/ink_generated/a2_08.rpy` | 13,971 | `4883c63fb90efedc52ede4909f29d8e51e4e997f06ff6690a4d700699b2698c1` | `04_engine/tools/ink_build.mjs` 生成 | 派生自同名 ink |
 | NA-58 | 生成物：Ren'Py 脚本（2-09 蝉（W-1 · 第二幕幕末），勿手改） | `04_engine/renpy/low-water/game/ink_generated/a2_09.rpy` | 9,707 | `c215431c4b745f9630ddb65dfae7293fea8c184c90b97c16a0afbdabd6b1b869` | `04_engine/tools/ink_build.mjs` 生成 | 派生自同名 ink |
 | NA-59 | ink 叙事脚本（3-01 涨水） | `01_narrative/ink/act3/3-01-flood.ink` | 17,639 | `25663b44c0b328c7214bb1e390d7a479e96d4a2e6a9af6272b75189428b9a128` | 本项目原创（Phase 7.2） | 项目自有 |
 | NA-60 | ink 叙事脚本（3-02 占线（[G] 选项收缩极端演示）） | `01_narrative/ink/act3/3-02-busy.ink` | 18,290 | `714b751f4e4b7a0a898b0cef6c48cc99685ee5b8f4614431668ef4e6f8ddad0c` | 本项目原创（Phase 7.2） | 项目自有 |
-| NA-61 | ink 编译产物（JSON，3-01 涨水） | `01_narrative/ink/act3/3-01-flood.json` | 17,553 | `460ba0eeafc4f27285cc3dd658163d4c805db5ee025ce76c18cc781454eba68c` | inkjs Compiler 编译同名 ink（Node v22.23.2） | 派生自同名 ink |
-| NA-62 | ink 编译产物（JSON，3-02 占线） | `01_narrative/ink/act3/3-02-busy.json` | 19,084 | `4ce630f76b5d8522e825f2d220bcda933e309a57e6c581d8fc999e5b26b65e37` | inkjs Compiler 编译同名 ink（Node v22.23.2） | 派生自同名 ink |
+| NA-61 | ink 编译产物（JSON，3-01 涨水） | `01_narrative/ink/act3/3-01-flood.json` | 17,766 | `31bbc0e0e813c171f03c2f01a98d42c0dbcb4497aa672cff6c32d97e909fa07b` | inkjs Compiler 编译同名 ink（Node v22.23.2） | 派生自同名 ink |
+| NA-62 | ink 编译产物（JSON，3-02 占线） | `01_narrative/ink/act3/3-02-busy.json` | 19,297 | `5bcd1e07671d1da8606c05325a6317e335709f7f2cc8f995d73f9d412222e50e` | inkjs Compiler 编译同名 ink（Node v22.23.2） | 派生自同名 ink |
 | NA-63 | 生成物：Ren'Py 脚本（3-01 涨水，勿手改） | `04_engine/renpy/low-water/game/ink_generated/a3_01.rpy` | 16,349 | `71000e3ef8b542899ff54f3513587eaa6c0a4c19ff6bd1d29d07d281235c3426` | `04_engine/tools/ink_build.mjs` 生成 | 派生自同名 ink |
 | NA-64 | 生成物：Ren'Py 脚本（3-02 占线，勿手改） | `04_engine/renpy/low-water/game/ink_generated/a3_02.rpy` | 17,296 | `d9c6af377cbba4680ef59e26f1925e97176a3429b54ceb07686364d6695741b2` | `04_engine/tools/ink_build.mjs` 生成 | 派生自同名 ink |
 | NA-65 | ink 叙事脚本（3-03 四天（B-转折）；D-042 写实修订 4,239 汉字） | `01_narrative/ink/act3/3-03-four-days.ink` | 22,069 | `6583270bd544fb7fc9bd462450010dadf3f7c64e469b6ef6496af918bf564fef` | 本项目原创（Phase 7.2） | 项目自有 |
-| NA-66 | ink 编译产物（JSON，3-03 四天） | `01_narrative/ink/act3/3-03-four-days.json` | 21,374 | `10506b06ca0217336775ba293f3b4c9e8ccfbd11e61ac3ba6a32c2bc94c8db20` | inkjs Compiler 编译同名 ink（Node v22.23.2） | 派生自同名 ink |
+| NA-66 | ink 编译产物（JSON，3-03 四天） | `01_narrative/ink/act3/3-03-four-days.json` | 21,587 | `c4bc930204b1f8d7c7c91190334ec27b60662060ca3ac9dea59b7a6d1eec8741` | inkjs Compiler 编译同名 ink（Node v22.23.2） | 派生自同名 ink |
 | NA-67 | 生成物：Ren'Py 脚本（3-03 四天，勿手改） | `04_engine/renpy/low-water/game/ink_generated/a3_03.rpy` | 19,186 | `6984d1739a390470449b34995a19b6ef10e9dcbb0e8180f57536c31848ae1cee` | `04_engine/tools/ink_build.mjs` 生成 | 派生自同名 ink |
-| NA-68 | ink 叙事脚本（3-04 关着的门（C-转折）；D-044 新增 3,394 汉字） | `01_narrative/ink/act3/3-04-closed-door.ink` | 17,894 | `fd21845412a8ecda633dbd9b07624192ea1c11e8407af8c733712be10682359d` | 本项目原创（Phase 7.2） | 项目自有 |
-| NA-69 | ink 编译产物（JSON，3-04 关着的门） | `01_narrative/ink/act3/3-04-closed-door.json` | 16,566 | `5e070d5d7f93b95d45e638695d5a37deda4bc4c11fca01bbf23e96e1631eee7f` | inkjs Compiler 编译同名 ink（Node v22.23.2） | 派生自同名 ink |
-| NA-70 | 生成物：Ren'Py 脚本（3-04 关着的门，勿手改） | `04_engine/renpy/low-water/game/ink_generated/a3_04.rpy` | 15,185 | `dc7da3dc4eb93fe27316e014c34ac92cddcb3d1ec286df34c873767f7d5697bb` | `04_engine/tools/ink_build.mjs` 生成 | 派生自同名 ink |
+| NA-68 | ink 叙事脚本（3-04 关着的门（C-转折）；D-044 新增 3,394 汉字；D-048 手记 + 5 处微选项 → 3,979 汉字） | `01_narrative/ink/act3/3-04-closed-door.ink` | 21,563 | `fd64d160d9ea02f09fa81a23a850093adc0754e86abdad40f640fde83f4305ad` | 本项目原创（Phase 7.2） | 项目自有 |
+| NA-69 | ink 编译产物（JSON，3-04 关着的门） | `01_narrative/ink/act3/3-04-closed-door.json` | 22,173 | `47052e6ea0ea4a374d1070a9fa89206a3891d5606f4ebfd799cdc6fb1f39ef98` | inkjs Compiler 编译同名 ink（Node v22.23.2） | 派生自同名 ink |
+| NA-70 | 生成物：Ren'Py 脚本（3-04 关着的门，勿手改） | `04_engine/renpy/low-water/game/ink_generated/a3_04.rpy` | 18,461 | `781a63b37887f64624bf58b51c5d7c6bc74429aef26a97ebdc7e1e3203b7e30f` | `04_engine/tools/ink_build.mjs` 生成 | 派生自同名 ink |
+| NA-84 | 引擎系统脚本（D-045「此刻手记」：折角便签入口 / 1.6 秒自动翻开 / 完整便签与玩家自述，D-048） | `04_engine/renpy/low-water/game/systems/note_card.rpy` | 10,420 | `e2e44f07f64832087797c97f513019a67dfe923ebab335b9e3504952c8980d44` | 本项目原创（Phase 7.2，D-045 / D-048） | 项目自有 |
 
 > 说明：
 > - `01_narrative/` 下的 Markdown 文档属于设计文档（非运行时资产），不在此表逐条登记；如需校验可由 Git 历史保证。
@@ -107,6 +108,7 @@
 > - v0.7：D-042 真实展现写实修订（3-03 正文 3,120→4,239 汉字；结构/变量/门槛不变）——NA-65（3-03 ink）/NA-66（JSON）/NA-67（a3_03.rpy）/NA-10（sources.json）随重编译更新；其余文件 hash 未变；截图基线 48 张重生成；`verify_assets.py` 校验通过。
 > - v0.8：D-043 写实回修第一批（第一幕 7 场 + 第二幕 9 场正文补写实，不改结构 / 变量 / 门槛 / 结算）——NA-11～NA-58（act1/act2 的 ink / JSON / 生成 rpy，共 48 行中按实际变化的行）与 NA-10（sources.json）随重编译更新；其余文件 hash 未变；截图基线 48 张重生成；`verify_assets.py` 校验通过。
 > - v0.10：D-046 后续素材路线（`00_docs/asset-roadmap.md` v1.0）+ 跨媒介 AI 草稿 3 条——新增 NA-81（视频微动 mp4）/NA-82（BGM 草稿 m4a）/NA-83（雨天环境 WAV）；`.gitattributes` 增 `.m4a` / `.aac`；最终资产仍全部“未产出”。
+> - v0.11：D-048 D-045 试点落地（3-04《关着的门》手记 + 5 处微选项，3,394→3,979 汉字）——NA-68（3-04 ink）/NA-69（3-04 JSON）/NA-70（a3_04.rpy）/NA-09（ink_vars.rpy，24 变量）/NA-10（sources.json）更新；`globals.ink` 增 `note_1..note_5` / `note_self` 导致全部 20 个场景 JSON 重编译（字节增加 213 B/个）；新增 NA-84（`systems/note_card.rpy`）；其余 ink / rpy 生成物 hash 未变；`verify_assets.py` 通过 88 项。
 > - v0.9：D-044 写实回修第二批 + 3-04 落地（3-01 3,287→3,772、3-02 2,972→3,481 汉字，仅正文；新增 3-04《关着的门》3,394 汉字）——新增 NA-68（3-04 ink）/NA-69（3-04 JSON）/NA-70（a3_04.rpy）；NA-59（3-01 ink）/NA-60（3-02 ink）/NA-61（3-01 JSON）/NA-62（3-02 JSON）/NA-63（a3_01.rpy）/NA-64（a3_02.rpy）/NA-10（sources.json）随重编译更新；结构 / 变量 / 门槛 / 结算 / CW 未改 act1、act2；截图基线 52 张（新增 49～52）；合入美术子 Agent Phase A 情绪板草稿 NA-71～NA-80（10 张 PNG，AI 辅助 · 需人工重绘；原补编 NA-68～77 因编号顺延顺移为 71～80）；`verify_assets.py` 校验通过。
 > - 原型运行期没有图片 / 音频资产：主菜单、纸面对话框、选项、提示卡、设置面板均为引擎内纯色 + 字体绘制；音频通道已注册但 `LW_AUDIO_AVAILABLE = False`（no-op），因此 2.1–2.6 的资产仍为「未产出」。
 > - 原型验收截图（52 张，运行 `renpy.sh … test <用例>` 生成；含 D-038 试读流程 3 张、D-039 2-07～2-09 3 张、D-040 第三幕 5 张、D-041 3-03 4 张、D-044 3-04 4 张）存于 `04_engine/renpy/low-water/tests/screenshots/`（D-044 后 52 张；04b / 10 / 15 三张以 100% 黑体默认档为基线），属测试证据，非运行时资产，不入本表。
@@ -251,3 +253,4 @@
 | v0.8 | 2026-12-19 | D-043 写实回修第一批：第一幕 7 场 + 第二幕 9 场正文补写实（身体体感 / 医疗流程重量 / 粗糙口语），16 个 ink 合计 27,702 汉字（+2,104；全库 38,413）；结构 / 变量 / 门槛 / 结算 / CW 未动；NA-10 与 act1/act2 对应 NA 行随重编译更新；48 张截图基线重生成；`verify_assets.py` 通过 |
 | v0.9 | 2026-12-19 | D-044 写实回修第二批 + 第三幕 3-04《关着的门》（C-转折）：3-01 3,287→3,772、3-02 2,972→3,481 汉字（仅正文）；新增 3-04 ink 3,394 汉字及 NA-68/69/70；全库 22 个 ink 合计 42,801 汉字；试读流程 20 场景；截图基线 52 张（全量 23 用例 / 53 断言）；Phase A 情绪板 AI 草稿 NA-71～NA-80 合入（非最终资产）；`verify_assets.py` 通过 |
 | v0.10 | 2026-12-19 | D-046 跨媒介素材路线 v1.0 + 首批 AI 草稿：NA-81 视频微动（5.06 s / 720p / HEVC，705,096 B）、NA-82 BGM 草稿（60 s m4a，1,457,965 B）、NA-83 雨天环境草稿（15.2 s WAV，2,685,528 B）；全部标“AI 辅助草稿 · 不得作为最终资产”；`.gitattributes` 覆盖 m4a / aac；`verify_assets.py` 通过 87 项 |
+| v0.11 | 2026-12-19 | D-048 D-045 试点：3-04「此刻手记」词条 + 玩家自述 + 5 处微选项（3,979 汉字）；全库 43,410 汉字；新增 NA-84（`systems/note_card.rpy`）；NA-68/69/70、NA-09/NA-10 与 20 个场景 JSON 更新（`globals.ink` 增 6 变量 → 24 变量）；24 用例 / 56 断言 / 57 截图基线；`verify_assets.py` 通过 88 项 |

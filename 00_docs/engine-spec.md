@@ -2,9 +2,9 @@
 
 | 字段 | 内容 |
 |---|---|
-| 版本 | v0.1（Phase 6） |
+| 版本 | v0.2（2026-12-19：D-048 增补 Phase 7.2 已实现状态与 `note_card.rpy`；v0.1 Phase 6 原文保留为规格基线） |
 | 日期 | 2026-12-19 |
-| 状态 | **规格文档，不包含任何引擎工程代码**。`04_engine/` 当前仅有 `.gitkeep`。引擎选型（D-101）**待用户确认**，本文件按推荐方案 Ren'Py 编写；若用户选择其他方案，第 3、5、6 节需修订 |
+| 状态 | v0.1 为 Phase 6 冻结规格（“不含引擎代码”的约束在 Phase 6 阶段门内有效，已由用户确认进入 Phase 7 后解除）。当前 Phase 7.2 已按本规格建成 Ren'Py 8.6.2 工程（`04_engine/renpy/low-water/`），已接入 20 场景、CW、无障碍、试读流程与 D-045「此刻手记」；下文 §1–§5 保留原规格语义，§6.3 增补实际落地说明 |
 | 关联 | `00_docs/mechanism-spec.md`、`00_docs/accessibility-spec.md`、`00_docs/content-warning-plan.md`、`00_docs/prototype-brief.md`、`00_docs/production-plan.md`、`00_docs/decision-log.md`（D-101、V-01、V-07） |
 
 ---
@@ -93,7 +93,9 @@
         │   ├── gui.rpy / screens.rpy# 按 02_art/visual-direction.md 第 5 节定制
         │   ├── systems/
         │   │   ├── cw.rpy           # 开场总警告、逐项清单、提示卡、跳过并显示摘要、flag 记录
-        │   │   ├── accessibility.rpy# SET-01~SET-19 映射、字号/行距/不透明度/减少动效
+        │   │   ├── accessibility.rpy# SET-01~SET-20 映射、字号/行距/不透明度/减少动效、手记自动翻开
+        │   │   ├── reading_flow.rpy # 试读入口/场景串联/开场重置（含 lw_note_reset）
+        │   │   ├── note_card.rpy    # D-045「此刻手记」：折角便签入口、1.6 秒自动翻开、完整便签与玩家自述（新增）
         │   │   ├── audio_layers.rpy # BGM 三层叠加、maintenance 缓变规则、无缝环境循环
         │   │   ├── ending_router.rpy# 调 ink 的 ending_router，映射到 7 个结局卡
         │   │   └── dev_panel.rpy    # F9 调试面板（仅开发版；release 构建自动禁用）
@@ -131,11 +133,15 @@
 - 超时自动跳过（C-05）：默认关；开启后提示卡全屏计时（低压力样式，无倒计时滴答声），超时自动走“跳过并看摘要”。
 
 ### 6.3 机制落地
-- 三轴变量全部在 ink 内维护（`mechanism-spec.md` 第 1、2 节）；Ren'Py 不读取、不展示。
+- 三轴变量全部在 ink 内维护（`mechanism-spec.md` 第 1、2 节）；Ren'Py 不读取、不展示。（实现说明：`game/ink_generated/ink_vars.rpy` 默认 24 个 `inkv_` 变量；调试面板只在开发版可用。）
+- **「此刻手记」（D-045 / D-048，`systems/note_card.rpy`）**：`config.interact_callbacks` 在每次交互后比对 `inkv_note_1..5` 签名；变化且设置 `lw_note_auto` 为开 → 右上角浮出旧词条（划线）+ 新词条 1.6 秒（`lw_reduce_motion` 开时不做淡入）；`lw_note_snapshot` 保存展示快照，不写回 ink 变量。常驻入口 `screen lw_note_overlay`（zorder 90，`quick_menu` 显示时出现）：右上折角便签「此刻」，点击 / `H` / 手柄 Y 打开 `screen lw_note_card`（modal zorder 240）。`H` 已从 `config.keymap["hide_windows"]` 的 `noshift_K_h` 解绑；`lw_reading_start` 调 `lw_note_reset()` 清空快照与自述缓冲。便签内容只有 `inkv_note_1..5` 的 5 行非空词条（≤12 字/行）与 `inkv_note_self`（玩家三词卡 / 自由写 ≤12 字 / 留空）；无数字、无条形、无颜色语义、无图标、无音效。
+- **微选项**：仍是 ink 普通 choice，但遵守“分支内零 `~`、零判定、1–2 句汇合”；`ink2renpy` 无需特殊处理，测试用 `ink_gate6.mjs` 与 t23 断言保证零变量变化。
 - 选项收缩：在 ink 中写条件 choice；`ink2renpy` 生成条件 menu。
 - 隐藏反馈：对话变体、收缩旁白（`*（……的话，好像说不出来了）` 之类，按原文稿）。**无任何 UI 数字/进度条/图标**。
 - 结局路由：ink 的 `ending_router` 返回结局 ID → `ending_router.rpy` 显示对应结局卡。
 - 调试面板 F9（仅开发版）：显示 `maintenance / exposure_* / accuracy_* / weight_* / place / flags`，release 禁用（`config.developer` 判断）。
+
+> v0.2 实现勘误（2026-12-19）：上条“Ren'Py 不读取三轴”指**不展示**——`audio_layers.rpy` 需读取 `inkv_maintenance` 做 BGM L2 缓变（若已接入音频）；手记读取的 `inkv_note_*` 不是三轴变量。
 
 ### 6.4 音频层（`audio_layers.rpy`）
 - `play music` 不支持同轨叠加 → 用多个独立 channel：`renpy.music.register_channel("bgm_l1", mixer="music", loop=True)` 等 3 条 + `amb` 通道 + `sfx` 通道。
@@ -205,3 +211,4 @@
 | 版本 | 日期 | 变更 |
 |---|---|---|
 | v0.1 | 2026-12-19 | Phase 6 初始版本（不含任何引擎工程代码） |
+| v0.2 | 2026-12-19 | D-048：更新状态为 Phase 7.2 已实现；§5 增 `reading_flow.rpy` / `note_card.rpy`；§6.3 增「此刻手记」实现说明、微选项、三轴只读不展示勘误 |
