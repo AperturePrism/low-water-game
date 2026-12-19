@@ -1,0 +1,123 @@
+{
+  "pipeline": "04_engine/tools/audio_pipeline.py",
+  "round": "R1 (D-063)",
+  "ffmpeg": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "targets": {
+    "bgm_lufs": -20.0,
+    "amb_lufs": -22.5,
+    "true_peak_max_dbfs": -3.0,
+    "rain_min_duration_s": 120.0
+  },
+  "items": [
+    {
+      "kind": "bgm",
+      "input": "/Users/coldbreeze/Team Integration/光圈棱镜/low-water-game/03_audio/drafts/ai-draft_bgm_dike_base.m4a",
+      "output": "/Users/coldbreeze/Team Integration/光圈棱镜/low-water-game/04_engine/renpy/low-water/game/audio/drafts/bgm_dike_a_draft.mp3",
+      "before": {
+        "codec": "aac",
+        "sample_rate": 44100,
+        "channels": 2,
+        "duration": 60.0,
+        "size": 1457965,
+        "bit_rate": 194395,
+        "integrated_lufs": -19.6,
+        "lra": 15.0,
+        "true_peak_dbfs": -1.5
+      },
+      "loop": {
+        "unit_seconds": 59.4,
+        "copies": 1,
+        "duration": 59.4,
+        "crossfade": 0.6,
+        "boundary_check": {
+          "boundary_jump": 1,
+          "adjacent_diff_rms": 28.7,
+          "ratio": 0.03,
+          "pass": true
+        }
+      },
+      "master": {
+        "target_integrated_lufs": -20.0,
+        "target_lra": 11.0,
+        "max_true_peak_dbfs": -3.0,
+        "attempts": [
+          {
+            "tp_ceiling": -3.5,
+            "true_peak_dbfs": -3.4,
+            "integrated_lufs": -20.3
+          }
+        ]
+      },
+      "after": {
+        "codec": "mp3",
+        "sample_rate": 44100,
+        "channels": 2,
+        "duration": 59.4,
+        "size": 1127817,
+        "bit_rate": 151894,
+        "integrated_lufs": -20.3,
+        "lra": 11.6,
+        "true_peak_dbfs": -3.4
+      },
+      "pass": true,
+      "sha256": "00877c7b2215dd6533401ba6161e8365fa667afd94997f18d3ee2c89e8be9145",
+      "size": 1127817,
+      "name": "NA-94 · BGM-A《堤上》L1+L2 单轨草稿（60 s 无缝 / 峰值修复）"
+    },
+    {
+      "kind": "amb",
+      "input": "/Users/coldbreeze/Team Integration/光圈棱镜/low-water-game/03_audio/drafts/ai-draft_amb_rain.wav",
+      "output": "/Users/coldbreeze/Team Integration/光圈棱镜/low-water-game/04_engine/renpy/low-water/game/audio/drafts/amb_rain_draft.mp3",
+      "before": {
+        "codec": "pcm_s16le",
+        "sample_rate": 44100,
+        "channels": 2,
+        "duration": 15.223,
+        "size": 2685528,
+        "bit_rate": 1411334,
+        "integrated_lufs": -22.1,
+        "lra": 0.6,
+        "true_peak_dbfs": -0.8
+      },
+      "loop": {
+        "unit_seconds": 14.873,
+        "copies": 9,
+        "duration": 133.857,
+        "crossfade": 0.35,
+        "boundary_check": {
+          "boundary_jump": 272,
+          "adjacent_diff_rms": 1021.54,
+          "ratio": 0.27,
+          "pass": true
+        }
+      },
+      "master": {
+        "target_integrated_lufs": -22.5,
+        "target_lra": 7.0,
+        "max_true_peak_dbfs": -3.0,
+        "attempts": [
+          {
+            "tp_ceiling": -3.5,
+            "true_peak_dbfs": -3.1,
+            "integrated_lufs": -22.3
+          }
+        ]
+      },
+      "after": {
+        "codec": "mp3",
+        "sample_rate": 44100,
+        "channels": 2,
+        "duration": 133.857,
+        "size": 2428262,
+        "bit_rate": 145125,
+        "integrated_lufs": -22.3,
+        "lra": 0.8,
+        "true_peak_dbfs": -3.1
+      },
+      "pass": true,
+      "sha256": "8a7cd58673467dc8ba799aafadbeb9cc652ba5d3a11363fcb7216d6cc1a1df7b",
+      "size": 2428262,
+      "name": "NA-95 · AMB-06 雨天环境草稿（≥120 s 无缝 / 峰值修复）"
+    }
+  ]
+}

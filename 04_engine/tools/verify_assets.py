@@ -67,7 +67,7 @@ def main():
                 cand = m.group(1)
                 if cand.startswith("~") or ("*" in cand) or (" " in cand):
                     continue
-                if cand.endswith(".md") or cand.endswith(".py") or cand.startswith("http"):
+                if cand.endswith(".md") or cand.startswith("http"):
                     continue
                 path_val = cand
                 continue

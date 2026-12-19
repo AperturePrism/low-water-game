@@ -642,6 +642,32 @@
         "01"
       ],
       "cw_segments": []
+    },
+    {
+      "key": "a4_01",
+      "ink": "01_narrative/ink/act4/4-01-wooden-sign.ink",
+      "ink_sha256": "02909484266108a8da0933dfb27e2e82561e2e0f0d859410a8d3df6027dd77aa",
+      "json": "01_narrative/ink/act4/4-01-wooden-sign.json",
+      "json_sha256": "6ab58d842ab09ebf4de4b15727380b67715ad6716076728cdd9cc40cf909f6c0",
+      "rpy": "04_engine/renpy/low-water/game/ink_generated/a4_01.rpy",
+      "rpy_sha256": "6e2975d151c9d253b91758acb5be5522f24edde04d530693b828f55f5d7d1e25",
+      "knots": [
+        "scene_start",
+        "alley",
+        "street",
+        "shop_door",
+        "inside",
+        "buttons",
+        "turn",
+        "stay",
+        "sit",
+        "tail",
+        "scene_end"
+      ],
+      "scene_cw": [
+        "01"
+      ],
+      "cw_segments": []
     }
   ]
 }

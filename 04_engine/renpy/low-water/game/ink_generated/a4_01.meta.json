@@ -1,0 +1,24 @@
+{
+  "key": "a4_01",
+  "source": "01_narrative/ink/act4/4-01-wooden-sign.ink",
+  "sha256": "02909484266108a8da0933dfb27e2e82561e2e0f0d859410a8d3df6027dd77aa",
+  "entry": "scene_start",
+  "knots": [
+    "scene_start",
+    "alley",
+    "street",
+    "shop_door",
+    "inside",
+    "buttons",
+    "turn",
+    "stay",
+    "sit",
+    "tail",
+    "scene_end"
+  ],
+  "scene_cw": [
+    "01"
+  ],
+  "cw_segments": [],
+  "has_cw02": false
+}

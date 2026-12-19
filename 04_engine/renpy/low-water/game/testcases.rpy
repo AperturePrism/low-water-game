@@ -1771,3 +1771,168 @@ testcase lw_t35_act3_lowest_notch_tie:
     click "（没买，直接从巷口拐回去。）"
     $ persistent.lw_note_auto = True
     advance until screen "main_menu" timeout 120
+
+
+# D-064 第四幕 4-01《木牌》（C 线重开；main_line 变体 + place+1）
+label lw_test_act4_wooden_sign_start:
+    $ lw_apply_accessibility()
+    scene bg paper
+    $ persistent.lw_draft_audio = False
+    $ persistent.lw_prompt_cards = True
+    $ persistent.lw_cw04_mode = "play"
+    $ persistent.lw_note_auto = False
+    $ inkv_maintenance = 2
+    $ inkv_exposure_A = 1
+    $ inkv_exposure_B = 1
+    $ inkv_exposure_C = 2
+    $ inkv_accuracy_A = 1
+    $ inkv_accuracy_B = 0
+    $ inkv_accuracy_C = 2
+    $ inkv_weight_A = 2
+    $ inkv_weight_B = 1
+    $ inkv_weight_C = 3
+    $ inkv_w1_pick = "C"
+    $ inkv_main_line = "C"
+    $ inkv_place = 1
+    $ inkv_flag_sank = False
+    $ lw_note_reset()
+    $ inkv_note_self = "还撑得住"
+    call expression "ink_a4_01_entry" from _lw_test_t36_04
+    $ assert inkv_place == 2 and inkv_main_line == "C" and inkv_w1_pick == "C"
+    $ assert inkv_weight_A == 2 and inkv_weight_B == 1 and inkv_weight_C == 3
+    $ assert inkv_maintenance == 2 and inkv_exposure_A == 1 and inkv_exposure_B == 1 and inkv_exposure_C == 2
+    $ assert inkv_accuracy_A == 1 and inkv_accuracy_B == 0 and inkv_accuracy_C == 2
+    $ assert inkv_flag_sank == False
+    $ assert lw_note_lines() == ["十一点半", "指甲缝里有灰", "木牌还在门后"]
+    $ assert len(lw_note_lines()) <= 5 and all(len(x) <= 12 for x in lw_note_lines())
+    $ assert inkv_note_self == "还撑得住"
+    return
+
+
+testcase lw_t36_act4_wooden_sign:
+    $ _test.transition_timeout = 0.05
+    $ persistent.lw_note_auto = False
+    pause 1.5
+    run Start("lw_test_act4_wooden_sign_start")
+    pause 1.0
+    $ assert lw_note_lines() == ["九月初 周二", "盐罐子空了", "窗帘只拉开一半"]
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（蹲下去把鞋带系紧。）"
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（停下脚步，蹲下来看了它一会儿。）"
+    advance until screen "choice" timeout 60
+    pause 0.2
+    $ assert lw_note_lines() == ["太阳不烫了", "巷子里有风", "盐还没买"]
+    click "（在早点摊前停了一下，买了杯豆浆。）"
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（弯腰之前，先把靠在墙根的木牌扶正。）"
+    advance until screen "choice" timeout 60
+    pause 0.2
+    $ assert lw_note_lines() == ["屋里一股旧布味", "缝纫机没盖布", "热水瓶搁在脚边"]
+    click "（端起杯子，一口一口喝完了。）"
+    advance until screen "choice" timeout 60
+    pause 0.2
+    $ assert lw_note_lines() == ["一筐扣子", "分深色和浅色", "拿不准的放边上"]
+    click "（挑了个靠门的小板凳坐下，离门口近一点。）"
+    advance until screen "choice" timeout 60
+    pause 0.3
+    assert screen "choice"
+    screenshot "78-t36-4-01-choice"
+    click "（把竹筐往自己这边挪了挪。）「那我留下来，把这筐分完。」"
+    $ persistent.lw_note_auto = True
+    advance until screen "main_menu" timeout 120
+
+
+# ===========================================================================
+# D-066 全素材二次接入：BG-08a 扩用（1-05 / 2-09 w_c / 4-01 inside）、
+#   沈青立绘扩用（1-06 / 2-05 / 2-08 / 2-09 w_a）、视频 NA-81（3-01 levee_morning）、
+#   雨声草稿扩用（3-01 rain_and_umbrella 中途起雨）
+# ===========================================================================
+label lw_test_asset_full_start:
+    $ lw_apply_accessibility()
+    $ lw_apply_scene_visual("a1_05")
+    $ assert renpy.showing("bg_tailor_open")
+    "（素材接入测试 1：1-05 下周三·裁缝铺内 BG-08a）"
+    $ lw_apply_scene_visual("a3_01")
+    $ assert renpy.showing("bg paper")
+    $ lw_sync_scene_audio("a3_01")
+    $ assert not renpy.music.get_playing(channel="amb")
+    $ lw_audio_on_label("ink_a3_01_rain_and_umbrella")
+    $ assert renpy.music.get_playing(channel="amb") == LW_AUDIO_DRAFT_FILES["amb_rain"]
+    $ lw_sync_scene_audio("a3_02")
+    $ assert not renpy.music.get_playing(channel="amb")
+    $ lw_visual_on_label("ink_a3_01_levee_morning")
+    $ assert renpy.showing("bg_gauge_morning")
+    "（素材接入测试 2：3-01 涨水·堤上晨 视频草稿循环）"
+    $ lw_visual_on_label("ink_a3_01_library_arrive")
+    $ assert renpy.showing("bg paper")
+    $ lw_apply_scene_visual("a4_01")
+    $ assert renpy.showing("bg paper")
+    $ lw_visual_on_label("ink_a4_01_inside")
+    $ assert renpy.showing("bg_tailor_open")
+    "（素材接入测试 3：4-01 木牌·进店后 BG-08a）"
+    $ lw_apply_scene_visual("a1_06")
+    $ assert renpy.showing("bg paper") and not renpy.showing("shenqing")
+    $ lw_visual_on_label("ink_a1_06_schedule_appears")
+    $ assert renpy.showing("shenqing warm")
+    "（素材接入测试 4：1-06 周日的饭·沈青立绘）"
+    $ lw_visual_on_label("ink_a1_06_a1_no")
+    $ assert renpy.showing("shenqing worried")
+    $ lw_visual_on_label("ink_a1_06_after_lunch")
+    $ assert renpy.showing("shenqing warm")
+    $ lw_visual_on_label("ink_a1_06_scene_end")
+    $ assert not renpy.showing("shenqing")
+    $ lw_apply_scene_visual("a2_05")
+    $ lw_visual_on_label("ink_a2_05_scene_start")
+    $ assert renpy.showing("shenqing warm")
+    $ lw_visual_on_label("ink_a2_05_b_no_unheard")
+    $ assert renpy.showing("shenqing worried")
+    $ lw_visual_on_label("ink_a2_05_tail")
+    $ assert renpy.showing("shenqing warm")
+    $ lw_visual_on_label("ink_a2_05_scene_end")
+    $ assert not renpy.showing("shenqing")
+    $ lw_apply_scene_visual("a2_08")
+    $ lw_visual_on_label("ink_a2_08_saw_table")
+    $ assert renpy.showing("shenqing worried")
+    $ lw_visual_on_label("ink_a2_08_scene_end")
+    $ assert not renpy.showing("shenqing")
+    $ lw_apply_scene_visual("a2_09")
+    $ lw_visual_on_label("ink_a2_09_w_a")
+    $ assert renpy.showing("shenqing warm") and renpy.showing("bg paper")
+    $ lw_visual_on_label("ink_a2_09_tail")
+    $ assert not renpy.showing("shenqing") and renpy.showing("bg paper")
+    $ lw_visual_on_label("ink_a2_09_w_c")
+    $ assert renpy.showing("bg_tailor_open")
+    $ lw_visual_on_label("ink_a2_09_tail")
+    $ assert renpy.showing("bg paper")
+    $ lw_apply_scene_visual("a3_07")
+    $ assert renpy.showing("bg paper")
+    $ lw_stop_all_audio()
+    return
+
+testcase lw_t37_asset_full:
+    $ _test.transition_timeout = 0.05
+    $ persistent.lw_draft_audio = True
+    pause 1.5
+    run Start("lw_test_asset_full_start")
+    pause 1.0
+    $ assert renpy.showing("bg_tailor_open")
+    screenshot "79-t37-1-05-bg08"
+    advance
+    pause 0.3
+    $ assert renpy.showing("bg_gauge_morning")
+    pause 1.0
+    screenshot "80-t37-3-01-video-gauge"
+    advance
+    pause 0.9
+    $ assert renpy.showing("bg_tailor_open")
+    screenshot "81-t37-4-01-inside-bg08"
+    advance
+    pause 0.9
+    $ assert renpy.showing("shenqing warm")
+    screenshot "82-t37-1-06-shenqing"
+    advance until screen "main_menu" timeout 120
+    $ persistent.lw_draft_audio = True

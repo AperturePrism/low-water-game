@@ -586,6 +586,43 @@
 - **下一步**：第四幕（4-01 起步；按 `main_line` 进入对应关系线；细化四幕结尾与结局表）→ 音频 R1（自动处理脚本先修 NA-94 / NA-95 峰值与循环）→ R2 补 BGM-C / AMB-01 / AMB-04。
 
 
+
+### D-063 音频 R1：`audio_pipeline.py` 落地，运行期 NA-94 / NA-95 真峰值与循环修复
+- **日期**：2026-12-20｜**状态**：已实施并验证
+- **工具**：新建 `04_engine/tools/audio_pipeline.py`（NA-117；纯标准库 + ffmpeg / ffprobe；子命令 `measure` / `process` / `r1`）。无缝循环单位 = `body[0..T−d]` + `acrossfade(tail, head)`；雨声按需 `-stream_loop` 平铺；母带两遍 loudnorm（线性）+ 真峰值上限迭代收紧（首轮 ceiling −3.5 dBFS 即达标）；libmp3lame VBR 导出；接缝做**采样级**边界跳变比值检查；报告写入 `03_audio/drafts/r1_report.json`（NA-118）。
+- **处理结果**（`python3 04_engine/tools/audio_pipeline.py r1` → `R1_ALL_PASS=True`）：
+  - **NA-94** `game/audio/drafts/bgm_dike_a_draft.mp3`：源 NA-82 m4a 60.0 s / −19.6 LUFS / TP −1.5 dBFS / 1,006,634 B → 0.6 s 交叉淡化 **59.400 s / −20.3 LUFS / 真峰值 −3.4 dBFS / 1,127,817 B** / sha256 `00877c7b2215dd6533401ba6161e8365fa667afd94997f18d3ee2c89e8be9145`；接缝 boundary ratio 0.03（pass）。现仍挂 `bgm_l2`（单轨占位，`maintenance >= 4` 缓降作用于整轨为近似）。
+  - **NA-95** `game/audio/drafts/amb_rain_draft.mp3`：源 NA-83 wav 15.223 s / −22.1 LUFS / TP −0.8 dBFS（MP3 −0.7）/ 312,542 B → 0.35 s 交叉淡化单位 14.873 s ×9 = **133.857 s / −22.3 LUFS / 真峰值 −3.1 dBFS / 2,428,262 B** / sha256 `8a7cd58673467dc8ba799aafadbeb9cc652ba5d3a11363fcb7216d6cc1a1df7b`；接缝 ratio 0.27（pass）。
+- **边界说明**：接缝检查是采样级边界比值 + 平铺份数记录（BGM 1 份 / 雨声 9 份），**不是 3 遍人工听感试听**；MP3 编码器延迟 / 尾部补零在 Ren'Py 播放器层的实际循环接缝**待人工试听复核**（`audio_layers.rpy` 注释已标）。旧 mp3 可从 git 历史取回。`verify_assets.py` 放行 `.py` 工具脚本单元格校验（后续资产校验 123 项通过）。
+- **文档**：`03_audio/audio-replacement-research.md` v1.1（R1 ✅ + 实测数据 + 边界说明）、`03_audio/audio-plan.md` v0.6（§8 R1 数据）、`00_docs/asset-manifest.md` v0.18（NA-94/95/10、NA-117/118）。R2 / R3 待做。
+
+### D-064 第四幕 4-01《木牌》落地（第四幕开篇；C 线重开；`main_line` 来意变体）
+- **日期**：2026-12-20｜**状态**：已实施并验证（承 D-062 后按推荐 A 推进）
+- **ink 正文**：`01_narrative/ink/act4/4-01-wooden-sign.ink`（NA-114，19,918 B；4,044 汉字 / 11 knots / 默认态 128 路径 / 2 终态；仅 CW-01，直接播放无提示卡）。9 月初周二 9:10～11:30，洪闸巷 5 号楼 → 堤下街 → 秀兰裁缝铺；沈禾、林秀兰（沈青、许野只以消息 / 念头出现）。铺子关门三天后重开：卷帘门只拉起一半，木牌“今日休息”那面朝墙、背面朝外靠在门内墙根；林秀兰嗓子哑只写声音质地不解释病因“我自己的法子”“能开半天就开半天”“今天能待多久待多久”“明天还开，还是半天。来不来，都成。”
+- **来意变体（`main_line`）**：`shop_door` 按 `main_line == "C"`（想到林师傅）/ `"A"`（想到姐姐）/ `"B"`（想到许野）/ 空（不知不觉绕到堤下街）四选一；只决定“今天为什么走到这儿”，不重算 `main_line`，不决定选项对错。
+- **主选项（`turn`，2 项恒显）**：①「（把竹筐往自己这边挪了挪。）「那我留下来，把这筐分完。」」→ `place = min(place + 1, 2)` → `stay`；②「（看了一眼墙上的钟。）「我坐一会儿就走。」」→ 无变化 → `sit`；两走向 `tail` 汇合，无奖惩、无“正确答案”。
+- **叙述变体 / 手记 / 微选项**：`maintenance >= 4`（起床 / 坐下腰酸 / 后腰发酸）；`place >= 1`（“你上回分扣子，分得挺清楚” / else“不是啥细活”）；`note_self` 只在 `tail` 引用（“还撑得住”伸懒腰 /“不太行”眼前暗一下 /“说不清”回头看卷帘门 / 空 拍裤子灰）。手记 3 组：`九月初 周二 / 盐罐子空了 / 窗帘只拉开一半` → `屋里一股旧布味 / 缝纫机没盖布 / 热水瓶搁在脚边` → `十一点半 / 指甲缝里有灰 / 木牌还在门后`（`note_4/5` 恒空）。6 处微选项（系鞋带 / 趿鞋、看猫 / 没停、买豆浆 / 没买、扶正木牌 / 直接进、喝完热水 / 捧着暖手、靠门小板凳 / 挪近她）全零变量、全汇合。
+- **工具与接入**：`ink_build.mjs` SCENES 登记 `a4_01`，生成 `a4_01.rpy`（NA-116，17,846 B，标签 `ink_a4_01_scene_start/alley/street/shop_door/inside/buttons/turn/stay/sit/tail/scene_end/end/entry`）与 `a4_01.meta.json`；`sources.json`（NA-10，21,296 B）更新。`reading_flow.rpy`：`LW_READING_SCENES` 增 `a4_01`；3-09 后 `call screen lw_chapter_card("第四幕　学会在低水位里站立", "4-01（试读）")` 再播放 4-01；结束屏文案改为“共 26 个场景（1-03 沿用示例场景）”“第四幕 4-02 ～ 4-08 尚未接入”（顺带纠正上一版写“第三幕 3-01～3-08”的旧文案）。**D-066 起** 4-01 进店（`inside`）后显示 BG-08a，门口之前仍纸面。
+- **验证**：`ink_check` 28 文件通过、全库正文 63,002 汉字；`ink_paths` 4-01 默认 128 路径 / 2 终态；专项矩阵走查（`main_line` A/B/C/空 × `place` 0/1/2 × `maintenance` 2/4 × `note_self` 四值 × 主选项 2 × 64 微选项组合 = 12,288 runs / 159,744 断言）0 失败；Ren'Py 新增 t36（C 线重开：`main_line="C"`、`place=1` → 主选项 ① → `place=2`、其余轴不变、手记 3 组、`note_self` 引用；截图 `78-t36-4-01-choice`）。全量 38 用例 / 65 断言 / 83 截图 PASS；lint 2,444 dialogue blocks / 67 menus / 5 images / 42 screens；`verify_assets` 123 项通过（manifest v0.19，新增 NA-114～NA-116）；发行包 v1.15 实机启动无 traceback。
+- **伦理自查**：通过（详见 `01_narrative/ink/act4/README.md` §4）——不把疾病当谜底、不写病名 / 药名 / 症状清单；林秀兰不劝不布置、不是导师；木牌只是歇业记号，不是耻辱牌 / 战利品；两选项均不奖惩，“留下”不是正确答案；`place` 是“待过的位置”不是好感度；不导向康复胜利或坏结局。4-01 与 3-08 / 3-09 一并列**待叙事顾问审读**（V-04）。
+- **文档**：`01_narrative/ink/act4/README.md` v1.0；`four-act-outline.md` 第四幕 4-01 细化 + v0.2；`branch-map.md` 补 4-01 行（v0.2）；`endings.md` 补第四幕进度备注；`00_docs/decision-log.md` D-064。
+
+### D-065 设置页 AI 标注文案改为 D-060 全 AI 口径
+- **日期**：2026-12-20｜**状态**：已实施并验证
+- **改动**：`game/systems/accessibility.rpy`——SET-21 标签“音频草稿（AI 占位）”→“音频草稿（AI 生成 · 临时资产）”；说明文字改为“说明：本试玩版美术与音频均为 AI 生成（demo 临时资产）；后续打磨逐步替换。”（与 D-060 §11.4 / ethics v0.4 §7 口径一致）。`audio_layers.rpy` 注释同步 R1 数据与 D-060 口径（逻辑未变）。`00_docs/accessibility-spec.md` v0.4 更新 SET-21 行与设置页说明。
+- **验证**：设置页文案变化影响 `15-settings` / `16-settings-150pct-serif` / `19-settings-scrolled` / `20-settings-bottom` 等基线；清空 `tests/screenshots/` 后全量重跑重建全部截图基线（38 用例 / 65 断言 / 83 截图 PASS）。
+
+### D-066 全剧情接入核查 + 全素材二次接入（BG-08a / 沈青立绘扩用、视频 NA-81 → NA-119、3-01 急雨段雨声）
+- **日期**：2026-12-20｜**状态**：已实施并验证（用户指示“能接入的剧情全接入 能接入的素材全接入”）
+- **剧情核查**：现有全部已写场景均已在试读流程中——第一幕 1-01～1-08（含 1-03 示例场景 `lw_play_scene_103`）、第二幕 2-01～2-09、第三幕 3-01～3-09、第四幕 4-01《木牌》（共 26 个正式场景 + 1-03 示例），无遗漏；4-02～4-08 尚未写稿（不在“能接入”范围），本轮不新写正文、不编造素材。
+- **素材二次接入（全部为已有 AI 生成 · demo 临时资产，D-060；未新增 AI 素材）**：由 `game/systems/scene_visuals.rpy`（NA-99，6,291 B，`b8c6df54…`）与 `game/systems/audio_layers.rpy`（6,229 B）实现：
+  - **BG-08a（NA-96）**：原 2-02 / 2-06 → 扩用至 1-05《下周三》整场（店内）、2-09 去裁缝铺分支 `w_c`（`tail` 回 `bg paper`）、4-01《木牌》进店后（`inside` 起）；3-04《关着的门》门关着，刻意不用“开门”背景；其余默念 / 纸面场景保持 `bg paper`。
+  - **沈青立绘（NA-97 / NA-98）**：原 3-07 → 扩用至 1-06《周日的饭》（`schedule_appears` warm → `a1_no` worried → `schedule_handed` worried → `after_lunch` warm → `scene_end` hide）、2-05《家宴》（`scene_start` warm → `b_no_unheard` worried → `tail` warm → `scene_end` hide）、2-08《提前的勾》（`saw_table` worried → `scene_end` hide）、2-09 去姐姐家分支 `w_a`（warm → `tail` hide）；夜堤 3-08 保持纸面，不用立绘框住“被看见”。
+  - **视频（NA-81 → NA-119）**：`02_art/video-drafts/ai-draft_bg01_gauge-morning-loop.mp4`（5.06 s / 1280×720 / HEVC+AAC）经 ffmpeg `libvpx-vp9` 去音轨转码为 `game/video/bg01_gauge_morning_loop.webm`（NA-119，577,803 B，`4a10d38c…`）；`image bg_gauge_morning = Movie(play="video/bg01_gauge_morning_loop.webm", loop=True)`；接入 3-01《涨水》`levee_morning` 段落（画面中的红白警戒线、涨水石阶与水位标尺与正文吻合），`library_arrive` 回 `bg paper`。注：先试 mp4/HEVC 直挂时 Ren'Py 测试渲染呈棋盘格（不可用），改 WebM/VP9 后正常渲染（截图 `80`）；草稿源 mp4 仍留 `02_art/video-drafts/` 仅作源资产。
+  - **雨声草稿（NA-95）**：原 `a2_03`《梅雨》、`a3_03`《四天》→ 增 3-01 `ink_a3_01_rain_and_umbrella`（“傍晚五点半，天忽然黑下来，下了一阵急雨”）由 `lw_audio_on_label` 起播（fadein 1.5 s），下一场景入口按 `lw_sync_scene_audio` 停止；3-04 间歇雨等不强行铺满。
+- **验证**：新增 t37（`lw_t37_asset_full`，直接调用 `lw_apply_scene_visual` / `lw_visual_on_label` / `lw_audio_on_label` 断言全部映射与 `amb` 通道状态；截图 `79-t37-1-05-bg08`、`80-t37-3-01-video-gauge`、`81-t37-4-01-inside-bg08`、`82-t37-1-06-shenqing`）；全量 38 用例（t01–t36 + t37 + t99）/ 65 断言 / 83 截图 PASS；lint 2,444 dialogue blocks / 67 menus / **5 images** / 42 screens；`verify_assets` 123 项通过（manifest v0.19，NA-99 更新 + 新增 NA-119）；发行包 v1.15（mac 72,266,698 B `4ecb60b1…` / pc 78,100,509 B `3a7fc0c5…`）zip 含 `a4_01.rpy(c)` / `video/bg01_gauge_morning_loop.webm` / 2 条 mp3 / BG-08a，不含项目 testcases / tests；mac 解压实机启动 10 秒存活、无 traceback。
+- **文档**：`scene_visuals.rpy` / `audio_layers.rpy` 注释、`asset-manifest.md` v0.19（§1.3 / NA-99 / NA-119 / 变更表）、`audio-plan.md` v0.6 D-066 注、`engine-spec.md` v0.8、`05_builds/README.md` v1.15、根 `README.md`。
+
 ---
 
 ## 四、变更记录
@@ -629,4 +666,7 @@
 | 2026-12-19 | D-060 | 用户拍板全 AI 制作口径：demo 与可预见首版美术 / 音频 / 语音 / 混音全部 AI + 自动化，不设人工画师 / 配音 / 混音；后续打磨逐步替换 AI 素材；统一标注“AI 生成 · demo 临时资产 · 后续打磨逐步替换”；charter v0.4 / ethics v0.4 / production-plan v0.2 / asset-roadmap v1.2 / audio-plan v0.5 / manifest v0.17 同步；D-049 R1/R4 与 D-056 待人工替换口径作废 |
 | 2026-12-19 | D-061 | 音频替换调研 v1.0（`03_audio/audio-replacement-research.md`）：实测现有 4 条草稿（BGM −19.6 LUFS / peak −1.5；雨天 15.2 s / peak −0.8～−0.7，均超 ≤ −3 dBFS 目标）；对比云端工具 / Mirli（MIT）+ Stable Audio 3.0 Small（433M / 120 s / Community License）/ ACE-Step / 程序化合成 / 本地 TTS；给出无人工管线与 R1–R6 替换顺序（R1 修峰值与循环，R3 Mirli 本机 spike） |
 | 2026-12-19 | D-062 | 第三幕 3-09《最低的一格》（W-2）落地并收官：3,460 汉字 / 12 knots / 4 主选项 + 6 微选项 / 256 路径 / 4 终态；① 姐姐 weight_A+2 / ② 许野 weight_B+2 / ③ 林师傅 weight_C+2 / ④ 谁也没想到 +0；`globals.ink` 新增 `w1_pick` / `main_line`（26 变量），2-09 记录 `w1_pick`；按 argmax / 平局规则锁 `main_line`；试读 25 场景 + t34 / t35；全量 36 用例 / 64 断言 / 78 截图；专项走查 150,192 PASS；lint 2,316 dialogue blocks / 60 menus；verify_assets 117 项；发行包 v1.14；manifest v0.17、act3 README v1.1、engine-spec v0.7 |
-
+| 2026-12-20 | D-063 | 音频 R1：新增 `04_engine/tools/audio_pipeline.py`（NA-117）与 `r1_report.json`（NA-118）；NA-94 重写为 59.400 s / −20.3 LUFS / TP −3.4 dBFS / 1,127,817 B；NA-95 重写为 133.857 s（14.873 s ×9）/ −22.3 LUFS / TP −3.1 dBFS / 2,428,262 B；接缝为采样级检查（ratio 0.03 / 0.27），MP3 播放器层接缝待人工试听复核；audio-replacement-research v1.1、audio-plan v0.6、manifest v0.18 |
+| 2026-12-20 | D-064 | 第四幕 4-01《木牌》落地：4,044 汉字 / 11 knots / 128 路径 / 2 终态；`main_line` A/B/C/空 在 `shop_door` 切来意变体；主选项 ① 留下分扣子 → `place+1` clamp 2，② 坐一会儿就走 → 无变化；6 微选项 + 手记 3 组 + `note_self` 四选一；试读 26 场景 + 第四幕章卡；新增 t36（截图 `78`）；专项矩阵走查 12,288 runs / 159,744 断言 PASS；act4 README v1.0、四幕大纲 v0.2、分支表 v0.2 |
+| 2026-12-20 | D-065 | 设置页 AI 标注改 D-060 全 AI 口径：SET-21 标签「音频草稿（AI 生成 · 临时资产）」；说明“本试玩版美术与音频均为 AI 生成（demo 临时资产）；后续打磨逐步替换。”；`audio_layers.rpy` 注释同步；accessibility-spec v0.4；清空截图全量重跑重建基线 |
+| 2026-12-20 | D-066 | 全剧情接入核查（26 正式场景 + 1-03 均接入，无遗漏）+ 全素材二次接入：BG-08a 扩用 1-05 / 2-09 `w_c` / 4-01 `inside`；沈青立绘扩用 1-06 / 2-05 / 2-08 / 2-09 `w_a`；视频 NA-81 转 WebM/VP9（NA-119）接入 3-01 `levee_morning`（`Movie`）；雨声草稿扩用 3-01 `rain_and_umbrella`；新增 t37（截图 `79`～`82`）；全量 38 用例 / 65 断言 / 83 截图；lint 2,444 dialogue blocks / 67 menus / 5 images / 42 screens；verify_assets 123 项；manifest v0.19；v1.15（mac 72,266,698 B `4ecb60b1…` / pc 78,100,509 B `3a7fc0c5…`）zip 校验 + mac 实机启动无 traceback |

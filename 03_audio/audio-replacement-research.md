@@ -2,9 +2,9 @@
 
 | 字段 | 内容 |
 |---|---|
-| 版本 | v1.0（D-060 全 AI 制作口径 + D-061 调研） |
-| 日期 | 2026-12-19 |
-| 状态 | 调研完成、路线待执行；**本轮不替换运行期 NA-94 / NA-95**，只给出技术选型、实测数据、生产管线与替换顺序 |
+| 版本 | v1.1（D-060 全 AI 制作口径 + D-061 调研 + **D-063 R1 落地**） |
+| 日期 | 2026-12-20 |
+| 状态 | R1 ✅ 已完成：`04_engine/tools/audio_pipeline.py` 写入并处理 NA-94 / NA-95（真峰值 ≤ −3 dBFS、BGM 无缝 59.4 s、雨声 133.857 s 无缝平铺）；R2 / R3 待做 |
 | 决策依据 | 用户 2026-12-19：“正式推进音频替换调研；demo 完全使用 AI 素材与 AI 制作，不考虑人工画师、配音、混音；后续打磨逐步替换 AI 素材” |
 | 关联 | `03_audio/audio-plan.md` v0.5、`00_docs/asset-roadmap.md` v1.2、`00_docs/project-charter.md` v0.4 §11.4–§11.5、`00_docs/asset-manifest.md`、`00_docs/decision-log.md` D-060 / D-061 |
 
@@ -107,7 +107,7 @@
 | 阶段 | 做什么 | 产出 | 验收 | 状态 |
 |---|---|---|---|---|
 | R0（已完成） | 2 条云端 AI 草稿接入 Ren'Py；SET-21 默认开启（D-055 / D-057） | NA-94 / NA-95 | 34→36 用例通过、可关闭通关 | ✅ |
-| **R1（下一阶段）** | 自动处理 NA-82 / NA-83：增益 + 限幅到真峰值 ≤ −3 dBFS；NA-83 循环拼到 ≥120 s；**先把当前 2 条草稿修到不超峰值** | `audio_pipeline` 脚本 + 替换后的 NA-94 / NA-95 | ebur128 复测达标；循环 3 遍；全量测试 + 构建 | ⏳ 待做 |
+| **R1（已完成）** | 自动处理 NA-82 / NA-83：增益 + 限幅到真峰值 ≤ −3 dBFS；NA-83 循环拼到 ≥120 s；**先把当前 2 条草稿修到不超峰值** | `audio_pipeline.py`（NA-117）+ 替换后的 NA-94 / NA-95 + `r1_report.json`（NA-118） | ebur128 复测达标（−20.3 / −22.3 LUFS，TP −3.4 / −3.1 dBFS）；采样级接缝检查通过（ratio 0.03 / 0.27）；全量测试 + 构建 | ✅ 2026-12-20（D-063） |
 | R2 | 补齐 **BGM-C《低水位夜》**（3-08 之后 / 3-09 / 4-05 用）与 **AMB-01 江风与堤**、**AMB-04 洪闸巷夜**；至少 L1 底 + 独立 L2 两条分轨 | 新资产 3–5 条 | 分轨叠加；`maintenance` 只降 L2；3-08 / 3-09 静默规则 | ⏳ |
 | R3 | Mirli 本机安装 spike：生成 1 条 60 s 环境循环 + 1 条 SFX，记录耗时、内存、质量、许可；决定是否作为主力 | spike 报告（追加到本文档 §7） | 能离线生成、可在 Ren'Py 播放、许可追溯 | ⏳ |
 | R4 | 补齐 BGM-A / B 的分层与其余环境循环（AMB-02/03/05/07） | 资产表逐步填满 | 逐条 manifest + hash | ⏳ |
@@ -136,8 +136,17 @@
 - 本机 ffmpeg 编码器与 Python 环境（见 §2.2）。
 - `audio_layers.rpy` 的通道结构已为 L1/L2/L3/amb/sfx 预留，当前只用了 `bgm_l2` 与 `amb`。
 
+**R1 落地实测（2026-12-20，D-063）**
+
+- 工具：`04_engine/tools/audio_pipeline.py`（纯标准库 + ffmpeg/ffprobe；子命令 `measure` / `process` / `r1`）；报告 `03_audio/drafts/r1_report.json`（NA-118）。
+- 循环做法：无缝循环单位 = `body[0..T−d]` + `acrossfade(tail, head)`；雨声按需用 `-stream_loop` 平铺；母带做两遍 loudnorm（线性）+ 真峰值上限迭代收紧（首轮 ceiling −3.5 dBFS 即达标），libmp3lame VBR 导出；接缝做采样级边界跳变检查（boundary jump / 相邻差分 RMS）。
+- **NA-94**（`game/audio/drafts/bgm_dike_a_draft.mp3`）：源 NA-82 m4a 60.0 s / −19.6 LUFS / TP −1.5 dBFS → 0.6 s 交叉淡化、59.400 s、−20.3 LUFS、TP −3.4 dBFS、1,127,817 B、sha256 `00877c7b…`；接缝 ratio 0.03（pass）。现挂在 `bgm_l2`（单轨占位，`maintenance >= 4` 缓降仍作用于整轨）。
+- **NA-95**（`game/audio/drafts/amb_rain_draft.mp3`）：源 NA-83 wav 15.223 s / −22.1 LUFS / TP −0.8 dBFS → 0.35 s 交叉淡化单位 14.873 s ×9 = 133.857 s、−22.3 LUFS、TP −3.1 dBFS、2,428,262 B、sha256 `8a7cd586…`；接缝 ratio 0.27（pass）。
+- **边界说明**：接缝检查目前是**采样级**接缝比值 + 平铺份数记录（BGM 1 份 / 雨声 9 份），不是 3 遍人工听感试听；MP3 编码器延迟 / 尾部补零在 Ren'Py 播放器层的实际循环接缝**待人工试听复核**（`audio_layers.rpy` 注释已标）。
+
 **未决 / 待实测**
 
+- MP3 播放器层循环接缝人工试听复核（R1 边界说明）；若可闻，R2 时评估 WAV / OGG 或循环点微调。
 - Mirli 在本机（M1 Pro 32 GB）的安装、模型下载与生成速度、导出分轨 / 循环的实际可用性。
 - Ren'Py 8.6.2 对 `.opus` 的播放兼容性；若通过，可替代 MP3 并同步修订 `audio-plan.md` §7 与 `.gitattributes`。
 - Stable Audio 3.0 的 LoRA 微调是否值得（训练需要 Apple Silicon / CUDA 环境，成本待估）。
@@ -145,8 +154,8 @@
 
 **下一步行动（按顺序）**
 
-1. 写 `04_engine/tools/audio_pipeline.py`：循环拼接 + 响度归一 + 真峰值限制 + 3 遍循环检查；先用它修 NA-94 / NA-95（R1）。
-2. 用云端工具补 BGM-C《低水位夜》与 AMB-01（R2），分轨生成。
+1. ~~写 `04_engine/tools/audio_pipeline.py`：循环拼接 + 响度归一 + 真峰值限制 + 3 遍循环检查；先用它修 NA-94 / NA-95（R1）。~~ **已完成（D-063，2026-12-20）**。
+2. 用云端工具补 BGM-C《低水位夜》与 AMB-01（R2），分轨生成；并用同一工具做响度 / 真峰值 / 接缝验收。
 3. 在本机试装 Mirli 做 R3 spike，结果追加到本文档 §7；若不可用则回到云端 + 程序化组合。
 4. 每次替换按本文 §4 流程登记 manifest，并更新 `audio_layers.rpy` 与设置页说明。
 

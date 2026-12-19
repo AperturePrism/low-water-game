@@ -2,9 +2,9 @@
 
 | 字段 | 内容 |
 |---|---|
-| 版本 | v0.7（2026-12-19：**D-062 新增 3-09《最低的一格》（W-2 · `w1_pick` / `main_line` 锁定）试读接入与 t34 / t35**；`globals.ink` 变量 24 → 26；转换器 `ink2renpy.mjs` / `ink_build.mjs` 跳过字符串字面量；试读 25 场景；全量 36 用例 / 64 断言 / 78 截图；lint 2,316 dialogue blocks / 60 menus / 4 images / 42 screens；v0.1 Phase 6 原文与 v0.6 及之前增补保留） |
-| 日期 | 2026-12-19 |
-| 状态 | v0.1 为 Phase 6 冻结规格（“不含引擎代码”的约束在 Phase 6 阶段门内有效，已由用户确认进入 Phase 7 后解除）。当前 Phase 7.2 已按本规格建成 Ren'Py 8.6.2 工程（`04_engine/renpy/low-water/`），已接入 **25 场景**（第一幕 1-01～1-08 含 1-03 示例、第二幕 2-01～2-09、第三幕 3-01～3-09 收官）、CW（含 3-08 的 `# cw-skip` 模板 B；3-09 仅 CW-01 直接播放）、无障碍、试读流程、D-045「此刻手记」、D-055 音频草稿与 D-056 临时首版背景/立绘（`scene_visuals.rpy`，lint 4 images / 42 screens）；D-062 新增 t34（3-09 ④ 谁也没想到 + `w1_pick="A"` → `main_line="A"`）/ t35（3-09 ② 许野平局锁 B），全量 36 用例（t01–t35 + t99）/ 64 断言 / 78 截图；下文 §1–§5 保留原规格语义，§6.3 / §6.4 增补实际落地说明 |
+| 版本 | v0.8（2026-12-20：**D-064 第四幕 4-01《木牌》试读接入与 t36；D-066 全素材二次接入（BG-08a / 沈青立绘扩用、视频 NA-119 → 3-01、3-01 急雨段雨声）与 t37；D-063 音频 R1（`audio_pipeline.py` 重写 NA-94 / NA-95）；D-065 设置页 AI 标注改 D-060 口径**；试读 26 场景；全量 38 用例 / 65 断言 / 83 截图；lint 2,444 dialogue blocks / 67 menus / 5 images / 42 screens；v0.1 Phase 6 原文与 v0.7 及之前增补保留） |
+| 日期 | 2026-12-20 |
+| 状态 | v0.1 为 Phase 6 冻结规格（“不含引擎代码”的约束在 Phase 6 阶段门内有效，已由用户确认进入 Phase 7 后解除）。当前 Phase 7.2 已按本规格建成 Ren'Py 8.6.2 工程（`04_engine/renpy/low-water/`），已接入 **26 场景**（第一幕 1-01～1-08 含 1-03 示例、第二幕 2-01～2-09、第三幕 3-01～3-09 收官、第四幕 4-01 开篇）、CW（含 3-08 的 `# cw-skip` 模板 B；3-09 / 4-01 仅 CW-01 直接播放）、无障碍、试读流程、D-045「此刻手记」、D-055 音频草稿（D-063 R1 重写）、D-056 临时首版背景/立绘与 **D-066 全素材接入**（`scene_visuals.rpy`：BG-08a / 沈青立绘扩用 + 视频 NA-119 `Movie` 背景；lint 5 images / 42 screens）；D-064 新增 t36（4-01 C 线重开 + 主选项 ①）、D-066 新增 t37（全素材接入），全量 38 用例（t01–t36 + t37 + t99）/ 65 断言 / 83 截图；下文 §1–§5 保留原规格语义，§6.3 / §6.4 增补实际落地说明 |
 | 关联 | `00_docs/mechanism-spec.md`、`00_docs/accessibility-spec.md`、`00_docs/content-warning-plan.md`、`00_docs/prototype-brief.md`、`00_docs/production-plan.md`、`00_docs/decision-log.md`（D-101、V-01、V-07） |
 
 ---
@@ -145,6 +145,10 @@
 > v0.2 实现勘误（2026-12-19）：上条“Ren'Py 不读取三轴”指**不展示**——`audio_layers.rpy` 需读取 `inkv_maintenance` 做 BGM L2 缓变（若已接入音频）；手记读取的 `inkv_note_*` 不是三轴变量。
 >
 > **v0.7 实现增补（D-062，2026-12-19）·3-09《最低的一格》（W-2 · `main_line` 锁定）**：`globals.ink` 新增 `w1_pick`（第二幕 2-09 所选线 “A”/“B”/“C”，初值空）与 `main_line`（“A”/“B”/“C”，初值空），变量 24 → 26；`2-09-cicada.ink` 三处 W-1 分支分别写入 `w1_pick="A"/"B"/"C"`。`3-09-lowest-notch.ink` 主选项 ① 姐姐 `weight_A+2` / ② 许野 `weight_B+2` / ③ 林师傅 `weight_C+2`（各自 clamp 8）/ ④「谁也没想到。」三项均 +0；选 ①②③ 后在 `w_a/w_b/w_c/w_none` 中按 argmax 取 `main_line`，平局取 3-09 所选线，另一线严格更高取更高者；选 ④ 取 `w1_pick`；`w1_pick==""` 取权重最高，仍平局取 `exposure_*` 最高，再平局取 A；不改 `maintenance / exposure_* / accuracy_* / place / flag_*`。`ink_build.mjs` 登记 `a3_09`；`reading_flow.rpy` `LW_READING_SCENES` 增 `a3_09`（cw 01），`lw_reading_start` 在 3-08 后 `call lw_reading_play("a3_09", "3-09 最低的一格", ["01"], "", "")`，章卡 `3-01 ～ 3-09（试读）`、结束屏“共 25 个场景”；3-09 仅 CW-01，无提示卡，`bg paper` 无立绘。转换器修正：`ink2renpy.mjs` 的 `trExpr` 与 `ink_build.mjs` 的静态变量扫描跳过字符串字面量（修复 `"A"` 被误替换为 `"inkv_A"` 的隐患）；`ink_paths.mjs` 路径上限 200 → 600，终态快照输出 `w1_pick` / `main_line`。t34 / t35 覆盖两种 `main_line` 锁定分支（截图 `76` / `77`）；`ink` 层专项走查 50,064 组前置 × 3 断言 = 150,192 PASS。
+
+> **v0.8 实现增补（D-064 / D-066，2026-12-20）·第四幕 4-01《木牌》+ 全素材二次接入**：`01_narrative/ink/act4/4-01-wooden-sign.ink`（4,044 汉字 / 11 knots / 128 路径 / 2 终态；`main_line` A/B/C/空 在 `shop_door` 切来意变体；主选项 2 项：① 留下分扣子 → `place+1` clamp 2，② 坐一会儿就走 → 无变化；6 处微选项零变量 + 手记 3 组 + `note_self` 仅在 `tail` 引用；仅 CW-01）。`ink_build.mjs` 登记 `a4_01`；`reading_flow.rpy` 增 `a4_01`、第四幕章卡 `第四幕　学会在低水位里站立`（`4-01（试读）`），结束时总文案“共 26 个场景（1-03 沿用示例场景）”“第四幕 4-02 ～ 4-08 尚未接入”。`scene_visuals.rpy`（NA-99）D-066 扩用：`LW_VISUAL_BG` 增 `a1_05`（BG-08a）；`lw_visual_on_label` 增 `a1_06`（`schedule_appears` warm → `a1_no` worried → `schedule_handed` worried → `after_lunch` warm → `scene_end` hide）、`a2_05`（`scene_start` warm → `b_no_unheard` worried → `tail` warm → `scene_end` hide）、`a2_08`（`saw_table` worried → `scene_end` hide）、`a2_09`（`w_a` warm / `w_c` → `bg_tailor_open`，`tail` hide + 回 `bg paper`）、`a3_01`（`levee_morning` → `bg_gauge_morning` = `Movie(play="video/bg01_gauge_morning_loop.webm", loop=True)`，`library_arrive` 回 `bg paper`）、`a4_01`（`inside` → `bg_tailor_open`）；原有 `a3_07` 立绘逻辑保留。视频 NA-119 为 NA-81 mp4 经 ffmpeg libvpx-vp9 去音轨转码（5.06 s / 1280×720 / 577,803 B；mp4/HEVC 在 Ren'Py 测试渲染下呈棋盘格，改用 WebM/VP9 后正常渲染）。`audio_layers.rpy` 增 `lw_audio_on_label` / `lw_audio_label_callback`（init 999 注册）：`ink_a3_01_rain_and_umbrella` 起播 `amb` 雨声（fadein 1.5 s），下一场景入口由 `lw_sync_scene_audio` 停止。t37 以直接调用 `lw_apply_scene_visual` / `lw_visual_on_label` / `lw_audio_on_label` 断言全部映射（截图 `79`～`82`）。
+
+> **v0.8 实现增补（D-065，2026-12-20）·设置页 AI 标注新口径**：`accessibility.rpy` SET-21 标签改为「音频草稿（AI 生成 · 临时资产）」，设置页说明改为“本试玩版美术与音频均为 AI 生成（demo 临时资产）；后续打磨逐步替换。”（D-060 口径）；t05 / t06 / t09 / t10 / t15 / t16 / t19 / t20 截图基线随之重建。
 >
 > **v0.6 实现增补（D-059，2026-12-19）·CW-02 `# cw-skip` 模板 B（3-08）**：`lw_reading_play(key, title, cw, desc, summary)` 在 CW-04 之前新增 `if "02" in cw:`：`call screen lw_scene_prompt_cw02` → `$ _cw_decision = _return` → `call expression "ink_" + key + "_entry"` → return。生成脚本 `a3_08.rpy` 在 `scene_start` 开头 `call cw_segment_begin("02")`，按 `_cw_decision` 跳 `..._cw1_sum`（摘要一行“那一晚你在堤上坐了很久。后来有人来了。”）或直接跳 `..._cw1_end`（不看摘要），默认（`_cw_decision="play"` 只在设置 `lw_cw02_allow_play=True` 且玩家点“播放这段”时出现）落到 `..._cw1_end` 之前的原文段；摘要 / 不摘要 / 原文三路之后都汇到 `..._cw1_end` 的同一收束与手记，零变量差异，仅 `cw_segment_begin("02")` 在 `_cw_decision=="play"` 时置 `flag_cwc02_played=True`（不参与结局）。`lw_reading_play` 对 3-08 保持 `bg paper`，无立绘。提示卡屏幕 `lw_scene_prompt_cw02` 沿用 SET-13 三档（默认跳过 + 摘要；允许播放仍先询问；跳过且不看摘要）；`lw_timeout_skip` 仍生效。t32（默认跳过）与 t33（允许播放 + `weight_B=2` → 许野变体）覆盖；试读章卡 `3-01 ～ 3-08（试读）`，结束屏“共 24 个场景”。
 >
@@ -154,7 +158,7 @@
 - `play music` 不支持同轨叠加 → 用多个独立 channel：`renpy.music.register_channel("bgm_l1", mixer="music", loop=True)` 等 3 条 + `amb` 通道 + `sfx` 通道。
 - `maintenance` 变化 → 5 秒 `renpy.music.set_volume(..., delay=5.0)` 平滑调整 `bgm_l2` 至 −3 dB 或恢复；禁止瞬变。
 - 环境循环 OGG 无缝（Ren'Py 循环播放 OGG 需注意编码延迟；Phase 7 实测，若接缝可闻则用 WAV 或加 50ms 交叉淡入）。
-- **草稿占位（D-055，当前已接入；D-057 用户确认“音频默认保留”，SET-21 默认开启维持不变）**：`LW_AUDIO_AVAILABLE = False`、`LW_AUDIO_DRAFT_AVAILABLE = True`；两个 MP3 草稿位于 `game/audio/drafts/`（NA-94 BGM 60 s、NA-95 雨声 15.22 s，ffmpeg `libmp3lame -q:a 4` 转码）；`lw_draft_audio_enabled()` 读 `persistent.lw_draft_audio`（SET-21，默认开）；`lw_sync_scene_audio(scene_key)` 进场景开 BGM 草稿、雨景（`a2_03` / `a3_03`）开 `amb` 雨声、关闭设置停全部草稿；`lw_set_maintenance_layer(maintenance)` 在草稿开启时对 `bgm_l2` 做 `maintenance>=4 → 0.5` 否则 `1.0`（delay 5 s）的整轨近似；`lw_stop_all_audio()` 退出试读 / 原型时调用。草稿为立即停止（`fadeout=0.0`），与正式“永不骤停”的偏差见 `03_audio/audio-plan.md` v0.3 §8。
+- **草稿占位（D-055，当前已接入；D-057 用户确认“音频默认保留”，SET-21 默认开启维持不变；D-063 R1 重写；D-066 扩用 3-01 急雨段）**：`LW_AUDIO_AVAILABLE = False`、`LW_AUDIO_DRAFT_AVAILABLE = True`；两个 MP3 占位位于 `game/audio/drafts/`（NA-94 BGM-A 经 R1 处理：0.6 s 交叉淡化无缝 59.400 s / −20.3 LUFS / 真峰值 −3.4 dBFS / 1,127,817 B；NA-95 雨声经 R1 处理：0.35 s 单位 14.873 s ×9 = 133.857 s 无缝平铺 / −22.3 LUFS / 真峰值 −3.1 dBFS / 2,428,262 B；工具 `04_engine/tools/audio_pipeline.py`（NA-117），报告 `03_audio/drafts/r1_report.json`（NA-118）；MP3 播放器层循环接缝待人工试听复核）；`lw_draft_audio_enabled()` 读 `persistent.lw_draft_audio`（SET-21，默认开）；`lw_sync_scene_audio(scene_key)` 进场景开 BGM 占位、雨景（`a2_03` / `a3_03`）开 `amb` 雨声、关闭设置停全部草稿；D-066 起 `lw_audio_on_label` 在 3-01 `ink_a3_01_rain_and_umbrella`（傍晚急雨）按需起播 `amb`，下一场景入口停止；SET-21 标签 / 说明见 D-065；`lw_set_maintenance_layer(maintenance)` 在草稿开启时对 `bgm_l2` 做 `maintenance>=4 → 0.5` 否则 `1.0`（delay 5 s）的整轨近似；`lw_stop_all_audio()` 退出试读 / 原型时调用。草稿为立即停止（`fadeout=0.0`），与正式“永不骤停”的偏差见 `03_audio/audio-plan.md` v0.3 §8。
 
 ### 6.5 资产导入与 hash 校验
 1. 资产生成/交付 → `02_art/final/`、`03_audio/final/` → 在 `asset-manifest.md` 填 hash；
@@ -181,7 +185,7 @@
 - 在 Ren'Py 中以无人值守模式运行（`renpy.sh <proj> --command` 或内置 `config.developer` 脚本自动点选），按策略枚举选择：
   1. 全“如实”路径 → 应到 E-C1 或 E-0C（以 ink 层 `test-play.mjs` 为准）；
   2. 全“表演”路径 → E-A2 / E-B2 区间内某结局；
-  3. 逐条覆盖 7 个结局 + CW-02 播放/跳过两分支（3-08 试读：t32 默认跳过摘要、t33 允许播放许野变体，两路径零变量差异）+ 3-05 硬编码收缩路径 + 3-06 零变量微选项路径 + 3-07 三分支（是 / 不想让你失望或不是故意 / 我没有）+ 3-09 的 `main_line` 锁定两分支（t34 ④ + `w1_pick="A"`；t35 ② 平局锁 B）+ 音频草稿同步与 SET-21 开关 + 2-02 / 2-06 背景与 3-07 沈青立绘切换顺序（t31）；
+  3. 逐条覆盖 7 个结局 + CW-02 播放/跳过两分支（3-08 试读：t32 默认跳过摘要、t33 允许播放许野变体，两路径零变量差异）+ 3-05 硬编码收缩路径 + 3-06 零变量微选项路径 + 3-07 三分支（是 / 不想让你失望或不是故意 / 我没有）+ 3-09 的 `main_line` 锁定两分支（t34 ④ + `w1_pick="A"`；t35 ② 平局锁 B）+ 4-01《木牌》C 线重开与 `place+1`（t36）+ 音频草稿同步与 SET-21 开关 + 2-02 / 2-06 背景与 3-07 沈青立绘切换顺序（t31）+ 全素材接入映射与 3-01 起雨（t37）；
 - 输出：到达结局清单、未到达结局（失败）、不可达 label 清单（失败）、`flag_cwc02_played` 不影响结局路由的断言；
 - 与 `ink` 层遍历（`~/Applications/inkjs/test-play.mjs`）结果交叉比对。
 
@@ -190,7 +194,7 @@
 ## 9. 验收标准（原型 → 首版）
 - 机制 M-01 ~ M-09（`mechanism-spec.md` 第 8 节）全部通过；
 - 无障碍 A-01 ~ A-15（`accessibility-spec.md` 第 9 节）M 级全部通过；
-- 内容警告：跳过 3-08 与播放 3-08 的结论路由 100% 一致；跳过过的场景有摘要；跳过次数无任何负面后果；3-09 仅 CW-01 直接播放，跳过 3-08 的路径同样可到达 3-09（不指名昨夜来者）；
+- 内容警告：跳过 3-08 与播放 3-08 的结论路由 100% 一致；跳过过的场景有摘要；跳过次数无任何负面后果；3-09 / 4-01 仅 CW-01 直接播放，跳过 3-08 的路径同样可到达 3-09 与 4-01（不指名昨夜来者）；
 - 7 个结局均可由自动遍历到达；
 - `verify_assets` 通过；`renpy lint` 无 error；
 - 三个桌面平台各出一次构建，能在干净环境启动并完成 1-03。
@@ -225,3 +229,4 @@
 | v0.5 | 2026-12-19 | D-056 / D-057：新增 `systems/scene_visuals.rpy`（NA-99：BG-08a 于 2-02 / 2-06，沈青 warm / worried 于 3-07；`lw_sprite_right` 按 1280×720 虚拟分辨率缩放 0.52）；§5 工程树与 §6.3 增补场景画面实现；试读入口 `lw_apply_scene_visual`、`label_callbacks` 切换立绘、设置页新增 AI 辅助稿说明；新增 t31，全量 32 用例 / 61 断言 / 72 截图（lint 4 images / 42 screens）；D-057 音频草稿默认保留（SET-21 默认开）；发行包 v1.12 |
 | v0.6 | 2026-12-19 | D-059：试读接入 3-08《坐在堤上的人》（CW-02 · 默认跳过并显示摘要，24 场景）；`lw_reading_play` 增 `"02" in cw` 分支调用 `lw_scene_prompt_cw02` 与 `ink_a3_08_entry`，生成脚本 `# cw-skip` 原文 / 摘要 / 直接汇合三路零变量差异；`LW_READING_SCENES` 增 `a3_08`、章卡与结束屏更新；新增 t32 / t33 与截图 `72`～`75`，t24 截图等待 0.4→1.0 稳定并重建 `57` 基线；全量 34 用例 / 63 断言 / 76 截图、lint 2,217 dialogue blocks / 4 images；manifest v0.16（114 项）；发行包 v1.13 |
 | v0.7 | 2026-12-19 | D-062：试读接入 3-09《最低的一格》（W-2，25 场景、第三幕收官）；`globals.ink` / `2-09` 增 `w1_pick` / `main_line`（变量 24 → 26）；`lw_reading_play` 3-09 直接播放（CW-01）；`ink2renpy` / `ink_build` 字符串字面量跳过、`ink_paths` 600 路径；新增 t34 / t35，全量 36 用例 / 64 断言 / 78 截图；lint 2,316 dialogue blocks / 60 menus；发行包 v1.14 |
+| v0.8 | 2026-12-20 | D-063 / D-064 / D-065 / D-066：4-01《木牌》接入试读（26 场景，第四幕开篇）与 t36；全素材二次接入（BG-08a / 沈青立绘扩用、视频 NA-119 WebM → 3-01、3-01 急雨段雨声）与 t37；音频 R1（`audio_pipeline.py` 重写 NA-94 / NA-95）；设置页 AI 标注改 D-060 新口径；全量 38 用例 / 65 断言 / 83 截图；lint 2,444 dialogue blocks / 67 menus / 5 images / 42 screens；`verify_assets` 123 项（manifest v0.19）；发行包 v1.15 |
