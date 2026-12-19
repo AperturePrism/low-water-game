@@ -1641,6 +1641,7 @@ testcase lw_t33_cw02_scene_play:
 # ===========================================================================
 label lw_test_act3_lowest_notch_none_start:
     $ lw_apply_accessibility()
+    $ lw_apply_scene_visual("a4_03")
     scene bg paper
     $ persistent.lw_draft_audio = False
     $ persistent.lw_prompt_cards = True
@@ -1712,6 +1713,7 @@ testcase lw_t34_act3_lowest_notch_none:
 
 label lw_test_act3_lowest_notch_tie_start:
     $ lw_apply_accessibility()
+    $ lw_apply_scene_visual("a4_03")
     scene bg paper
     $ persistent.lw_draft_audio = False
     $ persistent.lw_prompt_cards = True
@@ -1776,6 +1778,7 @@ testcase lw_t35_act3_lowest_notch_tie:
 # D-064 第四幕 4-01《木牌》（C 线重开；main_line 变体 + place+1）
 label lw_test_act4_wooden_sign_start:
     $ lw_apply_accessibility()
+    $ lw_apply_scene_visual("a4_03")
     scene bg paper
     $ persistent.lw_draft_audio = False
     $ persistent.lw_prompt_cards = True
@@ -1943,6 +1946,7 @@ testcase lw_t37_asset_full:
 # ===========================================================================
 label lw_test_ten_before_start:
     $ lw_apply_accessibility()
+    $ lw_apply_scene_visual("a4_03")
     scene bg paper
     $ persistent.lw_draft_audio = False
     $ persistent.lw_prompt_cards = True
@@ -2061,6 +2065,152 @@ testcase lw_t39_act4_ten_before_other:
     assert screen "choice"
     screenshot "84-t39-4-02-other"
     click "（把垃圾袋扔进垃圾桶，回了他一句「哦」。）"
+    $ persistent.lw_note_auto = True
+    advance until screen "main_menu" timeout 120
+    $ persistent.lw_draft_audio = True
+
+
+# ===========================================================================
+# D-068 第四幕 4-03《一床被单》：A 线完整展开（3 主选项，① → exposure_A+1；6 微选项 + 手记 3 组；沈青立绘）
+# ===========================================================================
+label lw_test_one_sheet_start:
+    $ lw_apply_accessibility()
+    $ lw_apply_scene_visual("a4_03")
+    scene bg paper
+    $ persistent.lw_draft_audio = False
+    $ persistent.lw_prompt_cards = True
+    $ persistent.lw_cw04_mode = "play"
+    $ persistent.lw_note_auto = False
+    $ inkv_maintenance = 2
+    $ inkv_exposure_A = 1
+    $ inkv_exposure_B = 1
+    $ inkv_exposure_C = 0
+    $ inkv_accuracy_A = 2
+    $ inkv_accuracy_B = 0
+    $ inkv_accuracy_C = 0
+    $ inkv_weight_A = 4
+    $ inkv_weight_B = 1
+    $ inkv_weight_C = 0
+    $ inkv_w1_pick = "A"
+    $ inkv_main_line = "A"
+    $ inkv_place = 1
+    $ inkv_flag_sank = False
+    $ inkv_flag_a1_hesitated = False
+    $ inkv_flag_cwc02_played = False
+    $ lw_note_reset()
+    $ inkv_note_self = "还撑得住"
+    call expression "ink_a4_03_entry" from _lw_test_t40_04
+    $ assert inkv_exposure_A == 2 and inkv_maintenance == 2 and inkv_place == 1
+    $ assert inkv_main_line == "A" and inkv_w1_pick == "A"
+    $ assert inkv_exposure_B == 1 and inkv_exposure_C == 0 and inkv_accuracy_A == 2 and inkv_accuracy_B == 0 and inkv_accuracy_C == 0
+    $ assert inkv_weight_A == 4 and inkv_weight_B == 1 and inkv_weight_C == 0
+    $ assert inkv_flag_sank == False and inkv_flag_a1_hesitated == False and inkv_flag_cwc02_played == False
+    $ assert lw_note_lines() == ["被单有太阳味", "手机亮了一下", "冰箱上磁铁还在"]
+    $ assert len(lw_note_lines()) <= 5 and all(len(x) <= 12 for x in lw_note_lines())
+    $ assert inkv_note_self == "还撑得住"
+    return
+
+testcase lw_t40_act4_one_sheet:
+    $ _test.transition_timeout = 0.05
+    $ persistent.lw_note_auto = False
+    pause 1.5
+    run Start("lw_test_one_sheet_start")
+    pause 1.0
+    $ assert lw_note_lines() == ["九月初 周六", "太阳晒到窗台", "冰箱门上空了一块"]
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（弯腰把床上的薄毯叠起来。）"
+    advance until screen "choice" timeout 60
+    pause 0.2
+    $ assert lw_note_lines() == ["门外站着姐", "抱着一床被单", "她没有掏钥匙"]
+    click "（走过去，把眼睛凑到猫眼上。）"
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（手停在门把上，没有动。）"
+    advance until screen "choice" timeout 60
+    pause 0.3
+    assert screen "choice"
+    pause 0.2
+    $ assert not renpy.showing("shenqing")
+    screenshot "85-t40-4-03-choice"
+    click "（把门打开。）「姐，进来坐会儿吧。不过今天别收我屋子。」"
+    pause 0.3
+    $ assert renpy.showing("shenqing")
+    advance until screen "choice" timeout 60
+    pause 0.3
+    $ assert inkv_exposure_A == 2 and inkv_maintenance == 2
+    $ assert lw_note_lines() == ["被单有太阳味", "手机亮了一下", "冰箱上磁铁还在"]
+    $ assert not renpy.showing("shenqing")
+    click "（站到床边，把被单抖开。）"
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（回了一个“嗯”。）"
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（倒了点水在袖口上，把那块空出来的地方擦了擦。）"
+    $ persistent.lw_note_auto = True
+    advance until screen "main_menu" timeout 120
+    $ persistent.lw_draft_audio = True
+
+
+# ===========================================================================
+# D-068 第四幕 4-03《一床被单》：非 A 线（main_line == "B"）简略背景场景（无主选项、零变量、3 微选项）
+# ===========================================================================
+label lw_test_one_sheet_other_start:
+    $ lw_apply_accessibility()
+    $ lw_apply_scene_visual("a4_03")
+    scene bg paper
+    $ persistent.lw_draft_audio = False
+    $ persistent.lw_prompt_cards = True
+    $ persistent.lw_cw04_mode = "play"
+    $ persistent.lw_note_auto = False
+    $ inkv_maintenance = 3
+    $ inkv_exposure_A = 1
+    $ inkv_exposure_B = 2
+    $ inkv_exposure_C = 0
+    $ inkv_accuracy_A = 1
+    $ inkv_accuracy_B = 0
+    $ inkv_accuracy_C = 0
+    $ inkv_weight_A = 4
+    $ inkv_weight_B = 1
+    $ inkv_weight_C = 0
+    $ inkv_w1_pick = "B"
+    $ inkv_main_line = "B"
+    $ inkv_place = 1
+    $ inkv_flag_sank = True
+    $ lw_note_reset()
+    $ inkv_note_self = ""
+    call expression "ink_a4_03_entry" from _lw_test_t41_04
+    $ assert inkv_maintenance == 3 and inkv_exposure_A == 1 and inkv_exposure_B == 2 and inkv_exposure_C == 0
+    $ assert inkv_accuracy_A == 1 and inkv_accuracy_B == 0 and inkv_accuracy_C == 0
+    $ assert inkv_weight_A == 4 and inkv_weight_B == 1 and inkv_weight_C == 0
+    $ assert inkv_main_line == "B" and inkv_w1_pick == "B" and inkv_place == 1
+    $ assert inkv_flag_sank == True
+    $ assert lw_note_lines() == ["被单抱在手里", "屋里一股太阳味", "手机没有再响"]
+    $ assert len(lw_note_lines()) <= 5 and all(len(x) <= 12 for x in lw_note_lines())
+    return
+
+testcase lw_t41_act4_one_sheet_other:
+    $ _test.transition_timeout = 0.05
+    $ persistent.lw_note_auto = False
+    pause 1.5
+    run Start("lw_test_one_sheet_other_start")
+    pause 1.0
+    $ assert lw_note_lines() == ["九月初 周六", "太阳晒到窗台", "冰箱门上空了一块"]
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（弯腰把床上的薄毯叠起来。）"
+    advance until screen "choice" timeout 60
+    pause 0.3
+    $ assert lw_note_lines() == ["姐站在门外", "被单晒得发脆", "她说“搁下就走”"]
+    $ assert renpy.showing("shenqing")
+    assert screen "choice"
+    screenshot "86-t41-4-03-other"
+    click "（伸手接过袋子，说了声“谢谢姐”。）"
+    advance until screen "choice" timeout 60
+    pause 0.3
+    $ assert not renpy.showing("shenqing")
+    click "（把被单从袋子里拿出来，抖开看了看。）"
     $ persistent.lw_note_auto = True
     advance until screen "main_menu" timeout 120
     $ persistent.lw_draft_audio = True

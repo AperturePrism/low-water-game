@@ -1,4 +1,4 @@
-# 《低水位》场景画面（D-056 Phase B AI 生成临时美术 + D-066 全素材接入）
+# 《低水位》场景画面（D-056 Phase B AI 生成临时美术 + D-066 全素材接入 + D-068 4-03 沈青立绘扩用）
 #
 # 资产（均为 AI 生成 · demo 临时资产 · 后续打磨逐步替换，D-060）：
 #   images/bg/bg_08_tailor_open.png       BG-08a 秀兰裁缝铺·内（开门）· 1920×1080（视觉方向 BG-08）
@@ -11,7 +11,9 @@
 #     4-01《木牌》进店后（inside 起，门口之前仍为纸面）；3-04《关着的门》门是关着的，刻意不用“开门”背景。
 #   · 沈青立绘：1-06《周日的饭》（schedule_appears 起 warm → a1_no worried → after_lunch warm）、2-05《家宴》（入场 warm →
 #     b_no_unheard worried → tail warm）、2-08《提前的勾》（saw_table 起 worried）、2-09 去姐姐家分支（w_a warm → tail 收起）、
-#     3-07《空白的表》（原有：lunch warm → choice worried → tail/departure warm）。
+#     3-07《空白的表》（原有：lunch warm → choice worried → tail/departure warm）、
+#     4-03《一床被单》（A 线：c_yes worried → c_yes_talk warm；c_deflect worried；c_closed 不开门不显示立绘；tail 隐藏；
+#     非 A 线：n_door worried → n_back 隐藏）。
 #   · 视频 NA-81：3-01《涨水》levee_morning 段落（红白警戒线、石阶涨水与水尺，与正文吻合；library_arrive 起回纸面）。
 #   · 其余场景（含单人、纸面默念、夜堤 3-08 等）保持纸面底。
 # 未来替换 AI 资产时，只需替换 images/ 或 video/ 下同名文件并更新 asset-manifest。
@@ -113,6 +115,18 @@ init python:
         elif k == "a4_01":
             if label_name == "ink_a4_01_inside":
                 lw_swap_bg("bg_tailor_open")
+
+        elif k == "a4_03":
+            if label_name == "ink_a4_03_c_yes":
+                renpy.show("shenqing worried", at_list=[lw_sprite_right])
+            elif label_name == "ink_a4_03_c_yes_talk":
+                renpy.show("shenqing warm", at_list=[lw_sprite_right])
+            elif label_name == "ink_a4_03_c_deflect":
+                renpy.show("shenqing worried", at_list=[lw_sprite_right])
+            elif label_name == "ink_a4_03_n_door":
+                renpy.show("shenqing worried", at_list=[lw_sprite_right])
+            elif label_name in ("ink_a4_03_tail", "ink_a4_03_n_back", "ink_a4_03_scene_end"):
+                renpy.hide("shenqing")
 
     def lw_visual_label_callback(label, abnormal=False):
         try:

@@ -697,6 +697,34 @@
         "01"
       ],
       "cw_segments": []
+    },
+    {
+      "key": "a4_03",
+      "ink": "01_narrative/ink/act4/4-03-sheet.ink",
+      "ink_sha256": "f9badaf0788f06ba52d6834f818efdc1583941203ea76ef7a749f70f376bca00",
+      "json": "01_narrative/ink/act4/4-03-sheet.json",
+      "json_sha256": "7438c2002b8c419c8dbee76f72190dbfbc09d67b5576d08b2d9593f844135074",
+      "rpy": "04_engine/renpy/low-water/game/ink_generated/a4_03.rpy",
+      "rpy_sha256": "a35075a3c7200625cd7433032d947b5d7e9a94eeab2cac84b6c981d356ede16a",
+      "knots": [
+        "scene_start",
+        "a_knock",
+        "a_choice",
+        "c_yes",
+        "c_yes_talk",
+        "c_yes_talk2",
+        "c_deflect",
+        "c_closed",
+        "tail",
+        "n_door",
+        "n_back",
+        "scene_end"
+      ],
+      "scene_cw": [
+        "01",
+        "04"
+      ],
+      "cw_segments": []
     }
   ]
 }

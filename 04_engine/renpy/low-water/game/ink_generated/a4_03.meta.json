@@ -1,0 +1,26 @@
+{
+  "key": "a4_03",
+  "source": "01_narrative/ink/act4/4-03-sheet.ink",
+  "sha256": "f9badaf0788f06ba52d6834f818efdc1583941203ea76ef7a749f70f376bca00",
+  "entry": "scene_start",
+  "knots": [
+    "scene_start",
+    "a_knock",
+    "a_choice",
+    "c_yes",
+    "c_yes_talk",
+    "c_yes_talk2",
+    "c_deflect",
+    "c_closed",
+    "tail",
+    "n_door",
+    "n_back",
+    "scene_end"
+  ],
+  "scene_cw": [
+    "01",
+    "04"
+  ],
+  "cw_segments": [],
+  "has_cw02": false
+}
