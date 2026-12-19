@@ -1,15 +1,16 @@
-# 《低水位》音频分层通道 + AI 生成临时音频接入（D-055 / D-060 / D-063 R1 / D-066 雨声扩用）
-# 依据：03_audio/audio-plan.md（3 组 × 3 层 BGM、7 条无缝环境循环、SFX 清单）
+# 《低水位》音频分层通道 + AI 生成临时音频 / 语音接入
+# 依据：03_audio/audio-plan.md（3 组 × 3 层 BGM、7 条无缝环境循环、SFX 清单）与 D-069 素材扩充包
 #   - BGM 正式版分 L1 基础环境层 / L2 极简旋律层 / L3 事件层，叠加播放，不做单条整曲切换。
 #   - maintenance 高（>=4）时 L2 在 5 秒内缓慢 −3dB（听感上“走远了一点”），不得出现可被读出的数值提示。
 #
-# 当前接入的是 AI 生成 · demo 临时资产（后续打磨逐步替换；详见 00_docs/asset-manifest.md、D-055 / D-060）：
-#   - bgm_dike_a_draft.mp3：由 03_audio/drafts/ai-draft_bgm_dike_base.m4a 经 audio_pipeline.py R1 处理
-#     （D-063：尾头 0.6s 交叉淡化无缝 59.4s、−20.3 LUFS、真峰值 −3.4 dBFS）。草稿是 L1+L2 单轨混音、没有分轨，
-#     因此暂挂在 bgm_l2 通道上作整轨占位；maintenance >= 4 时的缓降会作用于整条草稿，属于近似，不是正式的“只降旋律层”。
-#   - amb_rain_draft.mp3：由 03_audio/drafts/ai-draft_amb_rain.wav 经 audio_pipeline.py R1 处理
-#     （D-063：0.35s 交叉淡化单位 ×9 = 133.857s 无缝平铺、−22.3 LUFS、真峰值 −3.1 dBFS；MP3 播放器层接缝待人工试听复核）。
-#   - 草稿音频可在「阅读与内容设置 → 音频草稿（AI 生成 · 临时资产）」关闭；关闭后全程无声也能通关。
+# 当前接入的是 AI 生成 · demo 临时资产（后续打磨逐步替换；详见 00_docs/asset-manifest.md、D-055 / D-060 / D-069）：
+#   - bgm_dike_a_draft.mp3：BGM-A《低水位日常》草稿（audio_pipeline R1 处理，59.4s 循环，−20.3 LUFS）。
+#   - bgm_rel_b_draft.mp3：BGM-B《关系》草稿（text_to_music 生成 60s，audio_pipeline 处理，59.4s 循环）。
+#     BGM-C《低水位夜》原定文生音乐请求被平台版权相似性检查拦截，未重试；夜戏改用 amb_night_low_draft 环境铺底 + BGM-A。
+#   - amb_rain / amb_tailor / amb_alley_night / amb_dike_wind / amb_night_low_draft.mp3：5 条环境循环草稿（均经 audio_pipeline 循环/响度/真峰值处理）。
+#   - sfx_sewing_draft.mp3 / sfx_buttons_draft.mp3：日常音效草稿（loudnorm 归一）。
+#   - audio/voice/*.mp3：7 条角色语音草稿（text_to_audio_plus，虚构合成音色，不克隆任何真实人物；loudnorm 归一）。
+#   - 草稿音频可在设置里关闭（音乐/环境/SFX 与角色语音分开开关）；全程无声也能通关。语音开启时也不替代字幕。
 #   - 正式资产导入 03_audio/final/ 并登记 manifest 后，替换草稿路径并把 LW_AUDIO_AVAILABLE 置 True。
 
 init 1 python:
@@ -19,6 +20,7 @@ init 1 python:
     renpy.music.register_channel("bgm_l3", mixer="music", loop=False)
     renpy.music.register_channel("amb", mixer="music", loop=True)
     renpy.music.register_channel("sfx_daily", mixer="sfx", loop=False)
+    renpy.music.register_channel("voice_ai", mixer="voice", loop=False)
 
     # 最终音频资产（03_audio/final/）尚未导入；保持 False，避免把草稿当成正式音频。
     LW_AUDIO_AVAILABLE = False
@@ -27,71 +29,189 @@ init 1 python:
 
     LW_AUDIO_DRAFT_FILES = {
         "bgm_dike_a": "audio/drafts/bgm_dike_a_draft.mp3",
+        "bgm_rel_b": "audio/drafts/bgm_rel_b_draft.mp3",
         "amb_rain": "audio/drafts/amb_rain_draft.mp3",
+        "amb_tailor": "audio/drafts/amb_tailor_draft.mp3",
+        "amb_alley_night": "audio/drafts/amb_alley_night_draft.mp3",
+        "amb_dike_wind": "audio/drafts/amb_dike_wind_draft.mp3",
+        "amb_night_low": "audio/drafts/amb_night_low_draft.mp3",
+        "sfx_sewing": "audio/drafts/sfx_sewing_draft.mp3",
+        "sfx_buttons": "audio/drafts/sfx_buttons_draft.mp3",
     }
-    # 雨天环境草稿出现场景（AMB-06：2-03《梅雨》、3-03《四天》；D-066 增 3-01 的傍晚急雨段由 label 回调触发，见下）
+
+    # 场景 → BGM 草稿（默认 BGM-A；关系/裁缝铺/姐姐家场景用 BGM-B）
+    LW_AUDIO_BGM_SCENES = {
+        "a1_05": "bgm_rel_b",
+        "a1_06": "bgm_rel_b",
+        "a2_02": "bgm_rel_b",
+        "a2_05": "bgm_rel_b",
+        "a2_06": "bgm_rel_b",
+        "a3_04": "bgm_rel_b",
+        "a3_07": "bgm_rel_b",
+        "a4_01": "bgm_rel_b",
+        "a4_03": "bgm_rel_b",
+        "a4_04": "bgm_rel_b",
+    }
+
+    # 场景 → 环境草稿（每个场景至多一条；雨 > 巷夜 > 裁缝铺 > 江堤 > 夜晚）
+    LW_AUDIO_AMBIENCE_SCENES = {
+        "a1_01": "amb_dike_wind",
+        "a1_05": "amb_tailor",
+        "a1_07": "amb_dike_wind",
+        "a2_01": "amb_night_low",
+        "a2_02": "amb_tailor",
+        "a2_03": "amb_rain",
+        "a2_06": "amb_tailor",
+        "a2_07": "amb_alley_night",
+        "a3_01": "amb_dike_wind",
+        "a3_03": "amb_rain",
+        "a3_06": "amb_dike_wind",
+        "a3_08": "amb_night_low",
+        "a3_09": "amb_night_low",
+        "a4_01": "amb_tailor",
+        "a4_02": "amb_alley_night",
+        "a4_04": "amb_tailor",
+    }
+    # 雨天环境草稿出现场景（兼容旧常量；2-03《梅雨》、3-03《四天》）
     LW_AUDIO_RAIN_SCENES = ("a2_03", "a3_03")
     # 场景内中途起雨的 label（3-01《涨水》：「傍晚五点半，天忽然黑下来，下了一阵急雨」）
     LW_AUDIO_RAIN_LABELS = ("ink_a3_01_rain_and_umbrella",)
 
+    # 场景内音效 label 提示（短音效，叠在环境/语音之外）
+    LW_AUDIO_SFX_LABELS = {
+        "ink_a4_01_stay": "sfx_sewing",
+        "ink_a4_04_c_take": "sfx_buttons",
+    }
+
+    # 场景内语音草稿（AI 合成音色；挂在台词所在 knot 开头，该 knot 第一句即对应台词）
+    LW_VOICE_CUES = {
+        "ink_a2_06_c_asked_now": "audio/voice/v_lin_a206_now.mp3",
+        "ink_a3_04_c_knock_2": "audio/voice/v_lin_a304_open.mp3",
+        "ink_a3_04_c_knock_1": "audio/voice/v_lin_a304_open.mp3",
+        "ink_a4_04_offer": "audio/voice/v_lin_a404_offer.mp3",
+        "ink_a4_04_c_take": "audio/voice/v_lin_a404_take.mp3",
+        "ink_a4_04_c_think": "audio/voice/v_lin_a404_think.mp3",
+        "ink_a4_04_c_decline": "audio/voice/v_lin_a404_decline.mp3",
+    }
+    # 台词不在 knot 第一句时，按台词原文触发语音（4-02 许野“每天十点前……”在 4 段叙述之后）
+    LW_VOICE_TEXT_CUES = {
+        "「每天十点前，你发我一个‘在’字。我回你一个‘嗯’。别的什么都不用说。」": "audio/voice/v_xu_a402_rule.mp3",
+    }
+
     def lw_draft_audio_enabled():
-        """设置项：草稿音频是否允许播放（默认开；可在设置里关闭）。"""
+        """设置项 SET-21：音乐/环境/音效草稿是否允许播放（默认开；可在设置里关闭）。"""
         return bool(getattr(persistent, "lw_draft_audio", True))
+
+    def lw_draft_voice_enabled():
+        """设置项 SET-22：角色语音草稿是否允许播放（默认开；可在设置里关闭）。"""
+        return bool(getattr(persistent, "lw_draft_voice", True))
 
     def lw_set_maintenance_layer(maintenance):
         """按 mechanism-spec 的缓变规则调整 L2 旋律层；设置改动只发生在场景切换处。
-        当前 bgm_l2 上挂的是单轨 BGM-A 草稿，缓降作用于整轨（占位近似，后续打磨分轨替换，D-060）。"""
+        当前 bgm_l2 上挂的是单轨 BGM 草稿，缓降作用于整轨（占位近似，后续打磨分轨替换，D-060）。"""
         if not LW_AUDIO_DRAFT_AVAILABLE or not lw_draft_audio_enabled():
             return
         target = 0.5 if maintenance >= 4 else 1.0
         renpy.music.set_volume(target, delay=5.0, channel="bgm_l2")
 
     def lw_stop_draft_audio(fadeout=0.0):
-        """停止全部草稿音乐/环境层（不影响系统音效通道）。草稿阶段默认立即停止（D-055）。"""
+        """停止全部草稿音乐/环境层（不影响语音与系统音效通道）。"""
         for ch in ("bgm_l1", "bgm_l2", "bgm_l3", "amb"):
             try:
                 renpy.music.stop(channel=ch, fadeout=fadeout)
             except Exception:
                 pass
+        try:
+            store.lw_current_bgm_key = ""
+            store.lw_current_amb_key = ""
+        except Exception:
+            pass
+
+    def lw_stop_voice(fadeout=0.0):
+        """停止当前角色语音（换场景或关闭语音时调用）。"""
+        try:
+            renpy.music.stop(channel="voice_ai", fadeout=fadeout)
+        except Exception:
+            pass
 
     def lw_sync_scene_audio(scene_key):
-        """场景切换时同步草稿音频：启动/保持 BGM-A 草稿；雨景开/关雨天环境草稿。
-        若设置里关闭了草稿音频，则停掉全部草稿声音。全程无声音也可正常阅读。"""
+        """场景切换时同步草稿音频：按场景切 BGM-A / BGM-B，按场景切环境循环；换场景时停掉上一条语音。
+        若设置里关闭了草稿音频，则停掉全部草稿音乐/环境声音。全程无声音也可正常阅读。"""
+        lw_stop_voice(fadeout=0.0)
+
         if not LW_AUDIO_DRAFT_AVAILABLE or not lw_draft_audio_enabled():
             lw_stop_draft_audio(fadeout=0.0)
             return
 
-        # BGM-A 草稿：已播放则保持，不重复从头开始
-        if not renpy.music.get_playing(channel="bgm_l2"):
-            renpy.music.play(LW_AUDIO_DRAFT_FILES["bgm_dike_a"], channel="bgm_l2", loop=True, fadein=2.0)
+        bgm_key = LW_AUDIO_BGM_SCENES.get(scene_key, "bgm_dike_a")
+        if store.lw_current_bgm_key != bgm_key or not renpy.music.get_playing(channel="bgm_l2"):
+            renpy.music.play(LW_AUDIO_DRAFT_FILES[bgm_key], channel="bgm_l2", loop=True, fadein=2.0)
+            store.lw_current_bgm_key = bgm_key
 
         # 维持成本缓变（读取当前叙事状态，仅场景切换处更新）
         lw_set_maintenance_layer(getattr(store, "inkv_maintenance", 2))
 
-        # 雨天环境草稿
-        if scene_key in LW_AUDIO_RAIN_SCENES:
-            if not renpy.music.get_playing(channel="amb"):
-                renpy.music.play(LW_AUDIO_DRAFT_FILES["amb_rain"], channel="amb", loop=True, fadein=1.5)
-        else:
-            if renpy.music.get_playing(channel="amb"):
-                # 草稿阶段：离开雨景时直接停雨天环境草稿（无淡出；正式音频再细化）
+        amb_key = LW_AUDIO_AMBIENCE_SCENES.get(scene_key, "")
+        if store.lw_current_amb_key != amb_key:
+            if amb_key:
+                renpy.music.play(LW_AUDIO_DRAFT_FILES[amb_key], channel="amb", loop=True, fadein=1.5)
+            else:
                 renpy.music.stop(channel="amb", fadeout=0.0)
+            store.lw_current_amb_key = amb_key
 
     def lw_stop_all_audio():
-        """「我现在需要离开」/试读结束：立即淡出全部剧情声音（含草稿音频）。"""
-        for ch in ("music", "bgm_l1", "bgm_l2", "bgm_l3", "amb", "sfx_daily", "sound"):
+        """「我现在需要离开」/试读结束：立即淡出全部剧情声音（含草稿音频与语音）。"""
+        for ch in ("music", "bgm_l1", "bgm_l2", "bgm_l3", "amb", "sfx_daily", "voice_ai", "sound"):
             try:
                 renpy.music.stop(channel=ch, fadeout=0.4)
             except Exception:
                 pass
 
+    def lw_play_voice(cue):
+        """播放一条角色语音草稿（独立开关 SET-22，不依赖 SET-21）；字幕仍以正文为准。"""
+        if not cue or not lw_draft_voice_enabled():
+            return
+        try:
+            if renpy.loadable(cue):
+                renpy.music.stop(channel="voice_ai", fadeout=0.0)
+                renpy.music.play(cue, channel="voice_ai", loop=False)
+        except Exception:
+            pass
+
+    def lw_voice_on_text(what):
+        """按台词原文触发语音（character_callback 的 begin 事件调用；用于台词不在 knot 首句的情形）。"""
+        cue = LW_VOICE_TEXT_CUES.get(what or "")
+        if cue:
+            lw_play_voice(cue)
+
+    def lw_voice_text_callback(event, interact=True, **kwargs):
+        if event == "begin":
+            try:
+                lw_voice_on_text(kwargs.get("what", ""))
+            except Exception:
+                pass
+
     def lw_audio_on_label(label_name, *args):
-        """场景内中途起雨：3-01《涨水》rain_and_umbrella 起播雨天环境草稿；离场时由下一场景入口停止（D-066）。"""
+        """场景内中途起雨 / 短音效 / 角色语音草稿（由 label_callback 调用，D-066 / D-069）。"""
+        # 语音：独立开关，不依赖 SET-21
+        lw_play_voice(LW_VOICE_CUES.get(label_name))
+
         if not LW_AUDIO_DRAFT_AVAILABLE or not lw_draft_audio_enabled():
             return
+
         if label_name in LW_AUDIO_RAIN_LABELS:
-            if not renpy.music.get_playing(channel="amb"):
-                renpy.music.play(LW_AUDIO_DRAFT_FILES["amb_rain"], channel="amb", loop=True, fadein=1.5)
+            rain_file = LW_AUDIO_DRAFT_FILES["amb_rain"]
+            if renpy.music.get_playing(channel="amb") != rain_file:
+                renpy.music.play(rain_file, channel="amb", loop=True, fadein=1.5)
+                store.lw_current_amb_key = "amb_rain"
+
+        sfx_key = LW_AUDIO_SFX_LABELS.get(label_name)
+        if sfx_key:
+            try:
+                if renpy.loadable(LW_AUDIO_DRAFT_FILES[sfx_key]):
+                    renpy.sound.play(LW_AUDIO_DRAFT_FILES[sfx_key], channel="sfx_daily")
+            except Exception:
+                pass
 
     def lw_audio_label_callback(label, abnormal=False):
         try:
@@ -102,3 +222,8 @@ init 1 python:
 init 999 python:
     if lw_audio_label_callback not in config.label_callbacks:
         config.label_callbacks.append(lw_audio_label_callback)
+    if lw_voice_text_callback not in config.all_character_callbacks:
+        config.all_character_callbacks.append(lw_voice_text_callback)
+
+default lw_current_bgm_key = ""
+default lw_current_amb_key = ""

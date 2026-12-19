@@ -2,8 +2,8 @@
 
 | 字段 | 内容 |
 |---|---|
-| 版本 | v0.6（D-055 草稿接入；D-057 音频默认保留；D-060 全 AI 制作口径 + D-061 音频替换调研；**D-063 R1 落地**：`audio_pipeline.py` 修复 NA-94 / NA-95 真峰值与循环，设置页口径已同步 D-060） |
-| 日期 | 2026-12-19 |
+| 版本 | v0.7（D-055 草稿接入；D-057 音频默认保留；D-060 全 AI 制作口径 + D-061 音频替换调研；D-063 R1 落地；**D-069 素材扩充包**：BGM-B + 4 环境循环 + 2 SFX + 7 条 AI 合成角色语音接入；BGM-C 被版权相似性检查拦截未重试） |
+| 日期 | 2026-12-20 |
 | 状态 | 需求与设计原则文档；**最终音频文件尚未产出**；D-046 已产出 2 条 AI 草稿（`drafts/ai-draft_bgm_dike_base.m4a`、`drafts/ai-draft_amb_rain.wav`）；按用户要求（D-055）其转码派生版 `bgm_dike_a_draft.mp3` / `amb_rain_draft.mp3` 已作为**运行期占位**接入 Ren'Py（可设置关闭，非最终资产；见 §8 与 `00_docs/asset-manifest.md` NA-94 / NA-95） |
 | 首要原则 | 声音设计原则优先于工具；**BGM 是可叠加的层，不是单条完整曲目**；环境音循环必须无缝；**不用惊悚音效表现“状态不好”** |
 | 关联 | `00_docs/production-plan.md` 3.5、`00_docs/asset-manifest.md`、`00_docs/ethics-guidelines.md` 4.8、`00_docs/mechanism-spec.md` |
@@ -118,6 +118,21 @@
 | 响度 | BGM 整混 −20 LUFS（±1.5），真峰值 ≤ −3 dBFS |
 | 验收 | ① 无缝循环 3 遍无接缝；② 无突发音量（无保护性限幅触发）；③ 4 轨音量可独立调整；④ 关闭全部声音可通关；⑤ 全程无第 1 节禁忌清单中的任何音效；⑥ manifest 逐条有 hash、来源、授权、AI 标注 |
 
+## 7.5 D-069 音频扩充落地（2026-12-20，全 AI 临时资产）
+
+| 资产 | 工具 / 处理 | 运行期路径 | 说明 |
+|---|---|---|---|
+| BGM-B《关系》 | `text_to_music` 60 s m4a → `audio_pipeline.py --kind bgm --loop-crossfade 0.6 --target-i -20` | `game/audio/drafts/bgm_rel_b_draft.mp3` | 59.4 s 无缝循环 / −19.9 LUFS / TP −3.4 dBFS；关系 / 裁缝铺 / 姐姐家场景 |
+| 环境 ×4：裁缝铺 / 洪闸巷夜 / 安澜堤风 / 低水位夜 | `text_to_audio_plus` → `audio_pipeline.py --kind amb --loop-crossfade 0.35 --target-i -22` | `game/audio/drafts/amb_{tailor,alley_night,dike_wind,night_low}_draft.mp3` | 均无缝循环；`amb_night_low` 首次下载截断已续传修复为 30 s |
+| SFX ×2：缝纫机踏板 / 扣子铁皮盒 | `text_to_audio_plus` → `ffmpeg loudnorm I=-20:TP=-3` | `game/audio/drafts/sfx_{sewing,buttons}_draft.mp3` | 4.0 s / 1.86 s；挂在 `ink_a4_01_stay` / `ink_a4_04_c_take` |
+| 角色语音 ×7 | `text_to_audio_plus`（虚构合成音色，不克隆真人）→ `loudnorm I=-18:TP=-2` 单声道 96k MP3 | `game/audio/voice/v_*.mp3` | 林秀兰 6 条 + 许野 1 条；`voice_ai` 通道独立开关 SET-22（默认开）；字幕始终保留 |
+
+- **BGM-C《低水位夜》缺失说明**：`text_to_music` 请求被平台版权相似性检查拦截并提示“未通过、无法返回、不要重试”；未重试、未换词绕过。夜戏改用 `amb_night_low_draft.mp3` 铺底 + BGM-A。
+- **偏差仍存**：BGM 仍为单轨（无 L1 / L2 分轨），`maintenance >= 4` 的缓降作用于整轨；离开场景音频仍直接停止（0 s 淡出）；正式替换时按 `audio-replacement-research.md` 逐步处理。
+- **设置**：SET-21 拆分为「音乐 / 环境 / 音效草稿（AI 生成 · 临时资产）」与「角色语音草稿（AI 合成音色 · 临时资产）」（SET-22），另增「语音（配音）」音量条；语音关闭不影响字幕与流程。
+
+---
+
 ## 8. D-055 草稿接入现状与偏差说明（2026-12-19，非最终资产）
 
 - **用户要求**：“最后接入音频的草稿”——把 D-046 的 2 条 AI 音频草稿接入 Ren'Py，先让试玩能听见声音，同时保持草稿性质、可关闭、可替换。
@@ -145,3 +160,4 @@
 | v0.4 | 2026-12-19 | D-057：用户确认“音频默认保留”；§6 / §8 更新为已确认保留、SET-21 默认开启维持不变；仍为可关闭的运行期占位，非最终配乐 |
 | v0.5 | 2026-12-19 | D-060 / D-061：全 AI 音频 demo 口径（不设人工编曲 / 配音 / 混音，逐步替换）；新增参考文档 `03_audio/audio-replacement-research.md`（实测草稿峰值超标、工具对比、自动管线、R0–R6 路线）；现有 NA-94 / NA-95 仍为运行期草稿，R1 起处理峰值与循环 |
 | v0.6 | 2026-12-20 | D-063 / D-065：R1 落地（`audio_pipeline.py` 处理 NA-94 / NA-95：无缝 + 响度 / 真峰值达标）；§8 补 R1 数据与 D-060 标注口径 / SET-21 新文案 |
+| v0.7 | 2026-12-20 | D-069：音频扩充包落地（BGM-B、4 环境、2 SFX、7 语音；BGM-C 被版权相似性检查拦截未重试）；新增 §7.5；SET-22 角色语音独立开关 |

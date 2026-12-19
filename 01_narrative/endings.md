@@ -61,7 +61,7 @@ main_line = argmax(weight_A, weight_B, weight_C)   // 平局取最近一次重�
 | E-A2 按时 | main_line = A 且以上不满足 |
 | E-B1 并排 | main_line = B 且 4-02 选择“约一件最低限度的小事（十点前）” 且 `exposure_B ≥ 2` |
 | E-B2 没开灯 | main_line = B 且以上不满足 |
-| E-C1 有位置 | main_line = C 且 4-04 选择“我接（一部分）/ 我每周来三天” 且 `place ≥ 1` |
+| E-C1 有位置 | main_line = C 且 4-04 选择 ①「我想接。一周来三天行吗？」且 `flag_c3_took = true`（该选项门槛为 `place ≥ 1` 或 `exposure_C ≥ 2`，达标后 `place + 1` clamp 2；②③ 不设 flag） |
 | E-C2 隔壁 | main_line = C 且以上不满足 |
 | **E-0 对的那句** | 在主线为 **共存** 结局（E-A1 / E-B1 / E-C1）的前提下，且该线的 `accuracy_line = 2` 且 `exposure_line = 3` 且 `maintenance ≤ 2` → 4-05 触发该线的“接住”变体，结局结算为 **E-0（按主线呈现 A/B/C 三个尾版）**；否则 4-05 走 X 变体（没有发生） |
 
@@ -77,6 +77,7 @@ main_line = argmax(weight_A, weight_B, weight_C)   // 平局取最近一次重�
 
 - **它说什么**：爱可以不变成一张表。姐姐终于学会把“你只要做到 X”换成“我在门口，你开不开门都行”；沈禾也学会不演。
 - **触发**：见第 2 节。
+- **4-04 落地备注（D-069）**：4-04《工作台》① 达标后写 `flag_c3_took = true` 并 `place + 1`（clamp 2）——E-C1 路由用 `flag_c3_took` 判定“是否在 4-04 接下了那张台子”；②「我想想。」/③「我不行。」不写 flag，也不惩罚。
 - **结局场景（beats）**：
   1. 姐姐提着一袋菜站在洪闸巷 5 号楼的门口，没有像从前那样直接进门擦桌子、换被单。
   2. 沈禾开了门。姐姐说：“我买了菜。你要是今天不想让我进去，我把菜放门口就走。”

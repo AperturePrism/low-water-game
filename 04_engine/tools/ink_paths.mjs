@@ -28,7 +28,7 @@ const { Story } = await import(pathToFileURL(INKJS_FULL).href);
 function snapshot(story) {
   const o = {};
   for (const k of AXES) o[k] = story.variablesState[k];
-  for (const k of ['flag_a1_hesitated', 'flag_faked_ticks', 'flag_sank', 'flag_cwc02_played']) {
+  for (const k of ['flag_a1_hesitated', 'flag_faked_ticks', 'flag_sank', 'flag_cwc02_played', 'flag_c3_took']) {
     if (story.variablesState[k] === true) o[k] = true;
   }
   for (const k of ['w1_pick', 'main_line']) {

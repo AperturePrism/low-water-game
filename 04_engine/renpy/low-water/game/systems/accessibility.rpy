@@ -17,7 +17,8 @@ init -5 python:
         "lw_prompt_cards": True,     # SET-14 场景前提示卡（CW-04 等；CW-02 不可关）
         "lw_timeout_skip": False,    # SET-15 提示卡 15 秒超时自动跳过（默认关）
         "lw_note_auto": True,        # SET-20「此刻手记」词条变化时自动翻开 1.6 秒（D-045；可关）
-        "lw_draft_audio": True,      # SET-21 音频草稿（AI 生成 · 临时资产，D-055 / D-060）：开 / 关（全程可无声）
+        "lw_draft_audio": True,      # SET-21 音乐/环境/音效草稿（AI 生成 · 临时资产，D-055 / D-060 / D-069）：开 / 关（全程可无声）
+        "lw_draft_voice": True,      # SET-22 角色语音草稿（AI 合成音色 · 临时资产，D-069）：开 / 关（关闭不影响字幕）
         "lw_dev_panel": False,       # F9 调试面板开关（仅开发版可用）
     }
 
@@ -86,10 +87,16 @@ init python:
         # 关键：命名样式在 init 之后被修改后必须 rebuild 才会生效（官方文档 style.rebuild）。
         style.rebuild()
 
-        # 音频草稿开关（D-055）：关闭时立刻停掉全部草稿声音；开启后在下一场景切换处恢复。
+        # 音频草稿开关（D-055 / D-069）：关闭时立刻停掉草稿音乐/环境/音效；开启后在下一场景切换处恢复。
         if not bool(getattr(persistent, "lw_draft_audio", True)):
             try:
                 lw_stop_draft_audio(fadeout=0.0)
+            except Exception:
+                pass
+        # 角色语音草稿开关（D-069）：关闭时立刻停掉当前语音；不影响字幕与叙事。
+        if not bool(getattr(persistent, "lw_draft_voice", True)):
+            try:
+                lw_stop_voice(fadeout=0.0)
             except Exception:
                 pass
 
@@ -169,8 +176,13 @@ screen lw_settings():
                         spacing 10
                         text "音效（SFX）" size 23 color LW_INK min_width 230
                         bar value Preference("sound volume") xsize 400 yalign 0.5
-                    use lw_opt_row("音频草稿（AI 生成 · 临时资产）", [("播放", True), ("关闭", False)], "lw_draft_audio")
-                    text "说明：本试玩版美术与音频均为 AI 生成（demo 临时资产）；后续打磨逐步替换。" size 19 color LW_INK_SOFT
+                    hbox:
+                        spacing 10
+                        text "语音（配音）" size 23 color LW_INK min_width 230
+                        bar value Preference("voice volume") xsize 400 yalign 0.5
+                    use lw_opt_row("音乐 / 环境 / 音效草稿（AI 生成 · 临时资产）", [("播放", True), ("关闭", False)], "lw_draft_audio")
+                    use lw_opt_row("角色语音草稿（AI 合成音色 · 临时资产）", [("播放", True), ("关闭", False)], "lw_draft_voice")
+                    text "说明：本试玩版美术、音频与配音均为 AI 生成（demo 临时资产）；后续打磨逐步替换。语音关闭后不影响字幕与流程。" size 19 color LW_INK_SOFT
 
                     text "内容与安全" size 26 color LW_ACCENT
 

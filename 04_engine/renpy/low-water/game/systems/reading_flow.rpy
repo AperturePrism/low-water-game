@@ -1,5 +1,5 @@
-# 《低水位》正式剧本试读流程（Phase 7.2 交互接入：第一幕 → 第四幕 4-03）
-# 画面（D-056 / D-068）：试读进入场景时调用 lw_apply_scene_visual(key)；2-02 / 2-06 用 BG-08a（AI 辅助稿 · 首版临时美术），3-07 / 4-03 沈青立绘按剧情节点显示。
+# 《低水位》正式剧本试读流程（Phase 7.2 交互接入：第一幕 → 第四幕 4-04）
+# 画面（D-056 / D-068 / D-069）：试读进入场景时调用 lw_apply_scene_visual(key)；多背景、微动循环、林秀兰 / 许野 / 沈青立绘按剧情节点显示。
 # 数据来源：01_narrative/ink/act1、act2、act3、act4（经 04_engine/tools/ink_build.mjs 转换 → game/ink_generated/）
 # 入口：主菜单「试读正式剧本」→ label lw_reading_start
 # 说明：本流程不改变既有原型入口（Start() → label start → 1-03 + CW-02 演示）；两者共用 L1 总警告与设置。
@@ -27,6 +27,10 @@
 #     （3 主选项：①开门并说“今天别收我屋子” → exposure_A+1 / ②“……也还好。” / ③不开门隔门说“我没事” → maintenance+1；
 #     6 处微选项 + 手记 + note_self；沈青立绘 worried / warm 按节点显示，③不开门保持纸面）；
 #     其他主线（B / C / 空）为简略背景场景（无主选项、零变量、3 处微选项 + 手记；n_door 显示沈青 worried）。
+#   · 第四幕 4-04《工作台》（仅 CW-01 基本质地）：直接播放，不弹提示卡（D-069）；main_line == "C" 完整展开
+#     （C-3 主选择：①“我想接。一周来三天行吗？”需 place >= 1 或 exposure_C >= 2，达标 → flag_c3_took=true、place+1（clamp 2）；
+#      不达标原位收缩；②“我想想。”/ ③“我不行。”无变化；6 处微选项 + 手记 + note_self；工作台微动背景 + 林秀兰立绘）；
+#     其他主线（A / B / 空）为简略背景场景（n_arrive → n_back，无主选项、零变量、4 处微选项 + 手记）。
 #   · 跳过任何场景都只换一句摘要，不改变 ink 变量（与播放路径共用同一入口之后的变量状态为零）。
 
 define LW_READING_SCENES = [
@@ -106,6 +110,7 @@ define LW_READING_SCENES = [
         "desc": "关系里的催促、条件式的关心与一次站在门口的谈话：姐姐送来晒过的被单，没有像从前那样直接进门。",
         "summary": "周六上午，姐姐送来一床晒过的被单，站在门口没有进来。你给了她一个回答。",
     },
+    {"key": "a4_04", "title": "4-04 工作台", "cw": ["01"]},
 ]
 
 
@@ -181,9 +186,9 @@ screen lw_reading_end():
 
         text "试读结束" size 46 font LW_FONT_SERIF color LW_INK
 
-        text "你读完了第一幕 1-01 ～ 1-08、第二幕 2-01 ～ 2-09、第三幕 3-01 ～ 3-09 与第四幕 4-01 ～ 4-03（共 28 个场景，1-03 沿用示例场景）。" size 24 color LW_INK
+        text "你读完了第一幕 1-01 ～ 1-08、第二幕 2-01 ～ 2-09、第三幕 3-01 ～ 3-09 与第四幕 4-01 ～ 4-04（共 29 个场景，1-03 沿用示例场景）。" size 24 color LW_INK
 
-        text "第四幕 4-04 ～ 4-08 尚未接入；台词与故事线将由团队继续打磨。" size 24 color LW_INK
+        text "第四幕 4-05 ～ 4-08 尚未接入；台词与故事线将由团队继续打磨。" size 24 color LW_INK
 
         text "这段试读里没有任何数值、进度条、图标或提示音出现。" size 22 color LW_INK_SOFT
 
@@ -284,11 +289,12 @@ label lw_reading_start:
     call lw_reading_play("a3_08", "3-08 坐在堤上的人", ["01", "02"], "“撑不下去”的念头（不含任何方法或过程描写）。按你的设置，这段默认跳过并显示一句摘要。", "那一晚你在堤上坐了很久。后来有人来了。")
     call lw_reading_play("a3_09", "3-09 最低的一格", ["01"], "", "")
 
-    call screen lw_chapter_card("第四幕　学会在低水位里站立", "4-01 ～ 4-03（试读）")
+    call screen lw_chapter_card("第四幕　学会在低水位里站立", "4-01 ～ 4-04（试读）")
 
     call lw_reading_play("a4_01", "4-01 木牌", ["01"], "", "")
     call lw_reading_play("a4_02", "4-02 十点前", ["01"], "", "")
     call lw_reading_play("a4_03", "4-03 一床被单", ["01", "04"], "关系里的催促、条件式的关心与一次站在门口的谈话：姐姐送来晒过的被单，没有像从前那样直接进门。", "周六上午，姐姐送来一床晒过的被单，站在门口没有进来。你给了她一个回答。")
+    call lw_reading_play("a4_04", "4-04 工作台", ["01"], "", "")
 
     $ lw_stop_all_audio()
     call screen lw_reading_end

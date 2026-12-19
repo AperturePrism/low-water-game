@@ -20,6 +20,7 @@ default inkv_flag_faked_ticks = False
 default inkv_flag_sank = False
 default inkv_flag_cwc02_played = False
 default inkv_flag_a1_hesitated = False
+default inkv_flag_c3_took = False
 default inkv_note_1 = ""
 default inkv_note_2 = ""
 default inkv_note_3 = ""
