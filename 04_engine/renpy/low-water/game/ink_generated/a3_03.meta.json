@@ -1,0 +1,29 @@
+{
+  "key": "a3_03",
+  "source": "01_narrative/ink/act3/3-03-four-days.ink",
+  "sha256": "008c193b1eb9d4dc44fde1f37564120aa9f3de345ddd937f6f2b269f4ee2f3bd",
+  "entry": "scene_start",
+  "knots": [
+    "scene_start",
+    "day_one",
+    "day_two",
+    "day_three",
+    "day_four",
+    "choice",
+    "b_honest",
+    "b_honest_2",
+    "b_honest_1",
+    "b_honest_0",
+    "b_agree",
+    "time_slip",
+    "b_leave",
+    "tail_talk",
+    "scene_end"
+  ],
+  "scene_cw": [
+    "01",
+    "07"
+  ],
+  "cw_segments": [],
+  "has_cw02": false
+}

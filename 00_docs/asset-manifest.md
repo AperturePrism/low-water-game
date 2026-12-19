@@ -2,7 +2,7 @@
 
 | 字段 | 内容 |
 |---|---|
-| 版本 | v0.5（Phase 7.2 第三幕开篇：补 3-01《涨水》、3-02《占线》正式脚本、编译产物与生成物登记；3-01 增设 `exposure_B` 首次机会（D-040）；试读流程接入第三幕 3-01～3-02） |
+| 版本 | v0.6（Phase 7.2 第三幕 3-03《四天》：补 3-03（B-转折）正式脚本、编译产物与生成物登记（NA-65～NA-67）；NA-10 随 ink_build 更新；试读流程接入第三幕 3-01～3-03（共 19 场景）；截图基线 48 张） |
 | 日期 | 2026-12-19 |
 | 状态 | **登记表**：已存在的叙事资产/原型已填 hash；计划中的美术/音频/UI 资产 **尚未产出**，路径为“计划路径”，hash 一律为 `—（未产出）`，**不编造任何 hash** |
 | 校验算法 | SHA-256（`shasum -a 256 <file>`） |
@@ -26,14 +26,14 @@
 | NA-07 | 生成物：示例场景 Ren'Py 脚本（勿手改，改 ink 后重跑 ink_build） | `04_engine/renpy/low-water/game/ink_generated/sample_scene.rpy` | 7,919 | `0dae2911b0bc5c565a5640acce7faf01bce03884fae4464c3a6a7431d8d958f5` | `04_engine/tools/ink_build.mjs` 由 NA-01 生成 | 派生自 NA-01 |
 | NA-08 | 生成物：CW-02 占位 Ren'Py 脚本（同上） | `04_engine/renpy/low-water/game/ink_generated/cw02_stub.rpy` | 1,151 | `735b7b3804aa2f86142f291a2c7870c8af6ea4e0515fe291d57c3bfbc4b91e15` | `04_engine/tools/ink_build.mjs` 由 NA-05 生成 | 派生自 NA-05 |
 | NA-09 | 生成物：ink 变量默认值（ink_vars.rpy） | `04_engine/renpy/low-water/game/ink_generated/ink_vars.rpy` | 654 | `4a58da523ff7b7de6ebcc84def77a7d49b7dd6139e66b2f5dbee25e22916494d` | `04_engine/tools/ink_build.mjs` 生成 | 派生自 NA-01 / NA-05 |
-| NA-10 | 生成物：ink 源文件校验清单（sources.json） | `04_engine/renpy/low-water/game/ink_generated/sources.json` | 14,938 | `344b55a2a379114b544bac53bf7b2217b8a0a566dd4bc58668a6e3c9926794ec` | `04_engine/tools/ink_build.mjs` 生成 | — |
+| NA-10 | 生成物：ink 源文件校验清单（sources.json） | `04_engine/renpy/low-water/game/ink_generated/sources.json` | 15,837 | `7ab3232339dfe563daefb97c2a942439b4f9da25a21d344a5c13216eca4cb544` | `04_engine/tools/ink_build.mjs` 生成 | — |
 | FONT-01 | 正文黑体：思源黑体 CN Regular（Source Han Sans CN，SubsetOTF） | `04_engine/renpy/low-water/game/fonts/SourceHanSansCN-Regular.otf` | 8,429,224 | `e2bc8a2e7f37474b774fff8db758681ece40bb6947a90d571bce9dd60671a8e4` | Adobe `adobe-fonts/source-han-sans` release 分支（经 jsDelivr 获取，2026-12-19） | SIL OFL 1.1（原文见 FONT-LIC-01） |
 | FONT-02 | 标题衬线 / 易读宋体：思源宋体 CN Regular（Noto Serif SC，SubsetOTF） | `04_engine/renpy/low-water/game/fonts/NotoSerifSC-Regular.otf` | 11,625,800 | `e8f396decc1f0963a016a989c3d8852e863d1350996f573860a80767c83a1cd3` | Google / Adobe `googlefonts/noto-cjk` Serif/SubsetOTF/SC（经 jsDelivr 获取，2026-12-19） | SIL OFL 1.1（说明见 FONT-LIC-02） |
 | FONT-LIC-01 | 思源黑体授权文件（OFL 1.1 原文） | `04_engine/renpy/low-water/game/fonts/LICENSE-SourceHanSans.txt` | 4,463 | `fcac737e761ec63dbfbdce11030a1780161920d80315edba9c8beff1c2bac5a2` | Adobe | SIL OFL 1.1 |
 | FONT-LIC-02 | 思源宋体授权说明（依据上游 OFL 1.1 整理） | `04_engine/renpy/low-water/game/fonts/LICENSE-NotoSerifSC.txt` | 755 | `f7a2a52fb8a7d4f01abe46b65e7dd9a3ac87b6e8c30759c7b1411f4b1e5567b6` | 本项目整理 | SIL OFL 1.1 |
 
 
-### 1.1 Phase 7.2 正式脚本（第一幕 1-01～1-08、第二幕 2-01～2-09、第三幕 3-01～3-02）登记
+### 1.1 Phase 7.2 正式脚本（第一幕 1-01～1-08、第二幕 2-01～2-09、第三幕 3-01～3-03）登记
 
 | ID | 类型 | 路径 | 大小（bytes） | SHA-256 | 来源 / 作者 | 授权 |
 |---|---|---|---|---|---|---|
@@ -91,6 +91,9 @@
 | NA-62 | ink 编译产物（JSON，3-02 占线） | `01_narrative/ink/act3/3-02-busy.json` | 17,155 | `8d87e1a2de71845d5ebb8bfb4c8b6040e013620b01e8cb2f90f1199404404140` | inkjs Compiler 编译同名 ink（Node v22.23.2） | 派生自同名 ink |
 | NA-63 | 生成物：Ren'Py 脚本（3-01 涨水，勿手改） | `04_engine/renpy/low-water/game/ink_generated/a3_01.rpy` | 14,519 | `3a8f04560481c7f23f3e3d08fc2b8461b342ad2355470726478508b9f0018c87` | `04_engine/tools/ink_build.mjs` 生成 | 派生自同名 ink |
 | NA-64 | 生成物：Ren'Py 脚本（3-02 占线，勿手改） | `04_engine/renpy/low-water/game/ink_generated/a3_02.rpy` | 15,391 | `1a48dace8a669903545158c13182c2ebad642a32d62db20535ce23d22998f2f8` | `04_engine/tools/ink_build.mjs` 生成 | 派生自同名 ink |
+| NA-65 | ink 叙事脚本（3-03 四天（B-转折）） | `01_narrative/ink/act3/3-03-four-days.ink` | 17,926 | `008c193b1eb9d4dc44fde1f37564120aa9f3de345ddd937f6f2b269f4ee2f3bd` | 本项目原创（Phase 7.2） | 项目自有 |
+| NA-66 | ink 编译产物（JSON，3-03 四天） | `01_narrative/ink/act3/3-03-four-days.json` | 17,414 | `7d886bc806c9d589f52fd987b643f366ed38dca3c3f887f34e6f29aaf297d9de` | inkjs Compiler 编译同名 ink（Node v22.23.2） | 派生自同名 ink |
+| NA-67 | 生成物：Ren'Py 脚本（3-03 四天，勿手改） | `04_engine/renpy/low-water/game/ink_generated/a3_03.rpy` | 15,246 | `dca2de0ab77c7ac575cc2be9821a8d18ae3ac7f9ee4e1c3712fc9b831cc1d708` | `04_engine/tools/ink_build.mjs` 生成 | 派生自同名 ink |
 
 > 说明：
 > - `01_narrative/` 下的 Markdown 文档属于设计文档（非运行时资产），不在此表逐条登记；如需校验可由 Git 历史保证。
@@ -98,7 +101,7 @@
 > - v0.4：第一幕 1-06 与第二幕 2-01/2-02/2-04/2-05 仅补入变量上限 clamp（不改变任何单场路径终态）；NA-09（ink_vars.rpy）/NA-10（sources.json）随 ink_build 重跑更新；新增 NA-50～NA-58（2-07～2-09 的 ink/JSON/生成 rpy）。
 > - v0.5：新增 NA-59～NA-64（3-01 涨水、3-02 占线 的 ink/JSON/生成 rpy）；NA-09（ink_vars.rpy）/NA-10（sources.json）随 ink_build 重跑更新（变量个数仍为 18）；2-07～2-09 及第一幕各文件 hash 未变。
 > - 原型运行期没有图片 / 音频资产：主菜单、纸面对话框、选项、提示卡、设置面板均为引擎内纯色 + 字体绘制；音频通道已注册但 `LW_AUDIO_AVAILABLE = False`（no-op），因此 2.1–2.6 的资产仍为「未产出」。
-> - 原型验收截图（44 张，运行 `renpy.sh … test <用例>` 生成；含 D-038 试读流程 3 张、D-039 2-07～2-09 3 张、D-040 第三幕 5 张）存于 `04_engine/renpy/low-water/tests/screenshots/`，属测试证据，非运行时资产，不入本表。
+> - 原型验收截图（48 张，运行 `renpy.sh … test <用例>` 生成；含 D-038 试读流程 3 张、D-039 2-07～2-09 3 张、D-040 第三幕 5 张、D-041 3-03 4 张）存于 `04_engine/renpy/low-water/tests/screenshots/`，属测试证据，非运行时资产，不入本表。
 
 ---
 
@@ -208,3 +211,4 @@
 | v0.3 | 2026-12-19 | Phase 7.2 交互接入（D-038）：新增 NA-11～NA-49（13 个正式场景的 ink/JSON/生成 rpy，共 39 行）；NA-09/NA-10 随 ink_build 更新；截图基线 36 张 |
 | v0.4 | 2026-12-19 | Phase 7.2 第二幕收尾（D-039）：新增 NA-50～NA-58（2-07/2-08/2-09 的 ink/JSON/生成 rpy）；1-06、2-01/02/04/05 补变量上限 clamp 并同步 hash；NA-09/NA-10 更新；试读流程接入 2-07～2-09（CW-07 提示卡） |
 | v0.5 | 2026-12-19 | Phase 7.2 第三幕开篇（D-040）：新增 NA-59～NA-64（3-01 涨水、3-02 占线 的 ink/JSON/生成 rpy）；NA-09/NA-10 随 ink_build 更新；试读流程接入第三幕 3-01～3-02（共 18 场景）；截图基线 44 张 |
+| v0.6 | 2026-12-19 | Phase 7.2 第三幕 3-03《四天》（D-041）：新增 NA-65～NA-67（3-03 四天 的 ink / JSON / 生成 rpy）；NA-09/NA-10 随 ink_build 更新（NA-10 sources.json 变更为 15,837 字节）；试读流程接入第三幕 3-01～3-03（共 19 场景）；截图基线 48 张 |

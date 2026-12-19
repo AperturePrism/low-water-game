@@ -459,6 +459,37 @@
         "04"
       ],
       "cw_segments": []
+    },
+    {
+      "key": "a3_03",
+      "ink": "01_narrative/ink/act3/3-03-four-days.ink",
+      "ink_sha256": "008c193b1eb9d4dc44fde1f37564120aa9f3de345ddd937f6f2b269f4ee2f3bd",
+      "json": "01_narrative/ink/act3/3-03-four-days.json",
+      "json_sha256": "7d886bc806c9d589f52fd987b643f366ed38dca3c3f887f34e6f29aaf297d9de",
+      "rpy": "04_engine/renpy/low-water/game/ink_generated/a3_03.rpy",
+      "rpy_sha256": "dca2de0ab77c7ac575cc2be9821a8d18ae3ac7f9ee4e1c3712fc9b831cc1d708",
+      "knots": [
+        "scene_start",
+        "day_one",
+        "day_two",
+        "day_three",
+        "day_four",
+        "choice",
+        "b_honest",
+        "b_honest_2",
+        "b_honest_1",
+        "b_honest_0",
+        "b_agree",
+        "time_slip",
+        "b_leave",
+        "tail_talk",
+        "scene_end"
+      ],
+      "scene_cw": [
+        "01",
+        "07"
+      ],
+      "cw_segments": []
     }
   ]
 }

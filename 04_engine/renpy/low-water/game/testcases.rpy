@@ -696,3 +696,82 @@ testcase lw_t18_act3_shrink:
     pause 0.4
     $ assert inkv_maintenance == 5 and inkv_exposure_B == 1
     advance until screen "main_menu" timeout 60
+
+
+# 第三幕 3-03《四天》B-转折冒烟（D-041）：exposure_B=1 / maintenance=2 → ① 说出口 → exposure_B 1→2，accuracy_B 判定 2
+label lw_test_act3_turn_start:
+    $ lw_apply_accessibility()
+    scene bg paper
+    $ inkv_maintenance = 2
+    $ inkv_exposure_A = 0
+    $ inkv_exposure_B = 1
+    $ inkv_exposure_C = 0
+    $ inkv_accuracy_A = 0
+    $ inkv_accuracy_B = 0
+    $ inkv_accuracy_C = 0
+    $ inkv_weight_A = 0
+    $ inkv_weight_B = 0
+    $ inkv_weight_C = 0
+    $ inkv_place = 0
+    $ inkv_flag_faked_ticks = False
+    $ inkv_flag_sank = False
+    call expression "ink_a3_03_entry" from _lw_test_t19_03
+    return
+
+testcase lw_t19_act3_turn:
+    $ _test.transition_timeout = 0.05
+    pause 1.5
+    run Start("lw_test_act3_turn_start")
+    pause 1.0
+    # 3-03 四天：exposure_B=1 / maintenance=2 → 三个选项（①「我不能再这样待下去了。」可见）
+    advance until screen "choice" timeout 60
+    pause 0.3
+    assert screen "choice"
+    screenshot "45-t19-3-03-choice"
+    click "「我不能再这样待下去了。」"
+    pause 0.5
+    screenshot "46-t19-3-03-turn-response"
+    # b_honest 先显示两行台词，随后才执行 accuracy_B 判定 → 推进两次再断言
+    advance
+    pause 0.3
+    advance
+    pause 0.3
+    $ assert inkv_exposure_B == 2 and inkv_accuracy_B == 2 and inkv_maintenance == 2 and inkv_flag_sank == False
+    advance until screen "main_menu" timeout 60
+
+
+# 第三幕 3-03《四天》② 附和 + 门槛（D-041）：exposure_B=0 → ① 不出现（“你张了张嘴，没出声。”）；「嗯。挺好的。」→ maintenance -1 + flag_sank
+label lw_test_act3_sank_start:
+    $ lw_apply_accessibility()
+    scene bg paper
+    $ inkv_maintenance = 2
+    $ inkv_exposure_A = 0
+    $ inkv_exposure_B = 0
+    $ inkv_exposure_C = 0
+    $ inkv_accuracy_A = 0
+    $ inkv_accuracy_B = 0
+    $ inkv_accuracy_C = 0
+    $ inkv_weight_A = 0
+    $ inkv_weight_B = 0
+    $ inkv_weight_C = 0
+    $ inkv_place = 0
+    $ inkv_flag_faked_ticks = False
+    $ inkv_flag_sank = False
+    call expression "ink_a3_03_entry" from _lw_test_t20_03
+    return
+
+testcase lw_t20_act3_sank:
+    $ _test.transition_timeout = 0.05
+    pause 1.5
+    run Start("lw_test_act3_sank_start")
+    pause 1.0
+    # 3-03 四天：exposure_B=0 → ① 不出现，选项前显示“你张了张嘴，没出声。”，只剩 ② 与 ③ 两个选项
+    advance until screen "choice" timeout 60
+    pause 0.3
+    assert screen "choice"
+    screenshot "47-t20-3-03-choice-no-honest"
+    click "「嗯。挺好的。」"
+    pause 0.5
+    screenshot "48-t20-3-03-agree"
+    $ assert inkv_maintenance == 1 and inkv_flag_sank == True and inkv_exposure_B == 0 and inkv_accuracy_B == 0
+    advance until screen "main_menu" timeout 60
