@@ -1005,3 +1005,156 @@ testcase lw_t23_note_card:
     pause 0.2
     click "（在门口又站了一会儿。）"
     advance until screen "main_menu" timeout 120
+
+
+# ===========================================================================
+# D-051 第三幕 3-05《巡堤》B-3：硬编码收缩旁白 + ② exposure_B+1 / ③ 沉默
+#   新密度：主选项 2 个可选（“好”只作收缩旁白）+ 6 处微选项 + 此刻手记 3 组词条 + note_self 引用
+# ===========================================================================
+label lw_test_act3_patrol_stay_start:
+    $ lw_apply_accessibility()
+    scene bg paper
+    $ inkv_maintenance = 2
+    $ inkv_exposure_A = 0
+    $ inkv_exposure_B = 1
+    $ inkv_exposure_C = 0
+    $ inkv_accuracy_A = 0
+    $ inkv_accuracy_B = 0
+    $ inkv_accuracy_C = 0
+    $ inkv_weight_A = 0
+    $ inkv_weight_B = 0
+    $ inkv_weight_C = 0
+    $ inkv_place = 0
+    $ inkv_flag_faked_ticks = False
+    $ inkv_flag_sank = False
+    $ inkv_note_1 = ""
+    $ inkv_note_2 = ""
+    $ inkv_note_3 = ""
+    $ inkv_note_4 = ""
+    $ inkv_note_5 = ""
+    $ lw_note_reset()
+    $ inkv_note_self = "还撑得住"
+    $ persistent.lw_note_auto = False
+    call expression "ink_a3_05_entry" from _lw_test_t24_05
+    $ assert inkv_exposure_B == 2 and inkv_weight_B == 0 and inkv_accuracy_B == 0 and inkv_maintenance == 2
+    $ assert inkv_exposure_A == 0 and inkv_exposure_C == 0 and inkv_accuracy_A == 0 and inkv_accuracy_C == 0
+    $ assert lw_note_lines() == ["风里有水腥气", "脚边放着一瓶水", "他说“行”"]
+    $ assert inkv_note_self == "还撑得住"
+    $ assert len(lw_note_lines()) <= 5 and all(len(x) <= 12 for x in lw_note_lines())
+    $ assert not any(ch.isdigit() for x in (lw_note_lines() + [inkv_note_self]) for ch in x)
+    return
+
+testcase lw_t24_act3_patrol:
+    $ _test.transition_timeout = 0.05
+    $ persistent.lw_note_auto = False
+    pause 1.5
+    run Start("lw_test_act3_patrol_stay_start")
+    pause 1.0
+    $ assert lw_note_lines() == ["刚躺下", "手机亮了一下", "许野在楼下等"]
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（把门在身后带上，摸黑锁好。）"
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（扶着石阶边上的铁链往上走。）"
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（先看了一眼水尺。）"
+    $ assert lw_note_lines() == ["手电光扫过水面", "风里有水腥气", "水尺露着半截"] and inkv_exposure_B == 1
+    # 堤顶词条已整组改写，打开便签截图
+    click "此刻"
+    pause 0.4
+    assert screen "lw_note_card"
+    screenshot "57-t24-3-05-note-dike"
+    click "合上"
+    pause 0.3
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（接过水，拧开喝了一口。）"
+    # 主选项：收缩旁白常显（“好”不可选），只剩 ② 与 ③ 两个选项
+    advance until screen "choice" timeout 60
+    pause 0.3
+    assert screen "choice"
+    screenshot "58-t24-3-05-choice"
+    click "「你去吧，我留在这儿。」"
+    pause 0.5
+    screenshot "59-t24-3-05-stay"
+    advance until screen "choice" timeout 120
+    pause 0.2
+    $ assert lw_note_lines() == ["风里有水腥气", "脚边放着一瓶水", "他说“行”"]
+    $ assert inkv_exposure_B == 2 and inkv_weight_B == 0 and inkv_accuracy_B == 0
+    click "（往水尺那边看了一眼。）"
+    advance until screen "choice" timeout 120
+    pause 0.2
+    click "（在上楼前跺了跺鞋上的泥。）"
+    $ persistent.lw_note_auto = True
+    advance until screen "main_menu" timeout 120
+
+
+label lw_test_act3_patrol_silent_start:
+    $ lw_apply_accessibility()
+    scene bg paper
+    $ inkv_maintenance = 2
+    $ inkv_exposure_A = 0
+    $ inkv_exposure_B = 0
+    $ inkv_exposure_C = 0
+    $ inkv_accuracy_A = 0
+    $ inkv_accuracy_B = 0
+    $ inkv_accuracy_C = 0
+    $ inkv_weight_A = 0
+    $ inkv_weight_B = 0
+    $ inkv_weight_C = 0
+    $ inkv_place = 0
+    $ inkv_flag_faked_ticks = False
+    $ inkv_flag_sank = True
+    $ inkv_note_1 = ""
+    $ inkv_note_2 = ""
+    $ inkv_note_3 = ""
+    $ inkv_note_4 = ""
+    $ inkv_note_5 = ""
+    $ lw_note_reset()
+    $ inkv_note_self = "不太行"
+    $ persistent.lw_note_auto = False
+    call expression "ink_a3_05_entry" from _lw_test_t25_05
+    $ assert inkv_exposure_B == 0 and inkv_weight_B == 0 and inkv_accuracy_B == 0 and inkv_maintenance == 2
+    $ assert inkv_exposure_A == 0 and inkv_exposure_C == 0 and inkv_accuracy_A == 0 and inkv_accuracy_C == 0
+    $ assert lw_note_lines() == ["风里有水腥气", "脚边放着一瓶水", "话没说出来"]
+    $ assert inkv_note_self == "不太行"
+    $ assert len(lw_note_lines()) <= 5 and all(len(x) <= 12 for x in lw_note_lines())
+    $ assert not any(ch.isdigit() for x in (lw_note_lines() + [inkv_note_self]) for ch in x)
+    return
+
+testcase lw_t25_act3_patrol_silent:
+    $ _test.transition_timeout = 0.05
+    $ persistent.lw_note_auto = False
+    pause 1.5
+    run Start("lw_test_act3_patrol_silent_start")
+    pause 1.0
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（没锁，只是把门掩上。）"
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（踩着石阶中间那些磨得发白的凹处往上走。）"
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（先朝堤下街望了一眼。）"
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（接过水，放在脚边没喝。）"
+    advance until screen "choice" timeout 60
+    pause 0.3
+    assert screen "choice"
+    click "（没说话。）"
+    pause 0.5
+    screenshot "60-t25-3-05-silent"
+    advance until screen "choice" timeout 120
+    pause 0.2
+    $ assert lw_note_lines() == ["风里有水腥气", "脚边放着一瓶水", "话没说出来"]
+    $ assert inkv_exposure_B == 0 and inkv_weight_B == 0 and inkv_accuracy_B == 0
+    click "（把手插进外套口袋里。）"
+    advance until screen "choice" timeout 120
+    pause 0.2
+    click "（回头看了一眼巷口那盏路灯。）"
+    $ persistent.lw_note_auto = True
+    advance until screen "main_menu" timeout 120

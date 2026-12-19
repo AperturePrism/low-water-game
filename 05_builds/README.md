@@ -1,6 +1,6 @@
 # 05_builds · 构建产物与运行说明
 
-版本：`0.1.0-prototype`（Phase 7 最小可玩循环原型 + Phase 7.1 加固 + Phase 7.2 交互接入「试读正式剧本」，含第一幕～第三幕 3-04；D-048 D-045 试点：3-04《关着的门》「此刻手记」词条 + 玩家自述 + 5 处微选项，新增右上角便签入口与设置项 SET-20）｜生成日期：2026-12-19｜对应 `main`：Phase 7.2 D-048 D-045 试点（见 `git log`）
+版本：`0.1.0-prototype`（Phase 7 最小可玩循环原型 + Phase 7.1 加固 + Phase 7.2 交互接入「试读正式剧本」，含第一幕～第三幕 3-05；D-050 修复发行包 `guisupport.rpy` 的 `gui7` 启动崩溃；D-051 新增 3-05《巡堤》——按新密度落地：硬编码收缩旁路 + 6 处微选项 + 此刻手记 3 组词条 + `note_self` 四选一）｜生成日期：2026-12-19｜对应 `main`：D-050 / D-051 收尾提交（见 `git log`）
 
 > `05_builds/dist/` 下的 zip 为构建产物，按 `.gitignore` **不入 Git**（仅保留本 README / `.gitkeep`）。换机后按下方“重新构建”一条命令可复现。
 
@@ -8,8 +8,8 @@
 
 | 文件 | 大小（bytes） | SHA-256 | 说明 |
 |---|---|---|---|
-| `low-water-0.1.0-prototype-mac.zip` | 62,031,082 | `3120da8e3c76acf53c87fac6be162450c9299f8c76d48908a0814a984ad5c0c3` | macOS 应用包 `low-water.app`（显示名「低水位」，未签名、未公证） |
-| `low-water-0.1.0-prototype-pc.zip` | 67,862,081 | `2e24959cdb46b5d173954361a3efb8366560444506233f63db96fe1e6b001b14` | PC 包：Windows（`low-water.exe`）+ Linux（`low-water.sh`） |
+| `low-water-0.1.0-prototype-mac.zip` | 62,068,900 | `a5299b4a42fce7493f27344787ecc481ad186d877689ff996984764c80fdd433` | macOS 应用包 `low-water.app`（显示名「低水位」，未签名、未公证；已实机解压启动验证） |
+| `low-water-0.1.0-prototype-pc.zip` | 67,897,549 | `a3e1d2868be83ba1bca31ad50a5457fcddce765736318ba5baf04fce6d965c8e` | PC 包：Windows（`low-water.exe`）+ Linux（`low-water.sh`） |
 
 校验命令（macOS）：
 
@@ -26,7 +26,7 @@ shasum -a 256 low-water-0.1.0-prototype-*.zip
 1. 解压 `low-water-0.1.0-prototype-mac.zip`，得到 `low-water.app`。
 2. 双击运行。因包未签名/未公证，若系统提示“无法验证开发者”，请右键 `low-water.app` →「打开」→ 再点「打开」（或终端执行 `xattr -dr com.apple.quarantine low-water.app`）。
 3. 首次进入：主菜单「开始」→ 开场总警告（可看完整清单）→「按推荐设置开始 / 我准备好了，开始」→ 1-03 提示卡 → 正文。
-4. 试读正式剧本：主菜单「试读正式剧本」→ 章节卡（第一幕 1-01～1-08 / 第二幕 2-01～2-09 / 第三幕 3-01～3-04，共 20 场景，可按序或任选）→ 逐场试读；涉及 CW 场景先出提示卡（CW-07 2-07 首现，3-03 四天同走 CW-07 模板 A、可跳过只看摘要；3-02 占线走 CW-04 三档；3-04 关着的门仅 CW-01 基本质地，直接播放；3-04 已接入 D-045 试点：6 组手记词条、玩家自述与 5 处不改变量的微选项）。
+4. 试读正式剧本：主菜单「试读正式剧本」→ 章节卡（第一幕 1-01～1-08 / 第二幕 2-01～2-09 / 第三幕 3-01～3-05，共 21 场景，可按序或任选）→ 逐场试读；涉及 CW 场景先出提示卡（CW-07 2-07 首现，3-03 四天同走 CW-07 模板 A、可跳过只看摘要；3-02 占线走 CW-04 三档；3-04 关着的门、3-05 巡堤仅 CW-01 基本质地，直接播放；3-04 / 3-05 已接入 D-045 / D-051 新密度：手记词条 + 玩家自述 + 不改变量的微选项；3-05 为 6 处微选项 + 主选项 2 个可选（“好”只作硬编码收缩旁白）+ `note_self` 四选一引用）。
 
 **Windows**
 1. 解压 `low-water-0.1.0-prototype-pc.zip` 到任意目录。
@@ -43,7 +43,7 @@ shasum -a 256 low-water-0.1.0-prototype-*.zip
 - 主菜单：开始 / 读取存档 / 设置 / 阅读与内容设置 / 求助资源 / 退出。
 - `Esc`：打开游戏菜单（首位为「我现在需要离开」）。
 - `F9`：开发态调试面板（仅源码 `renpy.sh` 运行时 `config.developer` 为真可见；发行包中不显示）。
-- 原型内容：1-03《九点四十》示例场景 + CW-02 默认跳过占位段（非正式剧情，仅演示内容警告与跳过机制）+ 设置最小集（字号 100/125/150/175%、行距、黑体/宋体、文字速度、自动推进、跳过已读开关、减少动效、主音量/音乐/音效、CW-02/CW-04 跳过策略、场景前提示卡开关、提示卡 15 秒超时自动跳过、求助资源页——已填入 2026-12-19 核实的 12356 等条目，见 `06_reference/crisis-resources.md`）。试读正式剧本共 20 场景（第一幕 1-01～1-08 含 1-03 示例场景；第二幕 2-01～2-09；第三幕 3-01～3-04；3-04《关着的门》为 D-044 新增）。无音频、无美术（纯色纸面底 + 思源黑体/宋体）。
+- 原型内容：1-03《九点四十》示例场景 + CW-02 默认跳过占位段（非正式剧情，仅演示内容警告与跳过机制）+ 设置最小集（字号 100/125/150/175%、行距、黑体/宋体、文字速度、自动推进、跳过已读开关、减少动效、主音量/音乐/音效、CW-02/CW-04 跳过策略、场景前提示卡开关、提示卡 15 秒超时自动跳过、求助资源页——已填入 2026-12-19 核实的 12356 等条目，见 `06_reference/crisis-resources.md`）。试读正式剧本共 21 场景（第一幕 1-01～1-08、第二幕 2-01～2-09、第三幕 3-01～3-05）（第一幕 1-01～1-08 含 1-03 示例场景；第二幕 2-01～2-09；第三幕 3-01～3-04；3-04《关着的门》为 D-044 新增）。无音频、无美术（纯色纸面底 + 思源黑体/宋体）。
 
 ## 3. 重新构建
 
@@ -53,7 +53,7 @@ shasum -a 256 low-water-0.1.0-prototype-*.zip
 # 1) 重建 ink 生成物（ink → inkjs JSON → Ren'Py .rpy）
 node 04_engine/tools/ink_build.mjs
 
-# 2) 资产 hash 校验（应为：校验通过 88 项、失败 0）
+# 2) 资产 hash 校验（应为：校验通过 91 项、失败 0）
 python3 04_engine/tools/verify_assets.py
 
 # 3) lint（应为 0 error）
@@ -64,7 +64,7 @@ python3 04_engine/tools/verify_assets.py
 ~/Applications/renpy-8.6.2-sdk/renpy.sh ~/Applications/renpy-8.6.2-sdk/launcher distribute "$PWD/04_engine/renpy/low-water" --package pc  --destination "$PWD/05_builds/dist" --no-update
 ```
 
-自动化验收（24 条用例，截图输出到 `04_engine/renpy/low-water/tests/screenshots/`）：
+自动化验收（26 条用例，截图输出到 `04_engine/renpy/low-water/tests/screenshots/`）：
 
 ```bash
 for t in lw_t01_boot lw_t02_honest lw_t03_perform lw_t04_skip_and_leave lw_t05_settings \
@@ -72,7 +72,7 @@ for t in lw_t01_boot lw_t02_honest lw_t03_perform lw_t04_skip_and_leave lw_t05_s
          lw_t10_midtruth lw_t11_q3_decline_low_exposure lw_t12_q3_accept lw_t13_font175 lw_t14_pb08 \
          lw_t15_reading_smoke lw_t16_act2_tail_smoke lw_t17_act3_smoke lw_t18_act3_shrink \
          lw_t19_act3_turn lw_t20_act3_sank lw_t21_act3_cdoor lw_t22_act3_cdoor_gate \
-         lw_t23_note_card lw_t99_reset_defaults; do
+         lw_t23_note_card lw_t24_act3_patrol lw_t25_act3_patrol_silent lw_t99_reset_defaults; do
   ~/Applications/renpy-8.6.2-sdk/renpy.sh "$PWD/04_engine/renpy/low-water" test "$t" | tail -1
 done
 ```
@@ -81,23 +81,24 @@ done
 
 ## 4. 验收结果摘要
 
-- PB-01 ~ PB-12：**通过 10 项**；**部分通过 2 项**（PB-10 离开屏无单独一键静音、当前用设置页主音量条，资源页已核实填入；PB-12 未对解压后的 `.app` 做双击实机启动记录、app 未签名）。逐项证据见 `00_docs/phase7-report.md` v1.1。
-- 自动化用例：24 条（t01~t23 + t99）全部 PASSED，56 条断言，57 张验收截图（含 t23 的 `53` / `53b` / `54` / `55` / `56`）。
-- `renpy lint`：通过（1,836 dialogue blocks / 33 menus / 42 screens，0 error）。
+- PB-01 ~ PB-12：**通过 10 项**；**部分通过 2 项**（PB-10 离开屏无单独一键静音、当前用设置页主音量条，资源页已核实填入；PB-12 已补 macOS 发行包解压后实机启动验证（D-050 / D-051，两次均进入主菜单、无 `traceback.txt`），但 app 仍未签名、Windows / Linux 未做双击实机记录）。逐项证据见 `00_docs/phase7-report.md` v1.1 与 `07_playtest/bug-log.md` BUG-001。
+- 自动化用例：26 条（t01~t25 + t99）全部 PASSED，59 条断言，61 张验收截图（含 t23 的手记 / 微选项 5 张，t24 / t25 的 3-05 `57`～`60` 4 张；主菜单 `01` / `18` 因副标题改为“至 3-05”已重建基线）。
+- `renpy lint`：通过（1,964 dialogue blocks / 40 menus / 42 screens，0 error）。
 - `routes.py`：ink 叶子路径 25 条；R1–R5 五条代表路径终态与 Ren'Py 实测一致。
-- `verify_assets.py`：校验通过 88 项、失败 0（见 `00_docs/asset-manifest.md` v0.11）。
+- `verify_assets.py`：校验通过 91 项、失败 0（见 `00_docs/asset-manifest.md` v0.12）。
 - 构建环境：Ren'Py 8.6.2.26112614，macOS，本机外部 SDK `~/Applications/renpy-8.6.2-sdk/`。
 
 ## 5. 已知限制与待确认项
 
 1. macOS 包**未签名、未公证**，`CFBundleIdentifier` 仍为模板默认 `com.domain.game`（正式发试玩包前应改为 `com.lowwater.game` 并处理签名）。
-2. 解压后的 `.app` / `low-water.exe` **尚未实机双击启动验证**（源码工程已由 21 条 Ren'Py 自动化用例覆盖）；请验收时点一遍。
+2. macOS 解压后的 `.app` 已实机启动验证通过（D-050 修 `guisupport.rpy` 的 `gui7` 导入后、以及 D-051 接入 3-05 后的最终包，均进入主菜单且无 `traceback.txt`）；Windows / Linux 包尚未实机双击启动。
 3. 未构建 Android / iOS / Web。
 4. 无音频资产（`LW_AUDIO_AVAILABLE = False`，通道占位在 `game/systems/audio_layers.rpy`）；无美术资产（纯色纸面 UI + 开源字体）。
 5. 求助资源页已填入 2026-12-19 核实的热线条目（12356、北京市心理援助热线、希望24热线、12355、紧急 110/120；来源见 `06_reference/crisis-resources.md`，每次发版前复核）；分级 16+ 拟议未复核（V-06）；叙事顾问未引入（V-04）。
 6. 设置面板仅为 `accessibility-spec.md` 的最小集合，不含 TTS、改键、文本历史字号/背景不透明度等。
 7. 四个关键决策（D-101 ~ D-104）已于 2026-12-19 获用户追认（“按你计划执行”）。
-8. D-045 试点仅覆盖 3-04《关着的门》（6 组手记词条 + 5 处微选项 + `note_self` 一次引用）；其余 19 场尚未回补；手记无音效（有意为之），手柄 Y 与屏幕阅读器 TTS 尚未实机验证。
+8. 新密度（手记 + 微选项）目前只覆盖 3-04《关着的门》与 3-05《巡堤》（3-05：6 处微选项 + 手记 3 组 + `note_self` 四选一引用）；其余 19 场尚未回补；手记无音效（有意为之），手柄 Y 与屏幕阅读器 TTS 尚未实机验证。
+9. 3-05 的 `note_self` 引用目前仅在 Ren'Py 自动化（t24 / t25）与 `lw_gate7.mjs` 中验证，正式试玩中的实际观感待下一轮人工体验反馈。
 
 | 版本 | 日期 | 变更 |
 |---|---|---|
@@ -110,3 +111,4 @@ done
 | v1.6 | 2026-12-19 | D-043 写实回修第一批（第一幕 7 场 + 第二幕 9 场正文补写实）后重建：新校验和（mac `db148f4…` / pc `dd57ea1…`）；act1 11,216 汉字 / act2 16,486 汉字（结构 / 变量 / 门槛 / 结算未变）；1,648 dialogue blocks；21 条用例 / 51 断言 / 48 截图；asset-manifest v0.8（71 项） |
 | v1.7 | 2026-12-19 | D-044 写实回修第二批（3-01 3,287→3,772 / 3-02 2,972→3,481 汉字，仅正文）+ 新增 3-04《关着的门》（3,394 汉字，C-转折：`exposure_C>=1` 门槛、`exposure_C+1` + `accuracy_C` 判定 2/1/0、② ③ 不结算）后重建：新校验和（mac `35f81f2…` / pc `2b0fe99…`）；全库 22 个 ink 42,801 汉字；试读第三幕 3-01～3-04（共 20 场景）；`a3_04.rpyc` 入包；1,820 dialogue blocks；23 条用例 / 53 断言 / 52 截图；asset-manifest v0.9（84 项，含情绪板草稿 NA-71～NA-80） |
 | v1.8 | 2026-12-19 | D-048 D-045 试点（「此刻手记」+ 微选项）后重建：新校验和（mac `3120da8…` / pc `2e24959…`）；3-04 3,394→3,979 汉字（手记 6 组词条 + 5 处微选项 + `note_self` 引用；结构 / 变量 / 门槛 / 结算未变）；新增 `systems/note_card.rpy`（NA-84）与 SET-20；24 条用例 / 56 断言 / 57 截图（新增 t23 / 53、53b–56）；lint 1,836 dialogue blocks / 33 menus / 42 screens；asset-manifest v0.11（88 项） |
+| v1.9 | 2026-12-19 | D-050 修复 `guisupport.rpy` 发行包 `gui7` 启动崩溃 + D-051 接入 3-05《巡堤》（新密度：硬编码收缩旁路 + 6 处微选项 + 手记 3 组 + `note_self` 引用）后重建：新校验和（mac `a5299b4…` / pc `a3e1d28…`）；试读第三幕 3-01～3-05（共 21 场景）；26 条用例 / 59 断言 / 61 截图（新增 t24 / t25 与 `57`～`60`）；lint 1,964 dialogue blocks / 40 menus / 42 screens；asset-manifest v0.12（91 项通过）；mac 包实机解压启动无 traceback |

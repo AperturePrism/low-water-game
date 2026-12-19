@@ -5,11 +5,15 @@
 
 init 100 python in gui:
 
-    if not renpy.mobile:
-        from store import config
+    from store import config
 
-        import sys
-        import os
+    import sys
+    import os
+    # gui7 只存在于 Ren'Py SDK 的 launcher/game 中；发行包不带 launcher，
+    # 直接跳过模板重生成，使用已随包分发的 game/gui 资源。
+    _gui7_dir = os.path.join(config.renpy_base, "launcher", "game", "gui7")
+
+    if not renpy.mobile and os.path.isdir(_gui7_dir):
         sys.path.insert(0, os.path.join(config.renpy_base, "launcher", "game"))
 
         from gui7.parameters import GuiParameters

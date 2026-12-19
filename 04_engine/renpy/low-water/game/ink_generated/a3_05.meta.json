@@ -1,0 +1,22 @@
+{
+  "key": "a3_05",
+  "source": "01_narrative/ink/act3/3-05-patrol.ink",
+  "sha256": "60b46ba3325b7d3cc5609fd53f37cb433e4b3fa4d598a97159fbdf047566c6df",
+  "entry": "scene_start",
+  "knots": [
+    "scene_start",
+    "alley",
+    "on_dike",
+    "talk",
+    "c_stay",
+    "c_silent",
+    "after_choice",
+    "tail",
+    "scene_end"
+  ],
+  "scene_cw": [
+    "01"
+  ],
+  "cw_segments": [],
+  "has_cw02": false
+}

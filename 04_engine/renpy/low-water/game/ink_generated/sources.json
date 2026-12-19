@@ -494,11 +494,11 @@
     {
       "key": "a3_04",
       "ink": "01_narrative/ink/act3/3-04-closed-door.ink",
-      "ink_sha256": "4f0530b3e846ce5090ec6d62eab9345d62128a4be66c4386674d0a3f35757060",
+      "ink_sha256": "fd64d160d9ea02f09fa81a23a850093adc0754e86abdad40f640fde83f4305ad",
       "json": "01_narrative/ink/act3/3-04-closed-door.json",
       "json_sha256": "47052e6ea0ea4a374d1070a9fa89206a3891d5606f4ebfd799cdc6fb1f39ef98",
       "rpy": "04_engine/renpy/low-water/game/ink_generated/a3_04.rpy",
-      "rpy_sha256": "781a63b37887f64624bf58b51c5d7c6bc74429aef26a97ebdc7e1e3203b7e30f",
+      "rpy_sha256": "d3ecd270512b7d556716cb8ff38ddd6af4ea508fc620e6b0992540e61f17f4f1",
       "knots": [
         "scene_start",
         "day_one",
@@ -510,6 +510,30 @@
         "c_knock_0",
         "c_leave",
         "c_wechat",
+        "tail",
+        "scene_end"
+      ],
+      "scene_cw": [
+        "01"
+      ],
+      "cw_segments": []
+    },
+    {
+      "key": "a3_05",
+      "ink": "01_narrative/ink/act3/3-05-patrol.ink",
+      "ink_sha256": "60b46ba3325b7d3cc5609fd53f37cb433e4b3fa4d598a97159fbdf047566c6df",
+      "json": "01_narrative/ink/act3/3-05-patrol.json",
+      "json_sha256": "8d0eb4d813e2e2a61311408665da71f04283dd530aa4ae23c601acf6c3a2ea9a",
+      "rpy": "04_engine/renpy/low-water/game/ink_generated/a3_05.rpy",
+      "rpy_sha256": "d765d8ccdcb3036c6c95200562ea2b0c07c95d8ceee026dc08c34d68c4f8edc4",
+      "knots": [
+        "scene_start",
+        "alley",
+        "on_dike",
+        "talk",
+        "c_stay",
+        "c_silent",
+        "after_choice",
         "tail",
         "scene_end"
       ],

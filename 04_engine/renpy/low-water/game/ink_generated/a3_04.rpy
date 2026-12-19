@@ -1,4 +1,4 @@
-# GENERATED FROM 01_narrative/ink/act3/3-04-closed-door.ink sha256=4f0530b3e846ce5090ec6d62eab9345d62128a4be66c4386674d0a3f35757060 — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
+# GENERATED FROM 01_narrative/ink/act3/3-04-closed-door.ink sha256=fd64d160d9ea02f09fa81a23a850093adc0754e86abdad40f640fde83f4305ad — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
 
 label ink_a3_04_scene_start:
     # tags: cw:01

@@ -4,7 +4,7 @@
 |---|---|
 | 版本 | v0.2（2026-12-19：D-048 增补 Phase 7.2 已实现状态与 `note_card.rpy`；v0.1 Phase 6 原文保留为规格基线） |
 | 日期 | 2026-12-19 |
-| 状态 | v0.1 为 Phase 6 冻结规格（“不含引擎代码”的约束在 Phase 6 阶段门内有效，已由用户确认进入 Phase 7 后解除）。当前 Phase 7.2 已按本规格建成 Ren'Py 8.6.2 工程（`04_engine/renpy/low-water/`），已接入 20 场景、CW、无障碍、试读流程与 D-045「此刻手记」；下文 §1–§5 保留原规格语义，§6.3 增补实际落地说明 |
+| 状态 | v0.1 为 Phase 6 冻结规格（“不含引擎代码”的约束在 Phase 6 阶段门内有效，已由用户确认进入 Phase 7 后解除）。当前 Phase 7.2 已按本规格建成 Ren'Py 8.6.2 工程（`04_engine/renpy/low-water/`），已接入 21 场景（至 3-05《巡堤》）、CW、无障碍、试读流程与 D-045「此刻手记」；D-051 新增 3-05 与 t24 / t25，全量 26 用例 / 59 断言 / 61 截图；下文 §1–§5 保留原规格语义，§6.3 增补实际落地说明 |
 | 关联 | `00_docs/mechanism-spec.md`、`00_docs/accessibility-spec.md`、`00_docs/content-warning-plan.md`、`00_docs/prototype-brief.md`、`00_docs/production-plan.md`、`00_docs/decision-log.md`（D-101、V-01、V-07） |
 
 ---

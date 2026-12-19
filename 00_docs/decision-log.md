@@ -452,6 +452,37 @@
 - **含义**：NA-81（BG-01 微动草稿）/ NA-82（BGM 草稿）/ NA-83（雨天环境草稿）继续只作试听与方向，不得直接上线；最终静态 / 视频 / 音频资产仍未产出。音频先行需先接 `audio_layers.rpy` 与 `LW_AUDIO_AVAILABLE`，但需等人工 / 自录音频到位或另行确认试听草稿接入方式。
 - **文档**：`00_docs/asset-roadmap.md` v1.1（版本 / 状态 / §10 用户答复列 / §11 版本记录）；根 `README.md`。
 
+### D-050 发行包启动崩溃修复（`guisupport.rpy` 无条件导入 SDK `gui7`）
+- **日期**：2026-12-19｜**状态**：已修复并实机验证｜**触发**：用户“你直接打开我看看”（人工试玩第 02 轮同轮指示）
+- **现象**：解压 v1.8 mac 发行包 `low-water.app` 后启动即退出，`autorun/traceback.txt` 报 `ModuleNotFoundError: No module named 'gui7'`，位置 `game/guisupport.rpy:15`；SDK 源码方式运行正常，故 lint 与自动化测试未暴露。
+- **根因**：`init 100 python in gui` 无条件从 `config.renpy_base/launcher/game` 导入 Ren'Py SDK 专属的 `gui7`；发行包不带 `launcher/game/gui7`，但自带 `game/gui` 资源。
+- **修复**：`04_engine/renpy/low-water/game/guisupport.rpy` 先 `from store import config`、`import sys, os`，检查 `os.path.join(config.renpy_base, "launcher", "game", "gui7")` 存在才加入 `sys.path` 并导入，否则跳过；不改任何游戏逻辑与 UI。
+- **验证**：修复后的中间构建解压实机启动进入主菜单、无 `traceback.txt`（测试进程随后关闭）；D-051 接入 3-05 后的最终包再次解压到 `/tmp/low-water-v19/low-water.app`、`xattr -dr com.apple.quarantine` 后 `open` 启动，进程存在、`traceback.txt` 不存在，随后关闭测试实例；lint 通过。
+- **记录**：`07_playtest/bug-log.md` BUG-001；`07_playtest/round-00-client-manual-02.md`；`05_builds/README.md` v1.9 已知限制第 2 条更新（macOS 包已实机启动验证，Windows / Linux 未实机，仍未签名）。
+- **说明**：原 v1.8 包 hash 已被本次重建取代；最终包 hash 见 D-051 与 `05_builds/README.md`。
+
+### D-051 3-05《巡堤》（B-3）按新密度落地并接入试读 / 自动化 / 发行包
+- **日期**：2026-12-19｜**状态**：已完成（待叙事顾问审读）｜**触发**：用户人工体验第 02 轮“目前基本没问题 可以继续往下推了”（`07_playtest/round-00-client-manual-02.md`）
+- **文件**：`01_narrative/ink/act3/3-05-patrol.ink`（+ 同名 `.json`）；生成 `04_engine/renpy/low-water/game/ink_generated/a3_05.rpy`（`a3_05`，label 前缀 `ink_a3_05_*`）；`ink_build.mjs` 登记；`sources.json` 更新；`ink_vars.rpy` 仍 24 变量。
+- **时间与人物**：八月下旬 · 周二夜 22:40～23:50；洪闸巷口 / 安澜堤岗棚；沈禾、许野、老陈（巡堤过场）、黄狗；接 3-04 周六铺子重开四天后。
+- **结构（9 knots）**：`scene_start` / `alley` / `on_dike` / `talk` / `c_stay` / `c_silent` / `after_choice` / `tail` / `scene_end`；3,673 汉字、14 行 choices。
+- **主选项（B-3，恒 2 项可选）**：①「好。」**不占选项、不可选**，以硬编码收缩旁白常显 `（你想说“好”。可你知道那不是你的答案。）`；②「你去吧，我留在这儿。」→ `exposure_B + 1`（clamp 3）→ `c_stay`，`weight_B` 不变、无 `accuracy_B` 判定；③（没说话。）→ `c_silent`，无变化；② / ③ 均不评价对错。
+- **新密度**：6 处微选项（零 `~`、零判定、全汇合、各 1–2 句回报）——锁门 / 掩门、扶铁链 / 踩凹处、先看水尺 / 先看堤下街、喝水 / 放脚边、看水尺 / 插口袋、跺鞋泥 / 回头看路灯；此刻手记 3 组词条（`scene_start` 刚躺下 / 手机亮了一下 / 许野在楼下等；`on_dike` 手电光扫过水面 / 风里有水腥气 / 水尺露着半截；`c_stay` 风里有水腥气 / 脚边放着一瓶水 / 他说“行”；`c_silent` … / 话没说出来；`note_4/5` 恒空）；`tail` 引用 `note_self` 四选一（还撑得住 / 不太行 / 说不清 / 其它）。
+- **变体**：`flag_sank`（“过完年再走”是哄自己；tail 石头挪开）、`accuracy_B >= 2`（“我知道那不一样……可我想不出别的办法。”）、`exposure_B >= 3`（“上回你说不想再那样待下去的时候……”）、`maintenance >= 4`（被子体感 + 上石阶腿肚子发酸）。
+- **连续性**：许野订票短信（十月八号 07:40，硬座 26 小时到昆明再转大巴 4 小时，票价 187.5 元）、省城修车铺包吃住 4500/月；老陈巡堤、水尺“今早退一指，下午又退一点，上游没雨明后天撤线”→ 3-06《水退了》；7 号楼一楼塑料袋换新；自行车后闸与“灯照旧亮着”。
+- **走查 / 测试**：`ink_check` 23 文件 0 失败（全库正文 47,083 汉字）；`ink_paths` 3-05 128 路径 / 2 终态；`lw_gate7.mjs` 31 PASS / 0 FAIL；`lw_chain7.mjs` 45,964 路径 / 15,264 终态 / 0 越界（3-05 后 `exposure_B` 0:2,432 / 1:4,512 / 2:5,184 / 3:3,136）；`reading_flow.rpy` 接入 21 场景与 3-05 章卡，`screens.rpy` 主菜单副标题改“至 3-05”；新增 `lw_t24_act3_patrol`（② → `exposure_B+1`）与 `lw_t25_act3_patrol_silent`（③ 无变化）及 4 张截图（57–60）；全量 26 用例 / 59 断言 / 61 截图 PASSED；lint 1,964 dialogue blocks / 40 menus / 42 screens。
+- **发行包 v1.9**：mac `low-water-0.1.0-prototype-mac.zip` 62,068,900 B `a5299b4a42fce7493f27344787ecc481ad186d877689ff996984764c80fdd433`；pc 67,897,549 B `a3e1d2868be83ba1bca31ad50a5457fcddce765736318ba5baf04fce6d965c8e`；`zipfile.testzip()` 通过；mac 解压实机启动无 traceback。
+- **文档同步**：`01_narrative/ink/act3/README.md` v0.6；`00_docs/asset-manifest.md` v0.12（新增 NA-85 / NA-86 / NA-87，NA-10 更新；`verify_assets.py` 91 项通过）；`05_builds/README.md` v1.9；根 `README.md`；`00_docs/state-panel-proposal.md` v1.1；`00_docs/mechanism-spec.md` v0.3；`00_docs/engine-spec.md`；`07_playtest/round-00-client-manual-02.md`、`07_playtest/bug-log.md`。
+- **伦理自查**：疾病不是谜底 / 不简化病例 / 不把许野写成拯救者或反派 / 不把留下写成“正确觉醒”、沉默写成失败 / 无临床细节 / 无“管理病人”错觉 / 无自伤与药名；手记仅处境词、不参与判定；待顾问确认 ㉝–㉟（act3 README §4 / §11）。
+- **未做 / 留后**：正式试玩中 3-05 的 `note_self` 观感（待下一轮人工体验）；其余 19 场回补手记 / 微选项；3-06 起续写。
+
+### D-052 Phase B 人工重绘发包任务书 + 项目群公告 + 文档收尾
+- **日期**：2026-12-19｜**状态**：文档已产出（发包执行与画师确认待用户）
+- **`02_art/phase-b-brief.md` v1.0**：把 D-049 R1（F1 人工重绘）落成可对外发包的任务书——首批 2 个工作包：WP-B1 BG-08a 秀兰裁缝铺·内（开门，1 张，3.5–5 人天；场景用途 2-02 / 2-06 / 4-01 / 4-04 / 4-05C；2560×1440 分层 PSD + 1920×1080 无字 PNG）与 WP-B2 沈青立绘（温和笑 / 着急 2 表情，3–4.5 人天；1200×1800 透明底 PSD + 2 张 900×1350 PNG；含 3D 素体 / 阴天光照模板）；合计约 7–9.5 人天、建议 10 个工作日（D+3 第 1 轮、D+7 第 2 轮、D+10 终验）；写清必须包含物件与禁止项、色板、分层组名、伦理红线、AI 仅可作草图且须声明、交付自检表、授权条款（独占 / 全球 / 永久 / 可商用 / 源文件归属 / 作品集与 AI 训练限制）、验收标准与入库流程。
+- **`00_docs/group-announcement-2026-12-19.md`**：给用户直接复制发群的项目群公告（试玩版更新：21 场景 / 约 4.7 万字 / 3-04 与 3-05 新密度 / 此刻手记 / mac 启动修复；含内容提醒与 4 个反馈点；不含未确认下载链接）。
+- **其他同步**：根 `README.md` 当前阶段 / 目录地图 / 时间线；`07_playtest/round-00-client-manual-02.md`；`07_playtest/bug-log.md` BUG-001；上述 D-051 文档列表。
+- **下一步**：用户将任务书发画师（或指定承接人）→ 方向稿 D+3 评审；同时 3-06《水退了》续写、音频草稿试听（R4/R6）。无新增用户待确认决策。
+
 ---
 
 ## 四、变更记录
@@ -482,3 +513,6 @@
 | 2026-12-19 | D-047 | 采纳 GMI（精神疾病指南，https://gmi.aprism.top / 本地 `repo/GMI/`，CC BY-NC-SA 4.0）为后续文档参考源：`06_reference/gmi-reference-map.md`（只参考不抄正文；R1–R8 红线不变）；`crisis-resources.md` 增交叉参考（号码一致，12356 服务时间保留我方官方口径） |
 | 2026-12-19 | D-048 | D-045 获批（“那就全按推荐来”）并落地 3-04 试点：手记词条（`note_1..5` / `note_self`，24 变量）+ 5 处微选项（3,394→3,979 汉字；结构/门槛/结算未动）；新增 `systems/note_card.rpy`（NA-84）与 SET-20；`lw_gate6` 59/59、`lw_chain6` 9,184 终态不变；24 用例 / 56 断言 / 57 截图全过；发行包 v1.8；state-panel-proposal v1.0 / mechanism-spec v0.2 / charter v0.2 / engine-spec v0.2 / accessibility-spec v0.2 / act3 README v0.5 / manifest v0.11 |
 | 2026-12-19 | D-049 | D-046 获批（“那就全按推荐来”）：R1–R6 全部按推荐拍板（F1 人工重绘 BG-08 + 沈青；V-A 微动 + V-B 实拍过场；首版 2 条微动；音频人工/自录为主；不全程配音仅道具级语音；先音频→静态图→视频）；`asset-roadmap.md` v1.1 |
+| 2026-12-19 | D-050 | 发行包启动崩溃修复：mac v1.8 解压启动 `ModuleNotFoundError: gui7`（`guisupport.rpy:15`）→ 改为仅在 SDK `launcher/game/gui7` 存在时导入；中间包与最终包实机启动均无 traceback；`07_playtest/bug-log.md` BUG-001；原 v1.8 hash 被重建取代 |
+| 2026-12-19 | D-051 | 第三幕 3-05《巡堤》（B-3）按新密度落地：主选项 2 可选（“好”只作硬编码收缩旁路）+ 6 处微选项 + 手记 3 组 + `note_self` 四选一；3,673 汉字、128 路径 / 2 终态；试读 21 场景；新增 t24 / t25 → 26 用例 / 59 断言 / 61 截图全过；`lw_gate7` 31/0、`lw_chain7` 15,264 终态 / 0 越界；发行包 v1.9（mac `a5299b4…` / pc `a3e1d28…`）并实机启动验证；manifest v0.12（91 项）；act3 README v0.6；state-panel v1.1、mechanism-spec v0.3 |
+| 2026-12-19 | D-052 | Phase B 人工重绘发包任务书 `02_art/phase-b-brief.md` v1.0（BG-08a 开门 + 沈青 2 表情，7–9.5 人天）+ 群公告 `00_docs/group-announcement-2026-12-19.md` + 文档 / README 收尾；无新增用户待确认 |
