@@ -1,4 +1,4 @@
-# 《低水位》正式剧本试读流程（Phase 7.2 交互接入：第一幕 → 第四幕 4-01）
+# 《低水位》正式剧本试读流程（Phase 7.2 交互接入：第一幕 → 第四幕 4-02）
 # 画面（D-056）：试读进入场景时调用 lw_apply_scene_visual(key)；2-02 / 2-06 用 BG-08a（AI 辅助稿 · 首版临时美术），3-07 沈青立绘按剧情节点显示。
 # 数据来源：01_narrative/ink/act1、act2、act3、act4（经 04_engine/tools/ink_build.mjs 转换 → game/ink_generated/）
 # 入口：主菜单「试读正式剧本」→ label lw_reading_start
@@ -20,6 +20,9 @@
 #     幕末锁 main_line（隐藏变量，不显示）。
 #   · 第四幕 4-01《木牌》（仅 CW-01 基本质地）：直接播放，不弹提示卡（D-064）；按 main_line 在铺子门口切换来意变体，
 #     2 主选项（留下分扣子→place+1 / 坐一会儿就走→无变化）+ 6 处微选项 + 手记 + note_self；保持 bg paper 无立绘。
+#   · 第四幕 4-02《十点前》（仅 CW-01 基本质地）：直接播放，不弹提示卡（D-067）；main_line == "B" 完整展开（3 主选项：
+#     ①约定“每天十点前发个‘在’字” → place+1 / ②“我可能记不住。” / ③“一路顺风。” → 无变化；6 处微选项 + 手记 + note_self）；
+#     其他主线（A / C / 空）为简略背景场景（无主选项、零变量、2 处微选项 + 手记）；保持 bg paper 无立绘。
 #   · 跳过任何场景都只换一句摘要，不改变 ink 变量（与播放路径共用同一入口之后的变量状态为零）。
 
 define LW_READING_SCENES = [
@@ -93,6 +96,7 @@ define LW_READING_SCENES = [
     },
     {"key": "a3_09", "title": "3-09 最低的一格", "cw": ["01"]},
     {"key": "a4_01", "title": "4-01 木牌", "cw": ["01"]},
+    {"key": "a4_02", "title": "4-02 十点前", "cw": ["01"]},
 ]
 
 
@@ -168,9 +172,9 @@ screen lw_reading_end():
 
         text "试读结束" size 46 font LW_FONT_SERIF color LW_INK
 
-        text "你读完了第一幕 1-01 ～ 1-08、第二幕 2-01 ～ 2-09、第三幕 3-01 ～ 3-09 与第四幕 4-01（共 26 个场景，1-03 沿用示例场景）。" size 24 color LW_INK
+        text "你读完了第一幕 1-01 ～ 1-08、第二幕 2-01 ～ 2-09、第三幕 3-01 ～ 3-09 与第四幕 4-01 ～ 4-02（共 27 个场景，1-03 沿用示例场景）。" size 24 color LW_INK
 
-        text "第四幕 4-02 ～ 4-08 尚未接入；台词与故事线将由团队继续打磨。" size 24 color LW_INK
+        text "第四幕 4-03 ～ 4-08 尚未接入；台词与故事线将由团队继续打磨。" size 24 color LW_INK
 
         text "这段试读里没有任何数值、进度条、图标或提示音出现。" size 22 color LW_INK_SOFT
 
@@ -271,9 +275,10 @@ label lw_reading_start:
     call lw_reading_play("a3_08", "3-08 坐在堤上的人", ["01", "02"], "“撑不下去”的念头（不含任何方法或过程描写）。按你的设置，这段默认跳过并显示一句摘要。", "那一晚你在堤上坐了很久。后来有人来了。")
     call lw_reading_play("a3_09", "3-09 最低的一格", ["01"], "", "")
 
-    call screen lw_chapter_card("第四幕　学会在低水位里站立", "4-01（试读）")
+    call screen lw_chapter_card("第四幕　学会在低水位里站立", "4-01 ～ 4-02（试读）")
 
     call lw_reading_play("a4_01", "4-01 木牌", ["01"], "", "")
+    call lw_reading_play("a4_02", "4-02 十点前", ["01"], "", "")
 
     $ lw_stop_all_audio()
     call screen lw_reading_end

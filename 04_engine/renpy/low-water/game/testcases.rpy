@@ -1936,3 +1936,131 @@ testcase lw_t37_asset_full:
     screenshot "82-t37-1-06-shenqing"
     advance until screen "main_menu" timeout 120
     $ persistent.lw_draft_audio = True
+
+
+# ===========================================================================
+# D-067 第四幕 4-02《十点前》：B 线完整展开（3 主选项，① → place+1；6 微选项 + 手记 3 组）
+# ===========================================================================
+label lw_test_ten_before_start:
+    $ lw_apply_accessibility()
+    scene bg paper
+    $ persistent.lw_draft_audio = False
+    $ persistent.lw_prompt_cards = True
+    $ persistent.lw_cw04_mode = "play"
+    $ persistent.lw_note_auto = False
+    $ inkv_maintenance = 2
+    $ inkv_exposure_A = 1
+    $ inkv_exposure_B = 2
+    $ inkv_exposure_C = 1
+    $ inkv_accuracy_A = 1
+    $ inkv_accuracy_B = 1
+    $ inkv_accuracy_C = 1
+    $ inkv_weight_A = 2
+    $ inkv_weight_B = 3
+    $ inkv_weight_C = 1
+    $ inkv_w1_pick = "B"
+    $ inkv_main_line = "B"
+    $ inkv_place = 1
+    $ inkv_flag_sank = False
+    $ lw_note_reset()
+    $ inkv_note_self = "还撑得住"
+    call expression "ink_a4_02_entry" from _lw_test_t38_04
+    $ assert inkv_place == 2 and inkv_main_line == "B" and inkv_w1_pick == "B"
+    $ assert inkv_weight_A == 2 and inkv_weight_B == 3 and inkv_weight_C == 1
+    $ assert inkv_maintenance == 2 and inkv_exposure_A == 1 and inkv_exposure_B == 2 and inkv_exposure_C == 1
+    $ assert inkv_accuracy_A == 1 and inkv_accuracy_B == 1 and inkv_accuracy_C == 1
+    $ assert inkv_flag_sank == False
+    $ assert lw_note_lines() == ["快十点了", "桌上只剩两只空瓶", "7 号楼那盏灯还亮着"]
+    $ assert len(lw_note_lines()) <= 5 and all(len(x) <= 12 for x in lw_note_lines())
+    $ assert inkv_note_self == "还撑得住"
+    return
+
+testcase lw_t38_act4_ten_before:
+    $ _test.transition_timeout = 0.05
+    $ persistent.lw_note_auto = False
+    pause 1.5
+    run Start("lw_test_ten_before_start")
+    pause 1.0
+    $ assert lw_note_lines() == ["九月初 周四", "屋里闷了一天", "手机搁在桌上"]
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（往那只旅行包看了一眼。）"
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（接过来，先喝了一口。）"
+    advance until screen "choice" timeout 60
+    pause 0.2
+    $ assert lw_note_lines() == ["巷口炒粉摊", "铁锅烧得旺", "老王叫许野“小许”"]
+    click "（接过筷子，先吃了一口。）"
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（把筷子放下，看着他。）"
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（放下筷子，把两只手搁在桌沿上。）"
+    advance until screen "choice" timeout 60
+    pause 0.3
+    assert screen "choice"
+    screenshot "83-t38-4-02-choice"
+    click "「每天十点前发个‘在’字。我去不了也说一声。」"
+    advance until screen "choice" timeout 60
+    pause 0.5
+    click "（在门口停下来，抬手摸了摸六点的脑袋。）"
+    $ persistent.lw_note_auto = True
+    advance until screen "main_menu" timeout 120
+    $ persistent.lw_draft_audio = True
+
+
+# ===========================================================================
+# D-067 第四幕 4-02《十点前》：非 B 线（main_line == "A"）简略背景场景（无主选项、零变量、2 微选项）
+# ===========================================================================
+label lw_test_ten_before_other_start:
+    $ lw_apply_accessibility()
+    scene bg paper
+    $ persistent.lw_draft_audio = False
+    $ persistent.lw_note_auto = False
+    $ inkv_maintenance = 3
+    $ inkv_exposure_A = 1
+    $ inkv_exposure_B = 1
+    $ inkv_exposure_C = 0
+    $ inkv_accuracy_A = 1
+    $ inkv_accuracy_B = 0
+    $ inkv_accuracy_C = 1
+    $ inkv_weight_A = 4
+    $ inkv_weight_B = 1
+    $ inkv_weight_C = 0
+    $ inkv_w1_pick = "A"
+    $ inkv_main_line = "A"
+    $ inkv_place = 1
+    $ inkv_flag_sank = True
+    $ lw_note_reset()
+    $ inkv_note_self = ""
+    call expression "ink_a4_02_entry" from _lw_test_t39_04
+    $ assert inkv_place == 1 and inkv_main_line == "A" and inkv_w1_pick == "A"
+    $ assert inkv_weight_A == 4 and inkv_weight_B == 1 and inkv_weight_C == 0
+    $ assert inkv_maintenance == 3 and inkv_exposure_A == 1 and inkv_exposure_B == 1 and inkv_exposure_C == 0
+    $ assert inkv_accuracy_A == 1 and inkv_accuracy_B == 0 and inkv_accuracy_C == 1
+    $ assert inkv_flag_sank == True
+    $ assert lw_note_lines() == ["回到屋里", "手机停在聊天界面", "窗外路灯照着桌角"]
+    $ assert len(lw_note_lines()) <= 5 and all(len(x) <= 12 for x in lw_note_lines())
+    return
+
+testcase lw_t39_act4_ten_before_other:
+    $ _test.transition_timeout = 0.05
+    $ persistent.lw_note_auto = False
+    pause 1.5
+    run Start("lw_test_ten_before_other_start")
+    pause 1.0
+    $ assert lw_note_lines() == ["九月初 周四", "屋里闷了一天", "手机搁在桌上"]
+    advance until screen "choice" timeout 60
+    pause 0.2
+    $ assert lw_note_lines() == ["九月初 周四", "下楼扔垃圾", "7 号楼门口亮着灯"]
+    click "（问了一句：「怎么突然就定了？」）"
+    advance until screen "choice" timeout 60
+    pause 0.3
+    assert screen "choice"
+    screenshot "84-t39-4-02-other"
+    click "（把垃圾袋扔进垃圾桶，回了他一句「哦」。）"
+    $ persistent.lw_note_auto = True
+    advance until screen "main_menu" timeout 120
+    $ persistent.lw_draft_audio = True

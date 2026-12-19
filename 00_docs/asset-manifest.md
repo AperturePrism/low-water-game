@@ -2,7 +2,7 @@
 
 | 字段 | 内容 |
 |---|---|
-| 版本 | v0.19（D-063 音频 R1：`audio_pipeline.py` 修复 NA-94 / NA-95 真峰值与无缝循环，新增 NA-117 / NA-118；D-064 第四幕 4-01《木牌》落地，新增 NA-114～NA-116；D-065 设置页 AI 标注改为 D-060 新口径；**D-066 全素材二次接入**：NA-99 `scene_visuals.rpy` 扩用 BG-08a / 沈青立绘 / 视频 NA-119（3-01）、`audio_layers.rpy` 增 3-01 急雨段雨声；`sources.json`（NA-10）更新；试读 26 场景（至 4-01）；全量 38 用例 / 83 截图基线 / 资产校验 123 项；发行包 v1.15） |
+| 版本 | v0.20（**D-067 第四幕 4-02《十点前》落地**：main_line == "B" 完整展开（3 主选项：① 约定 → `place+1`、② ③ 无变化；6 微选项 + 手记 3 组 + `note_self`）；A / C / 空 为简略背景场景（无主选项、零变量、2 微选项 + 手记 3 组）；新增 NA-120～NA-122（4-02 ink / JSON / `a4_02.rpy`）；`sources.json`（NA-10）更新；试读 27 场景（至 4-02）；全量 40 用例 / 85 截图基线 / 资产校验 126 项；发行包 v1.16。v0.19 及之前增补保留） |
 | 日期 | 2026-12-20 |
 | 状态 | **登记表**：已存在的叙事资产/原型已填 hash；计划中的美术/音频/UI 资产 **尚未产出**，路径为“计划路径”，hash 一律为 `—（未产出）`，**不编造任何 hash** |
 | 校验算法 | SHA-256（`shasum -a 256 <file>`） |
@@ -26,7 +26,7 @@
 | NA-07 | 生成物：示例场景 Ren'Py 脚本（勿手改，改 ink 后重跑 ink_build） | `04_engine/renpy/low-water/game/ink_generated/sample_scene.rpy` | 7,919 | `0dae2911b0bc5c565a5640acce7faf01bce03884fae4464c3a6a7431d8d958f5` | `04_engine/tools/ink_build.mjs` 由 NA-01 生成 | 派生自 NA-01 |
 | NA-08 | 生成物：CW-02 占位 Ren'Py 脚本（同上） | `04_engine/renpy/low-water/game/ink_generated/cw02_stub.rpy` | 1,151 | `735b7b3804aa2f86142f291a2c7870c8af6ea4e0515fe291d57c3bfbc4b91e15` | `04_engine/tools/ink_build.mjs` 由 NA-05 生成 | 派生自 NA-05 |
 | NA-09 | 生成物：ink 变量默认值（ink_vars.rpy） | `04_engine/renpy/low-water/game/ink_generated/ink_vars.rpy` | 861 | `b64c9ea57bf8f637cdc050e57c3a267666a211b5a60e659b035abd1e4672c9b9` | `04_engine/tools/ink_build.mjs` 生成 | 派生自 NA-01 / NA-05 |
-| NA-10 | 生成物：ink 源文件校验清单（sources.json） | `04_engine/renpy/low-water/game/ink_generated/sources.json` | 21,296 | `f1428a95d71247e83dca6f9193c9d166e4133ef22542d08eda7a656bd3da85f5` | `04_engine/tools/ink_build.mjs` 生成 | — |
+| NA-10 | 生成物：ink 源文件校验清单（sources.json） | `04_engine/renpy/low-water/game/ink_generated/sources.json` | 22,145 | `73456af3825655288d78ecb025ef6b85f4ed82df07341b022a407cbff0779625` | `04_engine/tools/ink_build.mjs` 生成 | — |
 | FONT-01 | 正文黑体：思源黑体 CN Regular（Source Han Sans CN，SubsetOTF） | `04_engine/renpy/low-water/game/fonts/SourceHanSansCN-Regular.otf` | 8,429,224 | `e2bc8a2e7f37474b774fff8db758681ece40bb6947a90d571bce9dd60671a8e4` | Adobe `adobe-fonts/source-han-sans` release 分支（经 jsDelivr 获取，2026-12-19） | SIL OFL 1.1（原文见 FONT-LIC-01） |
 | FONT-02 | 标题衬线 / 易读宋体：思源宋体 CN Regular（Noto Serif SC，SubsetOTF） | `04_engine/renpy/low-water/game/fonts/NotoSerifSC-Regular.otf` | 11,625,800 | `e8f396decc1f0963a016a989c3d8852e863d1350996f573860a80767c83a1cd3` | Google / Adobe `googlefonts/noto-cjk` Serif/SubsetOTF/SC（经 jsDelivr 获取，2026-12-19） | SIL OFL 1.1（说明见 FONT-LIC-02） |
 | FONT-LIC-01 | 思源黑体授权文件（OFL 1.1 原文） | `04_engine/renpy/low-water/game/fonts/LICENSE-SourceHanSans.txt` | 4,463 | `fcac737e761ec63dbfbdce11030a1780161920d80315edba9c8beff1c2bac5a2` | Adobe | SIL OFL 1.1 |
@@ -187,6 +187,9 @@
 | NA-117 | 音频自动处理管线（`measure` / `process` / `r1`：尾头交叉淡化无缝循环、平铺、两遍 loudnorm + 真峰值上限迭代、采样级接缝检查、报告；纯标准库 + ffmpeg/ffprobe；D-063） | `04_engine/tools/audio_pipeline.py` | 14,963 | `c57e12581d67cb4a6719a14ba074969abc00a2a832c2604053f09ce00380eb87` | 主 Agent（D-063，2026-12-20） | 项目自有代码 |
 | NA-118 | 音频 R1 处理报告（NA-94 / NA-95 处理前 / 后实测、循环单位、母带尝试、sha256；D-063） | `03_audio/drafts/r1_report.json` | 3,586 | `9852b13d488d3d32ce05a2116a39db9ee6a60b688af2c5d5a8d5d9b0e4bf01b3` | `04_engine/tools/audio_pipeline.py r1` 生成（2026-12-20） | 派生自 NA-82 / NA-83 实测 |
 | NA-119 | 视频草稿 · 运行期派生版（AI 生成 · 水位标尺涨水晨 5.06 s / 1280×720 / WebM VP9 静音循环；NA-81 去 AAC 音轨转码，接入 3-01《涨水》`levee_morning`） | `04_engine/renpy/low-water/game/video/bg01_gauge_morning_loop.webm` | 577,803 | `4a10d38cfc0f079aa25a37d0a15d9c69532eee67257d03e24d437aad86197983` | AI 生成（`video_generation` seedance_2.0_fast，2026-12-19；源 NA-81）+ ffmpeg libvpx-vp9 去音轨转码（2026-12-20，D-066）· demo 临时资产 · 后续打磨逐步替换 | 运行期背景（视频草稿运行期副本；非最终资产） |
+| NA-120 | ink 叙事脚本（4-02 十点前；D-067：第四幕 · B 线重新谈；`main_line == "B"` 完整展开：3 主选项 ①「每天十点前发个‘在’字。我去不了也说一声。」→ `place+1`（clamp 2）②「我可能记不住。」③「一路顺风。」→ 无变化；6 微选项零变量 + 手记 3 组 + `note_self` 四选一；其他主线（A/C/空）简略背景场景：无主选项、零变量、2 微选项 + 手记 3 组；仅 CW-01；4,354 汉字 / 14 knots / B 线 192 路径 / 2 终态，非 B 线 4 路径 / 1 终态） | `01_narrative/ink/act4/4-02-ten-before.ink` | 22,252 | `8656900fbce9cc4eda737dc2e0fe994291e8eee745d8075c368f1163e9358f79` | 本项目原创（主 Agent 写稿，2026-12-20；待叙事顾问审读） | 项目自有 |
+| NA-121 | ink 编译产物（JSON，4-02 十点前） | `01_narrative/ink/act4/4-02-ten-before.json` | 24,027 | `a34c742621fba89cb046035479d87c438c3559f1a1a9975146a2eaa27ecc7fca` | inkjs Compiler 编译同名 ink（Node v22.23.2） | 派生自同名 ink |
+| NA-122 | 生成物：Ren'Py 脚本（4-02 十点前，勿手改；含 main_line == "B" 完整展开与 else 简略背景、flag_sank 变体、note_self 四变体） | `04_engine/renpy/low-water/game/ink_generated/a4_02.rpy` | 20,135 | `38162c2bb20e2b0658b9f331490b724320384e25b7bfa310d9db9055a3d30d47` | `04_engine/tools/ink_build.mjs` 生成 | 派生自同名 ink |
 
 ---
 
@@ -310,3 +313,4 @@
 | v0.17 | 2026-12-19 | D-060 / D-061 / D-062：全 AI 制作口径与音频替换调研；3-09《最低的一格》落地（NA-111～NA-113），`globals.ink` 新增 `w1_pick` / `main_line`（26 变量），2-09 记录 `w1_pick`（相关行更新），全库 JSON 重编译（25 个 JSON hash 更新）；`ink_vars.rpy` 861 B、`sources.json` 20,514 B 更新；试读 25 场景；全量 36 用例；资产校验项随新增行 +3 |
 | v0.18 | 2026-12-20 | D-063 音频 R1：新增 NA-117（`audio_pipeline.py`）/ NA-118（`r1_report.json`）；NA-94（1,127,817 B `00877c7b…`）/ NA-95（2,428,262 B `8a7cd586…`）经 R1 重写（无缝 + 真峰值 −3.4 / −3.1 dBFS）；D-064 第四幕 4-01《木牌》落地：新增 NA-114（ink 19,918 B）/ NA-115（JSON 21,515 B）/ NA-116（`a4_01.rpy` 17,846 B）；NA-10 `sources.json` 更新（21,296 B）；D-065 设置页 AI 标注改 D-060 新口径（SET-21「音频草稿（AI 生成 · 临时资产）」）；试读 26 场景（至 4-01）；全量 37 用例 / 79 截图基线；校验项 117 → 122 |
 | v0.19 | 2026-12-20 | D-066 全素材二次接入：NA-99 `scene_visuals.rpy` 扩用（BG-08a → 1-05 / 2-09 `w_c` / 4-01 `inside`；沈青立绘 → 1-06 / 2-05 / 2-08 / 2-09 `w_a`；视频 `Movie` 背景 → 3-01 `levee_morning`）；新增 NA-119（WebM/VP9 577,803 B `4a10d38c…`，派生自 NA-81）；`audio_layers.rpy` 增 3-01 `rain_and_umbrella` 起雨回调（NA-95 扩用）；38 用例 t37 / 83 截图基线；校验项 122 → 123 |
+| v0.20 | 2026-12-20 | D-067 第四幕 4-02《十点前》落地：新增 NA-120（ink 22,252 B）/ NA-121（JSON 24,027 B）/ NA-122（`a4_02.rpy` 20,135 B）；NA-10 `sources.json` 更新（22,145 B）；试读 27 场景（至 4-02、第四幕章卡「4-01 ～ 4-02（试读）」）；4-02 保持 `bg paper` 无立绘（7 号楼门口 / 巷口炒粉摊暂无对应临时背景）；`reading_flow.rpy` 接入 `a4_02`；新增 t38（B 线 ① → `place` 1→2，截图 `83`）/ t39（A 线简略背景，截图 `84`）；全量 40 用例 / 85 截图；`verify_assets` 126 项通过；发行包 v1.16 |

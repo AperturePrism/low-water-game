@@ -61,6 +61,7 @@ const SCENES = [
   { ink: '01_narrative/ink/act3/3-09-lowest-notch.ink', key: 'a3_09' },
   // 第四幕（Phase 7.2）
   { ink: '01_narrative/ink/act4/4-01-wooden-sign.ink', key: 'a4_01' },
+  { ink: '01_narrative/ink/act4/4-02-ten-before.ink', key: 'a4_02' },
 ];
 
 /** 把 INCLUDE 指令按相对路径内联为纯文本（INCLUDE ../globals.ink）。仅用于转换器输入；inkjs 编译仍读原文件。 */

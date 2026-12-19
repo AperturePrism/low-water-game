@@ -668,6 +668,35 @@
         "01"
       ],
       "cw_segments": []
+    },
+    {
+      "key": "a4_02",
+      "ink": "01_narrative/ink/act4/4-02-ten-before.ink",
+      "ink_sha256": "8656900fbce9cc4eda737dc2e0fe994291e8eee745d8075c368f1163e9358f79",
+      "json": "01_narrative/ink/act4/4-02-ten-before.json",
+      "json_sha256": "a34c742621fba89cb046035479d87c438c3559f1a1a9975146a2eaa27ecc7fca",
+      "rpy": "04_engine/renpy/low-water/game/ink_generated/a4_02.rpy",
+      "rpy_sha256": "38162c2bb20e2b0658b9f331490b724320384e25b7bfa310d9db9055a3d30d47",
+      "knots": [
+        "scene_start",
+        "b_msg",
+        "b_stall",
+        "b_offer",
+        "b_rule",
+        "b_choice",
+        "b_pact",
+        "b_forget",
+        "b_farewell",
+        "b_tail",
+        "n_walk",
+        "n_door",
+        "n_back",
+        "scene_end"
+      ],
+      "scene_cw": [
+        "01"
+      ],
+      "cw_segments": []
     }
   ]
 }
