@@ -1,8 +1,9 @@
-# GENERATED FROM 01_narrative/ink/act2/2-09-cicada.ink sha256=90f0f9cb8bb146f4e9b9d2887898cbdb275c68146cc5076625aa2d0eccb049a6 — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
+# GENERATED FROM 01_narrative/ink/act2/2-09-cicada.ink sha256=28e912029e12be8b591e7c701dee37d719dbc18ceabe7415004dbc2e158a17af — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
 
 label ink_a2_09_scene_start:
     # tags: cw:01
     "七月下旬，周五。晚上九点多，天还闷着，一丝风也没有。"
+    "白天在馆里，耳朵里的嗡声就没停过。蝉一叫，像有两只蝉，一只在外头，一只在里头。太阳穴胀了一天。傍晚从巷子穿回来的时候，你在墙上扶了一下。"
     "手机亮了三回。"
     "第一条是姐姐的，八点四十发来的："
     if inkv_exposure_A >= 1:
@@ -18,6 +19,8 @@ label ink_a2_09_scene_start:
     "你把这三条从上看到下，又从下看到上。"
     "这个周末只有两天。"
     "窗外，蝉还在一阵一阵地叫。"
+    "台历上的复诊日期就在下周三，那个格子还没划掉。药盒的晚格空着，你把盒盖打开，又合上了。"
+    "（你哪边都不想去。你哪边都欠着。）"
     jump ink_a2_09_weekend_choice
 
 label ink_a2_09_weekend_choice:

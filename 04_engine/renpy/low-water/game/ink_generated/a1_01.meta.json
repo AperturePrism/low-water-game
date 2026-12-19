@@ -1,7 +1,7 @@
 {
   "key": "a1_01",
   "source": "01_narrative/ink/act1/1-01-water-gauge.ink",
-  "sha256": "57b8fbf663a2f8f98611f660d78b3d89ca688e0ef5050a907ecef1edefee4cb9",
+  "sha256": "e6718c716039abcc5634091a6de589df3b4fe94ab5d76a94d5773fe8ee170276",
   "entry": "scene_start",
   "knots": [
     "scene_start",

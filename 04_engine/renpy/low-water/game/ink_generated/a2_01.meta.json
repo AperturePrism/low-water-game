@@ -1,7 +1,7 @@
 {
   "key": "a2_01",
   "source": "01_narrative/ink/act2/2-01-the-table.ink",
-  "sha256": "1c33ecde0657303df6b95993e9878fe5b9a5c53db253e80f039c7a47932942b9",
+  "sha256": "ba413d6577be1b04055e14525a704798bb0b38926fa0fd616c3493253793d872",
   "entry": "scene_start",
   "knots": [
     "scene_start",

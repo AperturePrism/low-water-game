@@ -1,7 +1,7 @@
 {
   "key": "a1_02",
   "source": "01_narrative/ink/act1/1-02-call-number.ink",
-  "sha256": "6362586b06c88f08e1e811fa7aca39a0a5eacf0ed69696aa8b47b0de9aa8dde5",
+  "sha256": "47982b93a150557d02b1b88212867a1be037037470a1186349a2e37b58d7e31f",
   "entry": "scene_start",
   "knots": [
     "scene_start",

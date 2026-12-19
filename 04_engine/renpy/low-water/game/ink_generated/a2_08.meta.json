@@ -1,7 +1,7 @@
 {
   "key": "a2_08",
   "source": "01_narrative/ink/act2/2-08-early-tick.ink",
-  "sha256": "3223d62fd0864f471033555f257a8e37fef68cf3f072e7e0a11744f916411bc6",
+  "sha256": "7d835b918b4c07ce92e53e203344192be1057a293d77bdbca7bd64bf5ebe9ba3",
   "entry": "scene_start",
   "knots": [
     "scene_start",
