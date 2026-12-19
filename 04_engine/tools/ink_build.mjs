@@ -31,7 +31,35 @@ const INKJS_FULL = path.join(INKJS_DIR, 'node_modules/inkjs/dist/ink-full.mjs');
 const SCENES = [
   { ink: '01_narrative/ink/sample-scene.ink', key: 'sample_scene' },
   { ink: '01_narrative/ink/prototype/cw02-stub.ink', key: 'cw02_stub' },
+  // 第一幕（Phase 7.2）
+  { ink: '01_narrative/ink/act1/1-01-water-gauge.ink', key: 'a1_01' },
+  { ink: '01_narrative/ink/act1/1-02-call-number.ink', key: 'a1_02' },
+  { ink: '01_narrative/ink/act1/1-04-alley-mouth.ink', key: 'a1_04' },
+  { ink: '01_narrative/ink/act1/1-05-next-wednesday.ink', key: 'a1_05' },
+  { ink: '01_narrative/ink/act1/1-06-sunday-dinner.ink', key: 'a1_06' },
+  { ink: '01_narrative/ink/act1/1-07-exposed-mudflat.ink', key: 'a1_07' },
+  { ink: '01_narrative/ink/act1/1-08-first-notch.ink', key: 'a1_08' },
+  // 第二幕（Phase 7.2）
+  { ink: '01_narrative/ink/act2/2-01-the-table.ink', key: 'a2_01' },
+  { ink: '01_narrative/ink/act2/2-02-hem.ink', key: 'a2_02' },
+  { ink: '01_narrative/ink/act2/2-03-plum-rain.ink', key: 'a2_03' },
+  { ink: '01_narrative/ink/act2/2-04-nickname.ink', key: 'a2_04' },
+  { ink: '01_narrative/ink/act2/2-05-family-feast.ink', key: 'a2_05' },
+  { ink: '01_narrative/ink/act2/2-06-chalk-line.ink', key: 'a2_06' },
 ];
+
+/** 把 INCLUDE 指令按相对路径内联为纯文本（INCLUDE ../globals.ink）。仅用于转换器输入；inkjs 编译仍读原文件。 */
+function inlineIncludes(inkAbs, seen = new Set()) {
+  const abs = path.resolve(inkAbs);
+  if (seen.has(abs)) return '';
+  seen.add(abs);
+  const src = fs.readFileSync(abs, 'utf8');
+  return src.replace(/^[ \t]*INCLUDE[ \t]+(.+?)[ \t]*$/gm, (_, rel) => {
+    const inc = path.resolve(path.dirname(abs), rel.trim());
+    if (!fs.existsSync(inc)) throw new Error(`INCLUDE 文件不存在: ${rel}（来自 ${abs}）`);
+    return inlineIncludes(inc, seen);
+  });
+}
 
 function sha256(buf) {
   return crypto.createHash('sha256').update(buf).digest('hex');
@@ -89,8 +117,9 @@ async function main() {
     const jsonAbs = inkAbs.replace(/\.ink$/i, '.json');
     fs.writeFileSync(jsonAbs, json, 'utf8');
 
-    // 2) ink → Ren'Py
-    const res = convertInk(src, { key: sc.key, sourceRel: sc.ink, sourceSha: srcSha });
+    // 2) ink → Ren'Py（先把 INCLUDE 内联为纯文本）
+    const merged = inlineIncludes(inkAbs);
+    const res = convertInk(merged, { key: sc.key, sourceRel: sc.ink, sourceSha: srcSha });
     const rpyAbs = path.join(OUT_DIR, `${sc.key}.rpy`);
     fs.writeFileSync(rpyAbs, res.code, 'utf8');
     fs.writeFileSync(path.join(OUT_DIR, `${sc.key}.meta.json`), JSON.stringify(res.meta, null, 2) + '\n', 'utf8');
@@ -105,7 +134,7 @@ async function main() {
 
     // 额外静态校验：AST 中出现的所有 ink 变量都应已声明
     const declared = new Set(res.vars.map((v) => v.name));
-    const ast = parseInk(src);
+    const ast = parseInk(merged);
     const used = new Set();
     const scan = (stmts) => {
       for (const st of stmts) {

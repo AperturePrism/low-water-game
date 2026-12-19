@@ -1,0 +1,19 @@
+{
+  "key": "a2_06",
+  "source": "01_narrative/ink/act2/2-06-chalk-line.ink",
+  "sha256": "5936511a75364f4b7e3cab51b44f34a8fad0455d6a832e92a12aa38a08595adf",
+  "entry": "scene_start",
+  "knots": [
+    "scene_start",
+    "c_asked_later",
+    "c_asked_now",
+    "c_silent",
+    "tail",
+    "scene_end"
+  ],
+  "scene_cw": [
+    "01"
+  ],
+  "cw_segments": [],
+  "has_cw02": false
+}

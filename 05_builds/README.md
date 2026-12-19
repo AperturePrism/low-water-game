@@ -1,6 +1,6 @@
 # 05_builds · 构建产物与运行说明
 
-版本：`0.1.0-prototype`（Phase 7 最小可玩循环原型 + Phase 7.1 加固）｜生成日期：2026-12-19｜对应代码提交：`7fb2740`（`main`；原型基线 `d1509ad`）
+版本：`0.1.0-prototype`（Phase 7 最小可玩循环原型 + Phase 7.1 加固 + Phase 7.2 交互接入「试读正式剧本」）｜生成日期：2026-12-19｜对应 `main`：Phase 7.2 交互接入（D-038，见 `git log`）
 
 > `05_builds/dist/` 下的 zip 为构建产物，按 `.gitignore` **不入 Git**（仅保留本 README / `.gitkeep`）。换机后按下方“重新构建”一条命令可复现。
 
@@ -8,8 +8,8 @@
 
 | 文件 | 大小（bytes） | SHA-256 | 说明 |
 |---|---|---|---|
-| `low-water-0.1.0-prototype-mac.zip` | 61,589,801 | `83906635f2b65464121ac7371617aaed5cdb6502c3fdb7e198e96a33241d5fe5` | macOS 应用包 `low-water.app`（显示名「低水位」，未签名、未公证） |
-| `low-water-0.1.0-prototype-pc.zip` | 67,422,185 | `5f5842d332c7ed4238d1fcd71763f8e772714432024a321dc4c08fbef2928421` | PC 包：Windows（`low-water.exe`）+ Linux（`low-water.sh`） |
+| `low-water-0.1.0-prototype-mac.zip` | 61,790,856 | `59566709abba5be44958a2ac57d0fd63e0a162823b5fa28b95d5fe5e5efd0416` | macOS 应用包 `low-water.app`（显示名「低水位」，未签名、未公证） |
+| `low-water-0.1.0-prototype-pc.zip` | 67,623,049 | `3b01d6d035c789141a7a668dbdfbc7dac7222c72974375dd241cf44684fe8a9b` | PC 包：Windows（`low-water.exe`）+ Linux（`low-water.sh`） |
 
 校验命令（macOS）：
 

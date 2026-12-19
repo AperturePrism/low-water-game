@@ -1,0 +1,22 @@
+{
+  "key": "a2_05",
+  "source": "01_narrative/ink/act2/2-05-family-feast.ink",
+  "sha256": "8e6b9c3a3959928bcf31931d175f012ec85429210c44180d463dc06df36148b8",
+  "entry": "scene_start",
+  "knots": [
+    "scene_start",
+    "b_yes",
+    "b_no",
+    "b_no_heard",
+    "b_no_unheard",
+    "b_kitchen",
+    "b_talk",
+    "tail",
+    "scene_end"
+  ],
+  "scene_cw": [
+    "01"
+  ],
+  "cw_segments": [],
+  "has_cw02": false
+}

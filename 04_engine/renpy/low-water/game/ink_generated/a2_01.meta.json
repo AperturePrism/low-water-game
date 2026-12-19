@@ -1,0 +1,20 @@
+{
+  "key": "a2_01",
+  "source": "01_narrative/ink/act2/2-01-the-table.ink",
+  "sha256": "087aac16094a3579d35beb4b3e7d793768b3ae27fa5b203704eb97ce3dddc99c",
+  "entry": "scene_start",
+  "knots": [
+    "scene_start",
+    "b_honest",
+    "b_fake",
+    "b_silent",
+    "tail",
+    "scene_end"
+  ],
+  "scene_cw": [
+    "01",
+    "04"
+  ],
+  "cw_segments": [],
+  "has_cw02": false
+}

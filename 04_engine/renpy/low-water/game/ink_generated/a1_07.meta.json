@@ -1,0 +1,16 @@
+{
+  "key": "a1_07",
+  "source": "01_narrative/ink/act1/1-07-exposed-mudflat.ink",
+  "sha256": "1838249419e013d6817cc1bb3084a834b74e315c70c8f5167aa6eb2436211209",
+  "entry": "scene_start",
+  "knots": [
+    "scene_start",
+    "after_shell",
+    "scene_end"
+  ],
+  "scene_cw": [
+    "01"
+  ],
+  "cw_segments": [],
+  "has_cw02": false
+}

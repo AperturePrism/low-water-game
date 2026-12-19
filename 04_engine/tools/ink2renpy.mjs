@@ -9,7 +9,8 @@
  *   - 单一事实来源是 01_narrative/ink/*.ink；生成的 .rpy 是派生物，文件头带源文件 SHA-256，勿手改。
  *   - 只支持《低水位》写作规范约定的受限子集（见 00_docs/engine-spec.md 第 4 节）：
  *       // 注释、VAR、-> 入口、=== knot ===、文本行、~ 赋值、-> 跳转（knot / END）、
- *       * [选项文字] + 缩进子块、{ 条件: ... } 块 + 可选 - else: + }、{ 条件: 单行文本 }、
+ *       * [选项文字] + 缩进子块、* { 条件 } [选项文字] 条件选项、选项文字内联条件 { 条件: A|B }、
+ *       gather（单行 -）、{ 条件: ... } 块 + 可选 - else: + }、{ 条件: 单行文本 }、
  *       # 标签（# cw:XX / # cw-skip / # cw-summary / # cw-end）
  *   - 不支持的高级语法一律抛 E_UNSUPPORTED，绝不静默吞掉。
  *
@@ -169,12 +170,15 @@ function parseBlock(lines, i, indent, knotName) {
       continue;
     }
 
-    // ---- 选项 ----
+    // ---- 选项（可带条件：* { 条件 } [选项文字]）----
     if (s.startsWith('*')) {
-      let m = /^\*\s*\[(.*)\]\s*$/.exec(s);
+      let m = /^\*\s*(?:\{\s*(.+?)\s*\}\s*)?\[(.*)\]\s*$/.exec(s);
       let text;
-      if (m) text = m[1];
-      else {
+      let cond = null;
+      if (m) {
+        cond = m[1] ? m[1].trim() : null;
+        text = m[2];
+      } else {
         m = /^\*\s+(.+)$/.exec(s);
         if (!m) throw new Ink2RenpyError(t.line, `E_UNSUPPORTED: 无法识别的选项写法: ${s}（请用 * [选项文字]）`);
         text = m[1];
@@ -185,7 +189,7 @@ function parseBlock(lines, i, indent, knotName) {
       }
       const [body, ni] = parseBlock(lines, i, lines[i].indent, knotName);
       i = ni;
-      stmts.push({ type: 'choice', text, body, line: t.line });
+      stmts.push({ type: 'choice', text, cond, body, line: t.line });
       continue;
     }
 
@@ -239,6 +243,13 @@ function parseBlock(lines, i, indent, knotName) {
     // ---- 逻辑行 ----
     if (s.startsWith('~')) {
       stmts.push({ type: 'logic', expr: s.slice(1).trim(), line: t.line });
+      i += 1;
+      continue;
+    }
+
+    // ---- gather（单行 -）：无操作，仅用于选项块后汇合 ----
+    if (/^-\s*$/.test(s)) {
+      stmts.push({ type: 'gather', line: t.line });
       i += 1;
       continue;
     }
@@ -325,7 +336,7 @@ function collectMenuItems(run) {
   const items = [];
   for (const st of run) {
     if (st.type === 'choice') {
-      items.push({ text: st.text, body: st.body, cond: null, line: st.line });
+      items.push({ text: st.text, body: st.body, cond: st.cond || null, line: st.line });
     } else {
       // if 包裹的一组条件选项
       for (const c of st.then) {
@@ -348,6 +359,11 @@ function genBlock(stmts, level, ctx, out) {
     }
     if (st.type === 'tags') {
       out.push(`${pad}# tags: ${st.tags.join(' ')}`);
+      idx += 1;
+      continue;
+    }
+    if (st.type === 'gather') {
+      // ink gather：选项块后汇合，无运行时效果（Ren'Py menu 结束后自然继续）
       idx += 1;
       continue;
     }
@@ -377,6 +393,23 @@ function genBlock(stmts, level, ctx, out) {
       out.push(`${pad}menu:`);
       for (const it of items) {
         const condPart = it.cond ? ` if ${trExpr(it.cond)}` : '';
+        // 选项文字内联条件：{ 条件: A|B } → 生成两条互斥的条件选项，共用同一选项体
+        const ic = /^\{\s*(.+?)\s*:\s*([^{}|]*?)\s*\|\s*([^{}]*?)\s*\}$/.exec(it.text.trim());
+        if (ic) {
+          const c = trExpr(ic[1]);
+          const base = it.cond ? `(${trExpr(it.cond)}) and ` : '';
+          const neg = it.cond ? `(${trExpr(it.cond)}) and not ` : 'not ';
+          const variants = [
+            [ic[2], `${base}(${c})`],
+            [ic[3], `${neg}(${c})`],
+          ];
+          for (const [label, condition] of variants) {
+            out.push(`${pad}    "${escText(label)}" if ${condition}:`);
+            if (it.body.length === 0) out.push(`${pad}        pass`);
+            else genBlock(it.body, level + 2, ctx, out);
+          }
+          continue;
+        }
         out.push(`${pad}    "${escText(it.text)}"${condPart}:`);
         if (it.body.length === 0) out.push(`${pad}        pass`);
         else genBlock(it.body, level + 2, ctx, out);

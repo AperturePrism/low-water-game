@@ -62,7 +62,7 @@
 
 - **单一事实来源**：`01_narrative/ink/*.ink`。任何人不得在引擎工程里另行维护一份平行剧情文本；引擎里的 `ink_generated/*.rpy` 是**生成物**，在文件头写 `# GENERATED FROM <ink 路径> sha256=<hash> — 勿手改`，并纳入 `.gitignore`？→ 否：为可构建性允许提交生成物，但 CI/构建前会重新生成并比对；不一致即失败。
 - **转换器职责**（`tools/ink2renpy.mjs`，Node，Phase 7 第 2 天交付）：
-  - 只支持 **受限 ink 子集**（白名单）：`VAR`、`= 赋值`、`knot` / `stitch`、`->` divert、`*` / `+` choice（含 `[]` 收束）、条件 `{cond: ... }` 与 `{cond: A | B}`、gather `-`、逻辑行 `~`、行内 `{}` 插值、`# tag`、`-> END`、`INCLUDE` 不用（单文件单场景）。
+  - 只支持 **受限 ink 子集**（白名单，Phase 7.2 交互接入时按正式脚本扩展）：`VAR`、`= 赋值`、`knot`、`->` divert、`* [文本]` 选项（含缩进子块）、`* { 条件 } [文本]` 条件选项、选项文字内联条件 `{ 条件: A|B }`（生成两条互斥条件 menu 项）、`{ 条件: ... }` 块 + `- else:`、单行 `{ 条件: 文本 }`、gather（单独一行 `-`，无运行时效果）、逻辑行 `~`、`# tag`、`-> END`、`INCLUDE`（`ink_build.mjs` 预处理时按相对路径内联为纯文本，`VAR` 仍统一汇总到 `ink_vars.rpy`）。
   - **不启用**：`LIST`、tunnel、thread、函数调用、`EXTERNAL`、序列、state machine、随机（`~ RANDOM`）。这些若在 ink 中出现，转换器直接报错退出（`E_UNSUPPORTED`）。
   - 映射规则：`VAR x = v` → `default inkv_x = v`；`knot` → `label ink_<knot>:`；choice → `menu:`；条件的选项收缩在生成时变成 `if` 包裹的 menu 项（与 ink 语义一致）；`# cw:xx` / `# cw-skip` / `# cw-summary` / `# cw-end` → 生成对应 `call cw_gate("xx")` 等调用。
   - 转换产出可读的 `.rpy`，保留原 ink 行号注释便于排错。

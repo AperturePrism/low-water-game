@@ -1,0 +1,22 @@
+{
+  "key": "a1_06",
+  "source": "01_narrative/ink/act1/1-06-sunday-dinner.ink",
+  "sha256": "727eddec0aad1ccb974ada4e4f8809c5bac604212afa41e75836c861ec282125",
+  "entry": "scene_start",
+  "knots": [
+    "scene_start",
+    "schedule_appears",
+    "a1_yes",
+    "a1_no",
+    "a1_maybe",
+    "schedule_handed",
+    "after_lunch",
+    "scene_end"
+  ],
+  "scene_cw": [
+    "01",
+    "04"
+  ],
+  "cw_segments": [],
+  "has_cw02": false
+}

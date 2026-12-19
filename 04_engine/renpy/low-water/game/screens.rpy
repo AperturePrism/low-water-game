@@ -1,4 +1,4 @@
-################################################################################
+﻿################################################################################
 ## Initialization
 ################################################################################
 
@@ -325,6 +325,8 @@ screen navigation():
 
             textbutton _("开始") action Start()
 
+            textbutton _("试读正式剧本") action Start("lw_reading_start")
+
         else:
 
             textbutton _("我现在需要离开") action [ Function(lw_stop_all_audio), Show("lw_leave") ]
@@ -399,7 +401,7 @@ screen main_menu():
         text "一个关于“带着不会消失的东西继续生活”的故事" size 26 color "#A9B7B6"
         null height 6
         text "互动叙事 · 原型 0.1.0-prototype · 非完整作品" size 20 color "#7F9192"
-        text "仅含示例场景 1-03《九点四十》与内容警告 / 跳过机制演示" size 20 color "#7F9192"
+        text "含示例场景 1-03 原型，以及第一幕～第二幕（至 2-06）试读" size 20 color "#7F9192"
 
 
 style main_menu_frame is empty

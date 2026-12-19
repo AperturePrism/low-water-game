@@ -1,0 +1,15 @@
+{
+  "key": "a1_02",
+  "source": "01_narrative/ink/act1/1-02-call-number.ink",
+  "sha256": "6362586b06c88f08e1e811fa7aca39a0a5eacf0ed69696aa8b47b0de9aa8dde5",
+  "entry": "scene_start",
+  "knots": [
+    "scene_start",
+    "scene_end"
+  ],
+  "scene_cw": [
+    "01"
+  ],
+  "cw_segments": [],
+  "has_cw02": false
+}

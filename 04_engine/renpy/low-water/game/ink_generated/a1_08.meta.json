@@ -1,0 +1,15 @@
+{
+  "key": "a1_08",
+  "source": "01_narrative/ink/act1/1-08-first-notch.ink",
+  "sha256": "d283467333c7d63c783848db8032299ffb83180cfd26ea3983f5976744460692",
+  "entry": "scene_start",
+  "knots": [
+    "scene_start",
+    "scene_end"
+  ],
+  "scene_cw": [
+    "01"
+  ],
+  "cw_segments": [],
+  "has_cw02": false
+}

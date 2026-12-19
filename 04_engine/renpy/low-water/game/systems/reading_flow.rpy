@@ -1,0 +1,195 @@
+# 《低水位》正式剧本试读流程（Phase 7.2 交互接入：第一幕 → 第二幕 2-06）
+# 数据来源：01_narrative/ink/act1、act2（经 04_engine/tools/ink_build.mjs 转换 → game/ink_generated/）
+# 入口：主菜单「试读：第一幕～第二幕」→ label lw_reading_start
+# 说明：本流程不改变既有原型入口（Start() → label start → 1-03 + CW-02 演示）；两者共用 L1 总警告与设置。
+# CW 规则与 content-warning-plan.md 一致：
+#   · CW-04 场景：遵循 lw_cw04_mode（play / skip_summary / skip_no_summary）；提示卡受 lw_prompt_cards 控制。
+#   · CW-03 场景：默认正常播放，提示卡受 lw_prompt_cards 控制；可在提示卡处跳过一次（看摘要）。
+#   · 没有 CW-03/04 的场景（仅 CW-01 基本质地）：直接播放，不弹提示卡。
+#   · 跳过任何场景都只换一句摘要，不改变 ink 变量（与播放路径共用同一入口之后的变量状态为零）。
+
+define LW_READING_SCENES = [
+    {"key": "a1_01", "title": "1-01 水位标尺", "cw": ["01"]},
+    {"key": "a1_02", "title": "1-02 索书号", "cw": ["01"]},
+    {"key": "a1_04", "title": "1-04 巷口", "cw": ["01"]},
+    {"key": "a1_05", "title": "1-05 下周三", "cw": ["01"]},
+    {
+        "key": "a1_06", "title": "1-06 周日的饭", "cw": ["01", "04"],
+        "desc": "关系里的催促、否定与条件式的关心：姐姐一家围在饭桌旁，说起作息表、复诊，和“你只要按表来”。",
+        "summary": "周日的饭桌上，姐姐说起那张作息表和复诊的事。你给出了自己的回答。",
+    },
+    {"key": "a1_07", "title": "1-07 退水的滩涂", "cw": ["01"]},
+    {"key": "a1_08", "title": "1-08 第一格", "cw": ["01"]},
+    {
+        "key": "a2_01", "title": "2-01 表", "cw": ["01", "04"],
+        "desc": "关系里的催促与条件式的关心：姐姐在微信里追问那张表今天完成了没有。",
+        "summary": "周三晚上，姐姐发消息问表上的勾。你回了消息。",
+    },
+    {
+        "key": "a2_02", "title": "2-02 改裤脚", "cw": ["01", "03"],
+        "desc": "用药与就医（只作背景提及：明天上午的复诊，不含药名与诊室细节），以及裁缝铺里的一次邀请。",
+        "summary": "秀兰裁缝铺里，林秀兰给了你十五块钱工钱，问你明天上午来不来。",
+    },
+    {
+        "key": "a2_03", "title": "2-03 梅雨", "cw": ["01", "04"],
+        "desc": "梅雨天里，姐姐一天打来三通电话：问伞、问表、问“今天怎么样”。",
+        "summary": "梅雨下了三天。姐姐打了三通电话，你告诉她表上的勾打了。",
+    },
+    {"key": "a2_04", "title": "2-04 外号", "cw": ["01"]},
+    {
+        "key": "a2_05", "title": "2-05 家宴", "cw": ["01", "04"],
+        "desc": "家宴上，姐姐当着全家人说“小禾最近好多了，每天都按表来”。",
+        "summary": "周日家宴，姐姐当众说“小禾最近好多了”。饭桌上，所有人都在看你。",
+    },
+    {"key": "a2_06", "title": "2-06 灰线", "cw": ["01"]},
+]
+
+
+# ---------------------------------------------------------------------------
+# 章节卡（只标明幕次，不剧透）
+# ---------------------------------------------------------------------------
+screen lw_chapter_card(title, subtitle):
+
+    modal True
+    zorder 185
+
+    add Solid(LW_PAPER)
+
+    vbox:
+        xalign 0.5
+        yalign 0.5
+        xsize 900
+        spacing 26
+
+        text title size 44 font LW_FONT_SERIF color LW_INK xalign 0.5
+        text subtitle size 24 color LW_INK_SOFT xalign 0.5
+        null height 12
+        textbutton "继续" action Return(True) style "lw_button" xalign 0.5
+
+
+# ---------------------------------------------------------------------------
+# 通用场景前提示卡（CW-03 / CW-04）
+# ---------------------------------------------------------------------------
+screen lw_reading_prompt(title, desc):
+
+    modal True
+    zorder 190
+
+    add Solid(LW_PAPER)
+
+    vbox:
+        xalign 0.5
+        yalign 0.5
+        xsize 900
+        spacing 20
+
+        text "接下来这段：[title!t]" size 30 color LW_INK
+        text desc size 24 color LW_INK
+
+        text "你可以继续，也可以跳过这段、只看一句摘要。跳过不会影响故事走向，也不会被记录或评价。" size 22 color LW_INK_SOFT
+
+        hbox:
+            spacing 20
+            textbutton "继续" action Return("play") style "lw_button"
+            textbutton "跳过这段（看一句摘要）" action Return("skip_summary") style "lw_button"
+
+        textbutton "在设置中修改" action Show("lw_settings") style "lw_small_button" text_size 20
+
+        if persistent.lw_timeout_skip:
+            timer 15.0 action Return("skip_summary")
+
+
+# ---------------------------------------------------------------------------
+# 试读结束屏
+# ---------------------------------------------------------------------------
+screen lw_reading_end():
+
+    modal True
+    zorder 195
+
+    add Solid(LW_PAPER)
+
+    vbox:
+        xalign 0.5
+        yalign 0.5
+        xsize 920
+        spacing 22
+
+        text "试读结束" size 46 font LW_FONT_SERIF color LW_INK
+
+        text "你读完了第一幕 1-01 ～ 1-08 与第二幕 2-01 ～ 2-06（共 13 个场景，1-03 沿用示例场景）。" size 24 color LW_INK
+
+        text "后续场景（2-07 ～ 2-09）与第三、四幕尚未接入；台词与故事线将由团队继续打磨。" size 24 color LW_INK
+
+        text "这段试读里没有任何数值、进度条、图标或提示音出现。" size 22 color LW_INK_SOFT
+
+        hbox:
+            spacing 20
+            textbutton "重新开始" action Return("restart") style "lw_button"
+            textbutton "返回标题" action Return("menu") style "lw_button"
+
+
+# ---------------------------------------------------------------------------
+# 单场景播放（带 CW 门）
+# ---------------------------------------------------------------------------
+label lw_reading_play(key, title, cw, desc, summary):
+
+    # CW-04：遵循设置里的三档模式
+    if "04" in cw and persistent.lw_cw04_mode == "skip_no_summary":
+        return
+    if "04" in cw and persistent.lw_cw04_mode == "skip_summary":
+        call screen lw_skipped_note(summary)
+        return
+
+    # 需要提示卡的场景：CW-03 / CW-04
+    if ("04" in cw or "03" in cw) and persistent.lw_prompt_cards:
+        call screen lw_reading_prompt(title, desc)
+        $ _cw_decision = _return
+    else:
+        $ _cw_decision = "play"
+
+    if _cw_decision == "play":
+        call expression "ink_" + key + "_entry" from _lw_reading_call_ink
+    else:
+        call screen lw_skipped_note(summary)
+
+    return
+
+
+# ---------------------------------------------------------------------------
+# 试读主流程
+# ---------------------------------------------------------------------------
+label lw_reading_start:
+
+    $ lw_apply_accessibility()
+    scene bg paper
+
+    # L1 开场总警告（与原型入口共用）
+    call screen lw_cw_intro
+    if _return == "leave":
+        return
+
+    call screen lw_chapter_card("第一幕　低水位日常", "1-01 ～ 1-08")
+
+    call lw_reading_play("a1_01", "1-01 水位标尺", ["01"], "", "")
+    call lw_reading_play("a1_02", "1-02 索书号", ["01"], "", "")
+    call lw_play_scene_103
+    call lw_reading_play("a1_04", "1-04 巷口", ["01"], "", "")
+    call lw_reading_play("a1_05", "1-05 下周三", ["01"], "", "")
+    call lw_reading_play("a1_06", "1-06 周日的饭", ["01", "04"], "关系里的催促、否定与条件式的关心：姐姐一家围在饭桌旁，说起作息表、复诊，和“你只要按表来”。", "周日的饭桌上，姐姐说起那张作息表和复诊的事。你给出了自己的回答。")
+    call lw_reading_play("a1_07", "1-07 退水的滩涂", ["01"], "", "")
+    call lw_reading_play("a1_08", "1-08 第一格", ["01"], "", "")
+
+    call screen lw_chapter_card("第二幕　关系产生代价", "2-01 ～ 2-06（试读）")
+
+    call lw_reading_play("a2_01", "2-01 表", ["01", "04"], "关系里的催促与条件式的关心：姐姐在微信里追问那张表今天完成了没有。", "周三晚上，姐姐发消息问表上的勾。你回了消息。")
+    call lw_reading_play("a2_02", "2-02 改裤脚", ["01", "03"], "用药与就医（只作背景提及：明天上午的复诊，不含药名与诊室细节），以及裁缝铺里的一次邀请。", "秀兰裁缝铺里，林秀兰给了你十五块钱工钱，问你明天上午来不来。")
+    call lw_reading_play("a2_03", "2-03 梅雨", ["01", "04"], "梅雨天里，姐姐一天打来三通电话：问伞、问表、问“今天怎么样”。", "梅雨下了三天。姐姐打了三通电话，你告诉她表上的勾打了。")
+    call lw_reading_play("a2_04", "2-04 外号", ["01"], "", "")
+    call lw_reading_play("a2_05", "2-05 家宴", ["01", "04"], "家宴上，姐姐当着全家人说“小禾最近好多了，每天都按表来”。", "周日家宴，姐姐当众说“小禾最近好多了”。饭桌上，所有人都在看你。")
+    call lw_reading_play("a2_06", "2-06 灰线", ["01"], "", "")
+
+    call screen lw_reading_end
+    if _return == "restart":
+        $ renpy.full_restart()
+    return

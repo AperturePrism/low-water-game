@@ -1,0 +1,21 @@
+{
+  "key": "a2_02",
+  "source": "01_narrative/ink/act2/2-02-hem.ink",
+  "sha256": "03dcfeaf74af11cd0642ff3bc32f99cbf78e7e09e6175859d1c0a260cfee44a2",
+  "entry": "scene_start",
+  "knots": [
+    "scene_start",
+    "c1_yes",
+    "c1_try",
+    "c1_honest",
+    "c1_silent",
+    "tail",
+    "scene_end"
+  ],
+  "scene_cw": [
+    "01",
+    "03"
+  ],
+  "cw_segments": [],
+  "has_cw02": false
+}

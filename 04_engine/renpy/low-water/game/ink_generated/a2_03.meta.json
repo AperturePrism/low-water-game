@@ -1,0 +1,16 @@
+{
+  "key": "a2_03",
+  "source": "01_narrative/ink/act2/2-03-plum-rain.ink",
+  "sha256": "eeb0b16aee33d00e936505647280ab9702ac7fcc9bb76499a8a75ca3637e7cda",
+  "entry": "scene_start",
+  "knots": [
+    "scene_start",
+    "scene_end"
+  ],
+  "scene_cw": [
+    "01",
+    "04"
+  ],
+  "cw_segments": [],
+  "has_cw02": false
+}

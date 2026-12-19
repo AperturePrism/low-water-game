@@ -1,0 +1,21 @@
+{
+  "key": "a1_01",
+  "source": "01_narrative/ink/act1/1-01-water-gauge.ink",
+  "sha256": "57b8fbf663a2f8f98611f660d78b3d89ca688e0ef5050a907ecef1edefee4cb9",
+  "entry": "scene_start",
+  "knots": [
+    "scene_start",
+    "walk_dike",
+    "look_river",
+    "look_people",
+    "dike_seat",
+    "walk_lane",
+    "dike_mark",
+    "scene_end"
+  ],
+  "scene_cw": [
+    "01"
+  ],
+  "cw_segments": [],
+  "has_cw02": false
+}

@@ -505,3 +505,32 @@ testcase lw_t09_big_font:
     pause 0.4
     screenshot "26-choice-150pct-serif"
 
+
+
+# Phase 7.2 交互接入冒烟：主菜单「试读正式剧本」→ L1 总警告 → 章节卡 → 1-01《水位标尺》→ 首个选项
+testcase lw_t15_reading_smoke:
+    $ _test.transition_timeout = 0.05
+    $ persistent.lw_cw04_mode = "play"
+    $ persistent.lw_prompt_cards = True
+    $ persistent.lw_timeout_skip = False
+    pause 1.5
+    click "试读正式剧本"
+    pause 0.8
+    assert screen "lw_cw_intro"
+    click "我准备好了，开始"
+    pause 0.8
+    assert screen "lw_chapter_card"
+    screenshot "34-chapter-card-1"
+    click "继续"
+    pause 1.0
+    advance until screen "choice" timeout 60
+    pause 0.3
+    assert screen "choice"
+    screenshot "35-reading-1-01-choice"
+    $ assert inkv_maintenance == 2 and inkv_exposure_A == 0
+    click "走堤上"
+    pause 0.5
+    advance until screen "choice" timeout 30
+    pause 0.3
+    $ assert inkv_maintenance == 2 and inkv_exposure_A == 0
+    screenshot "36-reading-1-01-choice2"
