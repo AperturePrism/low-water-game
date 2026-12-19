@@ -1,4 +1,4 @@
-# GENERATED FROM 01_narrative/ink/act2/2-09-cicada.ink sha256=28e912029e12be8b591e7c701dee37d719dbc18ceabe7415004dbc2e158a17af — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
+# GENERATED FROM 01_narrative/ink/act2/2-09-cicada.ink sha256=96a287df3f98b9e48863fc01e02273103a91100b63627846c1fdd84d2c7fb03d — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
 
 label ink_a2_09_scene_start:
     # tags: cw:01
@@ -27,31 +27,37 @@ label ink_a2_09_weekend_choice:
     # tags: cw:01
     menu:
         "去姐姐家。姐姐发微信说炖了冬瓜排骨汤，让你周六中午过去。" if (inkv_exposure_A >= 1):
+            $ inkv_w1_pick = "A"
             $ inkv_weight_A = inkv_weight_A + 2
             if inkv_weight_A > 8:
                 $ inkv_weight_A = 8
             jump ink_a2_09_w_a
         "去姐姐家。" if not (inkv_exposure_A >= 1):
+            $ inkv_w1_pick = "A"
             $ inkv_weight_A = inkv_weight_A + 2
             if inkv_weight_A > 8:
                 $ inkv_weight_A = 8
             jump ink_a2_09_w_a
         "跟许野去滩涂。他说退了水，滩上能捡着螺。" if (inkv_exposure_B >= 1):
+            $ inkv_w1_pick = "B"
             $ inkv_weight_B = inkv_weight_B + 2
             if inkv_weight_B > 8:
                 $ inkv_weight_B = 8
             jump ink_a2_09_w_b
         "跟许野出去。" if not (inkv_exposure_B >= 1):
+            $ inkv_w1_pick = "B"
             $ inkv_weight_B = inkv_weight_B + 2
             if inkv_weight_B > 8:
                 $ inkv_weight_B = 8
             jump ink_a2_09_w_b
         "去裁缝铺，把上周说的那包扣子分了。" if (inkv_exposure_C >= 1):
+            $ inkv_w1_pick = "C"
             $ inkv_weight_C = inkv_weight_C + 2
             if inkv_weight_C > 8:
                 $ inkv_weight_C = 8
             jump ink_a2_09_w_c
         "去裁缝铺。" if not (inkv_exposure_C >= 1):
+            $ inkv_w1_pick = "C"
             $ inkv_weight_C = inkv_weight_C + 2
             if inkv_weight_C > 8:
                 $ inkv_weight_C = 8

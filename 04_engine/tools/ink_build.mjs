@@ -58,6 +58,7 @@ const SCENES = [
   { ink: '01_narrative/ink/act3/3-06-receded.ink', key: 'a3_06' },
   { ink: '01_narrative/ink/act3/3-07-blank-table.ink', key: 'a3_07' },
   { ink: '01_narrative/ink/act3/3-08-person-on-dike.ink', key: 'a3_08' },
+  { ink: '01_narrative/ink/act3/3-09-lowest-notch.ink', key: 'a3_09' },
 ];
 
 /** 把 INCLUDE 指令按相对路径内联为纯文本（INCLUDE ../globals.ink）。仅用于转换器输入；inkjs 编译仍读原文件。 */
@@ -150,10 +151,11 @@ async function main() {
     const used = new Set();
     const scan = (stmts) => {
       for (const st of stmts) {
+        const stripStr = (e) => e.replace(/"(?:[^"\\]|\\.)*"/g, '""');
         if (st.type === 'logic') {
-          for (const m of st.expr.matchAll(/\b([A-Za-z_]\w*)\b/g)) used.add(m[1]);
+          for (const m of stripStr(st.expr).matchAll(/\b([A-Za-z_]\w*)\b/g)) used.add(m[1]);
         } else if (st.type === 'if') {
-          for (const m of st.cond.matchAll(/\b([A-Za-z_]\w*)\b/g)) used.add(m[1]);
+          for (const m of stripStr(st.cond).matchAll(/\b([A-Za-z_]\w*)\b/g)) used.add(m[1]);
           scan(st.then);
           if (st.else) scan(st.else);
         } else if (st.type === 'choice') scan(st.body);

@@ -7,6 +7,7 @@
 //       ② 跟许野去滩涂/巷口 → weight_B +2（clamp 8）
 //       ③ 去裁缝铺 → weight_C +2（clamp 8）
 //       ④ 一个人待着 → 不加权（三者均 +0）
+//       同时记录 w1_pick = "A"/"B"/"C"/空（供 3-09 ④“谁也没想到”按规则回退取 W-1 所选线；D-062 新增变量）
 // gates: 无硬门槛；按 branch-map 备注：各线 exposure_X = 0 时选项文案更简略（内联条件），
 //        exposure_X >= 1 时补出具体的事（汤 / 螺 / 扣子）。
 // cw: cw:01
@@ -62,18 +63,21 @@ INCLUDE ../globals.ink
 === weekend_choice ===
 # cw:01
 * [{ exposure_A >= 1: 去姐姐家。姐姐发微信说炖了冬瓜排骨汤，让你周六中午过去。|去姐姐家。}]
+    ~ w1_pick = "A"
     ~ weight_A = weight_A + 2
     { weight_A > 8:
         ~ weight_A = 8
     }
     -> w_a
 * [{ exposure_B >= 1: 跟许野去滩涂。他说退了水，滩上能捡着螺。|跟许野出去。}]
+    ~ w1_pick = "B"
     ~ weight_B = weight_B + 2
     { weight_B > 8:
         ~ weight_B = 8
     }
     -> w_b
 * [{ exposure_C >= 1: 去裁缝铺，把上周说的那包扣子分了。|去裁缝铺。}]
+    ~ w1_pick = "C"
     ~ weight_C = weight_C + 2
     { weight_C > 8:
         ~ weight_C = 8

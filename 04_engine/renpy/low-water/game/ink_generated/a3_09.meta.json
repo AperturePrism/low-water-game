@@ -1,0 +1,25 @@
+{
+  "key": "a3_09",
+  "source": "01_narrative/ink/act3/3-09-lowest-notch.ink",
+  "sha256": "c2ccc8a9a6b8466eead3576fc7166aa1110126e3b2a828d7726b13a80688cd39",
+  "entry": "scene_start",
+  "knots": [
+    "scene_start",
+    "room",
+    "door",
+    "dike",
+    "moment",
+    "choice",
+    "w_a",
+    "w_b",
+    "w_c",
+    "w_none",
+    "tail",
+    "scene_end"
+  ],
+  "scene_cw": [
+    "01"
+  ],
+  "cw_segments": [],
+  "has_cw02": false
+}

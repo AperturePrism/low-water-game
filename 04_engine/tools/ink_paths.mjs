@@ -31,10 +31,14 @@ function snapshot(story) {
   for (const k of ['flag_a1_hesitated', 'flag_faked_ticks', 'flag_sank', 'flag_cwc02_played']) {
     if (story.variablesState[k] === true) o[k] = true;
   }
+  for (const k of ['w1_pick', 'main_line']) {
+    const v = story.variablesState[k];
+    if (v) o[k] = v;
+  }
   return o;
 }
 
-function enumerate(json, maxPaths = 200) {
+function enumerate(json, maxPaths = 600) {
   const paths = [];
   const seenChoices = new Set();
   const visit = (srcStory, label) => {

@@ -74,9 +74,13 @@ function parsePyLiteral(raw, line) {
 }
 
 export function trExpr(expr) {
-  let out = expr.replace(/\btrue\b/g, 'True').replace(/\bfalse\b/g, 'False');
-  out = out.replace(/\b([A-Za-z_][A-Za-z0-9_]*)\b/g, (m) => (IDENT_KEEP.has(m) ? m : 'inkv_' + m));
-  return out;
+  // 字符串字面量内部不替换标识符（D-062：w1_pick = "A" / main_line == "A" 等字符串值）
+  const parts = expr.split(/("(?:[^"\\]|\\.)*")/g);
+  return parts.map((part) => {
+    if (part.startsWith('"') && part.endsWith('"')) return part;
+    let out = part.replace(/\btrue\b/g, 'True').replace(/\bfalse\b/g, 'False');
+    return out.replace(/\b([A-Za-z_][A-Za-z0-9_]*)\b/g, (m) => (IDENT_KEEP.has(m) ? m : 'inkv_' + m));
+  }).join('');
 }
 
 function escText(s) {

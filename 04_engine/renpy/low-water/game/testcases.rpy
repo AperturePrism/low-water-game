@@ -1633,3 +1633,141 @@ testcase lw_t33_cw02_scene_play:
     pause 0.4
     screenshot "75-t33-cw02-play-start"
     advance until screen "main_menu" timeout 240
+
+# ===========================================================================
+# D-062 第三幕 3-09《最低的一格》（W-2 幕末；main_line 锁定）
+#   t34：④「谁也没想到。」+ w1_pick="A"（W-1 选了姐姐）→ 权重不变，main_line="A"；手记 / note_self / 微选项
+#   t35：②「许野。」+ 前置 weight_A=2, weight_B=0 → weight_B=2 平局，平局取 W-2 所选线 → main_line="B"
+# ===========================================================================
+label lw_test_act3_lowest_notch_none_start:
+    $ lw_apply_accessibility()
+    scene bg paper
+    $ persistent.lw_draft_audio = False
+    $ persistent.lw_prompt_cards = True
+    $ persistent.lw_cw04_mode = "play"
+    $ persistent.lw_note_auto = False
+    $ inkv_maintenance = 2
+    $ inkv_exposure_A = 2
+    $ inkv_exposure_B = 1
+    $ inkv_exposure_C = 0
+    $ inkv_accuracy_A = 1
+    $ inkv_accuracy_B = 0
+    $ inkv_accuracy_C = 0
+    $ inkv_weight_A = 3
+    $ inkv_weight_B = 1
+    $ inkv_weight_C = 0
+    $ inkv_w1_pick = "A"
+    $ inkv_main_line = ""
+    $ inkv_place = 0
+    $ inkv_flag_sank = False
+    $ lw_note_reset()
+    $ inkv_note_self = "说不清"
+    call expression "ink_a3_09_entry" from _lw_test_t34_09
+    $ assert inkv_weight_A == 3 and inkv_weight_B == 1 and inkv_weight_C == 0
+    $ assert inkv_main_line == "A" and inkv_w1_pick == "A"
+    $ assert inkv_maintenance == 2 and inkv_exposure_A == 2 and inkv_exposure_B == 1 and inkv_exposure_C == 0
+    $ assert inkv_accuracy_A == 1 and inkv_accuracy_B == 0 and inkv_accuracy_C == 0 and inkv_place == 0
+    $ assert lw_note_lines() == ["在堤上坐到灯亮", "路过包子铺", "买了一个热的"]
+    $ assert len(lw_note_lines()) <= 5 and all(len(x) <= 12 for x in lw_note_lines())
+    $ assert inkv_note_self == "说不清"
+    return
+
+testcase lw_t34_act3_lowest_notch_none:
+    $ _test.transition_timeout = 0.05
+    $ persistent.lw_note_auto = False
+    pause 1.5
+    run Start("lw_test_act3_lowest_notch_none_start")
+    pause 1.0
+    $ assert lw_note_lines() == ["周日十一点", "屋里焖着", "手机亮着没看"]
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（先拿起手机，把消息从上看到下。）"
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（顺手拿抹布把台面擦了一遍。）"
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（没换，穿着旧T恤下了楼。）"
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（在石阶最上头坐下来。）"
+    advance until screen "choice" timeout 60
+    pause 0.2
+    $ assert lw_note_lines() == ["水尺露到最底下一格", "堤上有人遛狗", "手机在口袋里"]
+    click "（没拿手机，手撑在膝盖上。）"
+    advance until screen "choice" timeout 60
+    pause 0.3
+    assert screen "choice"
+    screenshot "76-t34-3-09-choice"
+    click "谁也没想到。"
+    advance until screen "choice" timeout 60
+    pause 0.3
+    $ assert inkv_weight_A == 3 and inkv_weight_B == 1 and inkv_weight_C == 0 and inkv_main_line == "A"
+    $ assert lw_note_lines() == ["在堤上坐到灯亮", "路过包子铺", "买了一个热的"]
+    screenshot "77-t34-3-09-tail"
+    click "（买了一个肉包，捧在手里。）"
+    $ persistent.lw_note_auto = True
+    advance until screen "main_menu" timeout 120
+
+
+label lw_test_act3_lowest_notch_tie_start:
+    $ lw_apply_accessibility()
+    scene bg paper
+    $ persistent.lw_draft_audio = False
+    $ persistent.lw_prompt_cards = True
+    $ persistent.lw_cw04_mode = "play"
+    $ persistent.lw_note_auto = False
+    $ inkv_maintenance = 2
+    $ inkv_exposure_A = 1
+    $ inkv_exposure_B = 1
+    $ inkv_exposure_C = 0
+    $ inkv_accuracy_A = 0
+    $ inkv_accuracy_B = 0
+    $ inkv_accuracy_C = 0
+    $ inkv_weight_A = 2
+    $ inkv_weight_B = 0
+    $ inkv_weight_C = 0
+    $ inkv_w1_pick = "A"
+    $ inkv_main_line = ""
+    $ inkv_place = 0
+    $ inkv_flag_sank = False
+    $ lw_note_reset()
+    $ inkv_note_self = ""
+    call expression "ink_a3_09_entry" from _lw_test_t35_09
+    $ assert inkv_weight_A == 2 and inkv_weight_B == 2 and inkv_weight_C == 0
+    $ assert inkv_main_line == "B" and inkv_w1_pick == "A"
+    $ assert inkv_maintenance == 2 and inkv_exposure_A == 1 and inkv_exposure_B == 1 and inkv_exposure_C == 0
+    $ assert inkv_accuracy_A == 0 and inkv_accuracy_B == 0 and inkv_accuracy_C == 0 and inkv_place == 0
+    $ assert lw_note_lines() == ["在堤上坐到灯亮", "路过包子铺", "买了一个热的"]
+    return
+
+testcase lw_t35_act3_lowest_notch_tie:
+    $ _test.transition_timeout = 0.05
+    $ persistent.lw_note_auto = False
+    pause 1.5
+    run Start("lw_test_act3_lowest_notch_tie_start")
+    pause 1.0
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（没碰手机，先看着天花板。）"
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（把水龙头拧紧，听它还滴不滴。）"
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（出门前换了件外套。）"
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（先靠着铁桩站了一会儿，再坐下来。）"
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "（把手机从口袋里拿出来，看一眼。）"
+    advance until screen "choice" timeout 60
+    pause 0.2
+    click "许野。"
+    advance until screen "choice" timeout 60
+    pause 0.3
+    $ assert inkv_weight_A == 2 and inkv_weight_B == 2 and inkv_main_line == "B"
+    click "（没买，直接从巷口拐回去。）"
+    $ persistent.lw_note_auto = True
+    advance until screen "main_menu" timeout 120

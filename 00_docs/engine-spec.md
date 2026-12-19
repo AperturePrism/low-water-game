@@ -2,9 +2,9 @@
 
 | 字段 | 内容 |
 |---|---|
-| 版本 | v0.6（2026-12-19：D-056 新增 `systems/scene_visuals.rpy` 与 t31；D-057 音频草稿默认保留；**D-059 新增 3-08《坐在堤上的人》（CW-02 · 默认跳过并显示摘要）试读接入与 t32 / t33**；试读 24 场景；全量 34 用例 / 63 断言 / 76 截图；lint 2,217 dialogue blocks / 4 images / 42 screens；v0.1 Phase 6 原文保留为规格基线） |
+| 版本 | v0.7（2026-12-19：**D-062 新增 3-09《最低的一格》（W-2 · `w1_pick` / `main_line` 锁定）试读接入与 t34 / t35**；`globals.ink` 变量 24 → 26；转换器 `ink2renpy.mjs` / `ink_build.mjs` 跳过字符串字面量；试读 25 场景；全量 36 用例 / 64 断言 / 78 截图；lint 2,316 dialogue blocks / 60 menus / 4 images / 42 screens；v0.1 Phase 6 原文与 v0.6 及之前增补保留） |
 | 日期 | 2026-12-19 |
-| 状态 | v0.1 为 Phase 6 冻结规格（“不含引擎代码”的约束在 Phase 6 阶段门内有效，已由用户确认进入 Phase 7 后解除）。当前 Phase 7.2 已按本规格建成 Ren'Py 8.6.2 工程（`04_engine/renpy/low-water/`），已接入 **24 场景**（第一幕 1-01～1-08 含 1-03 示例、第二幕 2-01～2-09、第三幕 3-01～3-08）、CW（含 3-08 的 `# cw-skip` 模板 B）、无障碍、试读流程、D-045「此刻手记」、D-055 音频草稿与 D-056 临时首版背景/立绘（`scene_visuals.rpy`，lint 4 images / 42 screens）；D-056 新增 t31，D-059 新增 t32（默认跳过）/ t33（允许播放），全量 34 用例 / 63 断言 / 76 截图；下文 §1–§5 保留原规格语义，§6.3 / §6.4 增补实际落地说明 |
+| 状态 | v0.1 为 Phase 6 冻结规格（“不含引擎代码”的约束在 Phase 6 阶段门内有效，已由用户确认进入 Phase 7 后解除）。当前 Phase 7.2 已按本规格建成 Ren'Py 8.6.2 工程（`04_engine/renpy/low-water/`），已接入 **25 场景**（第一幕 1-01～1-08 含 1-03 示例、第二幕 2-01～2-09、第三幕 3-01～3-09 收官）、CW（含 3-08 的 `# cw-skip` 模板 B；3-09 仅 CW-01 直接播放）、无障碍、试读流程、D-045「此刻手记」、D-055 音频草稿与 D-056 临时首版背景/立绘（`scene_visuals.rpy`，lint 4 images / 42 screens）；D-062 新增 t34（3-09 ④ 谁也没想到 + `w1_pick="A"` → `main_line="A"`）/ t35（3-09 ② 许野平局锁 B），全量 36 用例（t01–t35 + t99）/ 64 断言 / 78 截图；下文 §1–§5 保留原规格语义，§6.3 / §6.4 增补实际落地说明 |
 | 关联 | `00_docs/mechanism-spec.md`、`00_docs/accessibility-spec.md`、`00_docs/content-warning-plan.md`、`00_docs/prototype-brief.md`、`00_docs/production-plan.md`、`00_docs/decision-log.md`（D-101、V-01、V-07） |
 
 ---
@@ -144,6 +144,8 @@
 
 > v0.2 实现勘误（2026-12-19）：上条“Ren'Py 不读取三轴”指**不展示**——`audio_layers.rpy` 需读取 `inkv_maintenance` 做 BGM L2 缓变（若已接入音频）；手记读取的 `inkv_note_*` 不是三轴变量。
 >
+> **v0.7 实现增补（D-062，2026-12-19）·3-09《最低的一格》（W-2 · `main_line` 锁定）**：`globals.ink` 新增 `w1_pick`（第二幕 2-09 所选线 “A”/“B”/“C”，初值空）与 `main_line`（“A”/“B”/“C”，初值空），变量 24 → 26；`2-09-cicada.ink` 三处 W-1 分支分别写入 `w1_pick="A"/"B"/"C"`。`3-09-lowest-notch.ink` 主选项 ① 姐姐 `weight_A+2` / ② 许野 `weight_B+2` / ③ 林师傅 `weight_C+2`（各自 clamp 8）/ ④「谁也没想到。」三项均 +0；选 ①②③ 后在 `w_a/w_b/w_c/w_none` 中按 argmax 取 `main_line`，平局取 3-09 所选线，另一线严格更高取更高者；选 ④ 取 `w1_pick`；`w1_pick==""` 取权重最高，仍平局取 `exposure_*` 最高，再平局取 A；不改 `maintenance / exposure_* / accuracy_* / place / flag_*`。`ink_build.mjs` 登记 `a3_09`；`reading_flow.rpy` `LW_READING_SCENES` 增 `a3_09`（cw 01），`lw_reading_start` 在 3-08 后 `call lw_reading_play("a3_09", "3-09 最低的一格", ["01"], "", "")`，章卡 `3-01 ～ 3-09（试读）`、结束屏“共 25 个场景”；3-09 仅 CW-01，无提示卡，`bg paper` 无立绘。转换器修正：`ink2renpy.mjs` 的 `trExpr` 与 `ink_build.mjs` 的静态变量扫描跳过字符串字面量（修复 `"A"` 被误替换为 `"inkv_A"` 的隐患）；`ink_paths.mjs` 路径上限 200 → 600，终态快照输出 `w1_pick` / `main_line`。t34 / t35 覆盖两种 `main_line` 锁定分支（截图 `76` / `77`）；`ink` 层专项走查 50,064 组前置 × 3 断言 = 150,192 PASS。
+>
 > **v0.6 实现增补（D-059，2026-12-19）·CW-02 `# cw-skip` 模板 B（3-08）**：`lw_reading_play(key, title, cw, desc, summary)` 在 CW-04 之前新增 `if "02" in cw:`：`call screen lw_scene_prompt_cw02` → `$ _cw_decision = _return` → `call expression "ink_" + key + "_entry"` → return。生成脚本 `a3_08.rpy` 在 `scene_start` 开头 `call cw_segment_begin("02")`，按 `_cw_decision` 跳 `..._cw1_sum`（摘要一行“那一晚你在堤上坐了很久。后来有人来了。”）或直接跳 `..._cw1_end`（不看摘要），默认（`_cw_decision="play"` 只在设置 `lw_cw02_allow_play=True` 且玩家点“播放这段”时出现）落到 `..._cw1_end` 之前的原文段；摘要 / 不摘要 / 原文三路之后都汇到 `..._cw1_end` 的同一收束与手记，零变量差异，仅 `cw_segment_begin("02")` 在 `_cw_decision=="play"` 时置 `flag_cwc02_played=True`（不参与结局）。`lw_reading_play` 对 3-08 保持 `bg paper`，无立绘。提示卡屏幕 `lw_scene_prompt_cw02` 沿用 SET-13 三档（默认跳过 + 摘要；允许播放仍先询问；跳过且不看摘要）；`lw_timeout_skip` 仍生效。t32（默认跳过）与 t33（允许播放 + `weight_B=2` → 许野变体）覆盖；试读章卡 `3-01 ～ 3-08（试读）`，结束屏“共 24 个场景”。
 >
 > **v0.5 实现增补（D-056，2026-12-19）·场景画面（`systems/scene_visuals.rpy`，NA-99）**：`image bg_tailor_open = "images/bg/bg_08_tailor_open.png"`（NA-96，BG-08a 1920×1080 临时首版 AI 辅助稿）；`image shenqing warm` / `shenqing worried`（NA-97 / NA-98，900×1350 透明底）；`transform lw_sprite_right` 用 `xalign 0.80 / yalign 1.0 / zoom 0.52`（468×702，基于实际虚拟分辨率 1280×720，底部贴齐、右侧留出「此刻」便签）。`lw_apply_scene_visual(scene_key)` 在 `lw_reading_play` 进场时调用：`a2_02`《改裤脚》/ `a2_06`《灰线》显示 `bg_tailor_open`，其余场景清屏回 `bg paper`。`lw_visual_on_label(label)` 仅在 `lw_current_visual_scene == "a3_07"` 生效：`ink_a3_07_lunch` → `show shenqing warm`；`ink_a3_07_choice` → `show shenqing worried`；`ink_a3_07_tail` / `ink_a3_07_departure` → `show shenqing warm`；`ink_a3_07_scene_end` → `hide shenqing`；通过 `config.label_callbacks.append(lw_visual_label_callback)` 注册（init 999），回调异常吞掉不阻断叙事。t27–t29 直接 `call expression "ink_a3_07_entry"` 不经 `lw_reading_play`，故保持纸面底不受影响；t31 覆盖 2-02 BG 与 3-07 warm → worried → warm → 隐藏顺序（截图 `69`～`71`）。**注**：当前试读窗口/虚拟分辨率为 `gui.init(1280, 720)`，1920×1080 背景由 Ren'Py 自动缩放铺满；正式版是否改 1920×1080 虚拟分辨率待美术终稿时统一评估。
@@ -179,7 +181,7 @@
 - 在 Ren'Py 中以无人值守模式运行（`renpy.sh <proj> --command` 或内置 `config.developer` 脚本自动点选），按策略枚举选择：
   1. 全“如实”路径 → 应到 E-C1 或 E-0C（以 ink 层 `test-play.mjs` 为准）；
   2. 全“表演”路径 → E-A2 / E-B2 区间内某结局；
-  3. 逐条覆盖 7 个结局 + CW-02 播放/跳过两分支（3-08 试读：t32 默认跳过摘要、t33 允许播放许野变体，两路径零变量差异）+ 3-05 硬编码收缩路径 + 3-06 零变量微选项路径 + 3-07 三分支（是 / 不想让你失望或不是故意 / 我没有）+ 音频草稿同步与 SET-21 开关 + 2-02 / 2-06 背景与 3-07 沈青立绘切换顺序（t31）；
+  3. 逐条覆盖 7 个结局 + CW-02 播放/跳过两分支（3-08 试读：t32 默认跳过摘要、t33 允许播放许野变体，两路径零变量差异）+ 3-05 硬编码收缩路径 + 3-06 零变量微选项路径 + 3-07 三分支（是 / 不想让你失望或不是故意 / 我没有）+ 3-09 的 `main_line` 锁定两分支（t34 ④ + `w1_pick="A"`；t35 ② 平局锁 B）+ 音频草稿同步与 SET-21 开关 + 2-02 / 2-06 背景与 3-07 沈青立绘切换顺序（t31）；
 - 输出：到达结局清单、未到达结局（失败）、不可达 label 清单（失败）、`flag_cwc02_played` 不影响结局路由的断言；
 - 与 `ink` 层遍历（`~/Applications/inkjs/test-play.mjs`）结果交叉比对。
 
@@ -188,7 +190,7 @@
 ## 9. 验收标准（原型 → 首版）
 - 机制 M-01 ~ M-09（`mechanism-spec.md` 第 8 节）全部通过；
 - 无障碍 A-01 ~ A-15（`accessibility-spec.md` 第 9 节）M 级全部通过；
-- 内容警告：跳过 3-08 与播放 3-08 的结论路由 100% 一致；跳过过的场景有摘要；跳过次数无任何负面后果；
+- 内容警告：跳过 3-08 与播放 3-08 的结论路由 100% 一致；跳过过的场景有摘要；跳过次数无任何负面后果；3-09 仅 CW-01 直接播放，跳过 3-08 的路径同样可到达 3-09（不指名昨夜来者）；
 - 7 个结局均可由自动遍历到达；
 - `verify_assets` 通过；`renpy lint` 无 error；
 - 三个桌面平台各出一次构建，能在干净环境启动并完成 1-03。
@@ -222,3 +224,4 @@
 | v0.4 | 2026-12-19 | D-054 / D-055：3-07《空白的表》接入试读（23 场景，至 3-07）；新增 t27–t29（3-07 三分支）与 t30（音频草稿），全量 31 用例 / 61 断言 / 69 截图；§6.4 增补草稿接入实现（SET-21、`lw_sync_scene_audio`、maintenance 近似、立即停止偏差）；§8 遍历覆盖补 3-07 与音频草稿 |
 | v0.5 | 2026-12-19 | D-056 / D-057：新增 `systems/scene_visuals.rpy`（NA-99：BG-08a 于 2-02 / 2-06，沈青 warm / worried 于 3-07；`lw_sprite_right` 按 1280×720 虚拟分辨率缩放 0.52）；§5 工程树与 §6.3 增补场景画面实现；试读入口 `lw_apply_scene_visual`、`label_callbacks` 切换立绘、设置页新增 AI 辅助稿说明；新增 t31，全量 32 用例 / 61 断言 / 72 截图（lint 4 images / 42 screens）；D-057 音频草稿默认保留（SET-21 默认开）；发行包 v1.12 |
 | v0.6 | 2026-12-19 | D-059：试读接入 3-08《坐在堤上的人》（CW-02 · 默认跳过并显示摘要，24 场景）；`lw_reading_play` 增 `"02" in cw` 分支调用 `lw_scene_prompt_cw02` 与 `ink_a3_08_entry`，生成脚本 `# cw-skip` 原文 / 摘要 / 直接汇合三路零变量差异；`LW_READING_SCENES` 增 `a3_08`、章卡与结束屏更新；新增 t32 / t33 与截图 `72`～`75`，t24 截图等待 0.4→1.0 稳定并重建 `57` 基线；全量 34 用例 / 63 断言 / 76 截图、lint 2,217 dialogue blocks / 4 images；manifest v0.16（114 项）；发行包 v1.13 |
+| v0.7 | 2026-12-19 | D-062：试读接入 3-09《最低的一格》（W-2，25 场景、第三幕收官）；`globals.ink` / `2-09` 增 `w1_pick` / `main_line`（变量 24 → 26）；`lw_reading_play` 3-09 直接播放（CW-01）；`ink2renpy` / `ink_build` 字符串字面量跳过、`ink_paths` 600 路径；新增 t34 / t35，全量 36 用例 / 64 断言 / 78 截图；lint 2,316 dialogue blocks / 60 menus；发行包 v1.14 |

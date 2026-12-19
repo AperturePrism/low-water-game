@@ -15,6 +15,8 @@ VAR accuracy_C = 0           // 林秀兰（C）的理解质量 0–2
 VAR weight_A = 0             // A 线关系权重 0–8
 VAR weight_B = 0             // B 线关系权重 0–8
 VAR weight_C = 0             // C 线关系权重 0–8
+VAR w1_pick = ""             // 2-09 W-1 所选的线（"A"/"B"/"C"/空 = 谁也没选）；供 3-09 ④ 平局回退，玩家不可见
+VAR main_line = ""           // 3-09 结束时锁定的主线（"A"/"B"/"C"）；第四幕分流用，玩家不可见（D-062）
 VAR place = 0                // 位置感 0–2
 VAR flag_faked_ticks = false     // 是否提前打过勾（2-01 / 2-05 触发）
 VAR flag_sank = false            // 是否在 B 线“沉”过一次（3-03）
