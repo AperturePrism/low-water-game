@@ -143,9 +143,15 @@ INCLUDE ../globals.ink
 
 * [「好，我试试。」]
     ~ maintenance = maintenance + 1
+    { maintenance > 5:
+        ~ maintenance = 5
+    }
     -> a1_yes
 * [「姐，这个我做不来。」]
     ~ exposure_A = exposure_A + 1
+    { exposure_A > 3:
+        ~ exposure_A = 3
+    }
     -> a1_no
 * [「嗯。」]
     ~ flag_a1_hesitated = true

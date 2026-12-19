@@ -1,0 +1,25 @@
+{
+  "key": "a2_07",
+  "source": "01_narrative/ink/act2/2-07-two-seventeen.ink",
+  "sha256": "6c22b460daaad634e0bfa674c6b1f6e2da13e47aa7f65f062af05b713432af1c",
+  "entry": "scene_start",
+  "knots": [
+    "scene_start",
+    "going_down",
+    "sitting",
+    "chat",
+    "heard",
+    "wheel_done",
+    "w_ride",
+    "w_watch",
+    "cat_tail",
+    "tail",
+    "scene_end"
+  ],
+  "scene_cw": [
+    "01",
+    "07"
+  ],
+  "cw_segments": [],
+  "has_cw02": false
+}

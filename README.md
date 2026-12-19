@@ -4,7 +4,7 @@
 
 ## 当前阶段
 
-**Phase 7（最小可玩循环原型）+ Phase 7.1（加固）已完成：可运行、可测试、可构建；D-101 ~ D-104 已获用户追认。Phase 7.2 正式叙事脚本扩容进行中：第一幕 8 场景完成并二轮扩写，第二幕已写到 2-06《灰线》；已通过主菜单「试读正式剧本」接入 Ren'Py（第一幕～第二幕 2-06 可直接点选游玩）。**
+**Phase 7（最小可玩循环原型）+ Phase 7.1（加固）已完成：可运行、可测试、可构建；D-101 ~ D-104 已获用户追认。Phase 7.2 正式叙事脚本扩容进行中：第一幕 8 场景完成并二轮扩写，第二幕 2-01～2-09 已写完（A 线转折 2-08、关系重心 W-1 2-09），并已通过主菜单「试读正式剧本」接入 Ren'Py（第一幕～第二幕 2-09 可直接点选游玩，共 16 场景）。**
 
 - 2026-12-19：Phase 0 用户确认（“Phase0没问题”）；Phase 1–6 完成。
 - 2026-12-19：用户睡前授权“我睡了 你自行决断 自己完整先做 我睡醒检验”→ 代决 **D-101 A Ren'Py 8.6.2 / D-102 A 摄影参考 + 有限色板背景、3D 转 2D 半身立绘 / D-103 B 7 结局 / D-104 A 不命名临床诊断**；用户随后回复“按你计划执行”→ **追认 D-101 ~ D-104** 并批准 Phase 7.1 加固。
@@ -16,13 +16,13 @@
 
 | 目录 | 用途 | 当前内容 |
 |---|---|---|
-| `00_docs/` | 立项、项目宪法、伦理边界、决策记录、规格、验收 | `project-charter.md`、`ethics-guidelines.md`、`content-warning-plan.md`（v0.2）、`mechanism-spec.md`、`accessibility-spec.md`、`production-plan.md`、`asset-manifest.md`（v0.2）、`engine-spec.md`、`prototype-brief.md`、`phase7-report.md`（v1.1）、`decision-log.md` |
+| `00_docs/` | 立项、项目宪法、伦理边界、决策记录、规格、验收 | `project-charter.md`、`ethics-guidelines.md`、`content-warning-plan.md`（v0.2）、`mechanism-spec.md`、`accessibility-spec.md`、`production-plan.md`、`asset-manifest.md`（v0.4）、`engine-spec.md`、`prototype-brief.md`、`phase7-report.md`（v1.1）、`decision-log.md` |
 | `01_narrative/` | 世界观、角色、关系线、四幕大纲、分支表、结局表、示例场景 | `world-bible.md`、`characters.md`、`relationship-lines.md`、`four-act-outline.md`、`branch-map.md`、`endings.md`、`sample-scene.md` |
-| `01_narrative/ink/` | ink 正式叙事脚本与编译产物 | `sample-scene.ink` → `sample-scene.json`（示例场景 1-03）；`prototype/cw02-stub.ink`（CW-02 演示占位，非正式剧本） |
+| `01_narrative/ink/` | ink 正式叙事脚本与编译产物 | `globals.ink`（15 个全局变量）；`act1/`（1-01～1-08，7 个正式场景 + 1-03 `sample-scene.ink`）；`act2/`（2-01～2-09）；`prototype/cw02-stub.ink`（CW-02 演示占位，非正式剧本）；各目录 README 含场景表/门槛/连续性/伦理自查 |
 | `01_narrative/prototypes/` | Twine 叙事沙盒（不进引擎工程） | `low-water-sandbox.twee` → `low-water-sandbox.html`（Harlowe 3，可直接用浏览器打开试玩） |
 | `02_art/` | 视觉方向、角色设定、场景/CG/UI 需求 | `visual-direction.md`（风格锚点前无最终资产） |
 | `03_audio/` | BGM / 环境音 / 音效需求 | `audio-plan.md`（无音频文件） |
-| `04_engine/` | 引擎工程与正式代码 | `renpy/low-water/`（Ren'Py 8.6.2 原型工程）、`tools/`（`ink2renpy.mjs`、`ink_build.mjs`、`verify_assets.py`、`routes.py`、`routes_enumerate.mjs`） |
+| `04_engine/` | 引擎工程与正式代码 | `renpy/low-water/`（Ren'Py 8.6.2 原型工程）、`tools/`（`ink2renpy.mjs`、`ink_build.mjs`、`ink_check.mjs`、`ink_paths.mjs`、`verify_assets.py`、`routes.py`、`routes_enumerate.mjs`） |
 | `05_builds/` | 构建产物（不入 Git） | `README.md`（运行/构建/校验说明）；`dist/` 下 mac/pc 原型 zip（不入库） |
 | `06_reference/` | 竞品拆解、参考 | `competitor-analysis.md`、`crisis-resources.md`（V-05 求助资源核实） |
 | `07_playtest/` | 试玩计划、问卷、模板 | `playtest-plan.md`、`playtest-questionnaire.md`、`round-TEMPLATE.md` |
@@ -53,7 +53,8 @@
 - ✅ 第二幕 2-02《改裤脚》（C-1）+ 2-03《梅雨》（2026-12-19，Phase 7.2c）：act2 2-01 ~ 2-03（3,602 汉字、9 路径）
 - ✅ 第二幕 2-04《外号》（B-1）+ 2-05《家宴》（A-2）+ 2-06《灰线》（C-2）（2026-12-19，Phase 7.2d）：act2 现有 2-01 ~ 2-06（8,787 汉字、18 路径、15 个 ink 文件编译通过、`ink_paths` 全通）；详见 `01_narrative/ink/act2/README.md` v0.3 与 D-037
 - ✅ Phase 7.2 交互接入（2026-12-19，D-038）：ink 转换器扩展 + 13 个正式场景注册进 Ren'Py + `reading_flow.rpy` 试读流程（主菜单「试读正式剧本」：1-01～1-08 → 2-01～2-06）；16 用例 / 39 断言全过；重建 mac/pc 发行包
-- ⏳ 下一步：第二幕 2-07《两点十七分》→ 2-08《提前的勾》（A 线转折）→ 2-09《蝉》（关系重心 W-1）；各幕字数缺口继续补；音频 / 美术资产导入；PB-10 一键静音与 PB-12 实机双击验收
+- ✅ 第二幕 2-07《两点十七分》+ 2-08《提前的勾／表上的空格》（A 线转折：双版本、① 说实话门槛、`accuracy_A` 判定 2/1/0）+ 2-09《蝉》（W-1，幕末）完成第二幕（2026-12-19，D-039）：act2 现有 2-01～2-09（15,337 汉字、26 路径；全库 18 个 ink 文件 25,811 汉字）；变量 `+1` 处统一加 clamp；试读接入 2-07～2-09（CW-07 提示卡）；新增 `lw_t16_act2_tail_smoke`，17 用例 / 42 断言 / 39 截图全过；详见 `01_narrative/ink/act2/README.md` v0.4 与 D-039
+- ⏳ 下一步：第三幕 3-01《涨水》→ 3-02《占线》→ 3-03《四天》（B-转折；需先定 `exposure_B` 第一次 `+1` 的机会，见 D-039 待确认④）→ … → 3-09（W-2）；第二幕 2-01～2-06 与第一幕字数缺口继续补；音频 / 美术资产导入；PB-10 一键静音与 PB-12 实机双击验收
 
 ## 本机工具（预装，不构成选型结论）
 

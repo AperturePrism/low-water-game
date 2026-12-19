@@ -1,4 +1,4 @@
-# GENERATED FROM 01_narrative/ink/act1/1-06-sunday-dinner.ink sha256=727eddec0aad1ccb974ada4e4f8809c5bac604212afa41e75836c861ec282125 — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
+# GENERATED FROM 01_narrative/ink/act1/1-06-sunday-dinner.ink sha256=a318e016aa038b2ecc03afcdd2e7f1601140afa9a89b0a03b7f889b149bc69ab — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
 
 label ink_a1_06_scene_start:
     # tags: cw:01 cw:04
@@ -71,9 +71,13 @@ label ink_a1_06_schedule_appears:
     menu:
         "「好，我试试。」":
             $ inkv_maintenance = inkv_maintenance + 1
+            if inkv_maintenance > 5:
+                $ inkv_maintenance = 5
             jump ink_a1_06_a1_yes
         "「姐，这个我做不来。」":
             $ inkv_exposure_A = inkv_exposure_A + 1
+            if inkv_exposure_A > 3:
+                $ inkv_exposure_A = 3
             jump ink_a1_06_a1_no
         "「嗯。」":
             $ inkv_flag_a1_hesitated = True

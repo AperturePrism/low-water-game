@@ -116,12 +116,21 @@ INCLUDE ../globals.ink
 
 * [「好，明天上午。」]
     ~ exposure_C = exposure_C + 1
+    { exposure_C > 3:
+        ~ exposure_C = 3
+    }
     ~ place = place + 1
+    { place > 2:
+        ~ place = 2
+    }
     -> c1_yes
 * [「我尽量。」]
     -> c1_try
 * [「我可能起不来……」]
     ~ exposure_C = exposure_C + 1
+    { exposure_C > 3:
+        ~ exposure_C = 3
+    }
     -> c1_honest
 * [（没说话。）]
     -> c1_silent

@@ -134,7 +134,13 @@ INCLUDE ../globals.ink
 「嗯，好多了。」
 
 ~ maintenance = maintenance + 1
+{ maintenance > 5:
+    ~ maintenance = 5
+}
 ~ weight_A = weight_A + 1
+{ weight_A > 8:
+    ~ weight_A = 8
+}
 ~ flag_faked_ticks = true
 
 姐姐的眼睛一下子亮了。她低头给你碗里又夹了一块排骨，筷子顿了一下，才笑着说：「我就说吧。每天按表来，哪有不好的道理。」
@@ -161,6 +167,9 @@ INCLUDE ../globals.ink
 话说出口，你自己先愣了一下。它比你以为的要小声，但桌上的人都听见了。
 
 ~ exposure_A = exposure_A + 1
+{ exposure_A > 3:
+    ~ exposure_A = 3
+}
 
 饭桌一下子静了。二姨的筷子悬在半空。苗苗看看这个看看那个，也把筷子放下了。
 
@@ -237,6 +246,9 @@ INCLUDE ../globals.ink
 你笑了一下，没说话。她没等你回答，踮脚看了一眼锅里的鸭子，又跑出去了。
 
 ~ maintenance = maintenance + 1
+{ maintenance > 5:
+    ~ maintenance = 5
+}
 
 你在厨房又站了一会儿，直到那锅汤的浮沫都撇干净了，才端着碗回去。
 
@@ -256,6 +268,9 @@ INCLUDE ../globals.ink
 姐姐：「妈，先吃饭。」
 
 ~ exposure_A = exposure_A + 1
+{ exposure_A > 3:
+    ~ exposure_A = 3
+}
 
 这顿饭剩下的时间里，姐姐没怎么说话。她给你夹菜，添汤，自己却没吃几口。二姨和妈说着别的闲话，声音都像隔了一层。
 

@@ -1,4 +1,4 @@
-# GENERATED FROM 01_narrative/ink/act2/2-04-nickname.ink sha256=7a9e459e1f107fb9845a7911d061957483546c401e0afad398dadf2a2b6476a8 — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
+# GENERATED FROM 01_narrative/ink/act2/2-04-nickname.ink sha256=c0ad307298ec7f64f48253b17afc835ab8f6d3cfa21c735de07fcdf2758285d0 — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
 
 label ink_a2_04_scene_start:
     # tags: cw:01
@@ -64,10 +64,14 @@ label ink_a2_04_scene_start:
         "（你知道出去回来又要到天亮。你盯着屏幕看了很久。）" if (inkv_maintenance >= 4):
             $ inkv_maintenance = inkv_maintenance - 1
             $ inkv_weight_B = inkv_weight_B + 1
+            if inkv_weight_B > 8:
+                $ inkv_weight_B = 8
             jump ink_a2_04_b_out
         "穿上外套，出门。" if not (inkv_maintenance >= 4):
             $ inkv_maintenance = inkv_maintenance - 1
             $ inkv_weight_B = inkv_weight_B + 1
+            if inkv_weight_B > 8:
+                $ inkv_weight_B = 8
             jump ink_a2_04_b_out
         "「睡了，明天吧。」":
             jump ink_a2_04_b_sleep

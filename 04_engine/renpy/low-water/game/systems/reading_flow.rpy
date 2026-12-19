@@ -1,11 +1,12 @@
-# 《低水位》正式剧本试读流程（Phase 7.2 交互接入：第一幕 → 第二幕 2-06）
+# 《低水位》正式剧本试读流程（Phase 7.2 交互接入：第一幕 → 第二幕 2-09）
 # 数据来源：01_narrative/ink/act1、act2（经 04_engine/tools/ink_build.mjs 转换 → game/ink_generated/）
 # 入口：主菜单「试读：第一幕～第二幕」→ label lw_reading_start
 # 说明：本流程不改变既有原型入口（Start() → label start → 1-03 + CW-02 演示）；两者共用 L1 总警告与设置。
 # CW 规则与 content-warning-plan.md 一致：
 #   · CW-04 场景：遵循 lw_cw04_mode（play / skip_summary / skip_no_summary）；提示卡受 lw_prompt_cards 控制。
 #   · CW-03 场景：默认正常播放，提示卡受 lw_prompt_cards 控制；可在提示卡处跳过一次（看摘要）。
-#   · 没有 CW-03/04 的场景（仅 CW-01 基本质地）：直接播放，不弹提示卡。
+#   · CW-07 场景（2-07）：提示卡受 lw_prompt_cards 控制，跳过一次只看摘要（提示卡模板 A）。
+#   · 没有 CW-03/04/07 的场景（仅 CW-01 基本质地）：直接播放，不弹提示卡。
 #   · 跳过任何场景都只换一句摘要，不改变 ink 变量（与播放路径共用同一入口之后的变量状态为零）。
 
 define LW_READING_SCENES = [
@@ -42,6 +43,17 @@ define LW_READING_SCENES = [
         "summary": "周日家宴，姐姐当众说“小禾最近好多了”。饭桌上，所有人都在看你。",
     },
     {"key": "a2_06", "title": "2-06 灰线", "cw": ["01"]},
+    {
+        "key": "a2_07", "title": "2-07 两点十七分", "cw": ["01", "07"],
+        "desc": "关系依赖与共同消耗：两个人一起把白天过成了夜里——不是谁拉谁，是谁也没有开口说要停。",
+        "summary": "凌晨两点十七分，你下楼坐到许野门口的小板凳上。他一边修车，一边随口说了句“你最近白天就不怎么出门了哈”。你听进去了。",
+    },
+    {
+        "key": "a2_08", "title": "2-08 提前的勾", "cw": ["01", "04"],
+        "desc": "关系里的催促、条件式的关心与不理解：姐姐没打招呼来换被单，在床边看见了床头墙上的那张表。",
+        "summary": "周六上午，姐姐提着排骨和被单来了，看见了床头墙上的那张表。你给了她一个回答。",
+    },
+    {"key": "a2_09", "title": "2-09 蝉", "cw": ["01"]},
 ]
 
 
@@ -117,9 +129,9 @@ screen lw_reading_end():
 
         text "试读结束" size 46 font LW_FONT_SERIF color LW_INK
 
-        text "你读完了第一幕 1-01 ～ 1-08 与第二幕 2-01 ～ 2-06（共 13 个场景，1-03 沿用示例场景）。" size 24 color LW_INK
+        text "你读完了第一幕 1-01 ～ 1-08 与第二幕 2-01 ～ 2-09（共 16 个场景，1-03 沿用示例场景）。" size 24 color LW_INK
 
-        text "后续场景（2-07 ～ 2-09）与第三、四幕尚未接入；台词与故事线将由团队继续打磨。" size 24 color LW_INK
+        text "第三、四幕尚未接入；台词与故事线将由团队继续打磨。" size 24 color LW_INK
 
         text "这段试读里没有任何数值、进度条、图标或提示音出现。" size 22 color LW_INK_SOFT
 
@@ -141,8 +153,8 @@ label lw_reading_play(key, title, cw, desc, summary):
         call screen lw_skipped_note(summary)
         return
 
-    # 需要提示卡的场景：CW-03 / CW-04
-    if ("04" in cw or "03" in cw) and persistent.lw_prompt_cards:
+    # 需要提示卡的场景：CW-03 / CW-04 / CW-07
+    if ("04" in cw or "03" in cw or "07" in cw) and persistent.lw_prompt_cards:
         call screen lw_reading_prompt(title, desc)
         $ _cw_decision = _return
     else:
@@ -180,7 +192,7 @@ label lw_reading_start:
     call lw_reading_play("a1_07", "1-07 退水的滩涂", ["01"], "", "")
     call lw_reading_play("a1_08", "1-08 第一格", ["01"], "", "")
 
-    call screen lw_chapter_card("第二幕　关系产生代价", "2-01 ～ 2-06（试读）")
+    call screen lw_chapter_card("第二幕　关系产生代价", "2-01 ～ 2-09（试读）")
 
     call lw_reading_play("a2_01", "2-01 表", ["01", "04"], "关系里的催促与条件式的关心：姐姐在微信里追问那张表今天完成了没有。", "周三晚上，姐姐发消息问表上的勾。你回了消息。")
     call lw_reading_play("a2_02", "2-02 改裤脚", ["01", "03"], "用药与就医（只作背景提及：明天上午的复诊，不含药名与诊室细节），以及裁缝铺里的一次邀请。", "秀兰裁缝铺里，林秀兰给了你十五块钱工钱，问你明天上午来不来。")
@@ -188,6 +200,9 @@ label lw_reading_start:
     call lw_reading_play("a2_04", "2-04 外号", ["01"], "", "")
     call lw_reading_play("a2_05", "2-05 家宴", ["01", "04"], "家宴上，姐姐当着全家人说“小禾最近好多了，每天都按表来”。", "周日家宴，姐姐当众说“小禾最近好多了”。饭桌上，所有人都在看你。")
     call lw_reading_play("a2_06", "2-06 灰线", ["01"], "", "")
+    call lw_reading_play("a2_07", "2-07 两点十七分", ["01", "07"], "关系依赖与共同消耗：两个人一起把白天过成了夜里——不是谁拉谁，是谁也没有开口说要停。", "凌晨两点十七分，你下楼坐到许野门口的小板凳上。他一边修车，一边随口说了句“你最近白天就不怎么出门了哈”。你听进去了。")
+    call lw_reading_play("a2_08", "2-08 提前的勾", ["01", "04"], "关系里的催促、条件式的关心与不理解：姐姐没打招呼来换被单，在床边看见了床头墙上的那张表。", "周六上午，姐姐提着排骨和被单来了，看见了床头墙上的那张表。你给了她一个回答。")
+    call lw_reading_play("a2_09", "2-09 蝉", ["01"], "", "")
 
     call screen lw_reading_end
     if _return == "restart":

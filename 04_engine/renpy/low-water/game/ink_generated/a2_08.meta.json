@@ -1,0 +1,29 @@
+{
+  "key": "a2_08",
+  "source": "01_narrative/ink/act2/2-08-early-tick.ink",
+  "sha256": "3223d62fd0864f471033555f257a8e37fef68cf3f072e7e0a11744f916411bc6",
+  "entry": "scene_start",
+  "knots": [
+    "scene_start",
+    "saw_table",
+    "v_fake_intro",
+    "v_blank_intro",
+    "choice_fake",
+    "choice_blank",
+    "c_honest",
+    "c_honest_2",
+    "c_honest_1",
+    "c_honest_0",
+    "h_tail",
+    "c_cover",
+    "c_silent",
+    "tail",
+    "scene_end"
+  ],
+  "scene_cw": [
+    "01",
+    "04"
+  ],
+  "cw_segments": [],
+  "has_cw02": false
+}

@@ -534,3 +534,54 @@ testcase lw_t15_reading_smoke:
     pause 0.3
     $ assert inkv_maintenance == 2 and inkv_exposure_A == 0
     screenshot "36-reading-1-01-choice2"
+
+
+# Phase 7.2 第二幕收尾冒烟（D-039）：以预设状态依次进入 2-07 / 2-08 / 2-09 三个生成的 Ren'Py 场景
+label lw_test_act2_tail_start:
+    $ lw_apply_accessibility()
+    scene bg paper
+    $ inkv_maintenance = 1
+    $ inkv_exposure_A = 2
+    $ inkv_exposure_B = 0
+    $ inkv_exposure_C = 1
+    $ inkv_accuracy_A = 0
+    $ inkv_accuracy_C = 0
+    $ inkv_weight_A = 0
+    $ inkv_weight_B = 0
+    $ inkv_weight_C = 0
+    $ inkv_place = 0
+    $ inkv_flag_faked_ticks = True
+    call expression "ink_a2_07_entry" from _lw_test_t16_07
+    call expression "ink_a2_08_entry" from _lw_test_t16_08
+    call expression "ink_a2_09_entry" from _lw_test_t16_09
+    return
+
+testcase lw_t16_act2_tail_smoke:
+    $ _test.transition_timeout = 0.05
+    pause 1.5
+    run Start("lw_test_act2_tail_start")
+    pause 1.0
+    # 2-07 两点十七分（风味选择，不结算）
+    advance until screen "choice" timeout 40
+    pause 0.3
+    assert screen "choice"
+    screenshot "37-t16-2-07-choice"
+    click "接过车把，骑一圈。"
+    pause 0.3
+    # 2-08 提前的勾（flag_faked_ticks=True；① 说实话可达：exposure_A 2→3，maintenance=1 → 判定 2）
+    advance until screen "choice" timeout 40
+    pause 0.3
+    assert screen "choice"
+    screenshot "38-t16-2-08-choice"
+    click "「姐，那些勾是我提前打的。我其实……有些天没按上面来。」"
+    pause 0.5
+    advance until screen "choice" timeout 40
+    pause 0.3
+    $ assert inkv_exposure_A == 3 and inkv_accuracy_A == 2 and inkv_maintenance == 1
+    # 2-09 蝉（W-1）：exposure_A=3 → 姐姐家选项为具体文案；选 ② 跟许野（exposure_B=0 → 简略文案）
+    assert screen "choice"
+    screenshot "39-t16-2-09-choice"
+    click "跟许野出去。"
+    pause 0.4
+    $ assert inkv_weight_B == 2 and inkv_weight_A == 0 and inkv_weight_C == 0
+    advance until screen "main_menu" timeout 40

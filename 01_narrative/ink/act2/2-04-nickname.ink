@@ -142,6 +142,9 @@ INCLUDE ../globals.ink
 * [{ maintenance >= 4: （你知道出去回来又要到天亮。你盯着屏幕看了很久。）|穿上外套，出门。}]
     ~ maintenance = maintenance - 1
     ~ weight_B = weight_B + 1
+    { weight_B > 8:
+        ~ weight_B = 8
+    }
     -> b_out
 * [「睡了，明天吧。」]
     -> b_sleep

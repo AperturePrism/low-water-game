@@ -1,4 +1,4 @@
-# GENERATED FROM 01_narrative/ink/act2/2-01-the-table.ink sha256=087aac16094a3579d35beb4b3e7d793768b3ae27fa5b203704eb97ce3dddc99c — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
+# GENERATED FROM 01_narrative/ink/act2/2-01-the-table.ink sha256=1c33ecde0657303df6b95993e9878fe5b9a5c53db253e80f039c7a47932942b9 — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
 
 label ink_a2_01_scene_start:
     # tags: cw:01 cw:04
@@ -28,13 +28,19 @@ label ink_a2_01_scene_start:
         "回：「今天没做到。」":
             $ inkv_maintenance = inkv_maintenance - 1
             $ inkv_exposure_A = inkv_exposure_A + 1
+            if inkv_exposure_A > 3:
+                $ inkv_exposure_A = 3
             jump ink_a2_01_b_honest
         "拿起笔，把「早上出门走二十分钟」那一格先打上勾。":
             $ inkv_maintenance = inkv_maintenance + 1
+            if inkv_maintenance > 5:
+                $ inkv_maintenance = 5
             $ inkv_flag_faked_ticks = True
             jump ink_a2_01_b_fake
         "把手机翻过去，扣在桌上。":
             $ inkv_maintenance = inkv_maintenance + 1
+            if inkv_maintenance > 5:
+                $ inkv_maintenance = 5
             jump ink_a2_01_b_silent
 
 label ink_a2_01_b_honest:

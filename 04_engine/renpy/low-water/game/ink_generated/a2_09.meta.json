@@ -1,0 +1,21 @@
+{
+  "key": "a2_09",
+  "source": "01_narrative/ink/act2/2-09-cicada.ink",
+  "sha256": "90f0f9cb8bb146f4e9b9d2887898cbdb275c68146cc5076625aa2d0eccb049a6",
+  "entry": "scene_start",
+  "knots": [
+    "scene_start",
+    "weekend_choice",
+    "w_a",
+    "w_b",
+    "w_c",
+    "w_none",
+    "tail",
+    "scene_end"
+  ],
+  "scene_cw": [
+    "01"
+  ],
+  "cw_segments": [],
+  "has_cw02": false
+}

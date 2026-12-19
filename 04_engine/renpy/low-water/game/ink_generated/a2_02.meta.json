@@ -1,7 +1,7 @@
 {
   "key": "a2_02",
   "source": "01_narrative/ink/act2/2-02-hem.ink",
-  "sha256": "03dcfeaf74af11cd0642ff3bc32f99cbf78e7e09e6175859d1c0a260cfee44a2",
+  "sha256": "5af7ecf7c1d0c786967ab53e044badb40e248a65ebeaacb529428f792b4bd65b",
   "entry": "scene_start",
   "knots": [
     "scene_start",

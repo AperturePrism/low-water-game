@@ -1,4 +1,4 @@
-# GENERATED FROM 01_narrative/ink/act2/2-05-family-feast.ink sha256=8e6b9c3a3959928bcf31931d175f012ec85429210c44180d463dc06df36148b8 — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
+# GENERATED FROM 01_narrative/ink/act2/2-05-family-feast.ink sha256=a7fe5703e2b52c9d26244f3a6064866bad4eb7f9e1a63f283865659817121bb2 — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
 
 label ink_a2_05_scene_start:
     # tags: cw:01
@@ -63,7 +63,11 @@ label ink_a2_05_b_yes:
     "你笑了笑，听见自己的声音，轻快，稳当，像练过很多遍。"
     "「嗯，好多了。」"
     $ inkv_maintenance = inkv_maintenance + 1
+    if inkv_maintenance > 5:
+        $ inkv_maintenance = 5
     $ inkv_weight_A = inkv_weight_A + 1
+    if inkv_weight_A > 8:
+        $ inkv_weight_A = 8
     $ inkv_flag_faked_ticks = True
     "姐姐的眼睛一下子亮了。她低头给你碗里又夹了一块排骨，筷子顿了一下，才笑着说：「我就说吧。每天按表来，哪有不好的道理。」"
     "妈：「早听我的，多出去走走。」"
@@ -79,6 +83,8 @@ label ink_a2_05_b_no:
     "「其实……也没那么好。」"
     "话说出口，你自己先愣了一下。它比你以为的要小声，但桌上的人都听见了。"
     $ inkv_exposure_A = inkv_exposure_A + 1
+    if inkv_exposure_A > 3:
+        $ inkv_exposure_A = 3
     "饭桌一下子静了。二姨的筷子悬在半空。苗苗看看这个看看那个，也把筷子放下了。"
     "妈皱起眉：「这孩子。好端端的说什么呢。」"
     if inkv_exposure_A >= 2:
@@ -123,6 +129,8 @@ label ink_a2_05_b_kitchen:
     "「奶奶说你现在可乖了。」"
     "你笑了一下，没说话。她没等你回答，踮脚看了一眼锅里的鸭子，又跑出去了。"
     $ inkv_maintenance = inkv_maintenance + 1
+    if inkv_maintenance > 5:
+        $ inkv_maintenance = 5
     "你在厨房又站了一会儿，直到那锅汤的浮沫都撇干净了，才端着碗回去。"
     jump ink_a2_05_tail
 
@@ -134,6 +142,8 @@ label ink_a2_05_b_talk:
     "妈：「什么事儿啊，还非得吃完饭说。」"
     "姐姐：「妈，先吃饭。」"
     $ inkv_exposure_A = inkv_exposure_A + 1
+    if inkv_exposure_A > 3:
+        $ inkv_exposure_A = 3
     "这顿饭剩下的时间里，姐姐没怎么说话。她给你夹菜，添汤，自己却没吃几口。二姨和妈说着别的闲话，声音都像隔了一层。"
     "饭后，二姨一家要走，妈也要回去了，苗苗困得直揉眼睛，拉着赵磊去卧室。姐姐把二姨送到玄关，又折回来，手里还攥着擦桌子的抹布。"
     "「走，去阳台说。这儿乱。」"

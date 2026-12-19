@@ -1,4 +1,4 @@
-# GENERATED FROM 01_narrative/ink/act2/2-02-hem.ink sha256=03dcfeaf74af11cd0642ff3bc32f99cbf78e7e09e6175859d1c0a260cfee44a2 — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
+# GENERATED FROM 01_narrative/ink/act2/2-02-hem.ink sha256=5af7ecf7c1d0c786967ab53e044badb40e248a65ebeaacb529428f792b4bd65b — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
 
 label ink_a2_02_scene_start:
     # tags: cw:01 cw:03
@@ -51,12 +51,18 @@ label ink_a2_02_scene_start:
     menu:
         "「好，明天上午。」":
             $ inkv_exposure_C = inkv_exposure_C + 1
+            if inkv_exposure_C > 3:
+                $ inkv_exposure_C = 3
             $ inkv_place = inkv_place + 1
+            if inkv_place > 2:
+                $ inkv_place = 2
             jump ink_a2_02_c1_yes
         "「我尽量。」":
             jump ink_a2_02_c1_try
         "「我可能起不来……」":
             $ inkv_exposure_C = inkv_exposure_C + 1
+            if inkv_exposure_C > 3:
+                $ inkv_exposure_C = 3
             jump ink_a2_02_c1_honest
         "（没说话。）":
             jump ink_a2_02_c1_silent

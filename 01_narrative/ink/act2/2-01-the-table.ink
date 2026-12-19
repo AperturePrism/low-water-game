@@ -67,13 +67,22 @@ INCLUDE ../globals.ink
 * [回：「今天没做到。」]
     ~ maintenance = maintenance - 1
     ~ exposure_A = exposure_A + 1
+    { exposure_A > 3:
+        ~ exposure_A = 3
+    }
     -> b_honest
 * [拿起笔，把「早上出门走二十分钟」那一格先打上勾。]
     ~ maintenance = maintenance + 1
+    { maintenance > 5:
+        ~ maintenance = 5
+    }
     ~ flag_faked_ticks = true
     -> b_fake
 * [把手机翻过去，扣在桌上。]
     ~ maintenance = maintenance + 1
+    { maintenance > 5:
+        ~ maintenance = 5
+    }
     -> b_silent
 
 === b_honest ===

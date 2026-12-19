@@ -46,6 +46,9 @@ const SCENES = [
   { ink: '01_narrative/ink/act2/2-04-nickname.ink', key: 'a2_04' },
   { ink: '01_narrative/ink/act2/2-05-family-feast.ink', key: 'a2_05' },
   { ink: '01_narrative/ink/act2/2-06-chalk-line.ink', key: 'a2_06' },
+  { ink: '01_narrative/ink/act2/2-07-two-seventeen.ink', key: 'a2_07' },
+  { ink: '01_narrative/ink/act2/2-08-early-tick.ink', key: 'a2_08' },
+  { ink: '01_narrative/ink/act2/2-09-cicada.ink', key: 'a2_09' },
 ];
 
 /** 把 INCLUDE 指令按相对路径内联为纯文本（INCLUDE ../globals.ink）。仅用于转换器输入；inkjs 编译仍读原文件。 */
