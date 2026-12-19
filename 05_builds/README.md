@@ -1,6 +1,6 @@
 # 05_builds · 构建产物与运行说明
 
-版本：`0.1.0-prototype`（Phase 7 最小可玩循环原型）｜生成日期：2026-12-19｜对应代码提交：`d1509ad`（`main`）
+版本：`0.1.0-prototype`（Phase 7 最小可玩循环原型 + Phase 7.1 加固）｜生成日期：2026-12-19｜对应代码提交：`7fb2740`（`main`；原型基线 `d1509ad`）
 
 > `05_builds/dist/` 下的 zip 为构建产物，按 `.gitignore` **不入 Git**（仅保留本 README / `.gitkeep`）。换机后按下方“重新构建”一条命令可复现。
 
@@ -8,8 +8,8 @@
 
 | 文件 | 大小（bytes） | SHA-256 | 说明 |
 |---|---|---|---|
-| `low-water-0.1.0-prototype-mac.zip` | 61,583,456 | `ebeafc9b6c1fca8555bc15962a118061bc251917823a527833295d38989e6ea5` | macOS 应用包 `low-water.app`（显示名「低水位」，未签名、未公证） |
-| `low-water-0.1.0-prototype-pc.zip` | 67,416,551 | `8e374e18f4ccd612bce9b66f9dc306b832c99e43dae8b6f9910496b31556a812` | PC 包：Windows（`low-water.exe`）+ Linux（`low-water.sh`） |
+| `low-water-0.1.0-prototype-mac.zip` | 61,589,801 | `83906635f2b65464121ac7371617aaed5cdb6502c3fdb7e198e96a33241d5fe5` | macOS 应用包 `low-water.app`（显示名「低水位」，未签名、未公证） |
+| `low-water-0.1.0-prototype-pc.zip` | 67,422,185 | `5f5842d332c7ed4238d1fcd71763f8e772714432024a321dc4c08fbef2928421` | PC 包：Windows（`low-water.exe`）+ Linux（`low-water.sh`） |
 
 校验命令（macOS）：
 
@@ -41,7 +41,7 @@ shasum -a 256 low-water-0.1.0-prototype-*.zip
 - 主菜单：开始 / 读取存档 / 设置 / 阅读与内容设置 / 求助资源 / 退出。
 - `Esc`：打开游戏菜单（首位为「我现在需要离开」）。
 - `F9`：开发态调试面板（仅源码 `renpy.sh` 运行时 `config.developer` 为真可见；发行包中不显示）。
-- 原型内容：1-03《九点四十》示例场景 + CW-02 默认跳过占位段（非正式剧情，仅演示内容警告与跳过机制）+ 设置最小集（字号 100/125/150/175%、行距、黑体/宋体、文字速度、自动推进、跳过已读开关、减少动效、主音量/音乐/音效、CW-02/CW-04 跳过策略、场景前提示卡开关、提示卡 15 秒超时自动跳过、求助资源页）。无音频、无美术（纯色纸面底 + 思源黑体/宋体）。
+- 原型内容：1-03《九点四十》示例场景 + CW-02 默认跳过占位段（非正式剧情，仅演示内容警告与跳过机制）+ 设置最小集（字号 100/125/150/175%、行距、黑体/宋体、文字速度、自动推进、跳过已读开关、减少动效、主音量/音乐/音效、CW-02/CW-04 跳过策略、场景前提示卡开关、提示卡 15 秒超时自动跳过、求助资源页——已填入 2026-12-19 核实的 12356 等条目，见 `06_reference/crisis-resources.md`）。无音频、无美术（纯色纸面底 + 思源黑体/宋体）。
 
 ## 3. 重新构建
 
@@ -62,12 +62,12 @@ python3 04_engine/tools/verify_assets.py
 ~/Applications/renpy-8.6.2-sdk/renpy.sh ~/Applications/renpy-8.6.2-sdk/launcher distribute "$PWD/04_engine/renpy/low-water" --package pc  --destination "$PWD/05_builds/dist" --no-update
 ```
 
-自动化验收（13 条用例，截图输出到 `04_engine/renpy/low-water/tests/screenshots/`）：
+自动化验收（15 条用例，截图输出到 `04_engine/renpy/low-water/tests/screenshots/`）：
 
 ```bash
 for t in lw_t01_boot lw_t02_honest lw_t03_perform lw_t04_skip_and_leave lw_t05_settings \
          lw_t06_settings_bottom lw_t07_cw04_skip_summary lw_t08_prompt_cards_off lw_t09_big_font \
-         lw_t10_midtruth lw_t11_q3_decline_low_exposure lw_t12_q3_accept lw_t99_reset_defaults; do
+         lw_t10_midtruth lw_t11_q3_decline_low_exposure lw_t12_q3_accept          lw_t13_font175 lw_t14_pb08 lw_t99_reset_defaults; do
   ~/Applications/renpy-8.6.2-sdk/renpy.sh "$PWD/04_engine/renpy/low-water" test "$t" | tail -1
 done
 ```
@@ -76,7 +76,8 @@ done
 
 ## 4. 验收结果摘要
 
-- PB-01 ~ PB-12：通过 8 项；**部分通过 4 项**（PB-08 基础体验未逐项自动化点击；PB-09 175% 档未实测；PB-10 无单独一键静音、资源页号码待核实；PB-12 未对解压后的 `.app` 做双击实机启动记录）。逐项证据见 `00_docs/phase7-report.md`。
+- PB-01 ~ PB-12：**通过 10 项**；**部分通过 2 项**（PB-10 离开屏无单独一键静音、当前用设置页主音量条，资源页已核实填入；PB-12 未对解压后的 `.app` 做双击实机启动记录、app 未签名）。逐项证据见 `00_docs/phase7-report.md` v1.1。
+- 自动化用例：15 条（t01~t14 + t99）全部 PASSED，36 条断言，33 张验收截图。
 - `renpy lint`：通过（68 dialogue blocks / 3 menus / 36 screens，0 error）。
 - `routes.py`：ink 叶子路径 25 条；R1–R5 五条代表路径终态与 Ren'Py 实测一致。
 - `verify_assets.py`：校验通过 14 项、失败 0。
@@ -85,13 +86,14 @@ done
 ## 5. 已知限制与待确认项
 
 1. macOS 包**未签名、未公证**，`CFBundleIdentifier` 仍为模板默认 `com.domain.game`（正式发试玩包前应改为 `com.lowwater.game` 并处理签名）。
-2. 解压后的 `.app` / `low-water.exe` **尚未实机双击启动验证**（源码工程已由 13 条 Ren'Py 自动化用例覆盖）；请验收时点一遍。
+2. 解压后的 `.app` / `low-water.exe` **尚未实机双击启动验证**（源码工程已由 15 条 Ren'Py 自动化用例覆盖）；请验收时点一遍。
 3. 未构建 Android / iOS / Web。
 4. 无音频资产（`LW_AUDIO_AVAILABLE = False`，通道占位在 `game/systems/audio_layers.rpy`）；无美术资产（纯色纸面 UI + 开源字体）。
-5. 求助资源页为通用指引，不含具体热线号码（V-05 待核实）；分级 16+ 拟议未复核（V-06）；叙事顾问未引入（V-04）。
+5. 求助资源页已填入 2026-12-19 核实的热线条目（12356、北京市心理援助热线、希望24热线、12355、紧急 110/120；来源见 `06_reference/crisis-resources.md`，每次发版前复核）；分级 16+ 拟议未复核（V-06）；叙事顾问未引入（V-04）。
 6. 设置面板仅为 `accessibility-spec.md` 的最小集合，不含 TTS、改键、文本历史字号/背景不透明度等。
-7. 四个关键决策（D-101 ~ D-104）为 2026-12-19 用户睡前授权代决，**待用户追认**。
+7. 四个关键决策（D-101 ~ D-104）已于 2026-12-19 获用户追认（“按你计划执行”）。
 
 | 版本 | 日期 | 变更 |
 |---|---|---|
 | v1.0 | 2026-12-19 | 首版：macOS 与 PC（Windows + Linux）原型包、校验和、运行与重建说明、验收摘要、待确认项 |
+| v1.1 | 2026-12-19 | Phase 7.1 重建：新校验和（7fb2740）、15 条用例、求助资源已核实、PB 通过 10 项 / 部分通过 2 项 |
