@@ -2,9 +2,9 @@
 
 | 字段 | 内容 |
 |---|---|
-| 版本 | v0.1（Phase 5） |
+| 版本 | v0.2（D-046：新增 `03_audio/drafts/` 2 条 AI 草稿） |
 | 日期 | 2026-12-19 |
-| 状态 | 需求与设计原则文档，**尚未产出任何最终音频文件** |
+| 状态 | 需求与设计原则文档；**最终音频文件尚未产出**；D-046 已产出 2 条 AI 草稿（`drafts/ai-draft_bgm_dike_base.m4a`、`drafts/ai-draft_amb_rain.wav`，非最终资产，见 `00_docs/asset-roadmap.md` §5） |
 | 首要原则 | 声音设计原则优先于工具；**BGM 是可叠加的层，不是单条完整曲目**；环境音循环必须无缝；**不用惊悚音效表现“状态不好”** |
 | 关联 | `00_docs/production-plan.md` 3.5、`00_docs/asset-manifest.md`、`00_docs/ethics-guidelines.md` 4.8、`00_docs/mechanism-spec.md` |
 
@@ -120,3 +120,4 @@
 | 版本 | 日期 | 变更 |
 |---|---|---|
 | v0.1 | 2026-12-19 | Phase 5 初始版本 |
+| v0.2 | 2026-12-19 | D-046：新增 `03_audio/drafts/` 2 条 AI 草稿（BGM-A 方向草稿 m4a 60 s；AMB-06 雨天草稿 WAV 15.2 s），均为草稿 / 占位，非最终资产；最终制作路线见 `00_docs/asset-roadmap.md` |
