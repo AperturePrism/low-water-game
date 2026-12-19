@@ -517,6 +517,34 @@
 - **待确认**：音频草稿默认开启是否可接受；最终是否保留草稿作为可关闭音轨；正式音频仍按 D-049 以人工 / 自录为主。
 
 
+### D-056 Phase B AI 辅助稿作为临时首版运行期美术接入（用户确认“先采用这份”）
+- **日期**：2026-12-19｜**状态**：已实施并验证（用户原话：“项目短期内是不会有人工画师的了 先采用这份吧”）
+- **口径变更**：原 `project-charter.md` §11.4 规定 AI 图“不得直接作为最终游戏资产”；本次在“短期内不会有人工画师”的现实约束下，经用户明确确认，把画师子 Agent（Organizer `o_000DcHnSijj`）Phase B 的 AI 辅助稿（BG-08a 秀兰裁缝铺·内·开门 + 沈青 warm / worried）作为**临时首版运行期美术**接入试玩包。**性质不变**：仍是 AI 辅助稿、非人工重绘终稿、待人工重绘替换，不得称终稿、不得进入 `02_art/final/`；§11.4 已增设“临时首版例外（D-056）”条款并升 charter v0.3；ethics-guidelines 升 v0.3 §7；manifest 顶部 AI 标注规则增补同一例外。
+- **交付包验收**：`02_art/phase-b-deliverables/` 齐备（BG 清洁版 + 沈青 base/warm/worried + labeled_preview 4 张 + README/self-check/palette-check/ai-use-statement/open-questions/sha256 清单）；外部源文件与 PSD 在 `/Users/coldbreeze/LowWaterAssets/phase-b/`（不进 Git）。子 Agent 在冻结时仍试图修复 PSD 写入器并重导出 PNG（22:43 的 worried 版脸部出现明显白色光晕 / 椭圆遮罩边），主 Agent 已发消息叫停并恢复最初验收版 worried（`be3fd894…`，1,437,746 B，与实际 sha256 清单一致）；交付包 README 末尾追加 D-056 附记，覆写其“不得作为运行期资产”的旧口径。BG 3,037,550 B（超 2 MB 目标，PARTIAL）、PSD 为近似分层 / 写入器结构待修、worried 原图轻微遮罩接缝均列为已知缺陷，留待人工重绘修复，不阻塞试玩。
+- **引擎接入**：
+  - 运行期文件（NA-96～NA-98）：`game/images/bg/bg_08_tailor_open.png`（3,037,550 B `e69c4e5a…`）、`game/images/chars/shenqing_warm.png`（1,434,856 B `423b3399…`）、`game/images/chars/shenqing_worried.png`（1,437,746 B `be3fd894…`），与交付包清洁版 NA-100 / NA-102 / NA-103 逐字节一致。
+  - 新增 `systems/scene_visuals.rpy`（NA-99，2,638 B `5f8de880…`）：定义 `bg_tailor_open`、`shenqing warm`、`shenqing worried`；`transform lw_sprite_right`；`LW_VISUAL_BG = {"a2_02": "bg_tailor_open", "a2_06": "bg_tailor_open"}`；`lw_apply_scene_visual(key)`（`lw_reading_play` 进场时调用：有背景映射显示 BG，否则 `bg paper`）；`lw_visual_on_label(label)` 仅在 `a3_07` 生效：`ink_a3_07_lunch` → warm，`ink_a3_07_choice` → worried，`ink_a3_07_tail` / `ink_a3_07_departure` → warm，`ink_a3_07_scene_end` → hide；通过 `config.label_callbacks.append(lw_visual_label_callback)` 注册（init 999，异常吞掉不阻断叙事）。
+  - **定位修正**：初版按 1920×1080 假设设 `zoom 0.70 / xpos 0.70 / ypos 1.0`，t31 截图 `70` 发现沈青眼睛以上被裁切；核查实际虚拟分辨率是 `gui.init(1280, 720)`（背景 1920×1080 自动缩放），改为 `xalign 0.80 / yalign 1.0 / zoom 0.52`（468×702，底部贴齐、右侧留出「此刻」便签），重跑 t31 后截图 `70` / `71` 全身头部完整、warm / worried 切换正常。
+  - `reading_flow.rpy` 顶部接入 `$ lw_apply_scene_visual(key)`，第三幕章卡文字修正为 `3-01 ～ 3-07（试读）`；`accessibility.rpy` 在「音频草稿（AI 占位）」行下新增说明“本试玩版背景与角色立绘为 AI 辅助稿（首版临时美术，非人工重绘终稿）；音频为 AI 草稿占位。”
+  - 范围：2-02《改裤脚》与 2-06《灰线》显示 BG-08a；3-07《空白的表》显示沈青立绘；其余场景保持 `bg paper`；纸面风格的默念/日常场景不强行套 BG。t27–t29 直接 `call expression` 不进 `lw_reading_play`，仍为纸面底，不受影响。
+- **测试**：`testcases.rpy` 新增 helper `lw_test_phase_b_art_start` 与 `testcase lw_t31_phase_b_art`（BG-08a on `a2_02` / `a2_06`；3-07 纸面底无立绘 → warm → worried → warm → 隐藏；截图 `69`～`71`）；修正 t31 末尾多余 `advance` 超时后 PASSED。删除 `15`–`20` 设置页旧基线（因新增说明行）后全量 32 用例（t01–t31 + t99）全部 PASSED、61 断言、72 截图。`lint` 通过：2,171 dialogue blocks / 53 menus / **4 images** / 42 screens。
+- **资产登记**：manifest v0.15 新增 NA-96～NA-99（运行期 3 PNG + `scene_visuals.rpy`）与 §1.4 NA-100～NA-107（交付包 4 张清洁版 + 4 张标注预览）；`verify_assets.py` 通过 111 项。
+- **构建**：发行包 v1.12 重建（mac 69,362,280 B `2b67b433…` / pc 75,192,889 B `0677ccf1…`），zip 完整性通过，包内含 `game/images/` 3 张图与 `game/audio/drafts/` 2 条 MP3，不含 `game/testcases*` 与项目 `tests/`（仅 SDK 自带 certifi / future 的 tests 目录）；mac 解压实机启动 10 s 存活、无 traceback。
+- **文档同步**：`project-charter.md` v0.3（§11.4 临时首版例外 / §11.5 音频保留）、`ethics-guidelines.md` v0.3（§7 口径）、`audio-plan.md` v0.4、`engine-spec.md` v0.5（§5 / §6.3 / §8 / 版本表）、`05_builds/README.md` v1.12、根 `README.md`、`01_narrative/ink/act3/README.md` v0.9（§14）、`02_art/phase-b-deliverables/README.md` 附记、`asset-manifest.md` v0.15。
+- **待确认 / 后续**：人工画师到位后按同一 key 用终稿替换 BG-08a 与沈青立绘；正式版是否改 1920×1080 虚拟分辨率待美术终稿统一评估；`worried` 原图轻微遮罩接缝仍列已知缺陷；Phase B PSD 写入器结构问题留待外部源文件重建。
+
+### D-057 音频草稿“默认保留”确认（SET-21 默认开启维持不变）
+- **日期**：2026-12-19｜**状态**：已确认并写入文档（用户原话：“音频默认保留”）
+- **口径**：D-055 接入的 AI 音频草稿 NA-94（BGM-A 60 s MP3）/ NA-95（雨天环境 15.22 s MP3）默认保留在运行期；`SET-21「音频草稿（AI 占位）」` 默认保持 True，玩家可随时关闭、全程无声可通关；仍标“AI 辅助草稿 · 运行期占位 · 非最终资产”，不称“完成配乐”。正式音频（人工编曲 / 自录 / 授权采样）到位后按 §7 替换，是否继续保留草稿作为可关闭音轨由后续决定。
+- **文档**：`project-charter.md` v0.3 §11.5、`ethics-guidelines.md` v0.3 §7、`03_audio/audio-plan.md` v0.4 §6 / §8、`asset-manifest.md` v0.15 §1.3、`engine-spec.md` v0.5 §6.4、`05_builds/README.md` v1.12、根 `README.md`。
+- **测试 / 构建**：t30 音频草稿用例保持 PASSED；v1.12 包内 2 条草稿 MP3 仍在，构建与实机启动验证通过（同 D-056）。
+
+### D-058 3-07 ③ `accuracy_A−1` 保留与 3-06 `note_1` 修正确认（“后面的按你推荐来做”）
+- **日期**：2026-12-19｜**状态**：已确认（用户原话：“后面的按你推荐来做”）
+- **内容**：① 3-07《空白的表》③「我没有。」的 `accuracy_A−1`（A-3 唯一只降不升例外，`branch-map.md` / `mechanism-spec.md` v0.5 §4.3）按推荐保留，不改为零变化；仍列待顾问确认 ㊷（是否带来“说错话被扣分”的感觉，后续如顾问提出再评估）。② 3-06 `note_1` 修正为“明天中午去姐家”（与 3-06 电话“明天周六。过来吃饭”及 3-07 在姐姐家一致）接受并保持。③ “后面的按你推荐来做”同时确认继续按推荐推进 3-08《坐在堤上的人》（CW-02 默认跳过）→ 3-09《最低的一格》（W-2）→ 第四幕。
+- **落地**：本轮无需改 ink / ink_vars；t27–t29、`lw_gate9.mjs`（56 PASS）、`lw_gate8.mjs`（37 PASS）与全量 32 用例保持通过。后续 3-08 需把 CW-02 专用播放 / 跳过门（模板 B、默认跳过并显示摘要、`lw_cw02_allow_play`）接入试读流程，再进入 3-09。
+
+
 ---
 
 ## 四、变更记录
@@ -553,3 +581,6 @@
 | 2026-12-19 | D-053 | 第三幕 3-06《水退了》[S] 呼吸口落地：无主选项 / 无结算、6 处微选项零变量 + 手记 3 组 + `note_self` 四选一（3,086 汉字、8 knots、64 路径 / 1 终态）；接入试读 22 场景 + t26，27 用例 / 60 断言 / 64 截图；`lw_gate8` 37 PASS、`lw_chain8` 终态不变 / 0 越界；发行包 v1.10 实机启动；manifest v0.13（94 项）+ builds v1.10 + state-panel v1.2 + mechanism v0.4 + engine-spec v0.3；无新增待确认 |
 | 2026-12-19 | D-054 | 第三幕 3-07《空白的表》（A-3）落地：3,687 汉字 / 14 knots / 192 路径 / 3 终态，主选项 3 项（① 是 → exposure_A+1 + accuracy_A 判定 2/1/0；② 不想让你失望 / 不是故意 → exposure_A+1 + accuracy_A=max(2)；③ 我没有 → accuracy_A−1 唯一例外）、6 处微选项零变量 + 手记 3 组 + `note_self`；3-06 `note_1` 修正为“明天中午去姐家”；接入试读 23 场景 + t27–t29，31 用例 / 61 断言 / 69 截图全过；`lw_gate9` 56 PASS；发行包 v1.11 实机启动；manifest v0.14（99 项）；act3 README v0.8 / mechanism-spec v0.5 / engine-spec v0.4 / builds README v1.11 / 根 README |
 | 2026-12-19 | D-055 | AI 音频草稿接入运行期占位：NA-82 BGM 60 s / NA-83 雨声 15.22 s → ffmpeg libmp3lame 转 MP3（NA-94 / NA-95）入 `game/audio/drafts/`；`audio_layers.rpy` 草稿开关 + `lw_sync_scene_audio` + maintenance 音量近似 + `lw_stop_all_audio`；SET-21 设置项「音频草稿（AI 占位）」默认开启；新增 t30；audio-plan v0.3 §8 偏差记录；仍全部标“AI 辅助草稿 · 占位 · 非最终资产”，最终是否保留待确认 |
+| 2026-12-19 | D-056 | Phase B 画师子 Agent AI 辅助稿经用户确认“先采用这份”作为**临时首版运行期美术**接入：清洁版 NA-96（BG-08a 3,037,550 B）/ NA-97（沈青 warm 1,434,856 B）/ NA-98（worried 1,437,746 B）入 `game/images/`，新增 `systems/scene_visuals.rpy`（NA-99）；2-02 / 2-06 显示 BG-08a，3-07 按 warm → worried → warm → 隐藏；初版立绘按 1920×1080 缩 0.70 裁头，改按 1280×720 `xalign 0.80 / yalign 1.0 / zoom 0.52`；设置页加 AI 辅助稿说明；t31 修正超时后 PASSED；全量 32 用例 / 61 断言 / 72 截图、lint 4 images、`verify_assets` 111 项（manifest v0.15，NA-96～NA-107）、发行包 v1.12（mac `2b67b433…` 69,362,280 B / pc `0677ccf1…` 75,192,889 B）实机启动无 traceback；charter v0.3 / ethics v0.3 / engine-spec v0.5 / builds README v1.12 / 根 README / act3 README v0.9 / Phase B README 附记 |
+| 2026-12-19 | D-057 | 用户确认“音频默认保留”：AI 音频草稿 NA-94 / NA-95 继续作为运行期占位，SET-21「音频草稿（AI 占位）」默认开启不变、可关闭；audio-plan v0.4、asset-manifest v0.15 §1.3、engine-spec v0.5 §6.4、charter v0.3 §11.5 同步；非最终配乐口径不变 |
+| 2026-12-19 | D-058 | 用户“后面的按你推荐来做”确认：3-07 ③ `accuracy_A−1` 保留（仍列待顾问确认 ㊷）、3-06 `note_1`「明天中午去姐家」修正接受；后续按推荐推进 3-08《坐在堤上的人》（CW-02 默认跳过）→ 3-09《最低的一格》（W-2）→ 第四幕；本轮无 ink 改动，测试 / 构建随 D-056 一并通过 |

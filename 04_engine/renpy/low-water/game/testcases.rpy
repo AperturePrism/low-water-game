@@ -1471,3 +1471,63 @@ testcase lw_t30_audio_draft:
     pause 1.0
     advance until screen "main_menu" timeout 120
     $ persistent.lw_draft_audio = True
+
+
+# ===========================================================================
+# D-056 Phase B AI 辅助稿（首版临时美术）接入：BG-08a 于 2-02 / 2-06；沈青立绘于 3-07
+# ===========================================================================
+label lw_test_phase_b_art_start:
+    $ lw_apply_accessibility()
+    $ lw_apply_scene_visual("a2_02")
+    $ assert renpy.showing("bg_tailor_open")
+    "（画面测试 1：2-02 秀兰裁缝铺·内（开门）—— BG-08a）"
+    $ lw_apply_scene_visual("a2_06")
+    $ assert renpy.showing("bg_tailor_open")
+    "（画面测试 2：2-06 同样使用 BG-08a）"
+    $ lw_apply_scene_visual("a3_07")
+    $ assert renpy.showing("bg paper") and not renpy.showing("shenqing")
+    "（画面测试 3：3-07 纸面底，沈青尚未出场）"
+    $ lw_visual_on_label("ink_a3_07_lunch")
+    $ assert renpy.showing("shenqing warm")
+    "（画面测试 4：3-07 午饭，沈青·温和笑）"
+    $ lw_visual_on_label("ink_a3_07_choice")
+    $ assert renpy.showing("shenqing worried")
+    "（画面测试 5：3-07 问表，沈青·着急）"
+    $ lw_visual_on_label("ink_a3_07_departure")
+    $ assert renpy.showing("shenqing warm")
+    "（画面测试 6：3-07 门口，沈青·温和笑）"
+    $ lw_visual_on_label("ink_a3_07_scene_end")
+    $ assert not renpy.showing("shenqing")
+    "（画面测试 7：3-07 结束，立绘收起）"
+    $ lw_apply_scene_visual("a1_01")
+    $ assert renpy.showing("bg paper")
+    return
+
+testcase lw_t31_phase_b_art:
+    $ _test.transition_timeout = 0.05
+    pause 1.5
+    run Start("lw_test_phase_b_art_start")
+    pause 1.0
+    $ assert renpy.showing("bg_tailor_open")
+    screenshot "69-t31-2-02-bg08"
+    advance
+    pause 0.3
+    $ assert renpy.showing("bg_tailor_open")
+    advance
+    pause 0.3
+    $ assert renpy.showing("bg paper") and not renpy.showing("shenqing")
+    advance
+    pause 0.3
+    $ assert renpy.showing("shenqing warm")
+    screenshot "70-t31-3-07-shenqing-warm"
+    advance
+    pause 0.3
+    $ assert renpy.showing("shenqing worried")
+    screenshot "71-t31-3-07-shenqing-worried"
+    advance
+    pause 0.3
+    $ assert renpy.showing("shenqing warm")
+    advance
+    pause 0.3
+    $ assert not renpy.showing("shenqing")
+    advance until screen "main_menu" timeout 120

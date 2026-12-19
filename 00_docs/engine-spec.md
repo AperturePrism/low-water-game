@@ -2,9 +2,9 @@
 
 | 字段 | 内容 |
 |---|---|
-| 版本 | v0.4（2026-12-19：D-048 增补 Phase 7.2 已实现状态与 `note_card.rpy`；D-053 同步 3-06 接入状态；D-054 / D-055 同步 3-07 接入、23 场景、t27–t30 与 `audio_layers.rpy` 草稿接入；v0.1 Phase 6 原文保留为规格基线） |
+| 版本 | v0.5（2026-12-19：D-048 增补 `note_card.rpy`；D-055 同步 `audio_layers.rpy` 草稿接入；D-056 新增 `systems/scene_visuals.rpy` 场景画面系统（临时首版 AI 辅助美术接入）与 t31；全量 32 用例 / 61 断言 / 72 截图；v0.1 Phase 6 原文保留为规格基线） |
 | 日期 | 2026-12-19 |
-| 状态 | v0.1 为 Phase 6 冻结规格（“不含引擎代码”的约束在 Phase 6 阶段门内有效，已由用户确认进入 Phase 7 后解除）。当前 Phase 7.2 已按本规格建成 Ren'Py 8.6.2 工程（`04_engine/renpy/low-water/`），已接入 23 场景（至 3-07《空白的表》）、CW、无障碍、试读流程与 D-045「此刻手记」；D-051 新增 3-05 与 t24 / t25，D-053 新增 3-06 与 t26，D-054 新增 3-07 与 t27–t29，D-055 新增音频草稿接入与 t30，全量 31 用例 / 61 断言 / 69 截图；下文 §1–§5 保留原规格语义，§6.3 / §6.4 增补实际落地说明 |
+| 状态 | v0.1 为 Phase 6 冻结规格（“不含引擎代码”的约束在 Phase 6 阶段门内有效，已由用户确认进入 Phase 7 后解除）。当前 Phase 7.2 已按本规格建成 Ren'Py 8.6.2 工程（`04_engine/renpy/low-water/`），已接入 23 场景（至 3-07《空白的表》）、CW、无障碍、试读流程、D-045「此刻手记」、D-055 音频草稿与 D-056 临时首版背景/立绘（`scene_visuals.rpy`，lint 4 images / 42 screens）；D-054 新增 3-07 与 t27–t29，D-055 新增 t30，D-056 新增 t31，全量 32 用例 / 61 断言 / 72 截图；下文 §1–§5 保留原规格语义，§6.3 / §6.4 增补实际落地说明 |
 | 关联 | `00_docs/mechanism-spec.md`、`00_docs/accessibility-spec.md`、`00_docs/content-warning-plan.md`、`00_docs/prototype-brief.md`、`00_docs/production-plan.md`、`00_docs/decision-log.md`（D-101、V-01、V-07） |
 
 ---
@@ -97,6 +97,7 @@
         │   │   ├── reading_flow.rpy # 试读入口/场景串联/开场重置（含 lw_note_reset）
         │   │   ├── note_card.rpy    # D-045「此刻手记」：折角便签入口、1.6 秒自动翻开、完整便签与玩家自述（新增）
         │   │   ├── audio_layers.rpy # BGM 三层叠加、maintenance 缓变规则、无缝环境循环
+        │   │   ├── scene_visuals.rpy# D-056 场景画面：`lw_apply_scene_visual` / `lw_visual_on_label`（BG-08a 与沈青立绘，label_callbacks 注册；临时首版 AI 辅助美术）
         │   │   ├── ending_router.rpy# 调 ink 的 ending_router，映射到 7 个结局卡
         │   │   └── dev_panel.rpy    # F9 调试面板（仅开发版；release 构建自动禁用）
         │   ├── ink_generated/       # 生成物（按幕/场景分文件）
@@ -142,12 +143,14 @@
 - 调试面板 F9（仅开发版）：显示 `maintenance / exposure_* / accuracy_* / weight_* / place / flags`，release 禁用（`config.developer` 判断）。
 
 > v0.2 实现勘误（2026-12-19）：上条“Ren'Py 不读取三轴”指**不展示**——`audio_layers.rpy` 需读取 `inkv_maintenance` 做 BGM L2 缓变（若已接入音频）；手记读取的 `inkv_note_*` 不是三轴变量。
+>
+> **v0.5 实现增补（D-056，2026-12-19）·场景画面（`systems/scene_visuals.rpy`，NA-99）**：`image bg_tailor_open = "images/bg/bg_08_tailor_open.png"`（NA-96，BG-08a 1920×1080 临时首版 AI 辅助稿）；`image shenqing warm` / `shenqing worried`（NA-97 / NA-98，900×1350 透明底）；`transform lw_sprite_right` 用 `xalign 0.80 / yalign 1.0 / zoom 0.52`（468×702，基于实际虚拟分辨率 1280×720，底部贴齐、右侧留出「此刻」便签）。`lw_apply_scene_visual(scene_key)` 在 `lw_reading_play` 进场时调用：`a2_02`《改裤脚》/ `a2_06`《灰线》显示 `bg_tailor_open`，其余场景清屏回 `bg paper`。`lw_visual_on_label(label)` 仅在 `lw_current_visual_scene == "a3_07"` 生效：`ink_a3_07_lunch` → `show shenqing warm`；`ink_a3_07_choice` → `show shenqing worried`；`ink_a3_07_tail` / `ink_a3_07_departure` → `show shenqing warm`；`ink_a3_07_scene_end` → `hide shenqing`；通过 `config.label_callbacks.append(lw_visual_label_callback)` 注册（init 999），回调异常吞掉不阻断叙事。t27–t29 直接 `call expression "ink_a3_07_entry"` 不经 `lw_reading_play`，故保持纸面底不受影响；t31 覆盖 2-02 BG 与 3-07 warm → worried → warm → 隐藏顺序（截图 `69`～`71`）。**注**：当前试读窗口/虚拟分辨率为 `gui.init(1280, 720)`，1920×1080 背景由 Ren'Py 自动缩放铺满；正式版是否改 1920×1080 虚拟分辨率待美术终稿时统一评估。
 
 ### 6.4 音频层（`audio_layers.rpy`）
 - `play music` 不支持同轨叠加 → 用多个独立 channel：`renpy.music.register_channel("bgm_l1", mixer="music", loop=True)` 等 3 条 + `amb` 通道 + `sfx` 通道。
 - `maintenance` 变化 → 5 秒 `renpy.music.set_volume(..., delay=5.0)` 平滑调整 `bgm_l2` 至 −3 dB 或恢复；禁止瞬变。
 - 环境循环 OGG 无缝（Ren'Py 循环播放 OGG 需注意编码延迟；Phase 7 实测，若接缝可闻则用 WAV 或加 50ms 交叉淡入）。
-- **草稿占位（D-055，当前已接入）**：`LW_AUDIO_AVAILABLE = False`、`LW_AUDIO_DRAFT_AVAILABLE = True`；两个 MP3 草稿位于 `game/audio/drafts/`（NA-94 BGM 60 s、NA-95 雨声 15.22 s，ffmpeg `libmp3lame -q:a 4` 转码）；`lw_draft_audio_enabled()` 读 `persistent.lw_draft_audio`（SET-21，默认开）；`lw_sync_scene_audio(scene_key)` 进场景开 BGM 草稿、雨景（`a2_03` / `a3_03`）开 `amb` 雨声、关闭设置停全部草稿；`lw_set_maintenance_layer(maintenance)` 在草稿开启时对 `bgm_l2` 做 `maintenance>=4 → 0.5` 否则 `1.0`（delay 5 s）的整轨近似；`lw_stop_all_audio()` 退出试读 / 原型时调用。草稿为立即停止（`fadeout=0.0`），与正式“永不骤停”的偏差见 `03_audio/audio-plan.md` v0.3 §8。
+- **草稿占位（D-055，当前已接入；D-057 用户确认“音频默认保留”，SET-21 默认开启维持不变）**：`LW_AUDIO_AVAILABLE = False`、`LW_AUDIO_DRAFT_AVAILABLE = True`；两个 MP3 草稿位于 `game/audio/drafts/`（NA-94 BGM 60 s、NA-95 雨声 15.22 s，ffmpeg `libmp3lame -q:a 4` 转码）；`lw_draft_audio_enabled()` 读 `persistent.lw_draft_audio`（SET-21，默认开）；`lw_sync_scene_audio(scene_key)` 进场景开 BGM 草稿、雨景（`a2_03` / `a3_03`）开 `amb` 雨声、关闭设置停全部草稿；`lw_set_maintenance_layer(maintenance)` 在草稿开启时对 `bgm_l2` 做 `maintenance>=4 → 0.5` 否则 `1.0`（delay 5 s）的整轨近似；`lw_stop_all_audio()` 退出试读 / 原型时调用。草稿为立即停止（`fadeout=0.0`），与正式“永不骤停”的偏差见 `03_audio/audio-plan.md` v0.3 §8。
 
 ### 6.5 资产导入与 hash 校验
 1. 资产生成/交付 → `02_art/final/`、`03_audio/final/` → 在 `asset-manifest.md` 填 hash；
@@ -174,7 +177,7 @@
 - 在 Ren'Py 中以无人值守模式运行（`renpy.sh <proj> --command` 或内置 `config.developer` 脚本自动点选），按策略枚举选择：
   1. 全“如实”路径 → 应到 E-C1 或 E-0C（以 ink 层 `test-play.mjs` 为准）；
   2. 全“表演”路径 → E-A2 / E-B2 区间内某结局；
-  3. 逐条覆盖 7 个结局 + CW-02 播放/跳过两分支 + 3-05 硬编码收缩路径 + 3-06 零变量微选项路径 + 3-07 三分支（是 / 不想让你失望或不是故意 / 我没有）+ 音频草稿同步与 SET-21 开关；
+  3. 逐条覆盖 7 个结局 + CW-02 播放/跳过两分支 + 3-05 硬编码收缩路径 + 3-06 零变量微选项路径 + 3-07 三分支（是 / 不想让你失望或不是故意 / 我没有）+ 音频草稿同步与 SET-21 开关 + 2-02 / 2-06 背景与 3-07 沈青立绘切换顺序（t31）；
 - 输出：到达结局清单、未到达结局（失败）、不可达 label 清单（失败）、`flag_cwc02_played` 不影响结局路由的断言；
 - 与 `ink` 层遍历（`~/Applications/inkjs/test-play.mjs`）结果交叉比对。
 
@@ -215,3 +218,4 @@
 | v0.2 | 2026-12-19 | D-048：更新状态为 Phase 7.2 已实现；§5 增 `reading_flow.rpy` / `note_card.rpy`；§6.3 增「此刻手记」实现说明、微选项、三轴只读不展示勘误 |
 | v0.3 | 2026-12-19 | D-053：3-06《水退了》[S] 接入试读（22 场景，至 3-06）；新增 t26，全量 27 用例 / 60 断言 / 64 截图；§8 遍历覆盖补 3-06 零变量微选项路径 |
 | v0.4 | 2026-12-19 | D-054 / D-055：3-07《空白的表》接入试读（23 场景，至 3-07）；新增 t27–t29（3-07 三分支）与 t30（音频草稿），全量 31 用例 / 61 断言 / 69 截图；§6.4 增补草稿接入实现（SET-21、`lw_sync_scene_audio`、maintenance 近似、立即停止偏差）；§8 遍历覆盖补 3-07 与音频草稿 |
+| v0.5 | 2026-12-19 | D-056 / D-057：新增 `systems/scene_visuals.rpy`（NA-99：BG-08a 于 2-02 / 2-06，沈青 warm / worried 于 3-07；`lw_sprite_right` 按 1280×720 虚拟分辨率缩放 0.52）；§5 工程树与 §6.3 增补场景画面实现；试读入口 `lw_apply_scene_visual`、`label_callbacks` 切换立绘、设置页新增 AI 辅助稿说明；新增 t31，全量 32 用例 / 61 断言 / 72 截图（lint 4 images / 42 screens）；D-057 音频草稿默认保留（SET-21 默认开）；发行包 v1.12 |

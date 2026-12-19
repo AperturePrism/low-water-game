@@ -1,0 +1,325 @@
+{
+  "generated_at": "2026-12-19T22:32:45",
+  "project": "低水位 low-water",
+  "batch": "Phase B 首批 AI 辅助稿（非人工重绘终稿）",
+  "repo_root": "/Users/coldbreeze/Team Integration/光圈棱镜/low-water-game/02_art/phase-b-deliverables",
+  "external_root": "/Users/coldbreeze/LowWaterAssets/phase-b",
+  "note": "sha256-manifest.txt/.json 自身不计入清单；tooling 为管线脚本，非游戏资产。",
+  "files": [
+    {
+      "category": "external",
+      "location": "external",
+      "relpath": "bg_08_tailor_open/LABEL.txt",
+      "bytes": 192,
+      "sha256": "73a7c5e6b5a8a112f14685b1f90063149ffeb802200697c5557c852cbdf543ec"
+    },
+    {
+      "category": "external",
+      "location": "external",
+      "relpath": "bg_08_tailor_open/bg_08_tailor_open.psd",
+      "bytes": 88474180,
+      "sha256": "cf19a4058c0d80f270689cceab69d9c953ecc8bb00f3d2620f02cafe73c65fe3"
+    },
+    {
+      "category": "external",
+      "location": "external",
+      "relpath": "bg_08_tailor_open/bg_08_tailor_open_ai-assisted_2560x1440.png",
+      "bytes": 8222960,
+      "sha256": "16ecc61c14af3e1bd14b6acd38731fbeafcf2676f77ca43e8df53d98ec0129af"
+    },
+    {
+      "category": "external",
+      "location": "external",
+      "relpath": "bg_08_tailor_open/palette-stats.json",
+      "bytes": 6650,
+      "sha256": "c271060748d3c2dee78d390d1ff0610bff1ed301e4d2a2b60aa9e742b20371b4"
+    },
+    {
+      "category": "external",
+      "location": "external",
+      "relpath": "bg_08_tailor_open/raw_ai_draft_bg08_open.png",
+      "bytes": 3782035,
+      "sha256": "0b4a684c1ecf67854bafc80f5328c621185acae138c1954c7744b6a0f2aed3d2"
+    },
+    {
+      "category": "external",
+      "location": "external",
+      "relpath": "ch_shenqing/LABEL.txt",
+      "bytes": 192,
+      "sha256": "73a7c5e6b5a8a112f14685b1f90063149ffeb802200697c5557c852cbdf543ec"
+    },
+    {
+      "category": "external",
+      "location": "external",
+      "relpath": "ch_shenqing/alignment-evidence.json",
+      "bytes": 234,
+      "sha256": "313b1134eb11d8ee517227d5507cb9082ef50ea375b78a79f7abb1803ab5c614"
+    },
+    {
+      "category": "external",
+      "location": "external",
+      "relpath": "ch_shenqing/ch_shenqing.psd",
+      "bytes": 64800748,
+      "sha256": "656cddaa31308d8e56a9201205029b2c8bbfeb56856af35e66f14efbe2b07135"
+    },
+    {
+      "category": "external",
+      "location": "external",
+      "relpath": "ch_shenqing/ch_shenqing_base_ai-assisted_1200x1800.png",
+      "bytes": 2485078,
+      "sha256": "56e9e52b19efb0e8b3d7d78b47828d3dafc676cc2f9c6769bc864bc106959162"
+    },
+    {
+      "category": "external",
+      "location": "external",
+      "relpath": "ch_shenqing/ch_shenqing_warm_ai-assisted_1200x1800.png",
+      "bytes": 2485078,
+      "sha256": "56e9e52b19efb0e8b3d7d78b47828d3dafc676cc2f9c6769bc864bc106959162"
+    },
+    {
+      "category": "external",
+      "location": "external",
+      "relpath": "ch_shenqing/ch_shenqing_worried_ai-assisted_1200x1800.png",
+      "bytes": 2491143,
+      "sha256": "8820cb0e5a61413441c01d83c6742afecc1acd1075cb0878a3d7fc16cbb89499"
+    },
+    {
+      "category": "external",
+      "location": "external",
+      "relpath": "ch_shenqing/palette-stats-char.json",
+      "bytes": 1116,
+      "sha256": "b3f11bea6788849c4f3f9b1283145a3eb4f77b28495656209ca1f50f93efcb76"
+    },
+    {
+      "category": "external",
+      "location": "external",
+      "relpath": "ch_shenqing/raw_ai_draft_shenqing_warm.png",
+      "bytes": 2127382,
+      "sha256": "2f0c0a152775445c9c5b5c82e61e2b7ea0e0269ee54fdb456212aa2b4876a443"
+    },
+    {
+      "category": "external",
+      "location": "external",
+      "relpath": "ch_shenqing/raw_ai_draft_shenqing_worried.png",
+      "bytes": 2086641,
+      "sha256": "5a9520811df791d6955ac0b6100e1c760e939682477ae4f6e19b6aab7d76b9b0"
+    },
+    {
+      "category": "external",
+      "location": "external",
+      "relpath": "ch_shenqing/rig/LABEL.txt",
+      "bytes": 192,
+      "sha256": "73a7c5e6b5a8a112f14685b1f90063149ffeb802200697c5557c852cbdf543ec"
+    },
+    {
+      "category": "external",
+      "location": "external",
+      "relpath": "ch_shenqing/rig/lighting-template.md",
+      "bytes": 2775,
+      "sha256": "30f8d06afe6dda76bbcac0a0b3218b41b7ca85d8fbc9dd6edd7852fe3ecf0c61"
+    },
+    {
+      "category": "external",
+      "location": "external",
+      "relpath": "ch_shenqing/rig/shenqing_blockout.obj",
+      "bytes": 3905,
+      "sha256": "dfdf172c7068c5c01d18a065fdfd5f1cc0199f87ba16e0d0484f509e70da381a"
+    },
+    {
+      "category": "external",
+      "location": "external",
+      "relpath": "ch_shenqing/rig/shenqing_blockout_wireframe_1200x1800.png",
+      "bytes": 22929,
+      "sha256": "2dc7ae79409a96721127138406d5a9462247608da32af549fcded7b6b33cab74"
+    },
+    {
+      "category": "external",
+      "location": "external",
+      "relpath": "ch_shenqing/rig/shenqing_proportion_guides_1200x1800.png",
+      "bytes": 15790,
+      "sha256": "6d1f6e0b16ddde79b249e0ce48f6de0d478766dc75624f5d67e55777f4b9b573"
+    },
+    {
+      "category": "external",
+      "location": "external",
+      "relpath": "ch_shenqing/rig/shenqing_rig_spec.json",
+      "bytes": 1092,
+      "sha256": "c3534244e3cbf80252f9c3803307b1964c4ae8251a69d5817c31a2369270e27a"
+    },
+    {
+      "category": "repo",
+      "location": "repo",
+      "relpath": "README.md",
+      "bytes": 6085,
+      "sha256": "9e31de5a602b011d1171082829204a561ca625d1c7f66730ff884aa198e3627c"
+    },
+    {
+      "category": "repo",
+      "location": "repo",
+      "relpath": "ai-use-statement.md",
+      "bytes": 5196,
+      "sha256": "fa9c8979e21c9b3e3b969ac06d6c380b9db99013c42f320a682cfacd4c97487f"
+    },
+    {
+      "category": "repo",
+      "location": "repo",
+      "relpath": "bg/LABEL.txt",
+      "bytes": 192,
+      "sha256": "73a7c5e6b5a8a112f14685b1f90063149ffeb802200697c5557c852cbdf543ec"
+    },
+    {
+      "category": "repo",
+      "location": "repo",
+      "relpath": "bg/bg_08_tailor_open_ai-assisted_1920x1080.png",
+      "bytes": 3037550,
+      "sha256": "e69c4e5a1dbfb55976e540a0b9b1b71f8b96c95e61c50caf0952dbabc444e24e"
+    },
+    {
+      "category": "repo",
+      "location": "repo",
+      "relpath": "characters/LABEL.txt",
+      "bytes": 192,
+      "sha256": "73a7c5e6b5a8a112f14685b1f90063149ffeb802200697c5557c852cbdf543ec"
+    },
+    {
+      "category": "repo",
+      "location": "repo",
+      "relpath": "characters/ch_shenqing_base_ai-assisted_900x1350.png",
+      "bytes": 1434856,
+      "sha256": "423b3399b206e98ddb26a8b739e08806597a411f2b0830a86c5953ae9d644b39"
+    },
+    {
+      "category": "repo",
+      "location": "repo",
+      "relpath": "characters/ch_shenqing_warm_ai-assisted_900x1350.png",
+      "bytes": 1434856,
+      "sha256": "423b3399b206e98ddb26a8b739e08806597a411f2b0830a86c5953ae9d644b39"
+    },
+    {
+      "category": "repo",
+      "location": "repo",
+      "relpath": "characters/ch_shenqing_worried_ai-assisted_900x1350.png",
+      "bytes": 1437746,
+      "sha256": "be3fd894f06a402b4d061c03edb1ca94bd1c26ca467a59d9f160a1ae043f6170"
+    },
+    {
+      "category": "repo",
+      "location": "repo",
+      "relpath": "labeled_preview/LABEL.txt",
+      "bytes": 192,
+      "sha256": "73a7c5e6b5a8a112f14685b1f90063149ffeb802200697c5557c852cbdf543ec"
+    },
+    {
+      "category": "repo",
+      "location": "repo",
+      "relpath": "labeled_preview/bg_08_tailor_open_ai-assisted_1920x1080_labeled.png",
+      "bytes": 2912516,
+      "sha256": "9f4690f59e4b4c86c417dddd5f4ee4239c4ff1143fc27cafccdd0e52e0ae3a84"
+    },
+    {
+      "category": "repo",
+      "location": "repo",
+      "relpath": "labeled_preview/ch_shenqing_base_ai-assisted_900x1350_labeled.png",
+      "bytes": 1344293,
+      "sha256": "4f8609d6d92853f2b35f37343c97f3ec130c76ed0559826cc9d4186dc79aa6db"
+    },
+    {
+      "category": "repo",
+      "location": "repo",
+      "relpath": "labeled_preview/ch_shenqing_warm_ai-assisted_900x1350_labeled.png",
+      "bytes": 1344293,
+      "sha256": "4f8609d6d92853f2b35f37343c97f3ec130c76ed0559826cc9d4186dc79aa6db"
+    },
+    {
+      "category": "repo",
+      "location": "repo",
+      "relpath": "labeled_preview/ch_shenqing_worried_ai-assisted_900x1350_labeled.png",
+      "bytes": 1344567,
+      "sha256": "aef7c194f52b9322272e692f26048fd21e1d149b5248b13cce28d12a0a9e22c9"
+    },
+    {
+      "category": "repo",
+      "location": "repo",
+      "relpath": "open-questions.md",
+      "bytes": 3484,
+      "sha256": "4e254b15db3facb1a2af57f407070a484fc8e6c1c4cf498ff9382622b9148e20"
+    },
+    {
+      "category": "repo",
+      "location": "repo",
+      "relpath": "palette-check.md",
+      "bytes": 4015,
+      "sha256": "3584f04a71b2be2c9f6959da9ff6dfa9a3b9e0996e869467b78530ff69c02d44"
+    },
+    {
+      "category": "repo",
+      "location": "repo",
+      "relpath": "self-check.md",
+      "bytes": 11995,
+      "sha256": "3761f30c692c9495b57efc990e189617137a26993c34791dab4230181b58fc80"
+    },
+    {
+      "category": "tooling",
+      "location": "external",
+      "relpath": "_tools/build_bg.py",
+      "bytes": 4128,
+      "sha256": "7c4e8e9b9bcdacc6a256a2777224ecab6b1cf4ba65f4f8d13f1c32f8328249bc"
+    },
+    {
+      "category": "tooling",
+      "location": "external",
+      "relpath": "_tools/build_char.py",
+      "bytes": 11154,
+      "sha256": "5061a6408355a1bef545319a1b9b03214e6a06457f9cb88290d374b97c1a8a64"
+    },
+    {
+      "category": "tooling",
+      "location": "external",
+      "relpath": "_tools/build_manifest.py",
+      "bytes": 3207,
+      "sha256": "1b74f7d518a78e5cbf690ae879f5d5f0e33907ae1a7d953caa6c95a113e95a72"
+    },
+    {
+      "category": "tooling",
+      "location": "external",
+      "relpath": "_tools/build_previews.py",
+      "bytes": 3177,
+      "sha256": "a161871141da4cd013fbb42d04db13fd7f1340fd0081b85e3452c3e8c5c1c7de"
+    },
+    {
+      "category": "tooling",
+      "location": "external",
+      "relpath": "_tools/build_rig.py",
+      "bytes": 7436,
+      "sha256": "71b455231dceefff36153a7f241d223f268a9452c7b8f29dceeaec01681339c4"
+    },
+    {
+      "category": "tooling",
+      "location": "external",
+      "relpath": "_tools/lw_palette.py",
+      "bytes": 1984,
+      "sha256": "c47109809297e03c715cf5a2ffd66aef0e7fb9b568ff5a7def412f96e2bd5b5b"
+    },
+    {
+      "category": "tooling",
+      "location": "external",
+      "relpath": "_tools/lw_png.py",
+      "bytes": 4686,
+      "sha256": "72a5684b3b5d0a92047a2a81eccb2286fa1a6fe517e25f2b2ac1d147b606ccf3"
+    },
+    {
+      "category": "tooling",
+      "location": "external",
+      "relpath": "_tools/lw_psd.py",
+      "bytes": 4396,
+      "sha256": "2ab6d46bad7e20d92e31588a9562c8ed000729bee436f7a439d127c32558b988"
+    },
+    {
+      "category": "tooling",
+      "location": "external",
+      "relpath": "_tools/make_label.swift",
+      "bytes": 2019,
+      "sha256": "5fd2d5478043b375e637c91139c49ea943207605a7716c2b3a37223850a3334c"
+    }
+  ]
+}

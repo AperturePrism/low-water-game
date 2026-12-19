@@ -2,13 +2,13 @@
 
 | 字段 | 内容 |
 |---|---|
-| 版本 | v0.14（D-054 / D-055：3-07《空白的表》（A-3）落地——更新 NA-10（`sources.json`）/ NA-88～NA-90（3-06 重编译）；新增 NA-91（3-07 ink）/ NA-92（3-07 JSON）/ NA-93（`a3_07.rpy`）/ NA-94（BGM 草稿 MP3）/ NA-95（雨声草稿 MP3）；`ink_vars.rpy` 不变（仍 24 变量）；31 用例 / 61 断言 / 69 截图基线） |
+| 版本 | v0.15（D-056 / D-057 / D-058：Phase B 美术 AI 辅助稿经用户确认作为**临时首版运行期美术**——新增 NA-96～NA-98（运行期 3 PNG：BG-08a / 沈青 warm / 沈青 worried）、NA-99（`systems/scene_visuals.rpy`）、NA-100～NA-107（`02_art/phase-b-deliverables/` 交付包 4 张清洁版 + 4 张标注预览）；§1.3 增补运行期美术说明；音频草稿确认默认保留（D-057，SET-21 默认开）；全量 32 用例 / 61 断言 / 72 截图基线；发行包 v1.12） |
 | 日期 | 2026-12-19 |
 | 状态 | **登记表**：已存在的叙事资产/原型已填 hash；计划中的美术/音频/UI 资产 **尚未产出**，路径为“计划路径”，hash 一律为 `—（未产出）`，**不编造任何 hash** |
 | 校验算法 | SHA-256（`shasum -a 256 <file>`） |
 | 校验脚本 | `04_engine/tools/verify_assets.py`（Phase 7 已写入）：解析本表「路径 + 大小 + SHA-256」逐条校验，不一致即报错退出（用法：`python3 04_engine/tools/verify_assets.py`） |
 | 大资产策略 | 源文件（PSD、未压缩 WAV、视频）存本机外部目录 `~/LowWaterAssets/`，**不进 Git 主库**、不入 GitHub LFS 免费层；Git 只保留导入游戏用的压缩/优化版（PNG / OGG）；单文件 > 50 MB 不进 LFS |
-| AI 标注规则 | 凡 AI 辅助/生成，在“来源”列写明工具与日期，“AI 辅助”列写“是（情绪板/草稿，需人工重绘）”或“是（草稿/占位）”；最终资产不得为 AI 直接生成图（见 `project-charter.md` 11.4） |
+| AI 标注规则 | 凡 AI 辅助/生成，在“来源”列写明工具与日期，“AI 辅助”列写“是（情绪板/草稿，需人工重绘）”或“是（草稿/占位）”；最终资产不得为 AI 直接生成图（见 `project-charter.md` 11.4）。**唯一例外（D-056）**：用户于 2026-12-19 确认“项目短期内不会有人工画师，先采用这份”，Phase B AI 辅助稿作为**临时首版运行期美术**接入，但必须持续标注“AI 辅助稿 · 非人工重绘终稿 · 待替换”，不得称终稿 |
 | 关联 | `00_docs/production-plan.md`、`02_art/visual-direction.md`、`03_audio/audio-plan.md`、`00_docs/ethics-guidelines.md` 4.8 |
 
 ---
@@ -142,9 +142,11 @@
 | NA-79 | 情绪板 AI 草稿（沈青立绘 brief · 半身） | `02_art/moodboard/ai-draft_sp_shen-qing.png` | 3,376,387 | `8a52c82da8e50b4c52714ef17e6ba4f94180909876af75df2fbf1cfb26a2df0d` | image_gen（seedream_5.5）· 2026-12-19 · AI 辅助 · 情绪板草稿 · 需人工重绘 | 项目内部情绪板使用；AI 辅助草稿，不得作为最终游戏资产 |
 | NA-80 | 情绪板 AI 草稿（许野立绘 brief · 半身） | `02_art/moodboard/ai-draft_sp_xu-ye.png` | 3,393,570 | `806c94a385904a4e44e18ad9d68962115d7ff39ddbce0a49b0bd520d2190dd44` | image_gen（seedream_5.5）· 2026-12-19 · AI 辅助 · 情绪板草稿 · 需人工重绘 | 项目内部情绪板使用；AI 辅助草稿，不得作为最终游戏资产 |
 
-### 1.3 跨媒介 AI 草稿（NA-81 ～ NA-83、NA-94 ～ NA-95；非最终资产，D-046 / D-055）
+### 1.3 跨媒介 AI 草稿与运行期占位（NA-81 ～ NA-83、NA-94 ～ NA-99；非最终资产，D-046 / D-055 / D-056）
 
-> 来源：`02_art/video-drafts/`、`03_audio/drafts/`、`04_engine/renpy/low-water/game/audio/drafts/`（主 Agent，2026-12-19，环境 `client:1044603:2319289411973820`）。**全部为 AI 辅助草稿**，不得作为最终游戏资产。NA-81 视频草稿仅验证路线，不进入运行期。按用户要求（D-055），NA-82 / NA-83 的转码派生版 **NA-94（bgm_dike_a_draft.mp3）与 NA-95（amb_rain_draft.mp3）已作为运行期占位接入 Ren'Py 试读/原型**：可在「阅读与内容设置 → 音频草稿（AI 占位）」关闭，全程无声可通关；草稿为 BGM-A 单轨混音（无 L1/L2 分轨）、雨天环境仅 15.2 s 未做无缝验证，均非最终音频。最终视频走 2.5D 分层微动 / 实拍，最终音频走人工编曲 / 自录或授权采样并替换草稿，详见 `00_docs/asset-roadmap.md` 与 `03_audio/audio-plan.md`。
+> 来源：`02_art/video-drafts/`、`03_audio/drafts/`、`04_engine/renpy/low-water/game/audio/drafts/`、`02_art/phase-b-deliverables/`（主 Agent 与画师子 Agent，2026-12-19，环境 `client:1044603:2319289411973820`）。**全部为 AI 辅助稿/草稿，均非最终资产**。NA-81 视频草稿仅验证路线，不进入运行期。按用户要求（D-055），NA-82 / NA-83 的转码派生版 **NA-94（bgm_dike_a_draft.mp3）与 NA-95（amb_rain_draft.mp3）已作为运行期占位接入 Ren'Py 试读/原型**；**D-057 用户确认“音频默认保留”**：SET-21「音频草稿（AI 占位）」默认开启并保留，可随时关闭、全程无声可通关；草稿为 BGM-A 单轨混音（无 L1/L2 分轨）、雨天环境仅 15.2 s 未做无缝验证，均非最终音频。最终视频走 2.5D 分层微动 / 实拍，最终音频走人工编曲 / 自录或授权采样并替换草稿，详见 `00_docs/asset-roadmap.md` 与 `03_audio/audio-plan.md`。
+
+> **D-056 运行期美术（临时首版，AI 辅助稿）**：用户确认“项目短期内不会有人工画师，先采用这份”，画师子 Agent Phase B 产出的 BG-08a（秀兰裁缝铺·内·开门）与沈青立绘 warm / worried 经清洁版复制进 `game/images/`（NA-96～NA-98，与交付源文件逐字节一致），由 `systems/scene_visuals.rpy`（NA-99）在试读 2-02 / 2-06 显示 BG-08a、在 3-07 显示沈青立绘（warm → worried → warm → 隐藏）；默念/纸面场景保持 `bg paper`。**性质仍是 AI 辅助稿、非人工重绘终稿**：设置页已加说明，交付包 `02_art/phase-b-deliverables/README.md` 附 D-056 覆记；`worried` 版脸部椭圆遮罩边缘轻微接缝在 1280×720 运行缩放下已不明显（已知缺陷，待人工重绘替换）。
 
 | ID | 类型 | 路径 | 大小（bytes） | SHA-256 | 来源 / 作者 | 授权 |
 |---|---|---|---|---|---|---|
@@ -153,6 +155,25 @@
 | NA-83 | 音频草稿（AI 辅助 · 环境声；AMB-06 雨天方向草稿 15.2 s / WAV 44.1 kHz 16-bit 立体声） | `03_audio/drafts/ai-draft_amb_rain.wav` | 2,685,528 | `88049d2ae4bdbdfe3489944af0fd464321e6226f07ea6bd9c99efab0a4edfe17` | `text_to_audio_plus`（2026-12-19） | AI 辅助草稿 · 时长不足，仅试听，不得作为最终资产 |
 | NA-94 | 音频草稿 · 运行期占位派生版（AI 辅助 · 音乐；NA-82 转码为 MP3，BGM-A 草稿 60.0 s / 44.1 kHz 立体声） | `04_engine/renpy/low-water/game/audio/drafts/bgm_dike_a_draft.mp3` | 1,006,634 | `11a0c9fa138e6cb7df41a328faea1efef52973781aa90db6a25486960f63f246` | ffmpeg libmp3lame q4 由 NA-82 派生（2026-12-19）· AI 辅助草稿 · 占位 · 待人工重编曲 | AI 辅助草稿（运行期占位，可设置关闭；非最终资产） |
 | NA-95 | 音频草稿 · 运行期占位派生版（AI 辅助 · 环境声；NA-83 转码为 MP3，AMB-06 雨天草稿 15.2 s / 44.1 kHz 立体声） | `04_engine/renpy/low-water/game/audio/drafts/amb_rain_draft.mp3` | 312,542 | `af292e67dbcb495ea1052925eb8d771fa4f771f590ff66999885ec4b1324b7d9` | ffmpeg libmp3lame q4 由 NA-83 派生（2026-12-19）· AI 辅助草稿 · 占位 · 待人工重采样/重录 | AI 辅助草稿（运行期占位，可设置关闭；非最终资产） |
+| NA-96 | 临时首版运行期背景（AI 辅助稿 · BG-08a 秀兰裁缝铺·内·开门，1920×1080 PNG，3,037,550 B；D-056 用户批准） | `04_engine/renpy/low-water/game/images/bg/bg_08_tailor_open.png` | 3,037,550 | `e69c4e5a1dbfb55976e540a0b9b1b71f8b96c95e61c50caf0952dbabc444e24e` | 画师子 Agent Phase B（AI 辅助，2026-12-19）· 复制自 NA-100 | AI 辅助稿 · 临时首版运行期美术（非终稿，待人工重绘替换） |
+| NA-97 | 临时首版运行期立绘（AI 辅助稿 · 沈青 warm 温和笑，900×1350 透明底 PNG，1,434,856 B；D-056 用户批准） | `04_engine/renpy/low-water/game/images/chars/shenqing_warm.png` | 1,434,856 | `423b3399b206e98ddb26a8b739e08806597a411f2b0830a86c5953ae9d644b39` | 画师子 Agent Phase B（AI 辅助，2026-12-19）· 复制自 NA-102 | AI 辅助稿 · 临时首版运行期美术（非终稿，待人工重绘替换） |
+| NA-98 | 临时首版运行期立绘（AI 辅助稿 · 沈青 worried 着急，900×1350 透明底 PNG，1,437,746 B；D-056 用户批准） | `04_engine/renpy/low-water/game/images/chars/shenqing_worried.png` | 1,437,746 | `be3fd894f06a402b4d061c03edb1ca94bd1c26ca467a59d9f160a1ae043f6170` | 画师子 Agent Phase B（AI 辅助，2026-12-19）· 复制自 NA-103 | AI 辅助稿 · 临时首版运行期美术（非终稿，待人工重绘替换） |
+| NA-99 | 运行期场景画面系统（`scene_visuals.rpy`：`lw_apply_scene_visual` / `lw_visual_on_label` / `label_callbacks` 注册；D-056） | `04_engine/renpy/low-water/game/systems/scene_visuals.rpy` | 2,638 | `5f8de880d048b944a103b6729a94e4d83d06fe64fcc6b9ac8cb18c2f713d4145` | 主 Agent（D-056，2026-12-19） | 项目自有代码 |
+
+### 1.4 Phase B 美术交付包（AI 辅助稿，且被用户确认作为临时首版运行期资产；NA-100 ～ NA-107；D-056）
+
+> 来源：`02_art/phase-b-deliverables/`（画师子 Agent，2026-12-19；外部源文件与 PSD 在 `/Users/coldbreeze/LowWaterAssets/phase-b/`，不进 Git）。**全部为 AI 辅助稿，非人工重绘终稿**；用户 D-056 确认“项目短期内不会有人工画师，先采用这份”。清洁版 NA-100～NA-103 与运行期 NA-96～NA-98 逐字节一致（`verify_assets` 同时校验）；标注预览 NA-104～NA-107 带“AI 辅助稿（非人工重绘终稿）”压字，不进入运行期。`worried` 版的已知遮罩边缘接缝与 BG/PSD 的 PARTIAL 项见交付包 `self-check.md` / `open-questions.md`。画师子 Agent 原始 README 中“不得作为运行期资产”的旧口径已被用户 D-056 覆盖，已在该 README 末尾追加附记。
+
+| ID | 类型 | 路径 | 大小（bytes） | SHA-256 | 来源 / 作者 | 授权 |
+|---|---|---|---|---|---|---|
+| NA-100 | 交付包 · 背景清洁版（AI 辅助稿 · BG-08a 1920×1080 PNG） | `02_art/phase-b-deliverables/bg/bg_08_tailor_open_ai-assisted_1920x1080.png` | 3,037,550 | `e69c4e5a1dbfb55976e540a0b9b1b71f8b96c95e61c50caf0952dbabc444e24e` | 画师子 Agent Phase B（AI 辅助，2026-12-19） | AI 辅助稿 · 临时首版运行期美术（非终稿，待人工重绘替换） |
+| NA-101 | 交付包 · 立绘素体（AI 辅助稿 · 沈青 base 900×1350 透明底 PNG；仅作基线模板，不进游戏） | `02_art/phase-b-deliverables/characters/ch_shenqing_base_ai-assisted_900x1350.png` | 1,434,856 | `423b3399b206e98ddb26a8b739e08806597a411f2b0830a86c5953ae9d644b39` | 画师子 Agent Phase B（AI 辅助，2026-12-19） | AI 辅助稿 · 模板（非终稿） |
+| NA-102 | 交付包 · 立绘清洁版（AI 辅助稿 · 沈青 warm 900×1350 透明底 PNG） | `02_art/phase-b-deliverables/characters/ch_shenqing_warm_ai-assisted_900x1350.png` | 1,434,856 | `423b3399b206e98ddb26a8b739e08806597a411f2b0830a86c5953ae9d644b39` | 画师子 Agent Phase B（AI 辅助，2026-12-19） | AI 辅助稿 · 临时首版运行期美术（非终稿，待人工重绘替换） |
+| NA-103 | 交付包 · 立绘清洁版（AI 辅助稿 · 沈青 worried 900×1350 透明底 PNG） | `02_art/phase-b-deliverables/characters/ch_shenqing_worried_ai-assisted_900x1350.png` | 1,437,746 | `be3fd894f06a402b4d061c03edb1ca94bd1c26ca467a59d9f160a1ae043f6170` | 画师子 Agent Phase B（AI 辅助，2026-12-19） | AI 辅助稿 · 临时首版运行期美术（非终稿，待人工重绘替换） |
+| NA-104 | 交付包 · 标注预览（BG-08a 压字“AI 辅助稿（非人工重绘终稿）”） | `02_art/phase-b-deliverables/labeled_preview/bg_08_tailor_open_ai-assisted_1920x1080_labeled.png` | 2,912,516 | `9f4690f59e4b4c86c417dddd5f4ee4239c4ff1143fc27cafccdd0e52e0ae3a84` | 画师子 Agent Phase B（AI 辅助，2026-12-19） | AI 辅助稿 · 标注预览（不进运行期） |
+| NA-105 | 交付包 · 标注预览（沈青 base 压字） | `02_art/phase-b-deliverables/labeled_preview/ch_shenqing_base_ai-assisted_900x1350_labeled.png` | 1,344,293 | `4f8609d6d92853f2b35f37343c97f3ec130c76ed0559826cc9d4186dc79aa6db` | 画师子 Agent Phase B（AI 辅助，2026-12-19） | AI 辅助稿 · 标注预览（不进运行期） |
+| NA-106 | 交付包 · 标注预览（沈青 warm 压字） | `02_art/phase-b-deliverables/labeled_preview/ch_shenqing_warm_ai-assisted_900x1350_labeled.png` | 1,344,293 | `4f8609d6d92853f2b35f37343c97f3ec130c76ed0559826cc9d4186dc79aa6db` | 画师子 Agent Phase B（AI 辅助，2026-12-19） | AI 辅助稿 · 标注预览（不进运行期） |
+| NA-107 | 交付包 · 标注预览（沈青 worried 压字） | `02_art/phase-b-deliverables/labeled_preview/ch_shenqing_worried_ai-assisted_900x1350_labeled.png` | 1,344,567 | `aef7c194f52b9322272e692f26048fd21e1d149b5248b13cce28d12a0a9e22c9` | 画师子 Agent Phase B（AI 辅助，2026-12-19） | AI 辅助稿 · 标注预览（不进运行期） |
 
 ---
 
@@ -271,3 +292,4 @@
 | v0.12 | 2026-12-19 | D-051 3-05《巡堤》落地（3,673 汉字；主选项硬编码收缩旁路 + 6 处微选项 + 手记 3 组 + note_self 四选一；128 路径 / 2 终态）——新增 NA-85 / NA-86 / NA-87；NA-10 更新（17,405 B）；`ink_vars.rpy` 不变（24 变量）；26 用例 / 59 断言 / 61 截图基线；试读 21 场景至 3-05；`verify_assets.py` 通过 |
 | v0.13 | 2026-12-19 | D-053 3-06《水退了》[S] 呼吸口落地（3,086 汉字、8 knots、64 路径 / 1 终态；无主选项 / 无结算、6 处微选项零变量、手记 3 组 + `note_self` 四选一；3,086 汉字；全库 50,169 汉字 / 24 文件）——新增 NA-88 / NA-89 / NA-90；NA-10 更新（18,124 B）；`ink_vars.rpy` 不变（24 变量）；27 用例 / 60 断言 / 64 截图基线；试读 22 场景至 3-06；`verify_assets.py` 通过 |
 | v0.14 | 2026-12-19 | D-054 3-07《空白的表》（A-3）落地（3,687 汉字、14 knots、192 路径 / 3 终态；6 处微选项零变量、手记 3 组 + `note_self` 四选一；全库 53,855 汉字 / 25 文件）——新增 NA-91 / NA-92 / NA-93；NA-10 更新（18,981 B）、NA-88～NA-90 更新（3-06 `note_1` 修正后重编译）；D-055 新增 NA-94 / NA-95（AI 草稿 MP3 运行期占位，可 SET-21 关闭）；`ink_vars.rpy` 不变（24 变量）；31 用例 / 61 断言 / 69 截图基线；试读 23 场景至 3-07；`verify_assets.py` 99 项通过 |
+| v0.15 | 2026-12-19 | D-056 Phase B 美术 AI 辅助稿作为临时首版运行期美术接入：新增 NA-96 / NA-97 / NA-98（`game/images/` 3 PNG）与 NA-99（`systems/scene_visuals.rpy`）；新增 §1.4 登记交付包 NA-100～NA-107（清洁版 4 + 标注预览 4，清洁版与运行期逐字节一致）；§1.3 增补运行期美术说明；D-057 音频草稿默认保留（NA-94 / NA-95 不变，SET-21 默认开）；D-058 确认 3-07 ③ `accuracy_A−1` 保留、3-06 `note_1` 修正；全量 32 用例 / 61 断言 / 72 截图基线；试读 23 场景（2-02 / 2-06 带 BG-08a、3-07 带沈青立绘）；NA-99 与新增资产 `verify_assets.py` 校验通过 |

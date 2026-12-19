@@ -1,4 +1,5 @@
 # 《低水位》正式剧本试读流程（Phase 7.2 交互接入：第一幕 → 第三幕 3-07）
+# 画面（D-056）：试读进入场景时调用 lw_apply_scene_visual(key)；2-02 / 2-06 用 BG-08a（AI 辅助稿 · 首版临时美术），3-07 沈青立绘按剧情节点显示。
 # 数据来源：01_narrative/ink/act1、act2、act3（经 04_engine/tools/ink_build.mjs 转换 → game/ink_generated/）
 # 入口：主菜单「试读正式剧本」→ label lw_reading_start
 # 说明：本流程不改变既有原型入口（Start() → label start → 1-03 + CW-02 演示）；两者共用 L1 总警告与设置。
@@ -171,6 +172,9 @@ screen lw_reading_end():
 # ---------------------------------------------------------------------------
 label lw_reading_play(key, title, cw, desc, summary):
 
+    # 画面（D-056）：背景 / 初始立绘（2-02 / 2-06 用 BG-08a；3-07 立绘由 label_callback 按节点显示）
+    $ lw_apply_scene_visual(key)
+
     # 音频草稿：按场景键同步 BGM / 雨天环境（D-055；可在设置关闭）
     $ lw_sync_scene_audio(key)
 
@@ -233,7 +237,7 @@ label lw_reading_start:
     call lw_reading_play("a2_08", "2-08 提前的勾", ["01", "04"], "关系里的催促、条件式的关心与不理解：姐姐没打招呼来换被单，在床边看见了床头墙上的那张表。", "周六上午，姐姐提着排骨和被单来了，看见了床头墙上的那张表。你给了她一个回答。")
     call lw_reading_play("a2_09", "2-09 蝉", ["01"], "", "")
 
-    call screen lw_chapter_card("第三幕　维持策略失效", "3-01 ～ 3-06（试读）")
+    call screen lw_chapter_card("第三幕　维持策略失效", "3-01 ～ 3-07（试读）")
 
     call lw_reading_play("a3_01", "3-01 涨水", ["01"], "", "")
     call lw_reading_play("a3_02", "3-02 占线", ["01", "04"], "关系里的催促与条件式的关心：涨水的第四天，姐姐从早到晚打来四通电话，问水、问饭、问“你今天到底怎么样”。", "涨水的第四天，姐姐打来四通电话。你回了几句话，自己都记不清是哪几句。")

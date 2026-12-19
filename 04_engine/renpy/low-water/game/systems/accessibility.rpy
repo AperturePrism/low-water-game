@@ -170,6 +170,7 @@ screen lw_settings():
                         text "音效（SFX）" size 23 color LW_INK min_width 230
                         bar value Preference("sound volume") xsize 400 yalign 0.5
                     use lw_opt_row("音频草稿（AI 占位）", [("播放", True), ("关闭", False)], "lw_draft_audio")
+                    text "说明：本试玩版背景与角色立绘为 AI 辅助稿（首版临时美术，非人工重绘终稿）；音频为 AI 草稿占位。" size 19 color LW_INK_SOFT
 
                     text "内容与安全" size 26 color LW_ACCENT
 
