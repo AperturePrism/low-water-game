@@ -1,0 +1,22 @@
+// ===========================================
+// file: globals.ink —— 《低水位》正式脚本全局变量
+// 口径：00_docs/mechanism-spec.md §9（变量命名以机制规格为准：exposure_A/B/C、accuracy_A/B/C）
+// 说明：仅声明，不赋值逻辑；每个场景文件以 INCLUDE ../globals.ink 引用。
+//       玩家永远看不到任何数值；变量只决定选项是否出现、台词变体与叙述细节。
+// ===========================================
+
+VAR maintenance = 2          // 维持成本 0–5（初始 2）
+VAR exposure_A = 0           // 对姐姐（A）的暴露节奏 0–3
+VAR exposure_B = 0           // 对许野（B）的暴露节奏 0–3
+VAR exposure_C = 0           // 对林秀兰（C）的暴露节奏 0–3
+VAR accuracy_A = 0           // 姐姐（A）的理解质量 0–2
+VAR accuracy_B = 0           // 许野（B）的理解质量 0–2
+VAR accuracy_C = 0           // 林秀兰（C）的理解质量 0–2
+VAR weight_A = 0             // A 线关系权重 0–8
+VAR weight_B = 0             // B 线关系权重 0–8
+VAR weight_C = 0             // C 线关系权重 0–8
+VAR place = 0                // 位置感 0–2
+VAR flag_faked_ticks = false     // 是否提前打过勾（2-01 / 2-05 触发）
+VAR flag_sank = false            // 是否在 B 线“沉”过一次（3-03）
+VAR flag_cwc02_played = false    // CW-02 是否播放过原文（不影响任何结算）
+VAR flag_a1_hesitated = false    // A-1 是否以“嗯”含糊过去（2-01 姐姐会再提一次）
