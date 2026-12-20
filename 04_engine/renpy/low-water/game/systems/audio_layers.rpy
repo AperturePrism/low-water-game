@@ -13,6 +13,15 @@
 #   - audio/voice/*.mp3：13 条角色语音草稿（text_to_audio_plus，虚构合成音色，不克隆任何真实人物；loudnorm 归一）。
 #   - 草稿音频可在设置里关闭（音乐/环境/SFX 与角色语音分开开关）；全程无声也能通关。语音开启时也不替代字幕。
 #   - 正式资产导入 03_audio/final/ 并登记 manifest 后，替换草稿路径并把 LW_AUDIO_AVAILABLE 置 True。
+#
+# —— D-081（2026-12-20）素材缺口二次补齐（全部 AI 生成 · demo 临时资产）——
+#   - 环境循环 +6：amb_library（图书馆）/ amb_room_day（出租屋白天）/ amb_sister_home（姐姐家）/
+#     amb_alley_day（洪闸巷·堤下街白天）/ amb_flood_river（涨水期河堤）/ amb_mudflat（滩涂），均 audio_pipeline 处理。
+#   - 音效 +10：sfx_pencil / sfx_book_page / sfx_phone_buzz / sfx_chopsticks / sfx_knock / sfx_scissors /
+#     sfx_wood_sign / sfx_sewing_stop / sfx_bus_stop / sfx_water_lap（loudnorm 归一）。
+#   - 角色语音 +14（text/audio_to_audio_plus，沿用既有虚构合成音色作参考，不克隆任何真实人物）：老吴 1、林秀兰 4、沈青 4、许野 5；
+#     全部按台词原文触发（LW_VOICE_TEXT_CUES）。
+#   - 未映射环境/音效的场景补齐映射；混音表按实测把新文件拉到同一档（BGM −23 / 环境 −25 / 音效 −22 / 语音 −17 LUFS）。
 
 init 1 python:
 
@@ -41,6 +50,23 @@ init 1 python:
         "sfx_sewing": "audio/drafts/sfx_sewing_draft.mp3",
         "sfx_buttons": "audio/drafts/sfx_buttons_draft.mp3",
         "sfx_rain_umbrella": "audio/drafts/sfx_rain_umbrella_draft.mp3",
+        # —— D-081 新增 ——
+        "amb_library": "audio/drafts/amb_library_draft.mp3",
+        "amb_room_day": "audio/drafts/amb_room_day_draft.mp3",
+        "amb_sister_home": "audio/drafts/amb_sister_home_draft.mp3",
+        "amb_alley_day": "audio/drafts/amb_alley_day_draft.mp3",
+        "amb_flood_river": "audio/drafts/amb_flood_river_draft.mp3",
+        "amb_mudflat": "audio/drafts/amb_mudflat_draft.mp3",
+        "sfx_pencil": "audio/drafts/sfx_pencil_draft.mp3",
+        "sfx_book_page": "audio/drafts/sfx_book_page_draft.mp3",
+        "sfx_phone_buzz": "audio/drafts/sfx_phone_buzz_draft.mp3",
+        "sfx_chopsticks": "audio/drafts/sfx_chopsticks_draft.mp3",
+        "sfx_knock": "audio/drafts/sfx_knock_draft.mp3",
+        "sfx_scissors": "audio/drafts/sfx_scissors_draft.mp3",
+        "sfx_wood_sign": "audio/drafts/sfx_wood_sign_draft.mp3",
+        "sfx_sewing_stop": "audio/drafts/sfx_sewing_stop_draft.mp3",
+        "sfx_bus_stop": "audio/drafts/sfx_bus_stop_draft.mp3",
+        "sfx_water_lap": "audio/drafts/sfx_water_lap_draft.mp3",
     }
 
     # 场景 → BGM 草稿（默认 BGM-A；关系/裁缝铺/姐姐家场景用 BGM-B）
@@ -61,39 +87,118 @@ init 1 python:
         "a4_08": "bgm_night_low",
     }
 
-    # 场景 → 环境草稿（每个场景至多一条；雨 > 巷夜 > 裁缝铺 > 江堤 > 夜晚）
+    # 场景 → 环境草稿（每个场景至多一条；雨 > 巷夜 > 裁缝铺 > 江堤 > 夜晚；D-081 起 33 场景 + 1-03 + CW-02 全覆盖）
     LW_AUDIO_AMBIENCE_SCENES = {
         "a1_01": "amb_dike_wind",
+        "a1_02": "amb_library",
+        "a1_04": "amb_alley_day",
         "a1_05": "amb_tailor",
+        "a1_06": "amb_sister_home",
         "a1_07": "amb_dike_wind",
+        "a1_08": "amb_dike_wind",
         "a2_01": "amb_night_low",
         "a2_02": "amb_tailor",
         "a2_03": "amb_rain",
+        "a2_04": "amb_night_low",
+        "a2_05": "amb_sister_home",
         "a2_06": "amb_tailor",
         "a2_07": "amb_alley_night",
-        "a3_01": "amb_dike_wind",
+        "a2_08": "amb_room_day",
+        "a2_09": "amb_night_low",
+        "a3_01": "amb_flood_river",
+        "a3_02": "amb_room_day",
         "a3_03": "amb_rain",
+        "a3_04": "amb_alley_day",
+        "a3_05": "amb_alley_night",
         "a3_06": "amb_dike_wind",
+        "a3_07": "amb_sister_home",
         "a3_08": "amb_night_low",
         "a3_09": "amb_night_low",
         "a4_01": "amb_tailor",
         "a4_02": "amb_alley_night",
+        "a4_03": "amb_room_day",
         "a4_04": "amb_tailor",
+        "a4_05": "amb_alley_day",
         "a4_06": "amb_dike_wind",
         "a4_07": "amb_night_low",
         "a4_08": "amb_dike_wind",
+        # 1-03 示例场景 / CW-02 演示
+        "s_1_03": "amb_night_low",
+        "s_cw02": "amb_dike_wind",
     }
     # 雨天环境草稿出现场景（兼容旧常量；2-03《梅雨》、3-03《四天》）
     LW_AUDIO_RAIN_SCENES = ("a2_03", "a3_03")
-    # 场景内按 label 切换环境（4-05 同一场景内 A/B/C 三地分流，D-071）
+    # 场景内按 label 切换环境（4-05 同一场景内 A/B/C 三地分流，D-071；D-081 补齐 2-09 / 3-01 / 3-02 / 3-04 / 3-05 / 4-05 尾段）
     LW_AUDIO_AMBIENCE_LABELS = {
+        # 2-09《蝉》：周末各自去处
+        "ink_a2_09_w_a": "amb_sister_home",
+        "ink_a2_09_w_b": "amb_mudflat",
+        "ink_a2_09_w_c": "amb_tailor",
+        "ink_a2_09_w_none": "amb_night_low",
+        "ink_a2_09_tail": "amb_dike_wind",
+        # 3-01《涨水》：堤上 → 图书馆门口 / 二楼整理室 → 堤下街 → 馆门口（雨由 LW_AUDIO_RAIN_LABELS 接管）→ 堤上
+        "ink_a3_01_levee_morning": "amb_flood_river",
+        "ink_a3_01_library_arrive": "amb_library",
+        "ink_a3_01_moving_books": "amb_library",
+        "ink_a3_01_noon_street": "amb_alley_day",
+        "ink_a3_01_xuye_arrives": "amb_library",
+        "ink_a3_01_books_with_xuye": "amb_library",
+        "ink_a3_01_pause_steps": "amb_library",
+        "ink_a3_01_b_honest": "amb_library",
+        "ink_a3_01_b_busy": "amb_library",
+        "ink_a3_01_b_silent": "amb_library",
+        "ink_a3_01_tail": "amb_dike_wind",
+        # 3-02《占线》：单间 → 图书馆二楼 / 馆门口 → 夜里单间
+        "ink_a3_02_call2": "amb_library",
+        "ink_a3_02_c2_short": "amb_library",
+        "ink_a3_02_c2_explain": "amb_library",
+        "ink_a3_02_c2_quiet": "amb_library",
+        "ink_a3_02_call2_after": "amb_library",
+        "ink_a3_02_call3": "amb_alley_day",
+        "ink_a3_02_c3_short": "amb_alley_day",
+        "ink_a3_02_c3_boundary": "amb_alley_day",
+        "ink_a3_02_call4": "amb_night_low",
+        "ink_a3_02_call4_again": "amb_night_low",
+        "ink_a3_02_call4_ask": "amb_night_low",
+        "ink_a3_02_c4_perform": "amb_night_low",
+        "ink_a3_02_c4_honest": "amb_night_low",
+        "ink_a3_02_c4_silent": "amb_night_low",
+        "ink_a3_02_tail": "amb_night_low",
+        # 3-04《关着的门》：单间 → 堤下街铺子门口 → 进店
+        "ink_a3_04_scene_start": "amb_room_day",
+        "ink_a3_04_day_one": "amb_alley_day",
+        "ink_a3_04_day_two": "amb_alley_day",
+        "ink_a3_04_day_three": "amb_alley_day",
+        "ink_a3_04_c_knock": "amb_alley_day",
+        "ink_a3_04_c_knock_1": "amb_tailor",
+        "ink_a3_04_c_knock_2": "amb_tailor",
+        "ink_a3_04_c_knock_0": "amb_alley_day",
+        "ink_a3_04_c_leave": "amb_alley_day",
+        "ink_a3_04_c_wechat": "amb_alley_day",
+        "ink_a3_04_tail": "amb_alley_day",
+        # 3-05《巡堤》：巷口夜 → 堤上（涨水期江声）→ 回到巷口
+        "ink_a3_05_alley": "amb_alley_night",
+        "ink_a3_05_on_dike": "amb_flood_river",
+        "ink_a3_05_talk": "amb_flood_river",
+        "ink_a3_05_c_stay": "amb_flood_river",
+        "ink_a3_05_c_silent": "amb_flood_river",
+        "ink_a3_05_after_choice": "amb_flood_river",
+        "ink_a3_05_tail": "amb_alley_night",
+        # 4-05 同一场景内按地点切换（D-071；D-081 补尾段）
         "ink_a4_05_a_start": "amb_rain",
         "ink_a4_05_ax_start": "amb_rain",
+        "ink_a4_05_a_tail": "amb_night_low",
+        "ink_a4_05_ax_tail": "amb_rain",
         "ink_a4_05_b_start": "amb_alley_night",
         "ink_a4_05_bx_start": "amb_alley_night",
+        "ink_a4_05_b_tail": "amb_alley_night",
+        "ink_a4_05_bx_tail": "amb_alley_night",
         "ink_a4_05_c_start": "amb_tailor",
+        "ink_a4_05_cx_start": "amb_tailor",
         "ink_a4_05_cx_work": "amb_tailor",
         "ink_a4_05_cx_pass": "amb_tailor",
+        "ink_a4_05_c_tail": "amb_tailor",
+        "ink_a4_05_cx_tail": "amb_alley_day",
         # 4-07 同一场景内按结局切换环境（D-072）
         "ink_a4_07_e_a1": "amb_night_low",
         "ink_a4_07_e_a2": "amb_night_low",
@@ -116,11 +221,24 @@ init 1 python:
         "ink_a4_05_a_caught": "sfx_rain_umbrella",
         "ink_a4_05_c_tail": "sfx_sewing",
         "ink_a4_05_cx_work": "sfx_sewing",
+        # —— D-081 新增 10 类日常音效 ——
+        "ink_sample_scene_entry": "sfx_pencil",       # 1-03 用铅笔在书脊写索书号
+        "ink_a1_02_scene_start": "sfx_book_page",     # 1-02 翻开旧县志
+        "ink_a2_04_scene_start": "sfx_phone_buzz",    # 2-04 手机在床沿震了一下
+        "ink_a1_04_upstairs": "sfx_chopsticks",       # 1-04 回屋吃炒粉
+        "ink_a4_03_a_knock": "sfx_knock",             # 4-03 姐在门外敲门
+        "ink_a4_01_inside": "sfx_scissors",           # 4-01 进店，裁缝剪刀
+        "ink_a4_01_shop_door": "sfx_wood_sign",       # 4-01 铺子门口的木牌
+        "ink_a4_04_tail": "sfx_sewing_stop",          # 4-04 收尾，缝纫机停下
+        "ink_a4_05_a_start": "sfx_bus_stop",          # 4-05 A 线 3 路公交进站
+        "ink_a3_01_levee_morning": "sfx_water_lap",   # 3-01 涨水期的堤脚水声
+        "ink_a3_06_mudline": "sfx_water_lap",         # 3-06 水退了，看泥线
     }
 
     # 场景内语音草稿（AI 合成音色；挂在台词所在 knot 开头，该 knot 第一句即对应台词）
+    # D-081：原 "ink_a2_06_c_asked_now" → v_lin_a206_now.mp3 已退役，改由 LW_VOICE_TEXT_CUES 的
+    #        「好什么好。」… 台词原文触发 v_lin_a206_pass.mp3（避免同一句被 knot 级与 text 级两次起播）。
     LW_VOICE_CUES = {
-        "ink_a2_06_c_asked_now": "audio/voice/v_lin_a206_now.mp3",
         "ink_a3_04_c_knock_2": "audio/voice/v_lin_a304_open.mp3",
         "ink_a3_04_c_knock_1": "audio/voice/v_lin_a304_open.mp3",
         "ink_a4_04_offer": "audio/voice/v_lin_a404_offer.mp3",
@@ -138,6 +256,21 @@ init 1 python:
         "「我买了菜。你要是今天不想让我进去，我把菜放门口就走。」": "audio/voice/v_shen_a407_door.mp3",
         "「那就第二天再发。我又不催你。」": "audio/voice/v_xu_a407_nextday.mp3",
         "「这筐大的分得不对。」": "audio/voice/v_lin_a407_buttons.mp3",
+        # —— D-081 新增 14 条（老吴 1 / 林秀兰 4 / 沈青 4 / 许野 5；均为旁白里嵌的台词原文）——
+        "「你这两天脸色不大好。」老吴把饭盒盖扣上，「早饭吃了没有？」": "audio/voice/v_wu_a102_care.mp3",
+        "「我住 7 号楼，一楼。」他朝身后的门洞扬了扬下巴，「许野。言午许，野外的野。」": "audio/voice/v_xu_a104_name.mp3",
+        "「脸色跟布头似的。」她瞥了你一眼，「早饭吃了没有？没吃先去巷口买个包子，我不差你这两分钟。」": "audio/voice/v_lin_a105_color.mp3",
+        "「先做一个月。」她顿了顿，又补了一句，「你只要做到这些，肯定就缓过来了。」": "audio/voice/v_shen_a106_month.mp3",
+        "「九点。」林秀兰从台子底下抽出一块蓝布，把铁盒盖上，包好，「来不了也没事。门我开着。」": "audio/voice/v_lin_a202_door.mp3",
+        "「表上的勾，这周别忘了打。」姐姐帮你把包带理好，「姐每周都看啊。」": "audio/voice/v_shen_a205_ticks.mp3",
+        "「好什么好。」林秀兰笑了一声，眼角的皱纹挤在一起，「就那么过。」": "audio/voice/v_lin_a206_pass.mp3",
+        "许野甩了甩手上的水，忽然想起什么似的：「对了。上回我在巷口碰见你姐，她手里捏着一张纸，边走边看边叹气。」他拧上水龙头，笑了笑，「教导主任又给你做表了？」": "audio/voice/v_xu_a207_teacher.mp3",
+        "「你怕的不是我这儿。」他说，「你是怕再待下去，窗帘就拉不开了。」": "audio/voice/v_xu_a303_curtain.mp3",
+        "「回去睡吧。」他说，「到了那边，我给你发个地址。我走了以后，灯我照旧亮着。你要是路过，就坐。什么时候都行。」": "audio/voice/v_xu_a305_lamp.mp3",
+        "「你不是想骗姐。」她说得很慢，像是一边想一边说，「你是怕姐。不对——你是怕姐失望。怕姐一失望，就不管你了。」": "audio/voice/v_shen_a307_afraid.mp3",
+        "「姐不问你。」她说。": "audio/voice/v_shen_a308_ask.mp3",
+        "「我也坐会儿。」他说。": "audio/voice/v_xu_a308_sit.mp3",
+        "「我年轻的时候，也在这堤上坐到半夜过。」她捧着缸子，看着前头，没有往下解释，「坐吧。我不催你。」": "audio/voice/v_lin_a308_sit.mp3",
     }
 
     # —— D-075 混音表：把草稿音频的实测响度拉到同一档 ——
@@ -157,7 +290,6 @@ init 1 python:
         "audio/drafts/sfx_buttons_draft.mp3": -1.7,       # -20.3 → -22.0
         "audio/drafts/sfx_rain_umbrella_draft.mp3": -0.6, # -21.4 → -22.0
         "audio/drafts/sfx_sewing_draft.mp3": -1.8,        # -20.2 → -22.0
-        "audio/voice/v_lin_a206_now.mp3": -2.5,           # -14.5 → -17.0
         "audio/voice/v_lin_a304_open.mp3": 0.2,           # -17.2 → -17.0
         "audio/voice/v_lin_a404_decline.mp3": -1.8,       # -15.2 → -17.0
         "audio/voice/v_lin_a404_offer.mp3": -1.9,         # -15.1 → -17.0
@@ -170,6 +302,37 @@ init 1 python:
         "audio/voice/v_xu_a402_rule.mp3": 1.4,            # -18.4 → -17.0
         "audio/voice/v_xu_a405_catch.mp3": -0.7,          # -16.3 → -17.0
         "audio/voice/v_xu_a407_nextday.mp3": -2.3,        # -14.7 → -17.0
+        # —— D-081 新增 30 条（2026-12-20 实测 ebur128）——
+        "audio/drafts/amb_alley_day_draft.mp3": -3.0,     # -22.0 → -25.0
+        "audio/drafts/amb_flood_river_draft.mp3": -3.2,   # -21.8 → -25.0
+        "audio/drafts/amb_library_draft.mp3": -3.0,       # -22.0 → -25.0
+        "audio/drafts/amb_mudflat_draft.mp3": -3.1,       # -21.9 → -25.0
+        "audio/drafts/amb_room_day_draft.mp3": -3.1,      # -21.9 → -25.0
+        "audio/drafts/amb_sister_home_draft.mp3": -2.7,   # -22.3 → -25.0
+        "audio/drafts/sfx_book_page_draft.mp3": 5.5,      # -27.5 → -22.0
+        "audio/drafts/sfx_bus_stop_draft.mp3": -1.0,      # -21.0 → -22.0
+        "audio/drafts/sfx_chopsticks_draft.mp3": -2.0,    # -20.0 → -22.0
+        "audio/drafts/sfx_knock_draft.mp3": -0.4,         # -21.6 → -22.0
+        "audio/drafts/sfx_pencil_draft.mp3": 2.8,         # -24.8 → -22.0
+        "audio/drafts/sfx_phone_buzz_draft.mp3": -1.6,    # -20.4 → -22.0
+        "audio/drafts/sfx_scissors_draft.mp3": -0.2,      # -21.8 → -22.0
+        "audio/drafts/sfx_sewing_stop_draft.mp3": -1.8,   # -20.2 → -22.0
+        "audio/drafts/sfx_water_lap_draft.mp3": -3.1,     # -18.9 → -22.0
+        "audio/drafts/sfx_wood_sign_draft.mp3": 0.8,      # -22.8 → -22.0
+        "audio/voice/v_lin_a105_color.mp3": -0.8,         # -16.2 → -17.0
+        "audio/voice/v_lin_a202_door.mp3": -2.7,          # -14.3 → -17.0
+        "audio/voice/v_lin_a206_pass.mp3": -0.6,          # -16.4 → -17.0
+        "audio/voice/v_lin_a308_sit.mp3": 0.2,            # -17.2 → -17.0
+        "audio/voice/v_shen_a106_month.mp3": -1.6,        # -15.4 → -17.0
+        "audio/voice/v_shen_a205_ticks.mp3": -0.8,        # -16.2 → -17.0
+        "audio/voice/v_shen_a307_afraid.mp3": -1.2,       # -15.8 → -17.0
+        "audio/voice/v_shen_a308_ask.mp3": -0.6,          # -16.4 → -17.0
+        "audio/voice/v_wu_a102_care.mp3": -1.2,           # -15.8 → -17.0
+        "audio/voice/v_xu_a104_name.mp3": -2.2,           # -14.8 → -17.0
+        "audio/voice/v_xu_a207_teacher.mp3": -0.7,        # -16.3 → -17.0
+        "audio/voice/v_xu_a303_curtain.mp3": -0.8,        # -16.2 → -17.0
+        "audio/voice/v_xu_a305_lamp.mp3": -0.5,           # -16.5 → -17.0
+        "audio/voice/v_xu_a308_sit.mp3": -0.6,            # -16.4 → -17.0
     }
 
     def lw_mix_volume(path):

@@ -1,4 +1,18 @@
-# 《低水位》场景画面（D-056 Phase B AI 生成临时美术 + D-066 全素材接入 + D-068 4-03 沈青立绘扩用 + D-069 素材扩充包与 4-04 + D-071 4-05 + D-072 4-06～4-08 + D-080 全场景背景补齐 15 张）
+# 《低水位》场景画面（D-056 Phase B AI 生成临时美术 + D-066 全素材接入 + D-068 4-03 沈青立绘扩用 + D-069 素材扩充包与 4-04 + D-071 4-05 + D-072 4-06～4-08 + D-080 全场景背景补齐 15 张 + D-081 立绘变体/老吴/9 段静帧微动）
+#
+# —— D-081（2026-12-20）素材缺口二次补齐（AI 生成 · demo 临时资产）——
+#   立绘新增 6 张（900×1350 透明底，与既有立绘同滤镜调色）：
+#     images/chars/ch_linxiulan_soft.png   林秀兰·温和（3-04 开门 / 4-04 c_take / 4-07 E-C1 / E-0 C 尾）
+#     images/chars/ch_linxiulan_stern.png  林秀兰·审视（4-04 offer 盘店那段）
+#     images/chars/ch_shenqing_firm.png    沈青·认真克制（4-03 c_deflect）
+#     images/chars/ch_xuye_soft.png        许野·安静认真（4-07 E-B1 / E-0 B 尾）
+#     images/chars/ch_xuye_tired.png       许野·疲惫（3-03 四天 / 4-02 b_msg / 4-07 E-B2）
+#     images/chars/ch_laowu_calm.png       老吴·馆长（1-02 / 3-01 / 3-02）
+#   静帧补微动：以下 9 张原静态背景改为 Movie 微动循环（video/*_loop.webm，5.0 s / 1280×720 / 24fps / VP9 静音）：
+#     bg_room_night / bg_sister_home / bg_tailor_open / bg_library_sorting / bg_alley_dusk /
+#     bg_door7_night / bg_street_flood / bg_tailor_outside / bg_mudflat_day
+#   立绘接入：按场景节点（lw_visual_on_label）或按台词原文（LW_VISUAL_TEXT_CUES，1-04 许野出场 / 3-08 堤上那人）；
+#   群像与过场角色（赵磊 / 苗苗 / 陈桂芳 / 二姨 / 初中生 / 老陈 / 猫「六点」）不做立绘，留在文字里。
 #
 # 资产（均为 AI 生成 · demo 临时资产 · 后续打磨逐步替换，D-060）：
 #   images/bg/bg_01_dike_morning.png      BG-01a 安澜堤·晨 · 1920×1080（+ video/bg01_dike_morning_loop.webm 微动循环）
@@ -50,36 +64,43 @@
 
 image bg_dike_morning = Movie(play="video/bg01_dike_morning_loop.webm", loop=True)
 image bg_dike_dusk = Movie(play="video/bg01_dike_dusk_loop.webm", loop=True)
-image bg_room_night = "images/bg/bg_04_room_night.png"
+image bg_room_night = Movie(play="video/bg04_room_night_loop.webm", loop=True)
 image bg_alley_night = Movie(play="video/bg05_alley_night_loop.webm", loop=True)
 image bg_street_rain = Movie(play="video/bg07_street_rain_loop.webm", loop=True)
 image bg_tailor_closed = Movie(play="video/bg08_tailor_closed_loop.webm", loop=True)
 image bg_tailor_workbench = Movie(play="video/bg08_workbench_loop.webm", loop=True)
-image bg_sister_home = "images/bg/bg_09_sister_home.png"
-image bg_tailor_open = "images/bg/bg_08_tailor_open.png"
+image bg_sister_home = Movie(play="video/bg09_sister_home_loop.webm", loop=True)
+image bg_tailor_open = Movie(play="video/bg08_tailor_open_loop.webm", loop=True)
 image bg_gauge_morning = Movie(play="video/bg01_gauge_morning_loop.webm", loop=True)
 image bg_bus_stop_rain = Movie(play="video/bg10_bus_stop_rain_loop.webm", loop=True)
 image bg_dike_autumn = Movie(play="video/bg11_dike_autumn_loop.webm", loop=True)
-# —— D-080 新增 15 张背景（9 段微动循环 + 6 张静帧）——
+# —— D-080 新增 15 张背景（D-081 起 15/15 全部为微动循环）——
 image bg_library_reading = Movie(play="video/bg02_library_reading_loop.webm", loop=True)
-image bg_library_sorting = "images/bg/bg_03_library_sorting.png"
+image bg_library_sorting = Movie(play="video/bg03_library_sorting_loop.webm", loop=True)
 image bg_library_flood = Movie(play="video/bg02b_library_flood_loop.webm", loop=True)
-image bg_alley_dusk = "images/bg/bg_05c_alley_dusk.png"
+image bg_alley_dusk = Movie(play="video/bg05c_alley_dusk_loop.webm", loop=True)
 image bg_alley_autumn = Movie(play="video/bg05d_alley_autumn_loop.webm", loop=True)
 image bg_room_morning = Movie(play="video/bg04_room_morning_loop.webm", loop=True)
-image bg_door7_night = "images/bg/bg_06_door7_night.png"
+image bg_door7_night = Movie(play="video/bg06_door7_night_loop.webm", loop=True)
 image bg_xuye_room = Movie(play="video/bg06b_xuye_room_loop.webm", loop=True)
 image bg_dike_night = Movie(play="video/bg01_dike_night_loop.webm", loop=True)
 image bg_street_day = Movie(play="video/bg07c_street_day_loop.webm", loop=True)
-image bg_street_flood = "images/bg/bg_07d_street_flood.png"
-image bg_tailor_outside = "images/bg/bg_08d_tailor_outside.png"
+image bg_street_flood = Movie(play="video/bg07d_street_flood_loop.webm", loop=True)
+image bg_tailor_outside = Movie(play="video/bg08d_tailor_outside_loop.webm", loop=True)
 image bg_mudflat_night = Movie(play="video/bg11b_mudflat_night_loop.webm", loop=True)
 image bg_dike_summer_evening = Movie(play="video/bg11c_dike_summer_evening_loop.webm", loop=True)
-image bg_mudflat_day = "images/bg/bg_11e_mudflat_day.png"
+image bg_mudflat_day = Movie(play="video/bg11e_mudflat_day_loop.webm", loop=True)
+# —— 立绘（D-081 起 10 张：4 张既有 + 6 张新变体 / 老吴）——
 image shenqing warm = "images/chars/shenqing_warm.png"
 image shenqing worried = "images/chars/shenqing_worried.png"
+image shenqing firm = "images/chars/ch_shenqing_firm.png"
 image linxiulan calm = "images/chars/ch_linxiulan_calm.png"
+image linxiulan soft = "images/chars/ch_linxiulan_soft.png"
+image linxiulan stern = "images/chars/ch_linxiulan_stern.png"
 image xuye calm = "images/chars/ch_xuye_calm.png"
+image xuye soft = "images/chars/ch_xuye_soft.png"
+image xuye tired = "images/chars/ch_xuye_tired.png"
+image laowu calm = "images/chars/ch_laowu_calm.png"
 
 # 立绘位置：右侧，底部贴齐，缩放 0.52（900×1350 → 468×702；虚拟分辨率 1280×720）
 transform lw_sprite_right:
@@ -88,6 +109,19 @@ transform lw_sprite_right:
     zoom 0.52
 
 default lw_current_visual_scene = ""
+
+# D-081：按台词原文触发立绘（挂在 config.all_character_callbacks 的 begin 事件，和语音文本触发同一机制）。
+# 只用于角色在场景中途才出场、没有独立 label 可挂的少数节点。
+define LW_VISUAL_TEXT_CUES = {
+    # 1-04 巷口：许野自报家门时出场（此前是六点与工具；upstairs 换景会清掉立绘）
+    "「我住 7 号楼，一楼。」他朝身后的门洞扬了扬下巴，「许野。言午许，野外的野。」": ("show", "xuye calm"),
+    # 3-08 堤上：谁在你旁边坐下来，就显示谁；老陈与“没有人”分支不显示立绘
+    "是姐姐。她没穿外套，只穿着一件薄毛衣，手里拎着个塑料袋，里面窸窸窣窣的。她坐下来以后，没有看你，只把袋口解开，从里头摸出一条薄外套，抖开，搭在你肩上。": ("show", "shenqing warm"),
+    "是许野。他穿着那件洗得发白的工装外套，肩膀上还沾着一点机油印子，手里拎着两瓶水。他在你旁边坐下，把其中一瓶放在你脚边的石阶上，瓶盖已经拧松了。": ("show", "xuye calm"),
+    "是林师傅。她走得很慢，手里拿着一只搪瓷缸，走到石阶边，先把手里的东西放下，才慢慢坐下来。": ("show", "linxiulan calm"),
+}
+# 立绘互斥：同一右侧机位只站一个人（换人时先收起其他人）
+define LW_VISUAL_CHAR_TAGS = ("shenqing", "linxiulan", "xuye", "laowu")
 
 # 每个场景进入时的初始背景（D-080 起 33 个试读场景 + 1-03 示例 + CW-02 演示全部有背景）
 define LW_VISUAL_BG = {
@@ -132,6 +166,33 @@ define LW_VISUAL_BG = {
 
 init python:
 
+    def lw_show_sprite(name):
+        """右侧机位显示一张立绘；同一机位只站一个人（先收起其他角色，D-081）。"""
+        for tag in LW_VISUAL_CHAR_TAGS:
+            if not name.startswith(tag + " "):
+                renpy.hide(tag)
+        renpy.show(name, at_list=[lw_sprite_right])
+
+    def lw_visual_on_text(what):
+        """按台词原文触发立绘显示/隐藏（LW_VISUAL_TEXT_CUES，D-081）。"""
+        cue = LW_VISUAL_TEXT_CUES.get(what or "")
+        if not cue:
+            return
+        try:
+            if cue[0] == "show":
+                lw_show_sprite(cue[1])
+            elif cue[0] == "hide":
+                renpy.hide(cue[1])
+        except Exception:
+            pass
+
+    def lw_visual_text_callback(event, interact=True, **kwargs):
+        if event == "begin":
+            try:
+                lw_visual_on_text(kwargs.get("what", ""))
+            except Exception:
+                pass
+
     def lw_swap_bg(image_name):
         """整屏换背景（清空当前展示层后显示指定背景）。"""
         renpy.scene()
@@ -165,12 +226,21 @@ init python:
             if label_name == "ink_cw02_stub_entry":
                 lw_swap_bg("bg_dike_night")
 
+        elif k == "a1_02":
+            # 1-02 电话：图书馆借阅室·白天，老吴全程在场（D-081）
+            if label_name == "ink_a1_02_scene_start":
+                renpy.show("laowu calm", at_list=[lw_sprite_right])
+            elif label_name == "ink_a1_02_scene_end":
+                renpy.hide("laowu")
+
         elif k == "a1_04":
-            # 1-04 巷口：傍晚巷口（7 号楼门口）→ 上楼回屋
+            # 1-04 巷口：傍晚巷口（7 号楼门口）→ 上楼回屋（许野在自报家门那句出场，见 LW_VISUAL_TEXT_CUES）
             if label_name == "ink_a1_04_scene_start":
                 lw_swap_bg("bg_alley_dusk")
             elif label_name == "ink_a1_04_upstairs":
                 lw_swap_bg("bg_room_night")
+            elif label_name == "ink_a1_04_scene_end":
+                renpy.hide("xuye")
 
         elif k == "a1_05":
             if label_name == "ink_a1_05_scene_start":
@@ -202,9 +272,19 @@ init python:
                 renpy.hide("linxiulan")
 
         elif k == "a2_04":
-            # 2-04 外号：单间夜 → 出门上堤看月亮（b_sleep / b_silent 回到屋内，沿用单间夜）
+            # 2-04 外号：单间夜 → 出门上堤看月亮（b_sleep / b_silent 回到屋内，沿用单间夜）；b_out 起许野在场（D-081）
             if label_name == "ink_a2_04_b_out":
                 lw_swap_bg("bg_mudflat_night")
+                renpy.show("xuye calm", at_list=[lw_sprite_right])
+            elif label_name == "ink_a2_04_scene_end":
+                renpy.hide("xuye")
+
+        elif k == "a2_07":
+            # 2-07 修不好的：夏夜下楼，看许野修东西（D-081 许野立绘）
+            if label_name == "ink_a2_07_going_down":
+                renpy.show("xuye calm", at_list=[lw_sprite_right])
+            elif label_name == "ink_a2_07_tail":
+                renpy.hide("xuye")
 
         elif k == "a2_05":
             if label_name == "ink_a2_05_scene_start":
@@ -236,6 +316,7 @@ init python:
                 renpy.show("shenqing warm", at_list=[lw_sprite_right])
             elif label_name == "ink_a2_09_w_b":
                 lw_swap_bg("bg_mudflat_day")
+                renpy.show("xuye calm", at_list=[lw_sprite_right])
             elif label_name == "ink_a2_09_w_c":
                 lw_swap_bg("bg_tailor_open")
                 renpy.show("linxiulan calm", at_list=[lw_sprite_right])
@@ -250,24 +331,36 @@ init python:
 
         elif k == "a3_01":
             # 3-01 涨水：堤上晨 → 图书馆门口沙袋 → 二楼整理室 → 堤下街积水 → 馆门口雨 → 堤上·暮
+            # D-081：老吴（library_arrive / moving_books）→ 林秀兰（noon_street 裁缝铺门口）→ 许野（xuye_arrives 起）
             if label_name == "ink_a3_01_levee_morning":
                 lw_swap_bg("bg_gauge_morning")
-            elif label_name in ("ink_a3_01_library_arrive", "ink_a3_01_xuye_arrives",
-                                "ink_a3_01_rain_and_umbrella", "ink_a3_01_pause_steps",
-                                "ink_a3_01_b_honest", "ink_a3_01_b_busy", "ink_a3_01_b_silent"):
+            elif label_name == "ink_a3_01_library_arrive":
                 lw_swap_bg("bg_library_flood")
-            elif label_name in ("ink_a3_01_moving_books", "ink_a3_01_books_with_xuye"):
+                lw_show_sprite("laowu calm")
+            elif label_name == "ink_a3_01_moving_books":
                 lw_swap_bg("bg_library_sorting")
+                lw_show_sprite("laowu calm")
             elif label_name == "ink_a3_01_noon_street":
                 lw_swap_bg("bg_street_flood")
+                lw_show_sprite("linxiulan calm")
+            elif label_name in ("ink_a3_01_xuye_arrives", "ink_a3_01_rain_and_umbrella", "ink_a3_01_pause_steps",
+                                "ink_a3_01_b_honest", "ink_a3_01_b_busy", "ink_a3_01_b_silent"):
+                lw_swap_bg("bg_library_flood")
+                lw_show_sprite("xuye calm")
+            elif label_name == "ink_a3_01_books_with_xuye":
+                lw_swap_bg("bg_library_sorting")
+                lw_show_sprite("xuye calm")
             elif label_name == "ink_a3_01_tail":
                 lw_swap_bg("bg_dike_dusk")
 
         elif k == "a3_02":
-            # 3-02 占线：单间上午 → 上午十点图书馆二楼整理室 → 傍晚馆门口 → 夜里单间
-            if label_name in ("ink_a3_02_call2", "ink_a3_02_call2_after", "ink_a3_02_c2_short",
-                              "ink_a3_02_c2_explain", "ink_a3_02_c2_quiet"):
+            # 3-02 占线：单间上午 → 上午十点图书馆二楼整理室（老吴在场，D-081）→ 傍晚馆门口 → 夜里单间
+            if label_name == "ink_a3_02_call2":
                 lw_swap_bg("bg_library_sorting")
+                lw_show_sprite("laowu calm")
+            elif label_name == "ink_a3_02_call2_after":
+                lw_swap_bg("bg_library_sorting")
+                renpy.hide("laowu")
             elif label_name in ("ink_a3_02_call3", "ink_a3_02_c3_short", "ink_a3_02_c3_boundary"):
                 lw_swap_bg("bg_library_flood")
             elif label_name in ("ink_a3_02_call4", "ink_a3_02_call4_again", "ink_a3_02_call4_ask",
@@ -276,25 +369,51 @@ init python:
                 lw_swap_bg("bg_room_night")
 
         elif k == "a3_03":
-            # 3-03 四天：7 号楼 1 楼许野出租屋 → b_leave 上堤（雨夜）→ tail_talk 回到 5 号楼
-            if label_name == "ink_a3_03_b_leave":
+            # 3-03 四天：7 号楼 1 楼许野出租屋（D-081：scene_start 疲惫 → day_one 起平静）→ b_leave 上堤（雨夜）→ tail_talk 回到 5 号楼
+            if label_name == "ink_a3_03_scene_start":
+                lw_show_sprite("xuye tired")
+            elif label_name == "ink_a3_03_day_one":
+                lw_show_sprite("xuye calm")
+            elif label_name == "ink_a3_03_b_leave":
                 lw_swap_bg("bg_dike_night")
             elif label_name == "ink_a3_03_tail_talk":
                 lw_swap_bg("bg_room_morning")
 
         elif k == "a3_04":
-            if label_name in ("ink_a3_04_c_knock_2", "ink_a3_04_c_knock_1"):
-                renpy.show("linxiulan calm", at_list=[lw_sprite_right])
-            elif label_name in ("ink_a3_04_c_knock_0", "ink_a3_04_c_leave", "ink_a3_04_scene_end"):
+            # D-081：卷帘门拉到胸口高（c_knock）→ 门外半开的铺子；c_knock_1 让你进屋（bg_tailor_open + 林师傅·柔）；
+            # c_knock_2 在门口说话（平静）；c_knock_0 / c_leave / c_wechat 保持关门；tail 回到门外半开（缝纫机响、木牌靠墙根）
+            if label_name == "ink_a3_04_c_knock":
+                lw_swap_bg("bg_tailor_outside")
+            elif label_name == "ink_a3_04_c_knock_1":
+                lw_swap_bg("bg_tailor_open")
+                lw_show_sprite("linxiulan soft")
+            elif label_name == "ink_a3_04_c_knock_2":
+                lw_show_sprite("linxiulan calm")
+            elif label_name == "ink_a3_04_c_knock_0":
+                lw_swap_bg("bg_tailor_closed")
+                renpy.hide("linxiulan")
+            elif label_name in ("ink_a3_04_c_leave", "ink_a3_04_c_wechat"):
+                lw_swap_bg("bg_tailor_closed")
+                renpy.hide("linxiulan")
+            elif label_name == "ink_a3_04_tail":
+                lw_swap_bg("bg_tailor_outside")
+                renpy.hide("linxiulan")
+            elif label_name == "ink_a3_04_scene_end":
                 renpy.hide("linxiulan")
 
         elif k == "a3_05":
-            # 3-05 巡堤：洪闸巷口夜 → 堤上夜 → 回到巷口
-            if label_name in ("ink_a3_05_on_dike", "ink_a3_05_talk", "ink_a3_05_c_stay",
-                              "ink_a3_05_c_silent", "ink_a3_05_after_choice"):
+            # 3-05 巡堤：洪闸巷口夜 → 堤上夜 → 回到巷口（D-081：alley 起许野在场，全程随行）
+            if label_name == "ink_a3_05_alley":
+                lw_show_sprite("xuye calm")
+            elif label_name in ("ink_a3_05_on_dike", "ink_a3_05_talk", "ink_a3_05_c_stay",
+                                "ink_a3_05_c_silent", "ink_a3_05_after_choice"):
                 lw_swap_bg("bg_dike_night")
+                lw_show_sprite("xuye calm")
             elif label_name == "ink_a3_05_tail":
                 lw_swap_bg("bg_alley_night")
+                lw_show_sprite("xuye calm")
+            elif label_name == "ink_a3_05_scene_end":
+                renpy.hide("xuye")
 
         elif k == "a3_07":
             if label_name == "ink_a3_07_lunch":
@@ -305,6 +424,12 @@ init python:
                 renpy.show("shenqing warm", at_list=[lw_sprite_right])
             elif label_name == "ink_a3_07_scene_end":
                 renpy.hide("shenqing")
+
+        elif k == "a3_08":
+            # 3-08 堤上的人：堤上夜（bg_dike_night 初始）；谁在你旁边坐下由 LW_VISUAL_TEXT_CUES 按台词原文显示（D-081）
+            if label_name == "ink_a3_08_scene_end":
+                for tag in LW_VISUAL_CHAR_TAGS:
+                    renpy.hide(tag)
 
         elif k == "a3_09":
             # 3-09 最低的一格：单间白天 → 傍晚出门 → 堤上·暮
@@ -324,13 +449,13 @@ init python:
                 renpy.hide("linxiulan")
 
         elif k == "a4_02":
-            # 4-02 十点前：b_msg 先到 7 号楼门口（亮灯 + 旅行包）→ b_stall 巷口炒粉摊
+            # 4-02 十点前：b_msg 先到 7 号楼门口（亮灯 + 旅行包，D-081 许野疲惫）→ b_stall 巷口炒粉摊（平静）
             if label_name == "ink_a4_02_b_msg":
                 lw_swap_bg("bg_door7_night")
-                renpy.show("xuye calm", at_list=[lw_sprite_right])
+                lw_show_sprite("xuye tired")
             elif label_name == "ink_a4_02_b_stall":
                 lw_swap_bg("bg_alley_night")
-                renpy.show("xuye calm", at_list=[lw_sprite_right])
+                lw_show_sprite("xuye calm")
             elif label_name in ("ink_a4_02_n_walk", "ink_a4_02_n_door"):
                 renpy.show("xuye calm", at_list=[lw_sprite_right])
             elif label_name in ("ink_a4_02_n_back", "ink_a4_02_scene_end"):
@@ -343,16 +468,20 @@ init python:
             elif label_name == "ink_a4_03_c_yes_talk":
                 renpy.show("shenqing warm", at_list=[lw_sprite_right])
             elif label_name == "ink_a4_03_c_deflect":
-                renpy.show("shenqing worried", at_list=[lw_sprite_right])
+                lw_show_sprite("shenqing firm")
             elif label_name == "ink_a4_03_n_door":
                 renpy.show("shenqing worried", at_list=[lw_sprite_right])
             elif label_name in ("ink_a4_03_tail", "ink_a4_03_n_back", "ink_a4_03_scene_end"):
                 renpy.hide("shenqing")
 
         elif k == "a4_04":
-            if label_name in ("ink_a4_04_arrive", "ink_a4_04_offer", "ink_a4_04_c_take",
-                              "ink_a4_04_c_think", "ink_a4_04_c_decline", "ink_a4_04_n_arrive"):
-                renpy.show("linxiulan calm", at_list=[lw_sprite_right])
+            # D-081 表情变体：arrive 平静 → offer 审视 → c_take 温和 → c_think/c_decline 平静
+            if label_name in ("ink_a4_04_arrive", "ink_a4_04_c_think", "ink_a4_04_c_decline", "ink_a4_04_n_arrive"):
+                lw_show_sprite("linxiulan calm")
+            elif label_name == "ink_a4_04_offer":
+                lw_show_sprite("linxiulan stern")
+            elif label_name == "ink_a4_04_c_take":
+                lw_show_sprite("linxiulan soft")
             elif label_name in ("ink_a4_04_tail", "ink_a4_04_n_back", "ink_a4_04_scene_end"):
                 renpy.hide("linxiulan")
 
@@ -404,33 +533,29 @@ init python:
                 renpy.hide("linxiulan")
 
         elif k == "a4_07":
-            # 4-07《后来的事》：按结局切换地点与立绘（D-072）；结局差异只在文本，不显示评分。
-            if label_name in ("ink_a4_07_e_a1", "ink_a4_07_e_a2"):
+            # 4-07《后来的事》：按结局切换地点与立绘（D-072；D-081 各结局补上对应表情变体）；结局差异只在文本，不显示评分。
+            if label_name in ("ink_a4_07_e_a1", "ink_a4_07_e_a2", "ink_a4_07_e0_a"):
                 lw_swap_bg("bg_room_night")
-                renpy.hide("shenqing")
-                renpy.hide("xuye")
-                renpy.hide("linxiulan")
+                lw_show_sprite("shenqing warm")
             elif label_name in ("ink_a4_07_e_b1", "ink_a4_07_e0_b"):
                 lw_swap_bg("bg_alley_night")
-                renpy.show("xuye calm", at_list=[lw_sprite_right])
+                lw_show_sprite("xuye soft")
             elif label_name == "ink_a4_07_e_b2":
                 lw_swap_bg("bg_room_night")
-                renpy.hide("xuye")
+                lw_show_sprite("xuye tired")
             elif label_name in ("ink_a4_07_e_c1", "ink_a4_07_e0_c"):
                 lw_swap_bg("bg_tailor_workbench")
-                renpy.show("linxiulan calm", at_list=[lw_sprite_right])
+                lw_show_sprite("linxiulan soft")
             elif label_name == "ink_a4_07_e_c2":
                 lw_swap_bg("bg_tailor_closed")
-                renpy.show("linxiulan calm", at_list=[lw_sprite_right])
-            elif label_name in ("ink_a4_07_e0_a", "ink_a4_07_e0_common"):
+                lw_show_sprite("linxiulan calm")
+            elif label_name == "ink_a4_07_e0_common":
                 lw_swap_bg("bg_dike_autumn")
-                renpy.hide("shenqing")
-                renpy.hide("xuye")
-                renpy.hide("linxiulan")
+                for tag in LW_VISUAL_CHAR_TAGS:
+                    renpy.hide(tag)
             elif label_name == "ink_a4_07_scene_end":
-                renpy.hide("shenqing")
-                renpy.hide("xuye")
-                renpy.hide("linxiulan")
+                for tag in LW_VISUAL_CHAR_TAGS:
+                    renpy.hide(tag)
 
         elif k == "a4_08":
             # 4-08《水位》：片尾，回到安澜堤秋日水尺；无立绘（D-072）。
@@ -452,3 +577,5 @@ init python:
 init 999 python:
     if lw_visual_label_callback not in config.label_callbacks:
         config.label_callbacks.append(lw_visual_label_callback)
+    if lw_visual_text_callback not in config.all_character_callbacks:
+        config.all_character_callbacks.append(lw_visual_text_callback)
