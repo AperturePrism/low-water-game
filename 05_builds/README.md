@@ -1,6 +1,6 @@
 # 05_builds · 构建产物与运行说明
 
-版本：`v1.21`（`0.1.0-prototype`；Phase 7 最小可玩循环原型 + Phase 7.1 加固 + Phase 7.2 交互接入「试读正式剧本」，含第一幕 8 场 + 第二幕 2-01～2-09 + 第三幕 3-01～3-09 收官 + 第四幕 4-01～4-08 全幕收束，共 **33 场景 / 94,840 汉字**；**D-074 内部打磨**：4-08《水位》补全 7 结局 + E-0 三尾收束回响（858 → 1,337 汉字）+ E-0 结局卡三尾台词 + 快捷栏双组分隔 / 统一 19 px / 触屏中文化并补静音 + 历史屏自适应高度与阅读字号联动 + 结局卡「继续」加宽；沿用 D-072 七结局卡（无评分词）、结束屏「求助资源」、PB-10 一键静音、BGM-C 双分层、BG-11 静帧 / 微动、3 条结局语音；全量 64 用例 / manifest v0.25 202 项）｜生成日期：2026-12-20｜对应 `main`：D-074 收尾提交（见 `git log`）
+版本：`v1.22`（`0.1.0-prototype`；Phase 7 最小可玩循环原型 + Phase 7.1 加固 + Phase 7.2 交互接入「试读正式剧本」，含第一幕 8 场 + 第二幕 2-01～2-09 + 第三幕 3-01～3-09 收官 + 第四幕 4-01～4-08 全幕收束，共 **33 场景 / 101,844 汉字**；**D-075～D-078 设计重做收官并合并 main**：暗水面界面（记录层纸色 / 世界层深色）+ 11 背景 / 4 立绘统一调色 + `LW_AUDIO_MIX_DB` 混音表 + 四幕假选项全清零（THIN 0：OK 137 / STATE 1 / IDENTICAL 0）+ 格言扫描完成 + 4-08 九支平铺收束；沿用 D-072 七结局卡（无评分词）、结束屏「求助资源」、PB-10 一键静音、BGM-C 双分层、BG-11 静帧 / 微动、3 条结局语音；全量 64 用例 / manifest v0.29 204 项）｜生成日期：2026-12-20｜对应 `main`：D-078 合并提交（`6df3bff`，见 `git log`）
 
 > `05_builds/dist/` 下的 zip 为构建产物，按 `.gitignore` **不入 Git**（仅保留本 README / `.gitkeep`）。换机后按下方“重新构建”一条命令可复现。
 
@@ -8,8 +8,8 @@
 
 | 文件 | 大小（bytes） | SHA-256 | 说明 |
 |---|---|---|---|
-| `low-water-0.1.0-prototype-mac.zip` | 110,826,018 | `4855cf17347a92f09ad1c56ff35915f64ad4c6e27efda863e666794159d7991a` | macOS 应用包 `low-water.app`（显示名「低水位」，未签名、未公证；**v1.21 已实机解压启动验证约 55 秒存活 `ALIVE=1`、无 traceback / errors / log.txt**；含 4-01～4-08、11 张背景 / 4 张立绘（AI 临时素材）、9 段 WebM（含 8 段静帧微动）、BGM-A/B + BGM-C 双分层 L1/L2 + 5 环境 + 3 SFX（12 条草稿）、13 条 AI 语音；1,744 entries） |
-| `low-water-0.1.0-prototype-pc.zip` | 116,657,294 | `fa049a6608e52a89ce6281f507ccf27acdf535b995fe71889fc32c536cc960fe` | PC 包：Windows（`low-water.exe`）+ Linux（`low-water.sh`）；含同批 4-01～4-08 / 11 背景 / 4 立绘 / 9 WebM / 12 条音频草稿 + 13 语音；1,760 entries；**未在 Windows / Linux 实机双击验证（PB-12 仍待实机，需在对应系统解压、双击 exe / 运行 sh，留意杀软误报与未签名提示）** |
+| `low-water-0.1.0-prototype-mac.zip` | 116,431,881 | `8274272d7b47192f886a6be01cf4a3c2abfa8fb86b18403ea7aea5f914529bf1` | macOS 应用包 `low-water.app`（显示名「低水位」，未签名、未公证；**v1.22 已实机解压启动验证约 50 秒存活 `ALIVE=1`、无 traceback / errors**；含 4-01～4-08、11 张背景 / 4 张立绘（AI 临时素材，已统一调色）、9 段 WebM（含 8 段静帧微动）、BGM-A/B + BGM-C 双分层 L1/L2 + 5 环境 + 3 SFX（12 条草稿）、13 条 AI 语音；暗水面界面；1,743 entries） |
+| `low-water-0.1.0-prototype-pc.zip` | 122,261,408 | `24a94167bce97d6c492e73b3dc71c12c8a900522e2189bcbcd8beaa06d0aec4d` | PC 包：Windows（`low-water.exe`）+ Linux（`low-water.sh`）；含同批 4-01～4-08 / 11 背景 / 4 立绘 / 9 WebM / 12 条音频草稿 + 13 语音；1,759 entries；**未在 Windows / Linux 实机双击验证（PB-12 仍待实机，需在对应系统解压、双击 exe / 运行 sh，留意杀软误报与未签名提示）** |
 
 校验命令（macOS）：
 
@@ -18,7 +18,7 @@ cd 05_builds/dist
 shasum -a 256 low-water-0.1.0-prototype-*.zip
 ```
 
-两个包均通过 Python `zipfile.testzip()` 完整性检查（mac 1,744 条目 / pc 1,760 条目，`testzip()` 返回 `None`），均含 `game/ink_generated/a4_06.rpy(c)`、`a4_07.rpy(c)`、`a4_08.rpy(c)` 与 `a4_01`～`a4_05`、11 张背景（`bg_01_dike_morning.png` … `bg_10_bus_stop_rain.png` + `bg_11_dike_autumn.png`）、4 张立绘、9 段 WebM（`game/video/`：旧 `bg01_gauge_morning_loop.webm` + 8 段微动循环含 `bg10_bus_stop_rain_loop.webm` / `bg11_dike_autumn_loop.webm`）、`game/audio/drafts/` 12 条 MP3（BGM-A/B、`bgm_night_low_l1_draft` / `bgm_night_low_l2_draft`、`amb_rain` / `amb_tailor` / `amb_alley_night` / `amb_dike_wind` / `amb_night_low`、`sfx_sewing` / `sfx_buttons` / `sfx_rain_umbrella`）与 `game/audio/voice/` 13 条 MP3（含 `v_shen_a407_door` / `v_xu_a407_nextday` / `v_lin_a407_buttons`），且已排除项目 `game/testcases.rpy(c)` 与项目 `tests/` 目录（仅 SDK 依赖自带的 certifi / future 测试文件随包；测试与验收截图不随发行包分发）。
+两个包均通过 Python `zipfile.testzip()` 完整性检查（mac 1,743 条目 / pc 1,759 条目，`testzip()` 返回 `None`），均含 `game/ink_generated/a4_06.rpy(c)`、`a4_07.rpy(c)`、`a4_08.rpy(c)` 与 `a4_01`～`a4_05`、11 张背景（`bg_01_dike_morning.png` … `bg_10_bus_stop_rain.png` + `bg_11_dike_autumn.png`）、4 张立绘、9 段 WebM（`game/video/`：旧 `bg01_gauge_morning_loop.webm` + 8 段微动循环含 `bg10_bus_stop_rain_loop.webm` / `bg11_dike_autumn_loop.webm`）、`game/audio/drafts/` 12 条 MP3（BGM-A/B、`bgm_night_low_l1_draft` / `bgm_night_low_l2_draft`、`amb_rain` / `amb_tailor` / `amb_alley_night` / `amb_dike_wind` / `amb_night_low`、`sfx_sewing` / `sfx_buttons` / `sfx_rain_umbrella`）与 `game/audio/voice/` 13 条 MP3（含 `v_shen_a407_door` / `v_xu_a407_nextday` / `v_lin_a407_buttons`），且已排除项目 `game/testcases.rpy(c)` 与项目 `tests/` 目录（仅 SDK 依赖自带的 certifi / future 测试文件随包；测试与验收截图不随发行包分发）。
 
 ## 2. 运行方式
 
@@ -110,6 +110,17 @@ done
 9. 3-05 / 3-06 / 3-07 / 3-09 / 4-01 / 4-02 / 4-03 / 4-04 的 `note_self` 引用目前仅在 Ren'Py 自动化（t24–t29 / t34 / t36 / t38 / t40 / t42～t44）与 `lw_gate7.mjs` / `lw_gate8.mjs` / `lw_gate9.mjs` / 4-01 / 4-02 / 4-03 / 4-04 专项矩阵中验证，正式试玩中的实际观感待下一轮体验反馈；3-07 ③「我没有。」的 `accuracy_A−1` 已经用户 D-058 确认保留（列入待顾问确认 ㊷，后续如顾问认为有“扣分感”再评估）；3-08 / 3-09 / 4-01 / 4-02 / 4-03 / 4-04 列入**待叙事顾问审读**（V-04 未闭环）。
 10. 画师子 Agent 交付包的 PSD 写入器在冻结时仍有结构校验问题（PSD 可能无法被严格解析器打开），且外部 PSD 分层为 AI 单图近似分层；外部 `/Users/coldbreeze/LowWaterAssets/phase-b/` 保留源文件（与仓库交付包清单存在 6 条不一致，不进 Git），留待后续打磨重建，不阻塞运行期试玩。
 
+## 6. v1.22（D-075～D-078 设计重做合并 main）
+
+- 分支：`design/dark-water`（D-075 `cecac2a` / D-076 `c7623d8` / D-077 `3614df7` / D-078 `6df3bff`）已合并入 `main`（fast-forward，main 原 HEAD `878b13a`）；本节只记合并后相对 v1.21 的变化，D-075～D-078 细节见 `00_docs/decision-log.md`。
+- 界面（D-075）：`ui_styles.rpy` 拆「记录层（纸色）/ 世界层（暗水面）」两套色板；主菜单、对话框、选项、快捷栏、导航 / 游戏菜单 / 历史 / 确认框、结局卡、结束屏改为暗水面深色；选项条为半透明深色 + 左侧水尺刻线（480–860 px，有背景图靠左 x=64）。
+- 画面（D-075）：`04_engine/tools/grade_assets.py` 统一调色 11 张背景 + 4 张立绘（降饱和 0.74 / 轻偏冷 / 暗角 / 细颗粒）。
+- 声音（D-075）：`audio_layers.rpy` 新增 `LW_AUDIO_MIX_DB` 混音表（BGM −23 / 环境 −25 / 音效 −22 / 语音 −17 LUFS），线性 `relative_volume`，不改文件、不重编码、不破坏循环接缝。
+- 文本与机制（D-075～D-078）：全库 138 个选项块假选项审计 **THIN 0**（OK 137 / STATE 1 / IDENTICAL 0；D-075 基线 99 处 THIN 累计清零 99 处）；四幕格言扫描完成（D-076 前三幕 6 处 / D-077 4-01～4-04 3 处 / D-075 4-06 与 4-08 若干）；4-08 撤对称收束改 9 支平铺独立收束；全库 **101,844 汉字**。
+- 校验：ink_build 35 文件 / ink_check 0 失败 / ink_paths 33 场景 ALL OK / `test_finale_variants.mjs` 72 路径 ALL PASS / lint EXIT=0（3,635 dialogue blocks / 117,528 characters / 143 menus / 17 images / 43 screens）/ 全量 64 用例 64 / 64 通过 / `verify_assets.py` 204 项（manifest v0.29）。
+- 包：`low-water-0.1.0-prototype-mac.zip` 116,431,881 B `8274272d…`（1,743 entries；macOS 解压启动约 50 秒存活 `ALIVE=1`，无 traceback）；`low-water-0.1.0-prototype-pc.zip` 122,261,408 B `24a94167…`（1,759 entries；未在 Windows / Linux 实机双击，PB-12 保留）。
+- 边界：D-073 不变——不送审、不发布试玩、不回收试玩反馈、不替换 AI 素材；全部美术 / 音频 / 语音仍为 AI 生成 demo 临时资产。
+
 | 版本 | 日期 | 变更 |
 |---|---|---|
 | v1.0 | 2026-12-19 | 首版：macOS 与 PC（Windows + Linux）原型包、校验和、运行与重建说明、验收摘要、待确认项 |
@@ -134,3 +145,4 @@ done
 | v1.19 | 2026-12-20 | D-070 UI/UX 纸面主题优化 + D-071 第四幕 4-05《接住 / 没有发生》接入（7,975 汉字 / 17 knots / 59 choices；E-0 入口路由 A/B/C 接住版 + A/B/C X 版；`flag_a3_open` / `flag_b2_pact` / `flag_e0_happened` / `e0_tail` 27 → 31 变量）+ AI 素材扩充包 v2（BG-10 公交站静帧 + 微动 WebM、3 条核心语音、雨伞 SFX）后重建：新校验和（mac `ded37438…` 105,873,064 B / 1,727 entries；pc `6fb51638…` 111,700,932 B / 1,743 entries）；试读 30 场景；全量 52 用例 / 508 断言 / 108 截图 PASS；lint 3,099 dialogue blocks（98,769 字符）/ 122 menus / 16 images / 42 screens；asset-manifest v0.23（NA-166～NA-178，verify_assets 182 项）；mac 实机解压启动约 85 秒 `ALIVE=1` 无 traceback |
 | v1.20 | 2026-12-20 | D-072 第四幕收束：4-06《泥线》/ 4-07《后来的事》（七结局）/ 4-08《水位》（片尾）接入（试读 33 场景，全库 94,361 汉字；`ending_id` / `ending_tail`，31 → 33 变量）+ 七结局卡（无评分词）+ 结束屏「求助资源」+ PB-10 快捷栏一键静音 + BG-11 秋日水尺静帧 / 微动 WebM + BGM-C 程序化双分层 L1/L2（双通道，仅 L2 缓降）+ 3 条结局语音后重建：新校验和（mac `26f5a56c…` 110,814,708 B / 1,743 entries；pc `9cb20c75…` 116,643,522 B / 1,759 entries，`testzip()` 均 `None`）；全量 **63 用例 / 121 截图**（新增 t52～t62 与 `105`～`117`）；lint 3,378 dialogue blocks / 3,577 words / 108,872 characters / 143 menus / 17 images / 43 screens；asset-manifest v0.24（NA-179～NA-197，verify_assets 201 项）；Mac 实机 85 s `ALIVE=1` 无 traceback / errors；PC 未实机 |
 | v1.21 | 2026-12-20 | D-074 内部打磨：4-08《水位》补写 7 结局 + E-0 三尾收束回响（858 → 1,337 汉字；全库 94,840；第四幕 35,773）+ E-0 结局卡三尾台词 + 快捷栏双组分隔 / 统一 19 px / 触屏中文化并补静音 + 历史屏自适应高度与阅读字号 / 字体 / 行距联动 + 结局卡「继续」加宽（`xminimum 280`）+ t60 强化 / t63 / 常驻走查工具（4-08 72 路径）后重建：新校验和（mac `4855cf17…` 110,826,018 B / 1,744 entries；pc `fa049a66…` 116,657,294 B / 1,760 entries，`testzip()` 返回 `None`）；mac 实机解压启动约 55 秒 `ALIVE=1`、无 traceback / errors / log.txt；mac 包内确认含新 `screens.rpy`（`quick_menu_right`）、`reading_flow.rpy`（`LW_ENDING_E0_TAIL_LINES`）与 `a4_08`（新「扣子放筐里」句）；不含 `testcases` 与 `tests/`；PC 包未在 Windows / Linux 实机（PB-12 保留）；未送审 / 未发布试玩 / 未替换 AI 素材 |
+| v1.22 | 2026-12-20 | D-075～D-078 设计重做合并 main：暗水面界面 / 统一调色 / 混音表 / 四幕假选项 THIN 0（D-075 基线 99 处累计清零 99）/ 格言扫描 / 4-08 九支平铺收束（全库 101,844 汉字）；新校验和（mac `8274272d…` 116,431,881 B `ALIVE=1` / pc `24a94167…` 122,261,408 B）；64/64 用例、lint 3,635 blocks、verify_assets 204 项（manifest v0.29） |
