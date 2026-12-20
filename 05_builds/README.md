@@ -1,6 +1,6 @@
 # 05_builds · 构建产物与运行说明
 
-版本：`v1.22`（`0.1.0-prototype`；Phase 7 最小可玩循环原型 + Phase 7.1 加固 + Phase 7.2 交互接入「试读正式剧本」，含第一幕 8 场 + 第二幕 2-01～2-09 + 第三幕 3-01～3-09 收官 + 第四幕 4-01～4-08 全幕收束，共 **33 场景 / 101,844 汉字**；**D-075～D-078 设计重做收官并合并 main**：暗水面界面（记录层纸色 / 世界层深色）+ 11 背景 / 4 立绘统一调色 + `LW_AUDIO_MIX_DB` 混音表 + 四幕假选项全清零（THIN 0：OK 137 / STATE 1 / IDENTICAL 0）+ 格言扫描完成 + 4-08 九支平铺收束；沿用 D-072 七结局卡（无评分词）、结束屏「求助资源」、PB-10 一键静音、BGM-C 双分层、BG-11 静帧 / 微动、3 条结局语音；全量 64 用例 / manifest v0.29 204 项）｜生成日期：2026-12-20｜对应 `main`：D-078 合并提交（`6df3bff`，见 `git log`）
+版本：`v1.23`（`0.1.0-prototype`；Phase 7 最小可玩循环原型 + Phase 7.1 加固 + Phase 7.2 交互接入「试读正式剧本」，含第一幕 8 场 + 第二幕 2-01～2-09 + 第三幕 3-01～3-09 收官 + 第四幕 4-01～4-08 全幕收束，共 **33 场景 / 101,844 汉字**；**D-079 v1.22 观感走查修复**：「此刻」便签（纸面）内 6 个按钮改记录层纸底墨字样式（修 D-075 遗留的对比度 bug）、右上「此刻」入口改深色底 + 浅水色字、输入框改固定宽度底框、便签内滚动条改纸面配色、175% 视口高 420 → 350；t23 增对比度回归断言；主菜单副标决定保留；沿用 D-075～D-078 暗水面界面 / 统一调色 / 混音表 / 四幕假选项 THIN 0 / 格言扫描 / 4-08 九支平铺收束、D-072 七结局卡（无评分词）、结束屏「求助资源」、PB-10 一键静音、BGM-C 双分层、BG-11 静帧 / 微动、3 条结局语音；全量 64 用例 / manifest v0.30 204 项）｜生成日期：2026-12-20｜对应 `main`：D-079 提交（`98ea3c8`，见 `git log`）
 
 > `05_builds/dist/` 下的 zip 为构建产物，按 `.gitignore` **不入 Git**（仅保留本 README / `.gitkeep`）。换机后按下方“重新构建”一条命令可复现。
 
@@ -8,8 +8,8 @@
 
 | 文件 | 大小（bytes） | SHA-256 | 说明 |
 |---|---|---|---|
-| `low-water-0.1.0-prototype-mac.zip` | 116,431,881 | `8274272d7b47192f886a6be01cf4a3c2abfa8fb86b18403ea7aea5f914529bf1` | macOS 应用包 `low-water.app`（显示名「低水位」，未签名、未公证；**v1.22 已实机解压启动验证约 50 秒存活 `ALIVE=1`、无 traceback / errors**；含 4-01～4-08、11 张背景 / 4 张立绘（AI 临时素材，已统一调色）、9 段 WebM（含 8 段静帧微动）、BGM-A/B + BGM-C 双分层 L1/L2 + 5 环境 + 3 SFX（12 条草稿）、13 条 AI 语音；暗水面界面；1,743 entries） |
-| `low-water-0.1.0-prototype-pc.zip` | 122,261,408 | `24a94167bce97d6c492e73b3dc71c12c8a900522e2189bcbcd8beaa06d0aec4d` | PC 包：Windows（`low-water.exe`）+ Linux（`low-water.sh`）；含同批 4-01～4-08 / 11 背景 / 4 立绘 / 9 WebM / 12 条音频草稿 + 13 语音；1,759 entries；**未在 Windows / Linux 实机双击验证（PB-12 仍待实机，需在对应系统解压、双击 exe / 运行 sh，留意杀软误报与未签名提示）** |
+| `low-water-0.1.0-prototype-mac.zip` | 116,436,178 | `bf47decbb80bb22e29a2dcfbc007694b7b9b07c8134d7cbb35d7443f5311205c` | macOS 应用包 `low-water.app`（显示名「低水位」，未签名、未公证；**v1.23 已实机解压启动验证运行约 2 分钟仍存活、无 traceback / errors**；含 4-01～4-08、11 张背景 / 4 张立绘（AI 临时素材，已统一调色）、9 段 WebM（含 8 段静帧微动）、BGM-A/B + BGM-C 双分层 L1/L2 + 5 环境 + 3 SFX（12 条草稿）、13 条 AI 语音；暗水面界面；1,743 entries） |
+| `low-water-0.1.0-prototype-pc.zip` | 122,264,515 | `0dc17119a9a5d0e750ba36b04b00c6aaece30cd83d7013e1bb12fed338f8d95e` | PC 包：Windows（`low-water.exe`）+ Linux（`low-water.sh`）；含同批 4-01～4-08 / 11 背景 / 4 立绘 / 9 WebM / 12 条音频草稿 + 13 语音；1,759 entries；**未在 Windows / Linux 实机双击验证（PB-12 仍待实机，需在对应系统解压、双击 exe / 运行 sh，留意杀软误报与未签名提示）** |
 
 校验命令（macOS）：
 
@@ -121,6 +121,17 @@ done
 - 包：`low-water-0.1.0-prototype-mac.zip` 116,431,881 B `8274272d…`（1,743 entries；macOS 解压启动约 50 秒存活 `ALIVE=1`，无 traceback）；`low-water-0.1.0-prototype-pc.zip` 122,261,408 B `24a94167…`（1,759 entries；未在 Windows / Linux 实机双击，PB-12 保留）。
 - 边界：D-073 不变——不送审、不发布试玩、不回收试玩反馈、不替换 AI 素材；全部美术 / 音频 / 语音仍为 AI 生成 demo 临时资产。
 
+## 7. v1.23（D-079：v1.22 观感走查修复——此刻手记对比度 + 此刻入口深色）
+
+- 背景：v1.22 合并 main 后逐张抽查全量测试截图（约 20 张），发现「此刻」便签纸面（`#F4EFE3`）内 6 个按钮沿用世界层 `lw_button` / `lw_small_button`（半透明白底 + 纸色字 `#E9E4D8`），在纸面上几乎不可读——D-075 拆「记录层 / 世界层」色板时漏掉的一处。
+- 样式（`systems/ui_styles.rpy`）：记录层新增 `LW_RECORD_CARD = "#F4EFE3"`、`lw_color_contrast(fg, bg)`（WCAG 对比度，供 t23 断言）与记录层按钮样式 `lw_record_small_button(_text)`（纸底墨字，选中水色）/ `lw_record_primary_button(_text)`（「写下」墨色实底纸色字）/ `lw_record_button(_text)`（「合上」）；世界层按钮本体不动。
+- 手记（`systems/note_card.rpy`）：便签内词卡 / 写下 / 留空 / 合上改用上述样式；输入框改固定宽度底框 `lw_note_input_frame`（修复空输入框缩成细缝）；便签内滚动条改纸面配色；175% 视口高 420 → 350、125% 380 → 360（便签底边不再压快捷栏）；右上「此刻」入口改深色底 `#0B1215CC` + 浅水色字 `LW_WATER_ACCENT`（只留打开的便签本身是纸色）。
+- 测试（`game/testcases.rpy`）：t23 增对比度回归断言（墨色 ≥ 7:1、选中水色 ≥ 4.5:1）。
+- 决策：主菜单副标「安澜堤，秋末。水位比往年低。」**保留不改**；「此刻」入口**改深色底**（按 backlog §4 建议代决，用户此前已授权“待决定决策直接按你的决策来”）。
+- 校验：lint EXIT=0（3,635 dialogue blocks / 3,834 words / 117,528 characters / 143 menus / 17 images / 43 screens）/ 全量 64 用例 64 / 64 通过（`--overwrite-screenshots` 重建截图基线）/ `verify_assets.py` 204 项（manifest v0.30，NA-84 / NA-163 / NA-176 hash 更新）。
+- 包：`low-water-0.1.0-prototype-mac.zip` 116,436,178 B `bf47decb…`（1,743 entries，`testzip()` None；macOS 解压启动运行约 2 分钟存活、无 traceback）；`low-water-0.1.0-prototype-pc.zip` 122,264,515 B `0dc17119…`（1,759 entries，`testzip()` None；未在 Windows / Linux 实机双击，PB-12 保留）。
+- 边界：D-073 不变——不送审、不发布试玩、不回收试玩反馈、不替换 AI 素材；全部美术 / 音频 / 语音仍为 AI 生成 demo 临时资产。
+
 | 版本 | 日期 | 变更 |
 |---|---|---|
 | v1.0 | 2026-12-19 | 首版：macOS 与 PC（Windows + Linux）原型包、校验和、运行与重建说明、验收摘要、待确认项 |
@@ -146,3 +157,4 @@ done
 | v1.20 | 2026-12-20 | D-072 第四幕收束：4-06《泥线》/ 4-07《后来的事》（七结局）/ 4-08《水位》（片尾）接入（试读 33 场景，全库 94,361 汉字；`ending_id` / `ending_tail`，31 → 33 变量）+ 七结局卡（无评分词）+ 结束屏「求助资源」+ PB-10 快捷栏一键静音 + BG-11 秋日水尺静帧 / 微动 WebM + BGM-C 程序化双分层 L1/L2（双通道，仅 L2 缓降）+ 3 条结局语音后重建：新校验和（mac `26f5a56c…` 110,814,708 B / 1,743 entries；pc `9cb20c75…` 116,643,522 B / 1,759 entries，`testzip()` 均 `None`）；全量 **63 用例 / 121 截图**（新增 t52～t62 与 `105`～`117`）；lint 3,378 dialogue blocks / 3,577 words / 108,872 characters / 143 menus / 17 images / 43 screens；asset-manifest v0.24（NA-179～NA-197，verify_assets 201 项）；Mac 实机 85 s `ALIVE=1` 无 traceback / errors；PC 未实机 |
 | v1.21 | 2026-12-20 | D-074 内部打磨：4-08《水位》补写 7 结局 + E-0 三尾收束回响（858 → 1,337 汉字；全库 94,840；第四幕 35,773）+ E-0 结局卡三尾台词 + 快捷栏双组分隔 / 统一 19 px / 触屏中文化并补静音 + 历史屏自适应高度与阅读字号 / 字体 / 行距联动 + 结局卡「继续」加宽（`xminimum 280`）+ t60 强化 / t63 / 常驻走查工具（4-08 72 路径）后重建：新校验和（mac `4855cf17…` 110,826,018 B / 1,744 entries；pc `fa049a66…` 116,657,294 B / 1,760 entries，`testzip()` 返回 `None`）；mac 实机解压启动约 55 秒 `ALIVE=1`、无 traceback / errors / log.txt；mac 包内确认含新 `screens.rpy`（`quick_menu_right`）、`reading_flow.rpy`（`LW_ENDING_E0_TAIL_LINES`）与 `a4_08`（新「扣子放筐里」句）；不含 `testcases` 与 `tests/`；PC 包未在 Windows / Linux 实机（PB-12 保留）；未送审 / 未发布试玩 / 未替换 AI 素材 |
 | v1.22 | 2026-12-20 | D-075～D-078 设计重做合并 main：暗水面界面 / 统一调色 / 混音表 / 四幕假选项 THIN 0（D-075 基线 99 处累计清零 99）/ 格言扫描 / 4-08 九支平铺收束（全库 101,844 汉字）；新校验和（mac `8274272d…` 116,431,881 B `ALIVE=1` / pc `24a94167…` 122,261,408 B）；64/64 用例、lint 3,635 blocks、verify_assets 204 项（manifest v0.29） |
+| v1.23 | 2026-12-20 | D-079 v1.22 观感走查修复：此刻便签（纸面）内 6 个按钮改记录层纸底墨字样式（修 D-075 遗留对比度 bug）、右上「此刻」入口改深色底 + 浅水色字、输入框底框 + 纸面滚动条 + 175% 视口 350；t23 增对比度断言；主菜单副标决定保留；新校验和（mac `bf47decb…` 116,436,178 B / 1,743 entries，启动约 2 分钟存活无 traceback；pc `0dc17119…` 122,264,515 B / 1,759 entries）；64/64 用例、lint EXIT=0（3,635 blocks）、verify_assets 204 项（manifest v0.30） |
