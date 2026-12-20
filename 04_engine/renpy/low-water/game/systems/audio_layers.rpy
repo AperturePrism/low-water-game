@@ -14,6 +14,13 @@
 #   - 草稿音频可在设置里关闭（音乐/环境/SFX 与角色语音分开开关）；全程无声也能通关。语音开启时也不替代字幕。
 #   - 正式资产导入 03_audio/final/ 并登记 manifest 后，替换草稿路径并把 LW_AUDIO_AVAILABLE 置 True。
 #
+# —— D-082（2026-12-21）素材打磨第二轮（全部 AI 生成 · demo 临时资产）——
+#   - 角色语音 +5（audio_to_audio_plus，沿用既有虚构合成音色作参考，不克隆任何真实人物）：
+#     沈青 1（4-03）/ 林秀兰 2（2-06、4-01）/ 许野 1（3-01）/ 老吴 1（3-02），全部按台词原文触发（LW_VOICE_TEXT_CUES）。
+#   - 环境第二层叠加（amb2 通道）：不新增音频文件，复用现有循环在部分室内场景低音量叠底
+#     （LW_AUDIO_OVERLAY_SCENES / LW_AUDIO_OVERLAY_LABELS；label 级优先于场景级，None 表示该节点停叠层）。
+#   - 混音表补 5 条语音增益（LW_AUDIO_MIX_DB，目标语音 −17 LUFS）。
+#
 # —— D-081（2026-12-20）素材缺口二次补齐（全部 AI 生成 · demo 临时资产）——
 #   - 环境循环 +6：amb_library（图书馆）/ amb_room_day（出租屋白天）/ amb_sister_home（姐姐家）/
 #     amb_alley_day（洪闸巷·堤下街白天）/ amb_flood_river（涨水期河堤）/ amb_mudflat（滩涂），均 audio_pipeline 处理。
@@ -29,6 +36,7 @@ init 1 python:
     renpy.music.register_channel("bgm_l2", mixer="music", loop=True)
     renpy.music.register_channel("bgm_l3", mixer="music", loop=False)
     renpy.music.register_channel("amb", mixer="music", loop=True)
+    renpy.music.register_channel("amb2", mixer="music", loop=True)
     renpy.music.register_channel("sfx_daily", mixer="sfx", loop=False)
     renpy.music.register_channel("voice_ai", mixer="voice", loop=False)
 
@@ -214,6 +222,48 @@ init 1 python:
     # 场景内中途起雨的 label（3-01《涨水》：「傍晚五点半，天忽然黑下来，下了一阵急雨」）
     LW_AUDIO_RAIN_LABELS = ("ink_a3_01_rain_and_umbrella",)
 
+    # —— D-082 环境第二层叠加（amb2 通道；复用现有循环，不新增文件）——
+    # 值 = (LW_AUDIO_DRAFT_FILES 的环境键, 线性音量系数)；底层仍是 LW_AUDIO_AMBIENCE_SCENES / LW_AUDIO_AMBIENCE_LABELS。
+    # 只叠在室内/半室内或馆门口的「门外那层街声」，音量压到约 0.16～0.20（相对底噪再低约 14～16 dB），听感上只是背景更厚一点。
+    LW_AUDIO_OVERLAY_SCENES = {
+        "a1_02": ("amb_alley_day", 0.18),   # 图书馆借阅室：门外的街面
+        "a2_02": ("amb_alley_day", 0.18),   # 裁缝铺：门外巷口
+        "a2_06": ("amb_alley_day", 0.18),   # 裁缝铺门口
+        "a2_08": ("amb_alley_day", 0.20),   # 单间·上午：窗外巷子
+        "a4_01": ("amb_alley_day", 0.16),   # 裁缝铺（含进店后）：门外巷子
+        "a4_04": ("amb_alley_day", 0.16),   # 裁缝铺工作台：门外巷子
+    }
+    LW_AUDIO_OVERLAY_LABELS = {
+        # 3-01《涨水》：堤上不叠；图书馆内 / 馆门口 / 堤下街叠一层街声；起雨与回堤上时停
+        "ink_a3_01_levee_morning": None,
+        "ink_a3_01_library_arrive": ("amb_alley_day", 0.16),
+        "ink_a3_01_moving_books": ("amb_alley_day", 0.16),
+        "ink_a3_01_noon_street": ("amb_alley_day", 0.18),
+        "ink_a3_01_xuye_arrives": ("amb_alley_day", 0.16),
+        "ink_a3_01_books_with_xuye": ("amb_alley_day", 0.16),
+        "ink_a3_01_pause_steps": ("amb_alley_day", 0.16),
+        "ink_a3_01_b_honest": ("amb_alley_day", 0.16),
+        "ink_a3_01_b_busy": ("amb_alley_day", 0.16),
+        "ink_a3_01_b_silent": ("amb_alley_day", 0.16),
+        "ink_a3_01_rain_and_umbrella": None,   # 雨声接管前景，不再叠街声
+        "ink_a3_01_tail": None,
+        # 3-02《占线》：图书馆二楼整理室叠街声；回到街面/夜里单间停
+        "ink_a3_02_call2": ("amb_alley_day", 0.18),
+        "ink_a3_02_call2_after": ("amb_alley_day", 0.18),
+        "ink_a3_02_call3": None,
+        "ink_a3_02_call4": None,
+        # 3-04《关着的门》：进屋说话两段叠门外街声
+        "ink_a3_04_c_knock_1": ("amb_alley_day", 0.16),
+        "ink_a3_04_c_knock_2": ("amb_alley_day", 0.16),
+        # 4-05《接住 / 没有发生》C 支：秀兰裁缝铺内叠巷子里的白天声
+        "ink_a4_05_c_start": ("amb_alley_day", 0.16),
+        "ink_a4_05_cx_start": ("amb_alley_day", 0.16),
+        "ink_a4_05_cx_work": ("amb_alley_day", 0.16),
+        "ink_a4_05_cx_pass": ("amb_alley_day", 0.18),
+        "ink_a4_05_c_tail": ("amb_alley_day", 0.16),
+        "ink_a4_05_cx_tail": None,
+    }
+
     # 场景内音效 label 提示（短音效，叠在环境/语音之外）
     LW_AUDIO_SFX_LABELS = {
         "ink_a4_01_stay": "sfx_sewing",
@@ -271,6 +321,12 @@ init 1 python:
         "「姐不问你。」她说。": "audio/voice/v_shen_a308_ask.mp3",
         "「我也坐会儿。」他说。": "audio/voice/v_xu_a308_sit.mp3",
         "「我年轻的时候，也在这堤上坐到半夜过。」她捧着缸子，看着前头，没有往下解释，「坐吧。我不催你。」": "audio/voice/v_lin_a308_sit.mp3",
+        # —— D-082 新增 5 条（沈青 1 / 林秀兰 2 / 许野 1 / 老吴 1；高光台词，均为旁白里嵌的台词原文）——
+        "「你这周还能下楼买盐，还能在巷子里站一会儿。」她说得很慢，「姐听着，觉得这已经不算少了。」": "audio/voice/v_shen_a403_notmuch.mp3",
+        "她低头看了看手里的蒲扇：「没什么好的。就那么过。衣裳破了就补，人又不是衣裳。」": "audio/voice/v_lin_a206_later.mp3",
+        "「我就想，开半天也是开。开半天，下午回去躺着，谁也不欠谁的。」": "audio/voice/v_lin_a401_halfday.mp3",
+        "「我还以为你回你姐那儿了。」他说这话的时候语气很平常，跟问今天吃了没一样。他拧开瓶盖，喝了一口，也没看你，「没催你。就是问一声。」": "audio/voice/v_xu_a301_notpush.mp3",
+        "你下楼接过话筒。老吴没走，站在旁边擦他的搪瓷杯，擦了两下，低声说：「第三回了啊，今天。」他把杯子放下，又嘟囔了一句，「你脸色不好。楼上那点活儿，慢慢干。」": "audio/voice/v_wu_a302_slow.mp3",
     }
 
     # —— D-075 混音表：把草稿音频的实测响度拉到同一档 ——
@@ -333,6 +389,12 @@ init 1 python:
         "audio/voice/v_xu_a303_curtain.mp3": -0.8,        # -16.2 → -17.0
         "audio/voice/v_xu_a305_lamp.mp3": -0.5,           # -16.5 → -17.0
         "audio/voice/v_xu_a308_sit.mp3": -0.6,            # -16.4 → -17.0
+        # —— D-082 新增 5 条（2026-12-21 实测 ebur128）——
+        "audio/voice/v_shen_a403_notmuch.mp3": -1.0,      # -16.0 → -17.0
+        "audio/voice/v_lin_a206_later.mp3": -1.4,         # -15.6 → -17.0
+        "audio/voice/v_lin_a401_halfday.mp3": -0.6,       # -16.4 → -17.0
+        "audio/voice/v_xu_a301_notpush.mp3": -2.0,        # -15.0 → -17.0
+        "audio/voice/v_wu_a302_slow.mp3": 1.6,            # -18.6 → -17.0
     }
 
     def lw_mix_volume(path):
@@ -356,8 +418,8 @@ init 1 python:
         renpy.music.set_volume(target, delay=5.0, channel="bgm_l2")
 
     def lw_stop_draft_audio(fadeout=0.0):
-        """停止全部草稿音乐/环境层（不影响语音与系统音效通道）。"""
-        for ch in ("bgm_l1", "bgm_l2", "bgm_l3", "amb"):
+        """停止全部草稿音乐/环境层（不影响语音与系统音效通道；D-082 含 amb2 叠层通道）。"""
+        for ch in ("bgm_l1", "bgm_l2", "bgm_l3", "amb", "amb2"):
             try:
                 renpy.music.stop(channel=ch, fadeout=fadeout)
             except Exception:
@@ -365,8 +427,30 @@ init 1 python:
         try:
             store.lw_current_bgm_key = ""
             store.lw_current_amb_key = ""
+            store.lw_current_amb2_key = ""
         except Exception:
             pass
+
+    def lw_apply_amb_overlay(spec):
+        """D-082：第二层环境叠加（amb2 通道，低音量复用现有循环）。
+        spec 为 (环境键, 线性系数) 或 None（停叠层）。同一环境键不重复起播。"""
+        if not spec:
+            if renpy.music.get_playing(channel="amb2"):
+                renpy.music.stop(channel="amb2", fadeout=0.8)
+            try:
+                store.lw_current_amb2_key = ""
+            except Exception:
+                pass
+            return
+        amb_key, gain = spec
+        if store.lw_current_amb2_key == amb_key:
+            return
+        path = LW_AUDIO_DRAFT_FILES.get(amb_key)
+        if not path:
+            return
+        renpy.music.play(path, channel="amb2", loop=True, fadein=1.5,
+                         relative_volume=lw_mix_volume(path) * gain)
+        store.lw_current_amb2_key = amb_key
 
     def lw_stop_voice(fadeout=0.0):
         """停止当前角色语音（换场景或关闭语音时调用）。"""
@@ -416,9 +500,12 @@ init 1 python:
                 renpy.music.stop(channel="amb", fadeout=0.0)
             store.lw_current_amb_key = amb_key
 
+        # D-082：换场景时重算第二层环境叠底（场景级；label 级在 lw_audio_on_label 里再更新）
+        lw_apply_amb_overlay(LW_AUDIO_OVERLAY_SCENES.get(scene_key))
+
     def lw_stop_all_audio():
         """「我现在需要离开」/试读结束：立即淡出全部剧情声音（含草稿音频与语音）。"""
-        for ch in ("music", "bgm_l1", "bgm_l2", "bgm_l3", "amb", "sfx_daily", "voice_ai", "sound"):
+        for ch in ("music", "bgm_l1", "bgm_l2", "bgm_l3", "amb", "amb2", "sfx_daily", "voice_ai", "sound"):
             try:
                 renpy.music.stop(channel=ch, fadeout=0.4)
             except Exception:
@@ -455,6 +542,7 @@ init 1 python:
         lw_play_voice(LW_VOICE_CUES.get(label_name))
 
         if not LW_AUDIO_DRAFT_AVAILABLE or not lw_draft_audio_enabled():
+            lw_apply_amb_overlay(None)
             return
 
         if label_name in LW_AUDIO_RAIN_LABELS:
@@ -469,6 +557,12 @@ init 1 python:
             renpy.music.play(LW_AUDIO_DRAFT_FILES[amb_label_key], channel="amb", loop=True, fadein=1.5,
                              relative_volume=lw_mix_volume(LW_AUDIO_DRAFT_FILES[amb_label_key]))
             store.lw_current_amb_key = amb_label_key
+
+        # D-082：label 级叠层优先；若该 label 切换了环境但没有叠层声明，则回落到场景级叠层
+        if label_name in LW_AUDIO_OVERLAY_LABELS:
+            lw_apply_amb_overlay(LW_AUDIO_OVERLAY_LABELS[label_name])
+        elif label_name in LW_AUDIO_AMBIENCE_LABELS:
+            lw_apply_amb_overlay(LW_AUDIO_OVERLAY_SCENES.get(store.lw_current_visual_scene))
 
         sfx_key = LW_AUDIO_SFX_LABELS.get(label_name)
         if sfx_key:
@@ -493,3 +587,4 @@ init 999 python:
 
 default lw_current_bgm_key = ""
 default lw_current_amb_key = ""
+default lw_current_amb2_key = ""

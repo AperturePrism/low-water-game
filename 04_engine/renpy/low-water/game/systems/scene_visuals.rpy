@@ -1,4 +1,9 @@
-# 《低水位》场景画面（D-056 Phase B AI 生成临时美术 + D-066 全素材接入 + D-068 4-03 沈青立绘扩用 + D-069 素材扩充包与 4-04 + D-071 4-05 + D-072 4-06～4-08 + D-080 全场景背景补齐 15 张 + D-081 立绘变体/老吴/9 段静帧微动）
+# 《低水位》场景画面（D-056 Phase B AI 生成临时美术 + D-066 全素材接入 + D-068 4-03 沈青立绘扩用 + D-069 素材扩充包与 4-04 + D-071 4-05 + D-072 4-06～4-08 + D-080 全场景背景补齐 15 张 + D-081 立绘变体/老吴/9 段静帧微动 + D-082 老吴温和/逐句表情 cue）
+#
+# —— D-082（2026-12-21）素材打磨第二轮（AI 生成 · demo 临时资产）——
+#   立绘新增 1 张：images/chars/ch_laowu_soft.png 老吴·温和（900×1350 透明底，与既有立绘同滤镜调色）
+#   逐句表情 cue：在既有「进入场景 / 切换地点」的节点立绘之上，按台词原文在句间切换表情
+#   （LW_VISUAL_TEXT_CUES，老吴 3 / 林秀兰 14 / 沈青 2 / 许野 5）；只切表情，不改文本、变量、门槛与结局。
 #
 # —— D-081（2026-12-20）素材缺口二次补齐（AI 生成 · demo 临时资产）——
 #   立绘新增 6 张（900×1350 透明底，与既有立绘同滤镜调色）：
@@ -90,7 +95,7 @@ image bg_tailor_outside = Movie(play="video/bg08d_tailor_outside_loop.webm", loo
 image bg_mudflat_night = Movie(play="video/bg11b_mudflat_night_loop.webm", loop=True)
 image bg_dike_summer_evening = Movie(play="video/bg11c_dike_summer_evening_loop.webm", loop=True)
 image bg_mudflat_day = Movie(play="video/bg11e_mudflat_day_loop.webm", loop=True)
-# —— 立绘（D-081 起 10 张：4 张既有 + 6 张新变体 / 老吴）——
+# —— 立绘（D-082 起 11 张：4 张既有 + 6 张 D-081 变体 / 老吴 + 1 张老吴温和）——
 image shenqing warm = "images/chars/shenqing_warm.png"
 image shenqing worried = "images/chars/shenqing_worried.png"
 image shenqing firm = "images/chars/ch_shenqing_firm.png"
@@ -101,6 +106,7 @@ image xuye calm = "images/chars/ch_xuye_calm.png"
 image xuye soft = "images/chars/ch_xuye_soft.png"
 image xuye tired = "images/chars/ch_xuye_tired.png"
 image laowu calm = "images/chars/ch_laowu_calm.png"
+image laowu soft = "images/chars/ch_laowu_soft.png"
 
 # 立绘位置：右侧，底部贴齐，缩放 0.52（900×1350 → 468×702；虚拟分辨率 1280×720）
 transform lw_sprite_right:
@@ -119,6 +125,35 @@ define LW_VISUAL_TEXT_CUES = {
     "是姐姐。她没穿外套，只穿着一件薄毛衣，手里拎着个塑料袋，里面窸窸窣窣的。她坐下来以后，没有看你，只把袋口解开，从里头摸出一条薄外套，抖开，搭在你肩上。": ("show", "shenqing warm"),
     "是许野。他穿着那件洗得发白的工装外套，肩膀上还沾着一点机油印子，手里拎着两瓶水。他在你旁边坐下，把其中一瓶放在你脚边的石阶上，瓶盖已经拧松了。": ("show", "xuye calm"),
     "是林师傅。她走得很慢，手里拿着一只搪瓷缸，走到石阶边，先把手里的东西放下，才慢慢坐下来。": ("show", "linxiulan calm"),
+    # —— D-082 逐句表情 cue（24 条；按角色分组，字符串与 ink_generated/*.rpy 原文逐字一致、全库唯一）——
+    # 老吴·温和
+    "「你这两天脸色不大好。」老吴把饭盒盖扣上，「早饭吃了没有？」": ("show", "laowu soft"),
+    "「哟。」老吴抬头看了一眼，笑了，「这个你也惦记着。」": ("show", "laowu soft"),
+    "你下楼接过话筒。老吴没走，站在旁边擦他的搪瓷杯，擦了两下，低声说：「第三回了啊，今天。」他把杯子放下，又嘟囔了一句，「你脸色不好。楼上那点活儿，慢慢干。」": ("show", "laowu soft"),
+    # 林秀兰（1-05 审视 → 温和 → 平静 → 温和；2-02 温和 → 平静；2-06 温和 → 平静；4-01 温和 → 平静；4-05 温和）
+    "「剪歪了。」她翻起裤脚给你看，「这么长一截线，走的是斜的。你拿什么剪的？」": ("show", "linxiulan stern"),
+    "「脸色跟布头似的。」她瞥了你一眼，「早饭吃了没有？没吃先去巷口买个包子，我不差你这两分钟。」": ("show", "linxiulan soft"),
+    "「布料本来就不经折腾。」她拿起一只粉饼，在裤脚上比了比，「这样吧，我往里再收半公分，把歪的那道压进去。看不出来。」": ("show", "linxiulan calm"),
+    "「下回别自己动剪子。衣裳不比别的，剪错了，接不回去。」": ("show", "linxiulan soft"),
+    "「吃了。别浪费。」": ("show", "linxiulan soft"),
+    "「你干了一下午活。」她把钱往你那边推了推，「干活就得给钱。别的我不管。」": ("show", "linxiulan calm"),
+    "「脸怎么这么白。」她拿蒲扇朝你扇了两下，「又没睡？进去坐，别在日头底下站着。」": ("show", "linxiulan soft"),
+    "「我三十多那会儿，也在屋里待过。」": ("show", "linxiulan soft"),
+    "她低头看了看手里的蒲扇：「没什么好的。就那么过。衣裳破了就补，人又不是衣裳。」": ("show", "linxiulan soft"),
+    "「好什么好。」林秀兰笑了一声，眼角的皱纹挤在一起，「就那么过。」": ("show", "linxiulan soft"),
+    "她转头看你，目光很平，不重也不轻。": ("show", "linxiulan calm"),
+    "「先喝口水。刚烧的。」": ("show", "linxiulan soft"),
+    "「开了四天了。」林秀兰把热水瓶搁回脚边，「那天歇够了，就把门拉起来了。头一天只开了半个上午。坐不住，腰跟断了似的。」": ("show", "linxiulan calm"),
+    "「你不用好起来，我才能叫你。你不好，也可以来。」": ("show", "linxiulan soft"),
+    # 沈青（4-03 c_yes_talk：说“想给你排个一二三”时担忧 → 说“已经不算少了”时转回温和）
+    "「姐又想给你排个一二三了。」她说，嘴角扯了一下，笑得不太像笑，「早睡啊，按时吃饭啊，中午下楼走二十分钟啊。姐这一路过来，背了一肚子的话，刚才在门口一站，全忘了。」": ("show", "shenqing worried"),
+    "「你这周还能下楼买盐，还能在巷子里站一会儿。」她说得很慢，「姐听着，觉得这已经不算少了。」": ("show", "shenqing warm"),
+    # 许野（2-04 堤上夜谈 / 3-01 暂停脚步 / 3-05 巡堤 / 4-02 炒粉摊）
+    "「你看，」他把声音放低，「是不是假的。」": ("show", "xuye soft"),
+    "「前天晚上给你发了条消息。」他忽然开口，眼睛看着雨里的堤那头。": ("show", "xuye soft"),
+    "「我还以为你回你姐那儿了。」他说这话的时候语气很平常，跟问今天吃了没一样。他拧开瓶盖，喝了一口，也没看你，「没催你。就是问一声。」": ("show", "xuye soft"),
+    "「票买了。」他说，「硬座，二十六个钟头。到了昆明再转大巴，四个钟头。」": ("show", "xuye soft"),
+    "许野看着那只瓶盖，笑了一声：「它说该我喝。」把自己那瓶也拿牙咬开了。": ("show", "xuye soft"),
 }
 # 立绘互斥：同一右侧机位只站一个人（换人时先收起其他人）
 define LW_VISUAL_CHAR_TAGS = ("shenqing", "linxiulan", "xuye", "laowu")
