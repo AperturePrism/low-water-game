@@ -6,6 +6,9 @@
 #   · 玩家自述（inkv_note_self）不参与任何轴判定、不改门槛或结局，只由 ink 在极少量旁白里引用。
 #   · 入口：对话框右上角折角便签「此刻」/ 键盘 H / 手柄 Y；每次词条变化自动翻开 1.6 秒（设置里可关）。
 #   · 减少动效开启时：直接出现 / 消失，不做淡入位移。
+# D-079（2026-12-20 v1.22 观感走查）：便签内按钮改用记录层纸底墨字样式（lw_record_*_button），
+#   修复 D-075 暗水面重做后「还撑得住/说不清/不太行/写下/留空/合上」在纸色便签上几乎不可见；
+#   右上角「此刻」入口改为深色底 + 浅水色字（只留打开的便签本身是纸色）。
 
 init -4 python:
     import time as _lw_note_time
@@ -98,16 +101,17 @@ default lw_note_self_buf = ""
 # ---------------------------------------------------------------------------
 # 样式
 # ---------------------------------------------------------------------------
+# D-079：「此刻」入口从纸色小牌改为深色底 + 纸色字（世界层按钮），只留打开的便签本身是纸色
 style lw_note_tab is lw_small_button:
-    background Solid("#EFEAE0E6")
-    hover_background Solid("#DCCBA4")
+    background Solid("#0B1215CC")
+    hover_background Solid("#24353CF2")
     padding (16, 8, 16, 8)
     xalign 1.0
 
 style lw_note_tab_text is lw_small_button_text:
     font LW_FONT_SERIF
-    color LW_RECORD_ACCENT
-    hover_color LW_RECORD_ACCENT
+    color LW_WATER_ACCENT
+    hover_color LW_WATER_TEXT
     size 19
 
 style lw_note_flash_button is default:
@@ -117,13 +121,16 @@ style lw_note_flash_button is default:
     xmaximum 420
     xalign 1.0
 
+# D-079：输入框本体不再自带底（空内容时会缩成一条细缝），底框交给 lw_note_input_frame
 style lw_note_input is input:
     font LW_FONT_SANS
     size 22
     color LW_RECORD_INK
-    background Solid("#FFFFFF80")
+
+style lw_note_input_frame is default:
+    background Solid("#FFFFFFCC")
     padding (10, 6, 10, 6)
-    xminimum 240
+    yalign 0.5
 
 
 transform lw_note_flash_in:
@@ -209,13 +216,14 @@ screen lw_note_card():
     $ _ns = lw_note_scale(22)
     $ _ss = lw_note_scale(18)
     $ _lines = lw_note_lines()
-    $ _vph = 330 if persistent.lw_font_scale <= 100 else (380 if persistent.lw_font_scale <= 125 else 420)
+    $ _vph = 330 if persistent.lw_font_scale <= 100 else (360 if persistent.lw_font_scale <= 125 else 350)
+    $ _iw = 230 if persistent.lw_font_scale <= 100 else (290 if persistent.lw_font_scale <= 125 else 330)
 
     frame:
         xalign 0.5
         yalign 0.5
         xsize 680
-        background Solid("#F4EFE3")
+        background Solid(LW_RECORD_CARD)
         padding (38, 26, 38, 22)
 
         vbox:
@@ -229,7 +237,11 @@ screen lw_note_card():
                 xsize 604
                 ysize _vph
                 scrollbars "vertical"
+                # 便签内滚动条改纸面配色（默认滚动条是给暗色界面的浅水色）
                 vscrollbar_unscrollable "hide"
+                vscrollbar_xsize 8
+                vscrollbar_base_bar Solid("#00000012")
+                vscrollbar_thumb Solid("#4F6E7273")
                 mousewheel True
                 draggable True
 
@@ -249,23 +261,25 @@ screen lw_note_card():
 
                     hbox:
                         spacing 8
-                        textbutton "还撑得住" action Function(lw_note_set_self, "还撑得住") style "lw_small_button" text_size _ss selected (inkv_note_self == "还撑得住")
-                        textbutton "说不清" action Function(lw_note_set_self, "说不清") style "lw_small_button" text_size _ss selected (inkv_note_self == "说不清")
-                        textbutton "不太行" action Function(lw_note_set_self, "不太行") style "lw_small_button" text_size _ss selected (inkv_note_self == "不太行")
+                        textbutton "还撑得住" action Function(lw_note_set_self, "还撑得住") style "lw_record_small_button" text_size _ss selected (inkv_note_self == "还撑得住")
+                        textbutton "说不清" action Function(lw_note_set_self, "说不清") style "lw_record_small_button" text_size _ss selected (inkv_note_self == "说不清")
+                        textbutton "不太行" action Function(lw_note_set_self, "不太行") style "lw_record_small_button" text_size _ss selected (inkv_note_self == "不太行")
 
                     hbox:
                         spacing 8
-                        yalign 0.5
-                        input value VariableInputValue("lw_note_self_buf") length LW_NOTE_MAX_LEN exclude "{}[]" style "lw_note_input"
-                        textbutton "写下" action Function(lw_note_commit_self) style "lw_small_button" text_size _ss
-                        textbutton "留空" action Function(lw_note_set_self, "") style "lw_small_button" text_size _ss
+                        frame:
+                            style "lw_note_input_frame"
+                            xminimum _iw + 20
+                            input value VariableInputValue("lw_note_self_buf") length LW_NOTE_MAX_LEN exclude "{}[]" style "lw_note_input" pixel_width _iw
+                        textbutton "写下" action Function(lw_note_commit_self) style "lw_record_primary_button" text_size _ss yalign 0.5
+                        textbutton "留空" action Function(lw_note_set_self, "") style "lw_record_small_button" text_size _ss yalign 0.5
 
                     if inkv_note_self:
                         text "已写：[inkv_note_self]" size _ss color LW_RECORD_INK_SOFT
                     else:
                         text "（可以留空。写下的只是你自己的话，不影响故事。）" size _ss color LW_RECORD_INK_SOFT
 
-            textbutton "合上" action Hide("lw_note_card") style "lw_button" xalign 1.0
+            textbutton "合上" action Hide("lw_note_card") style "lw_record_button" xalign 1.0
 
     key "K_h" action Hide("lw_note_card")
     key "game_menu" action Hide("lw_note_card")

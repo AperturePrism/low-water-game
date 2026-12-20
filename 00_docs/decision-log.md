@@ -867,6 +867,23 @@
 - **阶段门 / 工具链检查**：未越过任何确认点（Phase 7 后内部迭代；D-101～D-104 沿用不改）；未误用 articy / 生成式视频 / 新工具；本轮 0 新增资产，AI 临时素材标注不变、未开始替换；manifest 已升 v0.29 并校验通过；合并 main 已经用户明确指示（“然后合进main”）；不送审、不发布试玩、不回收意见。
 - **遗留 / 待确认**：① 主菜单副标「安澜堤，秋末。水位比往年低。」是否更换、此刻入口纸色小牌是否改深色，两项用户未答，维持现状；② 触屏端快捷栏与新配色未实机验证（macOS 本机无触屏）；③ PC 包未在 Windows / Linux 实机双击（PB-12）；④ V-04 叙事顾问审读 / 试玩 / AI 素材替换仍未启动（D-073）。
 
+## D-079 v1.22 观感走查：此刻手记纸面按钮对比度修复、此刻入口改深色、副标保留（2026-12-20）
+
+- **用户指令**：“那按你的下一轮建议继续往下跑”→ 接手 v1.22（暗水面 + 四幕假选项清零后）做整体观感走查，发现问题即修；边界沿用 D-073（内部 demo 打磨；不送审、不发布试玩、不回收试玩反馈、不替换 AI 素材）。
+- **走查范围**：`04_engine/renpy/low-water/tests/screenshots/` 全量 125 张中逐张抽查约 20 张（主菜单 / 选项 / 「此刻」手记 100% 与 175% / 自动翻开卡 / 历史 / 偏好设置 / 设置滚动 / 结局卡 / 结束屏 / 求助资源 / CW 开场 / 离开确认 / 对话 100% / 微选项 / 章节卡 / 快捷栏 100% 与 175% 等；修前修后对比）。
+- **发现的真实缺陷（P0）**：「此刻」便签（纸面 `#F4EFE3`）内 6 个按钮——还撑得住 / 说不清 / 不太行 / 写下 / 留空 / 合上——沿用世界层 `lw_button` / `lw_small_button`（半透明白底 `#FFFFFF14` + 纸色字 `#E9E4D8`），在纸色便签上文字与底色几乎一致、基本不可读（D-075 拆「记录层 / 世界层」两套色板时漏掉的一处）。另：空输入框缩成一条细缝、175% 下便签滚动条为暗色界面的浅水色、便签底边略压快捷栏。
+- **修复**：
+  - `game/systems/ui_styles.rpy`：记录层新增 `LW_RECORD_CARD = "#F4EFE3"`、`lw_color_contrast(fg, bg)`（WCAG 对比度，供 t23 断言）与记录层按钮样式：`lw_record_small_button(_text)`（纸底墨字：底 `#00000010` / hover `#00000024` / 选中 `#4F6E7238`，字 `LW_RECORD_INK` / hover 黑 / 选中 `LW_RECORD_ACCENT`）、`lw_record_primary_button(_text)`（「写下」：墨色实底纸色字，hover 水色）、`lw_record_button(_text)`（「合上」，padding 26/12）。世界层 `lw_button` / `lw_small_button` 本体不动。
+  - `game/systems/note_card.rpy`：便签内 3 个词卡 + 留空 → `lw_record_small_button`；写下 → `lw_record_primary_button`；合上 → `lw_record_button`；便签纸面改用 `LW_RECORD_CARD`；输入框改固定宽度底框 `lw_note_input_frame`（`#FFFFFFCC`，xminimum 250 / 310 / 350 按字号档，input 本体 `pixel_width _iw`）——修复空输入框缩成细缝；便签内滚动条改纸面配色（`vscrollbar_xsize 8`、`base_bar #00000012`、`thumb #4F6E7273`）；175% 视口高 420 → 350、125% 380 → 360，便签底边不再压到快捷栏。
+  - 右上「此刻」入口：纸色底 `#EFEAE0E6` + 深青字 → 深色底 `#0B1215CC`（hover `#24353CF2`）+ 浅水色字 `LW_WATER_ACCENT`（hover `LW_WATER_TEXT`）；只留打开的便签本身是纸色（记录层语义）。
+  - `game/testcases.rpy`：t23 打开便签后增 2 条对比度回归断言（`lw_color_contrast(LW_RECORD_INK, LW_RECORD_CARD) >= 7.0`、`lw_color_contrast(LW_RECORD_ACCENT, LW_RECORD_CARD) >= 4.5`）。
+- **两项挂起观感决策（按用户此前“待决定决策直接按你的决策来”代决并记录）**：① 主菜单副标「安澜堤，秋末。水位比往年低。」——**保留不改**（具体、不喊口号）；② 「此刻」入口纸色小牌——**改深色底 + 浅水色字**（按 backlog §4 建议）。
+- **验证**：Ren'Py lint EXIT=0（3,635 dialogue blocks / 3,834 words / 117,528 characters / 143 menus / 17 images / 43 screens）；t23 / t63 专项通过并重拍截图（53 / 53b / 54 / 55 / 56 / 118–121）；全量自动化：64 / 64 通过（`--overwrite-screenshots` 重建截图基线）；`python3 04_engine/tools/verify_assets.py` 通过 204 项（manifest v0.30，3 项 hash 更新：NA-84 `note_card.rpy` 11,712 B / NA-163 `testcases.rpy` 150,809 B / NA-176 `ui_styles.rpy` 5,566 B）；发行包 v1.23 重建（见 05_builds/README.md）。
+- **文档同步**：`00_docs/decision-log.md`（本条）、`01_narrative/revision-backlog.md`（§2 副标决定保留、§4 此刻入口与便签按钮已改）、`00_docs/asset-manifest.md`（v0.30）、`05_builds/README.md`（v1.23）、根 `README.md`。
+- **伦理自查**：pass——纯 UI 样式 / 交互修复，未改任何叙事文本、变量、门槛或结局；「此刻」便签仍不显示数值 / 条形 / 好坏色；未新增临床描述；AI 临时素材标注不变。
+- **阶段门 / 工具链检查**：未越过任何确认点（Phase 7 后内部迭代；D-101～D-104 沿用不改）；未另起引擎工程 / 未换引擎；未误用重型工具；本轮 0 新增资产，未开始替换 AI 素材（D-073）；manifest 已升 v0.30 并校验通过；不送审、不发布试玩、不回收反馈。
+- **遗留 / 待确认**：① 触屏端新配色未实机验证（macOS 本机无触屏）；② PC 包未在 Windows / Linux 实机双击（PB-12）；③ V-04 叙事顾问审读 / 试玩 / AI 素材替换未启动（D-073）；④ 其余约 105 张截图为抽查之外，后续可继续逐张走查。
+
 ---
 
 ## 四、变更记录
@@ -926,3 +943,4 @@
 | 2026-12-20 | D-076 | **设计重做第二轮（仍在 `design/dark-water`，未合并 main）**：4-05 假选项 21 处 → 0（每选项扩为 2 段小场景；ax_start 一处 `maintenance < 4` 条件收缩；7,975 → 9,606 汉字）；4-07 假选项 16 处 → 0 + 2 处连带改写（6,069 → 6,314）；4-08 撤对称收束回响改 9 支平铺独立收束（1,337 → 1,679）；前三幕去格言化 6 处（2-07 / 2-09 ×2 / 3-01 / 3-03 / 3-09）；全库假选项 THIN 95 → 58（OK 79 / STATE 1 / IDENTICAL 0；全库 97,886 汉字）；`test_finale_variants.mjs` marker 更新（72 路径 ALL PASS）；lint EXIT=0、ink_paths 33 场景 0 死路、全量自动化：64 / 64 通过、verify_assets 204 项（v0.27-preview）；未合并 main、未重建发行包 |
 | 2026-12-20 | D-077 | **设计重做第三轮（仍在 `design/dark-water`，未合并 main）**：4-01～4-04 假选项 29 处 → 0（4-01 6 / 4-02 6 / 4-03 7 / 4-04 10，各扩为两段小场景，caption 未动；4-01 4,044→4,419 / 4-02 4,354→4,723 / 4-03 5,455→5,887 / 4-04 4,235→4,847，全库 97,886→99,674 汉字）；4-01～4-04 格言扫描改 3 处（4-01 ×2 / 4-04 ×1）；全库假选项 THIN 58 → 29（OK 108 / STATE 1 / IDENTICAL 0，第四幕 78 块全 OK）；ink_paths 33 场景 0 死路、lint EXIT=0、全量自动化 64 / 64 通过（`--overwrite-screenshots` 重建截图基线）、verify_assets 204 项（v0.28-preview）；未合并 main、未重建发行包 |
 | 2026-12-20 | D-078 | **设计重做收官 + 合并 main**：1-07（1）/ 3-04（4）/ 3-05（6）/ 3-06（6）/ 3-07（6）/ 3-09（6）假选项 29 处 → 0（各扩为两段小场景，caption 未动；1-07 1,226→1,319 / 3-04 3,979→4,313 / 3-05 3,673→4,105 / 3-06 3,085→3,543 / 3-07 3,687→4,109 / 3-09 3,465→3,896，全库 99,674→101,844 汉字）；全库假选项 THIN 29 → 0（138 块：OK 137 / STATE 1 / IDENTICAL 0；D-075 基线 99 起累计清零 99）；ink_paths 33 场景 0 死路、lint EXIT=0（3,635 blocks / 117,528 chars）、全量自动化 64 / 64 通过（`--overwrite-screenshots` 重建截图基线）、verify_assets 204 项（manifest v0.29）；`design/dark-water` 合并入 main 并重建发行包 v1.22 |
+| 2026-12-20 | D-079 | **v1.22 观感走查修复**：此刻便签（纸面）内 6 个按钮改记录层纸底墨字样式（修 D-075 遗留对比度 bug：纸色字落纸面几乎不可见）；「此刻」入口改深色底 + 浅水色字；输入框底框 + 纸面滚动条 + 175% 视口 350；t23 增对比度断言；主菜单副标决定保留；lint EXIT=0、全量 64/64 通过、verify_assets 204 项（manifest v0.30，NA-84 / NA-163 / NA-176 hash 更新）、发行包 v1.23 重建 |

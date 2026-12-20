@@ -962,6 +962,9 @@ testcase lw_t23_note_card:
     click "此刻"
     pause 0.4
     assert screen "lw_note_card"
+    # D-079 回归：纸色便签（LW_RECORD_CARD）上的记录层字色对比度须达标（墨色 ≥ 7:1、选中水色 ≥ 4.5:1）
+    $ assert lw_color_contrast(LW_RECORD_INK, LW_RECORD_CARD) >= 7.0
+    $ assert lw_color_contrast(LW_RECORD_ACCENT, LW_RECORD_CARD) >= 4.5
     screenshot "53-t23-note-card-start"
     # 3) 玩家自述：点词卡「不太行」→ 再自由写「还行」→ 写下
     click "不太行"

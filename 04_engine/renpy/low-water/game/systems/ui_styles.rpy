@@ -5,6 +5,7 @@ init offset = -1
 
 # —— 记录层（纸）：主角自己的记录——「此刻」便签、结局卡上的那一句 ——
 define LW_RECORD_PAPER = "#E9E4D9"
+define LW_RECORD_CARD = "#F4EFE3"   # 「此刻」便签纸面（D-079 起统一用这个常量；t23 校验其对比度）
 define LW_RECORD_INK = "#23211F"
 define LW_RECORD_INK_SOFT = "#5A554C"
 define LW_RECORD_ACCENT = "#4F6E72"
@@ -49,6 +50,17 @@ init python:
         if "bg" in tags:
             return True
         return not any(t.startswith("bg_") for t in tags)
+
+    def lw_color_contrast(fg, bg):
+        """WCAG 相对亮度对比度（供无障碍/可读性回归断言用；颜色可传 '#RRGGBB' 或 Color）。"""
+        def _lin(v):
+            c = v / 255.0
+            return c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
+        a, b = Color(fg), Color(bg)
+        la = 0.2126 * _lin(a[0]) + 0.7152 * _lin(a[1]) + 0.0722 * _lin(a[2])
+        lb = 0.2126 * _lin(b[0]) + 0.7152 * _lin(b[1]) + 0.0722 * _lin(b[2])
+        hi, lo = max(la, lb), min(la, lb)
+        return (hi + 0.05) / (lo + 0.05)
 
 style lw_button is default:
     background Solid("#FFFFFF14")
@@ -104,3 +116,46 @@ style lw_leave_button_text is default:
 style lw_record_strip is frame:
     background Solid(LW_RECORD_PAPER)
     padding (34, 18, 34, 18)
+
+# 记录层（纸面）按钮：纸底墨字（D-079）
+# 世界层的 lw_button / lw_small_button 是「半透明白底 + 纸色字」，放在纸色便签上几乎看不见；
+# 「此刻」便签（background #F4EFE3）内部的按钮改用这一组，世界层按钮本体不受影响。
+style lw_record_small_button is default:
+    background Solid("#00000010")
+    hover_background Solid("#00000024")
+    selected_idle_background Solid("#4F6E7238")
+    selected_hover_background Solid("#4F6E7252")
+    padding (16, 7, 16, 7)
+    xalign 0.0
+
+style lw_record_small_button_text is default:
+    font LW_FONT_SANS
+    size 22
+    color LW_RECORD_INK
+    hover_color "#000000"
+    selected_idle_color LW_RECORD_ACCENT
+    selected_hover_color LW_RECORD_ACCENT
+    insensitive_color "#8A8478"
+    xalign 0.5
+
+# 记录层主按钮：「写下」（墨色实底、纸色字）
+style lw_record_primary_button is default:
+    background Solid("#23211F")
+    hover_background Solid("#4F6E72")
+    padding (18, 7, 18, 7)
+    xalign 0.0
+
+style lw_record_primary_button_text is default:
+    font LW_FONT_SANS
+    size 22
+    color LW_RECORD_PAPER
+    hover_color "#FFFFFF"
+    insensitive_color "#BEB8AC"
+    xalign 0.5
+
+style lw_record_button is lw_record_small_button:
+    padding (26, 12, 26, 12)
+    xalign 1.0
+
+style lw_record_button_text is lw_record_small_button_text:
+    size 24
