@@ -77,3 +77,7 @@ init python:
 
     build.documentation('*.html')
     build.documentation('*.txt')
+
+    # D-083：Android 自适应图标（RAPT 的 IconMaker 从 android.dist 根目录读取）
+    build.classify('android-icon_foreground.png', 'android-icon_foreground.png')
+    build.classify('android-icon_background.png', 'android-icon_background.png')

@@ -1,0 +1,23 @@
+{
+    "expansion": false,
+    "google_play_key": null,
+    "google_play_salt": null,
+    "heap_size": null,
+    "icon_name": "\u4f4e\u6c34\u4f4d",
+    "include_pil": false,
+    "include_sqlite": false,
+    "layout": null,
+    "name": "\u4f4e\u6c34\u4f4d",
+    "numeric_version": 1,
+    "orientation": "sensorLandscape",
+    "package": "com.apertureprism.lowwater",
+    "permissions": [
+        "VIBRATE"
+    ],
+    "source": false,
+    "store": "none",
+    "update_always": true,
+    "update_icons": true,
+    "update_keystores": false,
+    "version": "0.1.0"
+}

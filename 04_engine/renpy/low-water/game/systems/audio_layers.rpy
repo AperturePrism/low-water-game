@@ -14,6 +14,16 @@
 #   - 草稿音频可在设置里关闭（音乐/环境/SFX 与角色语音分开开关）；全程无声也能通关。语音开启时也不替代字幕。
 #   - 正式资产导入 03_audio/final/ 并登记 manifest 后，替换草稿路径并把 LW_AUDIO_AVAILABLE 置 True。
 #
+# —— D-083（2026-12-21）素材打磨第三轮（全部 AI 生成 · demo 临时资产）——
+#   - 角色语音 +6（audio_to_audio_plus，沿用既有虚构合成音色作参考，不克隆任何真实人物）：
+#     林秀兰 2（2-02 / 4-04、4-07 E-C1 复用）/ 许野 1（3-05）/ 沈青 2（3-07）/ 老吴 1（3-01），
+#     全部按台词原文触发（LW_VOICE_TEXT_CUES 26 → 32 条）。
+#   - 独立第二层环境声 +3（text_to_audio_plus，audio_pipeline 无缝循环/响度处理，均登记 LW_AUDIO_DRAFT_FILES）：
+#     amb_alley_voices（巷口街坊远景人声，白天、听不清词句，29.88 s）/
+#     amb_sewing_far（隔墙远处缝纫机声，59.365 s）/ amb_eaves_drip（雨停后屋檐慢滴水，59.4 s）。
+#     amb2 通道叠层改配这三条新文件（场景级 6 处 + label 级 3-01 / 3-02 / 3-04 / 4-05 C 支），不再复用 amb_alley_day 作叠层。
+#   - 混音表补 9 条（6 条语音目标 −17 LUFS；3 条环境叠层目标 −25 LUFS）。
+#
 # —— D-082（2026-12-21）素材打磨第二轮（全部 AI 生成 · demo 临时资产）——
 #   - 角色语音 +5（audio_to_audio_plus，沿用既有虚构合成音色作参考，不克隆任何真实人物）：
 #     沈青 1（4-03）/ 林秀兰 2（2-06、4-01）/ 许野 1（3-01）/ 老吴 1（3-02），全部按台词原文触发（LW_VOICE_TEXT_CUES）。
@@ -75,6 +85,10 @@ init 1 python:
         "sfx_sewing_stop": "audio/drafts/sfx_sewing_stop_draft.mp3",
         "sfx_bus_stop": "audio/drafts/sfx_bus_stop_draft.mp3",
         "sfx_water_lap": "audio/drafts/sfx_water_lap_draft.mp3",
+        # —— D-083 新增：独立第二层环境声（amb2 通道叠层专用，不占 LW_AUDIO_AMBIENCE_SCENES）——
+        "amb_alley_voices": "audio/drafts/amb_alley_voices_draft.mp3",
+        "amb_sewing_far": "audio/drafts/amb_sewing_far_draft.mp3",
+        "amb_eaves_drip": "audio/drafts/amb_eaves_drip_draft.mp3",
     }
 
     # 场景 → BGM 草稿（默认 BGM-A；关系/裁缝铺/姐姐家场景用 BGM-B）
@@ -222,45 +236,52 @@ init 1 python:
     # 场景内中途起雨的 label（3-01《涨水》：「傍晚五点半，天忽然黑下来，下了一阵急雨」）
     LW_AUDIO_RAIN_LABELS = ("ink_a3_01_rain_and_umbrella",)
 
-    # —— D-082 环境第二层叠加（amb2 通道；复用现有循环，不新增文件）——
+    # —— D-082 环境第二层叠加（amb2 通道）；D-083 起改配三条独立环境文件 ——
     # 值 = (LW_AUDIO_DRAFT_FILES 的环境键, 线性音量系数)；底层仍是 LW_AUDIO_AMBIENCE_SCENES / LW_AUDIO_AMBIENCE_LABELS。
-    # 只叠在室内/半室内或馆门口的「门外那层街声」，音量压到约 0.16～0.20（相对底噪再低约 14～16 dB），听感上只是背景更厚一点。
+    # D-083：amb_alley_voices（巷口街坊远景人声，白天、听不清词句）/ amb_sewing_far（隔墙远处缝纫机）/
+    #        amb_eaves_drip（雨停后屋檐慢滴水）；音量压到约 0.12～0.22（相对底噪再低约 13～18 dB），听感上只是背景更厚一点。
     LW_AUDIO_OVERLAY_SCENES = {
-        "a1_02": ("amb_alley_day", 0.18),   # 图书馆借阅室：门外的街面
-        "a2_02": ("amb_alley_day", 0.18),   # 裁缝铺：门外巷口
-        "a2_06": ("amb_alley_day", 0.18),   # 裁缝铺门口
-        "a2_08": ("amb_alley_day", 0.20),   # 单间·上午：窗外巷子
-        "a4_01": ("amb_alley_day", 0.16),   # 裁缝铺（含进店后）：门外巷子
-        "a4_04": ("amb_alley_day", 0.16),   # 裁缝铺工作台：门外巷子
+        "a1_02": ("amb_alley_voices", 0.16),   # 图书馆借阅室：门外街坊的远景人声
+        "a2_02": ("amb_alley_voices", 0.16),   # 裁缝铺：门外巷口人声
+        "a2_06": ("amb_alley_voices", 0.16),   # 裁缝铺门口：巷口人声
+        "a2_08": ("amb_alley_voices", 0.18),   # 单间·上午：窗外巷子
+        "a4_01": ("amb_alley_voices", 0.16),   # 裁缝铺（含进店后）：门外巷子人声
+        "a4_04": ("amb_alley_voices", 0.14),   # 裁缝铺工作台：门外巷子人声
     }
     LW_AUDIO_OVERLAY_LABELS = {
-        # 3-01《涨水》：堤上不叠；图书馆内 / 馆门口 / 堤下街叠一层街声；起雨与回堤上时停
+        # 3-01《涨水》：堤上不叠；馆门口 / 二楼 / 堤下街叠巷口远景人声；起雨之后的段落叠屋檐滴水；回堤上时停
         "ink_a3_01_levee_morning": None,
-        "ink_a3_01_library_arrive": ("amb_alley_day", 0.16),
-        "ink_a3_01_moving_books": ("amb_alley_day", 0.16),
-        "ink_a3_01_noon_street": ("amb_alley_day", 0.18),
-        "ink_a3_01_xuye_arrives": ("amb_alley_day", 0.16),
-        "ink_a3_01_books_with_xuye": ("amb_alley_day", 0.16),
-        "ink_a3_01_pause_steps": ("amb_alley_day", 0.16),
-        "ink_a3_01_b_honest": ("amb_alley_day", 0.16),
-        "ink_a3_01_b_busy": ("amb_alley_day", 0.16),
-        "ink_a3_01_b_silent": ("amb_alley_day", 0.16),
-        "ink_a3_01_rain_and_umbrella": None,   # 雨声接管前景，不再叠街声
+        "ink_a3_01_library_arrive": ("amb_alley_voices", 0.14),   # 馆门口沙袋边：街坊远处人声
+        "ink_a3_01_moving_books": ("amb_alley_voices", 0.12),     # 二楼整理室：楼下远处人声
+        "ink_a3_01_noon_street": ("amb_alley_voices", 0.16),      # 堤下街：街坊人声
+        "ink_a3_01_xuye_arrives": ("amb_eaves_drip", 0.16),       # 雨停后：馆门口屋檐慢滴水
+        "ink_a3_01_books_with_xuye": ("amb_eaves_drip", 0.16),
+        "ink_a3_01_pause_steps": ("amb_eaves_drip", 0.16),
+        "ink_a3_01_b_honest": ("amb_eaves_drip", 0.16),
+        "ink_a3_01_b_busy": ("amb_eaves_drip", 0.16),
+        "ink_a3_01_b_silent": ("amb_eaves_drip", 0.16),
+        "ink_a3_01_rain_and_umbrella": None,   # 雨声接管前景，不再叠
         "ink_a3_01_tail": None,
-        # 3-02《占线》：图书馆二楼整理室叠街声；回到街面/夜里单间停
-        "ink_a3_02_call2": ("amb_alley_day", 0.18),
-        "ink_a3_02_call2_after": ("amb_alley_day", 0.18),
+        # 3-02《占线》：图书馆二楼整理室叠远景人声；回到街面/夜里单间停
+        "ink_a3_02_call2": ("amb_alley_voices", 0.14),
+        "ink_a3_02_call2_after": ("amb_alley_voices", 0.14),
         "ink_a3_02_call3": None,
         "ink_a3_02_call4": None,
-        # 3-04《关着的门》：进屋说话两段叠门外街声
-        "ink_a3_04_c_knock_1": ("amb_alley_day", 0.16),
-        "ink_a3_04_c_knock_2": ("amb_alley_day", 0.16),
-        # 4-05《接住 / 没有发生》C 支：秀兰裁缝铺内叠巷子里的白天声
-        "ink_a4_05_c_start": ("amb_alley_day", 0.16),
-        "ink_a4_05_cx_start": ("amb_alley_day", 0.16),
-        "ink_a4_05_cx_work": ("amb_alley_day", 0.16),
-        "ink_a4_05_cx_pass": ("amb_alley_day", 0.18),
-        "ink_a4_05_c_tail": ("amb_alley_day", 0.16),
+        # 3-04《关着的门》：雨后的两天叠屋檐滴水；屋里说话两段叠檐滴；tail 卷帘门半开叠隔墙缝纫机
+        "ink_a3_04_day_two": ("amb_eaves_drip", 0.16),
+        "ink_a3_04_day_three": ("amb_eaves_drip", 0.14),
+        "ink_a3_04_c_knock_1": ("amb_eaves_drip", 0.16),
+        "ink_a3_04_c_knock_2": ("amb_eaves_drip", 0.16),
+        "ink_a3_04_c_knock_0": None,
+        "ink_a3_04_c_leave": None,
+        "ink_a3_04_c_wechat": None,
+        "ink_a3_04_tail": ("amb_sewing_far", 0.22),               # 卷帘门半开：缝纫机声从铺子里传出来
+        # 4-05《接住 / 没有发生》C 支：秀兰裁缝铺内叠隔墙缝纫机；cx_pass 门口路过叠巷口人声
+        "ink_a4_05_c_start": ("amb_sewing_far", 0.20),
+        "ink_a4_05_cx_start": ("amb_sewing_far", 0.20),
+        "ink_a4_05_cx_work": ("amb_sewing_far", 0.20),
+        "ink_a4_05_cx_pass": ("amb_alley_voices", 0.16),
+        "ink_a4_05_c_tail": ("amb_sewing_far", 0.20),
         "ink_a4_05_cx_tail": None,
     }
 
@@ -327,6 +348,13 @@ init 1 python:
         "「我就想，开半天也是开。开半天，下午回去躺着，谁也不欠谁的。」": "audio/voice/v_lin_a401_halfday.mp3",
         "「我还以为你回你姐那儿了。」他说这话的时候语气很平常，跟问今天吃了没一样。他拧开瓶盖，喝了一口，也没看你，「没催你。就是问一声。」": "audio/voice/v_xu_a301_notpush.mp3",
         "你下楼接过话筒。老吴没走，站在旁边擦他的搪瓷杯，擦了两下，低声说：「第三回了啊，今天。」他把杯子放下，又嘟囔了一句，「你脸色不好。楼上那点活儿，慢慢干。」": "audio/voice/v_wu_a302_slow.mp3",
+        # —— D-083 新增 6 条（林秀兰 2 / 许野 1 / 沈青 2 / 老吴 1；高光台词，均为旁白里嵌的台词原文）——
+        "「起不来就起不来。」她说，「上午没有，就下午。我是问你，又不是给你派活。」": "audio/voice/v_lin_a202_nopush.mp3",
+        "「头我不留了，台子给你留三个月。能不能干下去，看你自己。」": "audio/voice/v_lin_a407_three_months.mp3",
+        "「那就再说。」他抬起头，「到时候你想回来，就回来。想换个地方，就去换个地方。反正不会比眼下更差。」": "audio/voice/v_xu_a305_anyway.mp3",
+        "「姐不知道该怎么接你这句话。」她说，「姐想了两个月，想的都是怎么把这张表画得再细一点。姐没想到这一层。」": "audio/voice/v_shen_a307_dunno.mp3",
+        "「姐天天打电话，天天问你打没打勾。姐以为是在帮你。」她笑了一下，笑得很短，「是不是把你逼得更紧了？」": "audio/voice/v_shen_a307_tighter.mp3",
+        "「一楼靠地的，全搬。」老吴把蛇皮袋往沙袋堆上一压，拍了拍手上的沙，「合订本先搬，那些泡不起。别的书泡了还能晾，合订本泡了就是一堆纸浆。」": "audio/voice/v_wu_a301_wholefloor.mp3",
     }
 
     # —— D-075 混音表：把草稿音频的实测响度拉到同一档 ——
@@ -395,6 +423,16 @@ init 1 python:
         "audio/voice/v_lin_a401_halfday.mp3": -0.6,       # -16.4 → -17.0
         "audio/voice/v_xu_a301_notpush.mp3": -2.0,        # -15.0 → -17.0
         "audio/voice/v_wu_a302_slow.mp3": 1.6,            # -18.6 → -17.0
+        # —— D-083 新增 9 条（2026-12-21 实测 ebur128；语音 6 + 环境叠层 3）——
+        "audio/voice/v_lin_a202_nopush.mp3": -1.2,        # -15.8 → -17.0
+        "audio/voice/v_lin_a407_three_months.mp3": -0.3,  # -16.7 → -17.0
+        "audio/voice/v_xu_a305_anyway.mp3": -0.5,         # -16.5 → -17.0
+        "audio/voice/v_shen_a307_dunno.mp3": -1.2,        # -15.8 → -17.0
+        "audio/voice/v_shen_a307_tighter.mp3": -3.0,      # -14.0 → -17.0
+        "audio/voice/v_wu_a301_wholefloor.mp3": -0.5,     # -16.5 → -17.0
+        "audio/drafts/amb_alley_voices_draft.mp3": -5.3,  # -19.7 → -25.0
+        "audio/drafts/amb_sewing_far_draft.mp3": -5.0,    # -20.0 → -25.0
+        "audio/drafts/amb_eaves_drip_draft.mp3": -4.0,    # -21.0 → -25.0
     }
 
     def lw_mix_volume(path):
