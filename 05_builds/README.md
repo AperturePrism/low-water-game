@@ -1,6 +1,6 @@
 # 05_builds · 构建产物与运行说明
 
-版本：`v1.25`（`0.1.0-prototype`；Phase 7 最小可玩循环原型 + Phase 7.1 加固 + Phase 7.2 交互接入「试读正式剧本」，含第一幕 8 场 + 第二幕 2-01～2-09 + 第三幕 3-01～3-09 收官 + 第四幕 4-01～4-08 全幕收束，共 **33 场景 / 101,844 汉字**；**D-081 全量素材缺口补齐 + 能接尽接**（用户实测 v1.24 反馈「还是缺很多素材」→ 新增 6 张 AI 临时立绘：新角色老吴 `ch_laowu_calm` + 林秀兰 soft/stern、沈青 firm、许野 soft/tired；9 段 5 s 静帧微动 WebM → 27/27 背景 image 全部 `Movie`；6 条环境循环 + 10 条音效 + 14 条语音，音频草稿 12 → 28 条、语音 13 → 26 条，旧 `v_lin_a206_now` 退役；立绘按场景节点 + 21 条文本 cue 触发，环境循环覆盖 35/35 场景、SFX 16 条触发；新增 t65 素材包自检；全量 65 用例 / manifest v0.32 276 项）；沿用 **D-080 全场景背景补齐 + 应用图标替换**（16 个无背景试读场景 + 1-03 示例 + CW-02 演示接入 15 张 AI 临时背景，`LW_VISUAL_BG` 33/33、不再有 `bg paper` 场景底；9 段 5 s 静帧微动循环 WebM；应用图标：深青黑圆角方 + 红白分段水尺 + 低位纸白水线，`window_icon.png` / `icon.icns` / `icon.ico`）；沿用 **D-079 v1.22 观感走查修复**（「此刻」便签纸底墨字按钮 / 入口深色 / 输入框底框 / 纸面滚动条 / 175% 视口 350；t23 对比度断言）；主菜单副标保留；沿用 D-075～D-078 暗水面界面 / 统一调色 / 混音表 / 四幕假选项 THIN 0 / 格言扫描 / 4-08 九支平铺收束、D-072 七结局卡（无评分词）、结束屏「求助资源」、PB-10 一键静音、BGM-C 双分层、3 条结局语音）｜生成日期：2026-12-20｜对应 `main`：D-081 提交（`git log`）
+版本：`v1.26`（`0.1.0-prototype`；Phase 7 最小可玩循环原型 + Phase 7.1 加固 + Phase 7.2 交互接入「试读正式剧本」，含第一幕 8 场 + 第二幕 2-01～2-09 + 第三幕 3-01～3-09 收官 + 第四幕 4-01～4-08 全幕收束，共 **33 场景 / 101,844 汉字**；**D-082 素材打磨第二轮：老吴第二表情 + 逐句表情 cue + 高光语音 + 环境分层**（用户授权「后续你自行决策就行」→ 新增 1 张 AI 临时立绘 `ch_laowu_soft`（第 2 表情）+ 5 条高光语音，语音 26 → 31 条、立绘 10 → 11 张；`LW_VISUAL_TEXT_CUES` 4 → 28 条逐句换表情；`amb2` 第二层环境叠层通道（6 场景级 + 节点级）、`LW_VOICE_TEXT_CUES` 21 → 26 条；新增 t66 自检（截图 128～134），t48 适配；全量 66 用例 / manifest v0.33 282 项）；沿用 **D-081 全量素材缺口补齐 + 能接尽接**（用户实测 v1.24 反馈「还是缺很多素材」→ 新增 6 张 AI 临时立绘：新角色老吴 `ch_laowu_calm` + 林秀兰 soft/stern、沈青 firm、许野 soft/tired；9 段 5 s 静帧微动 WebM → 27/27 背景 image 全部 `Movie`；6 条环境循环 + 10 条音效 + 14 条语音，音频草稿 12 → 28 条、语音 13 → 26 条，旧 `v_lin_a206_now` 退役；立绘按场景节点 + 21 条文本 cue 触发，环境循环覆盖 35/35 场景、SFX 16 条触发；新增 t65 素材包自检；全量 65 用例 / manifest v0.32 276 项）；沿用 **D-080 全场景背景补齐 + 应用图标替换**（16 个无背景试读场景 + 1-03 示例 + CW-02 演示接入 15 张 AI 临时背景，`LW_VISUAL_BG` 33/33、不再有 `bg paper` 场景底；9 段 5 s 静帧微动循环 WebM；应用图标：深青黑圆角方 + 红白分段水尺 + 低位纸白水线，`window_icon.png` / `icon.icns` / `icon.ico`）；沿用 **D-079 v1.22 观感走查修复**（「此刻」便签纸底墨字按钮 / 入口深色 / 输入框底框 / 纸面滚动条 / 175% 视口 350；t23 对比度断言）；主菜单副标保留；沿用 D-075～D-078 暗水面界面 / 统一调色 / 混音表 / 四幕假选项 THIN 0 / 格言扫描 / 4-08 九支平铺收束、D-072 七结局卡（无评分词）、结束屏「求助资源」、PB-10 一键静音、BGM-C 双分层、3 条结局语音）｜生成日期：2026-12-21｜对应 `main`：D-082 提交（`git log`）
 
 > `05_builds/dist/` 下的 zip 为构建产物，按 `.gitignore` **不入 Git**（仅保留本 README / `.gitkeep`）。换机后按下方“重新构建”一条命令可复现。
 
@@ -8,8 +8,8 @@
 
 | 文件 | 大小（bytes） | SHA-256 | 说明 |
 |---|---|---|---|
-| `low-water-0.1.0-prototype-mac.zip` | 179,567,064 | `48c3008b5958586faad7de9baae1990dbfb42e64a80e77f9175d19fdb68a6dc2` | macOS 应用包 `low-water.app`（显示名「低水位」，应用图标 `icon.icns` + `window_icon.png`，未签名、未公证；**v1.25 已实机解压启动验证存活 28 s、无 traceback / errors**；含 4-01～4-08、**26 张背景 PNG / 27 个背景 image 全部为微动视频**（AI 临时素材，已统一调色）、**10 张立绘**（4 既有 + 6 新）、**27 段 WebM**（D-081 新增 9 段）、BGM-A/B + BGM-C 双分层 L1/L2 + 11 环境 + 13 SFX（28 条音频草稿）、**26 条 AI 语音**；暗水面界面；1,811 entries，`testzip()` None） |
-| `low-water-0.1.0-prototype-pc.zip` | 184,566,606 | `fe57c4a23e33df23eba0a8db68aa2e073e34b256eeb002e76adb492fbe460280` | PC 包：Windows（`low-water.exe`，已嵌入 7 个尺寸的 `icon.ico`）+ Linux（`low-water.sh`）；含同批 4-01～4-08 / 26 张背景 PNG（27 个背景 image 全 `Movie`）/ 10 张立绘 / 27 段 WebM / 28 条音频草稿 + 26 条语音；1,827 entries，`testzip()` None；**未在 Windows / Linux 实机双击验证（PB-12 仍待实机，需在对应系统解压、双击 exe / 运行 sh，留意杀软误报与未签名提示）** |
+| `low-water-0.1.0-prototype-mac.zip` | 181,399,936 | `98fb3ca21deb98f00d5aeb0d6ca9909822aec0a072d92ead6cd611672d08a841` | macOS 应用包 `low-water.app`（显示名「低水位」，应用图标 `icon.icns` + `window_icon.png`，未签名、未公证；**v1.26 已实机解压启动验证存活 28 s、无 traceback / errors**；含 4-01～4-08、**26 张背景 PNG / 27 个背景 image 全部为微动视频**（AI 临时素材，已统一调色）、**11 张立绘**（4 既有 + 6 新 + 老吴 soft）、**27 段 WebM**、BGM-A/B + BGM-C 双分层 L1/L2 + 11 环境 + 13 SFX（28 条音频草稿）、**31 条 AI 语音**；暗水面界面；1,817 entries，`testzip()` None） |
+| `low-water-0.1.0-prototype-pc.zip` | 186,401,276 | `4648d09f5947b09ad462a4e20880ab0748db4dbefbc6212fe7d09c7f9385b889` | PC 包：Windows（`low-water.exe`，已嵌入 7 个尺寸的 `icon.ico`）+ Linux（`low-water.sh`）；含同批 4-01～4-08 / 26 张背景 PNG（27 个背景 image 全 `Movie`）/ 11 张立绘 / 27 段 WebM / 28 条音频草稿 + 31 条语音；1,833 entries，`testzip()` None；**未在 Windows / Linux 实机双击验证（PB-12 仍待实机，需在对应系统解压、双击 exe / 运行 sh，留意杀软误报与未签名提示）** |
 
 校验命令（macOS）：
 
@@ -53,7 +53,7 @@ shasum -a 256 low-water-0.1.0-prototype-*.zip
 # 1) 重建 ink 生成物（ink → inkjs JSON → Ren'Py .rpy）
 node 04_engine/tools/ink_build.mjs
 
-# 2) 资产 hash 校验（应为：校验通过 276 项、失败 0，manifest v0.32）
+# 2) 资产 hash 校验（应为：校验通过 282 项、失败 0，manifest v0.33）
 python3 04_engine/tools/verify_assets.py
 
 # 3) lint（应为 0 error）
@@ -64,7 +64,7 @@ python3 04_engine/tools/verify_assets.py
 ~/Applications/renpy-8.6.2-sdk/renpy.sh ~/Applications/renpy-8.6.2-sdk/launcher distribute "$PWD/04_engine/renpy/low-water" --package pc  --destination "$PWD/05_builds/dist" --no-update
 ```
 
-自动化验收（全量 **65 条用例**，最新清单以 `04_engine/renpy/low-water/game/testcases.rpy` 的 `^testcase ` 行为准；下方为早期最小集示例，单条执行：`~/Applications/renpy-8.6.2-sdk/renpy.sh "$PWD/04_engine/renpy/low-water" test <testcase> --overwrite-screenshots`；截图输出到 `04_engine/renpy/low-water/tests/screenshots/`，重跑前先清空该目录）：
+自动化验收（全量 **66 条用例**，最新清单以 `04_engine/renpy/low-water/game/testcases.rpy` 的 `^testcase ` 行为准；下方为早期最小集示例，单条执行：`~/Applications/renpy-8.6.2-sdk/renpy.sh "$PWD/04_engine/renpy/low-water" test <testcase> --overwrite-screenshots`；截图输出到 `04_engine/renpy/low-water/tests/screenshots/`，重跑前先清空该目录）：
 
 ```bash
 for t in lw_t01_boot lw_t02_honest lw_t03_perform lw_t04_skip_and_leave lw_t05_settings \
@@ -153,6 +153,16 @@ done
 - 边界：D-073 不变——不送审、不发布试玩、不回收试玩反馈、未开始替换 AI 素材；全部新增立绘 / 微动 / 音频 / 语音均为 AI 生成 demo 临时资产。
 
 
+## 10. v1.26（D-082：素材打磨第二轮——老吴第二表情 + 逐句表情 cue + 高光语音 + 环境分层）
+
+- 触发：v1.25 交付后用户「那按你的下一轮建议继续往下跑 后续你自行决策就行」→ 按 D-081 遗留项做内部打磨（不送审、不发布试玩、不回收试玩反馈、未开始替换 AI 素材；D-073 边界不变）。
+- 生成（AI 生成 · demo 临时资产 · 后续打磨逐步替换）：1 张立绘 `ch_laowu_soft.png`（老吴·温和，900×1350 RGBA 统一立绘调色）+ 5 条高光语音（沈青 `v_shen_a403_notmuch` 4-03 / 林秀兰 `v_lin_a206_later` 2-06、`v_lin_a401_halfday` 4-01 / 许野 `v_xu_a301_notpush` 3-01 / 老吴 `v_wu_a302_slow` 3-02；I=−16 LUFS 单声道 96k MP3）。
+- 接入：`scene_visuals.rpy` 新增 `laowu soft`、`LW_VISUAL_TEXT_CUES` 4 → 28 条逐句换表情（老吴 3 / 林秀兰 14 / 沈青 2 / 许野 5）；`audio_layers.rpy` 新增 `amb2` 叠层通道（`LW_AUDIO_OVERLAY_SCENES` 6 场景 + `LW_AUDIO_OVERLAY_LABELS` 节点级 + `lw_apply_amb_overlay`，淡入 1.5 s / 淡出 0.8 s）、`LW_VOICE_TEXT_CUES` 21 → 26 条、`LW_AUDIO_MIX_DB` +5；立绘 10 → 11 张、语音 26 → 31 条。
+- 测试：新增 t66 素材打磨自检（`lw_t66_d082_polish`，截图 128～134：1-02 老吴 calm→soft、1-05 林师傅 stern→soft、3-01 许野 soft、3-02 老吴 soft、4-05 林师傅 soft；5 条新语音触发断言、`amb2` 叠层映射 / 状态键断言）；t48 适配（4-05 C 支「你不用好起来…」表情 cue → 97 / 98 截图处断言 `linxiulan calm` → `linxiulan soft`）；lint EXIT=0（3,648 dialogue blocks / 3,894 words / 117,893 characters / 143 menus / 39 images / 43 screens）；全量逐用例 66/66 PASSED；`verify_assets.py` 通过 282 项 / 失败 0（manifest v0.33）。
+- 包：`low-water-0.1.0-prototype-mac.zip` 181,399,936 B `98fb3ca2…`（1,817 entries，`testzip()` None；解压 `/tmp/lw_verify_v126` 启动存活 28 s、无 traceback、stdout 无 error）；`low-water-0.1.0-prototype-pc.zip` 186,401,276 B `4648d09f…`（1,833 entries，`testzip()` None；31 条语音 / 11 张立绘均在包内，6 项新资产逐字节一致）。PC 实机双击仍待 Windows / Linux 环境（PB-12）。
+- 边界：D-073 不变。
+
+
 | 版本 | 日期 | 变更 |
 |---|---|---|
 | v1.0 | 2026-12-19 | 首版：macOS 与 PC（Windows + Linux）原型包、校验和、运行与重建说明、验收摘要、待确认项 |
@@ -181,3 +191,4 @@ done
 | v1.23 | 2026-12-20 | D-079 v1.22 观感走查修复：此刻便签（纸面）内 6 个按钮改记录层纸底墨字样式（修 D-075 遗留对比度 bug）、右上「此刻」入口改深色底 + 浅水色字、输入框底框 + 纸面滚动条 + 175% 视口 350；t23 增对比度断言；主菜单副标决定保留；新校验和（mac `bf47decb…` 116,436,178 B / 1,743 entries，启动约 2 分钟存活无 traceback；pc `0dc17119…` 122,264,515 B / 1,759 entries）；64/64 用例、lint EXIT=0（3,635 blocks）、verify_assets 204 项（manifest v0.30） |
 | v1.24 | 2026-12-20 | D-080 全场景背景补齐 + 应用图标替换：15 张 AI 背景 + 9 段 5 s 静帧微动 WebM + 新应用图标（`window_icon.png` / `icon.icns` / `icon.ico`）；`LW_VISUAL_BG` 33/33 + `s_1_03` / `s_cw02`，不再有 `bg paper` 场景底；t37 重写 + t45 / t46 过期断言修正；新校验和（mac `f97deb6d…` 165,632,195 B / 1,767 entries，启动存活 >30 s 无 traceback；pc `9e6ea06a…` 170,634,952 B / 1,783 entries）；64/64 用例、lint EXIT=0（32 images）、verify_assets 232 项（manifest v0.31） |
 | v1.25 | 2026-12-20 | D-081 全量素材缺口补齐 + 能接尽接：6 张 AI 立绘（老吴 + 3 主角表情变体）+ 9 段 5 s 静帧微动 WebM（27/27 背景 image 全 `Movie`）+ 6 环境循环 + 10 SFX + 14 语音（退役 `v_lin_a206_now`）；立绘按节点 + 文本 cue 触发、环境 35/35 场景；新增 t65，t42 / t43 / t54～t57 断言适配；新校验和（mac `48c3008b…` 179,567,064 B / 1,811 entries，启动存活 28 s 无 traceback；pc `fe57c4a2…` 184,566,606 B / 1,827 entries）；65/65 用例、lint EXIT=0（38 images）、verify_assets 276 项（manifest v0.32） |
+| v1.26 | 2026-12-21 | D-082 素材打磨第二轮：老吴第二表情立绘 `ch_laowu_soft` + 5 条高光语音（语音 31 条 / 立绘 11 张）+ 逐句表情 cue（4 → 28）+ `amb2` 第二层环境叠层通道 + t66 自检（截图 128～134）；全量 66 用例通过、manifest v0.33 282 项；新校验和（mac `98fb3ca2…` 181,399,936 B / pc `4648d09f…` 186,401,276 B） |
