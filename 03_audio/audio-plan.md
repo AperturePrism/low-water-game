@@ -2,7 +2,7 @@
 
 | 字段 | 内容 |
 |---|---|
-| 版本 | v0.7（D-055 草稿接入；D-057 音频默认保留；D-060 全 AI 制作口径 + D-061 音频替换调研；D-063 R1 落地；**D-069 素材扩充包**：BGM-B + 4 环境循环 + 2 SFX + 7 条 AI 合成角色语音接入；BGM-C 被版权相似性检查拦截未重试） |
+| 版本 | v0.9（D-055 草稿接入；D-057 音频默认保留；D-060 全 AI 制作口径 + D-061 音频替换调研；D-063 R1 落地；D-069 扩充包 v1；D-071 扩充包 v2（BGM-C 曾被拦截）；**D-072 BGM-C《低水位夜》程序化双分层 L1/L2 补齐并首次双通道播放 + 3 条结局语音（语音 13 条）接入 4-06～4-08**） |
 | 日期 | 2026-12-20 |
 | 状态 | 需求与设计原则文档；**最终音频文件尚未产出**；D-046 已产出 2 条 AI 草稿（`drafts/ai-draft_bgm_dike_base.m4a`、`drafts/ai-draft_amb_rain.wav`）；按用户要求（D-055）其转码派生版 `bgm_dike_a_draft.mp3` / `amb_rain_draft.mp3` 已作为**运行期占位**接入 Ren'Py（可设置关闭，非最终资产；见 §8 与 `00_docs/asset-manifest.md` NA-94 / NA-95） |
 | 首要原则 | 声音设计原则优先于工具；**BGM 是可叠加的层，不是单条完整曲目**；环境音循环必须无缝；**不用惊悚音效表现“状态不好”** |
@@ -133,6 +133,23 @@
 
 ---
 
+## 7.6 D-072 BGM-C 程序化双分层与 3 条结局语音（2026-12-20）
+
+- **BGM-C《低水位夜》补齐（替代被拦截的 `text_to_music` 路线）**：原请求被平台版权相似性检查拦截并提示不要重试，未重试、未换词绕过；改用**纯标准库程序化合成**（`/tmp/lw_gen_bgm_c.py` 生成 60 s WAV，非生成式模型、非采样、无低频脉冲 / 心跳），经 `audio_pipeline.py process --kind bgm --min-duration 59` 循环 / 响度 / 真峰值处理：
+  - L1 基础环境层 `bgm_night_low_l1_draft.mp3`（NA-193）：1,085,547 B / 59.4 s / −23.9 LUFS / TP −14.1 dBFS / 44.1 kHz 立体声；夜风式长音 pad 铺底。
+  - L2 极简旋律层 `bgm_night_low_l2_draft.mp3`（NA-194）：288,051 B / 59.4 s / −25.0 LUFS / TP −16.6 dBFS / 44.1 kHz 立体声；稀疏拨音，最多 1–2 个持续音，不构成旋律高潮。
+  - 原档 `~/LowWaterAssets/audio_src/asset-pack-v3/bgm_night_low_l{1,2}_src.wav` 不进 Git。
+- **引擎双通道**：`audio_layers.rpy` `LW_AUDIO_BGM_SCENES` 的 `a4_06` / `a4_07` / `a4_08` → `"bgm_night_low"`；`lw_sync_scene_audio` 遇 `bgm_night_low` 时停 `bgm_l2` 单轨，同时播 `bgm_l1`（L1）与 `bgm_l2`（L2）；非双分层场景若 `bgm_l1` 在播则停止并在 `bgm_l2` 播单轨；`lw_set_maintenance_layer` 仍只调 `bgm_l2`，`maintenance >= 4` 时只把 L2 缓降 3 dB——**“只降旋律层”首次在运行期成立**。
+- **环境**：4-06 `amb_dike_wind`；4-07 场景入口 `amb_night_low`，按结局 label 切 `amb_night_low`（`e_a1` / `e_a2` / `e_b2` / `e0_a`）/ `amb_alley_night`（`e_b1` / `e0_b`）/ `amb_tailor`（`e_c1` / `e_c2` / `e0_c`）/ `amb_dike_wind`（`e0_common`）；4-08 `amb_dike_wind`。
+- **3 条结局语音**（`text_to_audio_plus`，虚构合成音色，不克隆真人；loudnorm I=-16:TP=-1.5:LRA=11，44.1 kHz 单声道 96k MP3；SET-22 可关）：
+  - 沈青 `v_shen_a407_door.mp3`（NA-195，78,725 B / 6.48 s）「我买了菜。你要是今天不想让我进去，我把菜放门口就走。」（E-A1 / E-0 A）
+  - 许野 `v_xu_a407_nextday.mp3`（NA-196，46,438 B / 3.80 s）「那就第二天再发。我又不催你。」（E-B1 / E-0 B）
+  - 林秀兰 `v_lin_a407_buttons.mp3`（NA-197，28,570 B / 2.308 s）「这筐大的分得不对。」（E-C1）
+  - 按「」原文由 `LW_VOICE_TEXT_CUES` 回调触发；语音总数 10 → 13 条（NA-153～159、NA-172～174、NA-195～197）；原档 `~/LowWaterAssets/audio_src/asset-pack-v3/`。
+- **仍存偏差**：L3 事件层（“有人来了”暖音渐入）未做；BGM-A/B 仍为单轨；离开场景仍直接停止（0 s 淡出）；结局语音与既有语音一样存在 `audio_pipeline.py measure` 报 TP>0 的口径现象（未改动既有语音）。全部音频仍标“程序化 / AI 生成 · demo 临时资产 · 后续打磨逐步替换”，非最终配乐。
+
+---
+
 ## 8. D-055 草稿接入现状与偏差说明（2026-12-19，非最终资产）
 
 - **用户要求**：“最后接入音频的草稿”——把 D-046 的 2 条 AI 音频草稿接入 Ren'Py，先让试玩能听见声音，同时保持草稿性质、可关闭、可替换。
@@ -162,3 +179,4 @@
 | v0.6 | 2026-12-20 | D-063 / D-065：R1 落地（`audio_pipeline.py` 处理 NA-94 / NA-95：无缝 + 响度 / 真峰值达标）；§8 补 R1 数据与 D-060 标注口径 / SET-21 新文案 |
 | v0.7 | 2026-12-20 | D-069：音频扩充包落地（BGM-B、4 环境、2 SFX、7 语音；BGM-C 被版权相似性检查拦截未重试）；新增 §7.5；SET-22 角色语音独立开关 |
 | v0.8 | 2026-12-20 | D-071：音频扩充包 v2——4-05 三条核心台词语音（沈青 / 许野 / 林秀兰，虚构合成音色，loudnorm I=-16:TP=-1.5，SET-22 可关）+ 雨落伞面 SFX（`sfx_rain_umbrella_draft.mp3`，loudnorm I=-20:TP=-3）+ 按 knot 的 `LW_AUDIO_AMBIENCE_LABELS` 环境切换（`amb_rain` / `amb_alley_night` / `amb_tailor`）；运行期语音 7 → 10 条、SFX 2 → 3 条、草稿音频 9 → 10 条 |
+| v0.9 | 2026-12-20 | D-072：BGM-C《低水位夜》程序化双分层 L1/L2（NA-193/194，59.4 s；−23.9 / −25.0 LUFS）补齐并首次以 `bgm_l1` + `bgm_l2` 双通道播放（`maintenance>=4` 仅 L2 缓降 3 dB）；3 条结局语音（NA-195～197）接入 4-07 / E-0，语音 10 → 13；新增 §7.6；t52～t62 |

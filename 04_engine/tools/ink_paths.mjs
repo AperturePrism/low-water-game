@@ -31,7 +31,7 @@ function snapshot(story) {
   for (const k of ['flag_a1_hesitated', 'flag_faked_ticks', 'flag_sank', 'flag_cwc02_played', 'flag_c3_took', 'flag_a3_open', 'flag_b2_pact', 'flag_e0_happened']) {
     if (story.variablesState[k] === true) o[k] = true;
   }
-  for (const k of ['w1_pick', 'main_line', 'e0_tail']) {
+  for (const k of ['w1_pick', 'main_line', 'e0_tail', 'ending_id', 'ending_tail']) {
     const v = story.variablesState[k];
     if (v) o[k] = v;
   }

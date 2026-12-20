@@ -2,9 +2,9 @@
 
 | 字段 | 内容 |
 |---|---|
-| 版本 | v1.4（D-046 初版；D-049 R1–R6 按推荐；D-060 / D-061 全 AI 口径；D-069 AI 素材扩充包 v1；**D-071（2026-12-20）AI 素材扩充包 v2**：BG-10 公交站背景 + 微动 WebM + 3 条核心台词语音 + 雨伞 SFX 接入 30 场景（4-05）；运行期 10 背景 / 4 立绘 / 8 WebM / 10 音频草稿 / 10 语音） |
+| 版本 | v1.5（D-046 初版；D-049 R1–R6 按推荐；D-060 / D-061 全 AI 口径；D-069 AI 素材扩充包 v1；D-071 扩充包 v2；**D-072（2026-12-20）第四幕收束素材**：BG-11 安澜堤秋日水尺静帧 + 微动 WebM、BGM-C《低水位夜》程序化双分层 L1/L2、3 条结局语音接入 33 场景（4-06～4-08）；运行期 11 背景 / 4 立绘 / 9 WebM / 12 音频草稿 / 13 语音） |：BG-10 公交站背景 + 微动 WebM + 3 条核心台词语音 + 雨伞 SFX 接入 30 场景（4-05）；运行期 10 背景 / 4 立绘 / 8 WebM / 10 音频草稿 / 10 语音） |
 | 日期 | 2026-12-20 |
-| 状态 | D-071：运行期美术 14 张（10 背景 + 4 立绘）、8 段 WebM 微动循环（含旧 NA-119）、10 条音频草稿（BGM-A/B、5 环境、3 SFX）、10 条 AI 合成角色语音已接入 30 个试读场景（至 4-05）；**仍不设人工画师 / 配音 / 混音**，后续打磨逐步替换 |
+| 状态 | D-072：运行期美术 15 张（11 背景 + 4 立绘）、9 段 WebM 微动循环（含旧 NA-119）、12 条音频草稿（BGM-A/B、BGM-C 双分层 L1/L2、5 环境、3 SFX）、13 条 AI 合成角色语音已接入 33 个试读场景（至 4-08，全剧收束）；**仍不设人工画师 / 配音 / 混音**，后续打磨逐步替换 |
 | 一句话 | 静态图打底、音频托底、视频只做“呼吸”不做“演出”；**demo 全 AI 素材与 AI 制作、不设人工岗位；后续打磨按资产清单逐项替换 AI 素材**（D-060） |
 | 关联 | `02_art/visual-direction.md`、`02_art/art-agent-brief.md`、`02_art/moodboard/style-review.md`、`03_audio/audio-plan.md`、`00_docs/production-plan.md`、`00_docs/asset-manifest.md` §1.2–§1.3、`00_docs/ethics-guidelines.md`、`00_docs/decision-log.md` D-046 |
 
@@ -195,6 +195,15 @@
 
 ---
 
+## 10.1 D-072 落地进度（2026-12-20，第四幕收束素材 + BGM-C 补齐）
+
+- **BG-11 安澜堤·秋日水尺与桂花**：`image_gen`（seedream_5.5）1920×1080 PNG（NA-191，原图 2047×1152 归档 `~/LowWaterAssets/art_src/asset-pack-v3/bg_11_dike_autumn_raw.png`）；`ffmpeg zoompan` 5.0 s / 1280×720 / 24 fps / VP9 静音微动循环（NA-192，`bg11_dike_autumn_loop.webm`）；`scene_visuals.rpy` 以 `Movie` 接入 4-06 / 4-07 E-0 与 `e0_common` / 4-08。
+- **BGM-C《低水位夜》双分层补齐**：原 `text_to_music` 请求被版权相似性检查拦截未重试；改用纯标准库程序化合成（`/tmp/lw_gen_bgm_c.py`，非生成式模型 / 非采样 / 无低频脉冲 / 无心跳），经 `audio_pipeline.py` 循环 / 响度 / 真峰值处理：L1 基础环境层 59.4 s / −23.9 LUFS / TP −14.1 dBFS（NA-193）；L2 极简旋律层 59.4 s / −25.0 LUFS / TP −16.6 dBFS（NA-194）。`audio_layers.rpy` 首次以 `bgm_l1` + `bgm_l2` 双通道播放，`maintenance >= 4` 仅 L2 缓降 3 dB。原档 `~/LowWaterAssets/audio_src/asset-pack-v3/bgm_night_low_l{1,2}_src.wav`。
+- **3 条结局语音**：`text_to_audio_plus`（虚构合成音色，不克隆真人；loudnorm I=-16:TP=-1.5:LRA=11，44.1 kHz 单声道 96k MP3）：`v_shen_a407_door.mp3`（NA-195 / 6.48 s / 78,725 B / https://aka.doubaocdn.com/s/aznEsLMBmF）、`v_xu_a407_nextday.mp3`（NA-196 / 3.80 s / 46,438 B / https://aka.doubaocdn.com/s/BZuEFmmBDv）、`v_lin_a407_buttons.mp3`（NA-197 / 2.308 s / 28,570 B / https://aka.doubaocdn.com/s/dIofQ2vOEZ）；按 4-07 / E-0 台词原文由 `LW_VOICE_TEXT_CUES` 触发，SET-22 可关；原档 WAV 归档 `~/LowWaterAssets/audio_src/asset-pack-v3/`。
+- **状态**：运行期 11 背景 / 4 立绘 / 9 段 WebM（NA-119 + 8 段静帧微动） / 12 条音频草稿 / 13 条语音；manifest v0.24（NA-179～NA-197，verify_assets 201 项）；全部仍为“AI 生成 / 程序化 · demo 临时资产 · 后续打磨逐步替换”。
+
+---
+
 ## 11. 版本记录
 
 | 版本 | 日期 | 变更 |
@@ -204,3 +213,4 @@
 | v1.2 | 2026-12-19 | D-060 / D-061：新增 §0 口径更新——demo 全 AI 素材与 AI 制作（无人工画师 / 配音 / 混音），后续逐步替换 AI 素材；R1 / R4 原人工前置作废；音频替换调研见 `03_audio/audio-replacement-research.md` |
 | v1.3 | 2026-12-20 | D-069：AI 素材扩充包落地（10 静帧 / 6 微动 WebM / BGM-B / 4 环境 / 2 SFX / 7 语音；BGM-C 被版权检查拦截未重试）；新增 §10 落地进度；运行期全 AI 临时资产接入 29 场景 |
 | v1.4 | 2026-12-20 | D-071：AI 素材扩充包 v2（BG-10 公交站背景 + 微动 WebM、3 条 4-05 核心台词语音、雨伞 SFX）；运行期接入 30 场景；D-070 纸面 UI 主题（`ui_styles.rpy` / `screens.rpy` / `gui.rpy`） |
+| v1.5 | 2026-12-20 | D-072：第四幕收束素材（BG-11 静帧 + 微动 WebM、BGM-C 程序化双分层 L1/L2、3 条结局语音）；运行期 11 背景 / 4 立绘 / 9 WebM / 12 音频草稿 / 13 语音；接入 33 场景（4-06～4-08）；新增 §10.1 |

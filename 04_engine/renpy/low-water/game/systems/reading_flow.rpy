@@ -1,5 +1,5 @@
-# 《低水位》正式剧本试读流程（Phase 7.2 交互接入：第一幕 → 第四幕 4-05）
-# 画面（D-056 / D-068 / D-069）：试读进入场景时调用 lw_apply_scene_visual(key)；多背景、微动循环、林秀兰 / 许野 / 沈青立绘按剧情节点显示。
+# 《低水位》正式剧本试读流程（Phase 7.2 交互接入：第一幕 → 第四幕 4-08，共 33 场景 / 7 结局）
+# 画面（D-056 / D-068 / D-069 / D-072）：试读进入场景时调用 lw_apply_scene_visual(key)；多背景、微动循环、林秀兰 / 许野 / 沈青立绘按剧情节点显示。
 # 数据来源：01_narrative/ink/act1、act2、act3、act4（经 04_engine/tools/ink_build.mjs 转换 → game/ink_generated/）
 # 入口：主菜单「试读正式剧本」→ label lw_reading_start
 # 说明：本流程不改变既有原型入口（Start() → label start → 1-03 + CW-02 演示）；两者共用 L1 总警告与设置。
@@ -35,6 +35,12 @@
 #     main_line 与该线 accuracy==2 / exposure==3 / maintenance<=2 + 入口旗标（flag_a3_open / flag_b2_pact / flag_c3_took）判定：
 #     满足 → 该线接住版（e0_tail=A/B/C、flag_e0_happened=true）；否则 → 该线 X 版（e0_tail=X）。4-05 内不改任何叙事轴；
 #     每变体 1 次零变量“回应选择” + 接住版 4 处 / X 版 2 处微选项 + 3 组手记 + note_self。
+#   · 第四幕 4-06《泥线》（仅 CW-01 基本质地）：直接播放，不弹提示卡（D-072）；4-05 之后回到安澜堤水尺，只读不改任何轴；
+#     按 maintenance / place / flag_e0_happened + e0_tail / main_line + 入口旗标 / note_self 产生变体；3 组手记 + 3 处微选项 + 1 次零变量三选一回应。
+#   · 第四幕 4-07《后来的事》（仅 CW-01 基本质地）：直接播放，不弹提示卡（D-072）；按 4-05 旗标与主线只读路由 7 个结局
+#     （E-0《对的那句》三尾版、E-A1/A2、E-B1/B2、E-C1/C2），写 ending_id / ending_tail 供结局卡读取；每个结局 3 组手记 + 2 处微选项。
+#   · 第四幕 4-08《水位》（仅 CW-01 基本质地）：直接播放，不弹提示卡（D-072）；按 ending_id 三段收束 + 片尾字幕 + 求助资源指引；
+#     末尾回到试读结束屏（提供「求助资源」按钮）。
 #   · 跳过任何场景都只换一句摘要，不改变 ink 变量（与播放路径共用同一入口之后的变量状态为零）。
 
 define LW_READING_SCENES = [
@@ -116,6 +122,9 @@ define LW_READING_SCENES = [
     },
     {"key": "a4_04", "title": "4-04 工作台", "cw": ["01"]},
     {"key": "a4_05", "title": "4-05 接住 / 没有发生", "cw": ["01"]},
+    {"key": "a4_06", "title": "4-06 泥线", "cw": ["01"]},
+    {"key": "a4_07", "title": "4-07 后来的事", "cw": ["01"]},
+    {"key": "a4_08", "title": "4-08 水位", "cw": ["01"]},
 ]
 
 
@@ -174,6 +183,50 @@ screen lw_reading_prompt(title, desc):
 
 
 # ---------------------------------------------------------------------------
+# 结局卡（D-072）：只显示标题与一句台词；不出现 Good / Bad / True、分数、完成度、百分比
+# ---------------------------------------------------------------------------
+define LW_ENDING_CARDS = {
+    "E-0": ("对的那句", "水尺上的泥线还在。她往下比了比——今天的水，比泥线低了一大截。"),
+    "E-A1": ("在门口", "表从冰箱上拿下来了。冰箱空了半边，贴纸还留着。"),
+    "E-A2": ("按时", "这个月的格子，全勾上了。"),
+    "E-B1": ("并排", "十点差五分。她发过去一个字：在。他回：嗯。"),
+    "E-B2": ("没开灯", "后来有人路过洪闸巷，七号楼一楼没有开灯。"),
+    "E-C1": ("有位置", "她把包书皮的纸裁得笔直，像林师傅那样。"),
+    "E-C2": ("隔壁", "布鞋是新的，走路不响。她没有回头。"),
+}
+
+init python:
+
+    def lw_ending_card_data():
+        eid = getattr(store, "inkv_ending_id", "") or ""
+        title, line = LW_ENDING_CARDS.get(eid, ("后来的事", "日子还在往前过。"))
+        return title, line
+
+
+screen lw_ending_card():
+
+    modal True
+    zorder 188
+
+    $ _ec_title, _ec_line = lw_ending_card_data()
+
+    add Solid(LW_PAPER)
+
+    vbox:
+        xalign 0.5
+        yalign 0.5
+        xsize 940
+        spacing 26
+
+        text "结局" size 22 color LW_INK_SOFT xalign 0.5
+        text "《" + _ec_title + "》" size 50 font LW_FONT_SERIF color LW_INK xalign 0.5
+        null height 6
+        text _ec_line size 26 color LW_INK xalign 0.5 text_align 0.5
+        null height 14
+        textbutton "继续" action Return(True) style "lw_button" xalign 0.5
+
+
+# ---------------------------------------------------------------------------
 # 试读结束屏
 # ---------------------------------------------------------------------------
 screen lw_reading_end():
@@ -191,9 +244,9 @@ screen lw_reading_end():
 
         text "试读结束" size 46 font LW_FONT_SERIF color LW_INK
 
-        text "你读完了第一幕 1-01 ～ 1-08、第二幕 2-01 ～ 2-09、第三幕 3-01 ～ 3-09 与第四幕 4-01 ～ 4-05（共 30 个场景，1-03 沿用示例场景）。" size 24 color LW_INK
+        text "你读完了第一幕 1-01 ～ 1-08、第二幕 2-01 ～ 2-09、第三幕 3-01 ～ 3-09 与第四幕 4-01 ～ 4-08（共 33 个场景，1-03 沿用示例场景）。" size 24 color LW_INK
 
-        text "第四幕 4-06 ～ 4-08 尚未接入；台词与故事线将由团队继续打磨。" size 24 color LW_INK
+        text "七个结局与片尾字幕已经接入；台词与故事线将由团队继续打磨。" size 24 color LW_INK
 
         text "这段试读里没有任何数值、进度条、图标或提示音出现。" size 22 color LW_INK_SOFT
 
@@ -201,6 +254,7 @@ screen lw_reading_end():
             spacing 20
             textbutton "重新开始" action Return("restart") style "lw_button"
             textbutton "返回标题" action Return("menu") style "lw_button"
+            textbutton "求助资源" action Show("lw_resources") style "lw_button"
 
 
 # ---------------------------------------------------------------------------
@@ -294,13 +348,17 @@ label lw_reading_start:
     call lw_reading_play("a3_08", "3-08 坐在堤上的人", ["01", "02"], "“撑不下去”的念头（不含任何方法或过程描写）。按你的设置，这段默认跳过并显示一句摘要。", "那一晚你在堤上坐了很久。后来有人来了。")
     call lw_reading_play("a3_09", "3-09 最低的一格", ["01"], "", "")
 
-    call screen lw_chapter_card("第四幕　学会在低水位里站立", "4-01 ～ 4-05（试读）")
+    call screen lw_chapter_card("第四幕　学会在低水位里站立", "4-01 ～ 4-08（试读）")
 
     call lw_reading_play("a4_01", "4-01 木牌", ["01"], "", "")
     call lw_reading_play("a4_02", "4-02 十点前", ["01"], "", "")
     call lw_reading_play("a4_03", "4-03 一床被单", ["01", "04"], "关系里的催促、条件式的关心与一次站在门口的谈话：姐姐送来晒过的被单，没有像从前那样直接进门。", "周六上午，姐姐送来一床晒过的被单，站在门口没有进来。你给了她一个回答。")
     call lw_reading_play("a4_04", "4-04 工作台", ["01"], "", "")
     call lw_reading_play("a4_05", "4-05 接住 / 没有发生", ["01"], "", "")
+    call lw_reading_play("a4_06", "4-06 泥线", ["01"], "", "")
+    call lw_reading_play("a4_07", "4-07 后来的事", ["01"], "", "")
+    call screen lw_ending_card
+    call lw_reading_play("a4_08", "4-08 水位", ["01"], "", "")
 
     $ lw_stop_all_audio()
     call screen lw_reading_end

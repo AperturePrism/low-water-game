@@ -6,10 +6,11 @@
 # 当前接入的是 AI 生成 · demo 临时资产（后续打磨逐步替换；详见 00_docs/asset-manifest.md、D-055 / D-060 / D-069）：
 #   - bgm_dike_a_draft.mp3：BGM-A《低水位日常》草稿（audio_pipeline R1 处理，59.4s 循环，−20.3 LUFS）。
 #   - bgm_rel_b_draft.mp3：BGM-B《关系》草稿（text_to_music 生成 60s，audio_pipeline 处理，59.4s 循环）。
-#     BGM-C《低水位夜》原定文生音乐请求被平台版权相似性检查拦截，未重试；夜戏改用 amb_night_low_draft 环境铺底 + BGM-A。
+#     BGM-C《低水位夜》由纯标准库程序化合成（非生成式模型、非采样）双分层：bgm_night_low_l1_draft.mp3（L1 夜风 pad）
+#     + bgm_night_low_l2_draft.mp3（L2 稀疏拨音）；4-06～4-08 走 bgm_l1/bgm_l2 双通道叠加，maintenance>=4 时仅 L2 缓降 3dB。
 #   - amb_rain / amb_tailor / amb_alley_night / amb_dike_wind / amb_night_low_draft.mp3：5 条环境循环草稿（均经 audio_pipeline 循环/响度/真峰值处理）。
 #   - sfx_sewing_draft.mp3 / sfx_buttons_draft.mp3：日常音效草稿（loudnorm 归一）。
-#   - audio/voice/*.mp3：7 条角色语音草稿（text_to_audio_plus，虚构合成音色，不克隆任何真实人物；loudnorm 归一）。
+#   - audio/voice/*.mp3：13 条角色语音草稿（text_to_audio_plus，虚构合成音色，不克隆任何真实人物；loudnorm 归一）。
 #   - 草稿音频可在设置里关闭（音乐/环境/SFX 与角色语音分开开关）；全程无声也能通关。语音开启时也不替代字幕。
 #   - 正式资产导入 03_audio/final/ 并登记 manifest 后，替换草稿路径并把 LW_AUDIO_AVAILABLE 置 True。
 
@@ -30,6 +31,8 @@ init 1 python:
     LW_AUDIO_DRAFT_FILES = {
         "bgm_dike_a": "audio/drafts/bgm_dike_a_draft.mp3",
         "bgm_rel_b": "audio/drafts/bgm_rel_b_draft.mp3",
+        "bgm_night_low_l1": "audio/drafts/bgm_night_low_l1_draft.mp3",
+        "bgm_night_low_l2": "audio/drafts/bgm_night_low_l2_draft.mp3",
         "amb_rain": "audio/drafts/amb_rain_draft.mp3",
         "amb_tailor": "audio/drafts/amb_tailor_draft.mp3",
         "amb_alley_night": "audio/drafts/amb_alley_night_draft.mp3",
@@ -53,6 +56,9 @@ init 1 python:
         "a4_03": "bgm_rel_b",
         "a4_04": "bgm_rel_b",
         "a4_05": "bgm_rel_b",
+        "a4_06": "bgm_night_low",
+        "a4_07": "bgm_night_low",
+        "a4_08": "bgm_night_low",
     }
 
     # 场景 → 环境草稿（每个场景至多一条；雨 > 巷夜 > 裁缝铺 > 江堤 > 夜晚）
@@ -73,6 +79,9 @@ init 1 python:
         "a4_01": "amb_tailor",
         "a4_02": "amb_alley_night",
         "a4_04": "amb_tailor",
+        "a4_06": "amb_dike_wind",
+        "a4_07": "amb_night_low",
+        "a4_08": "amb_dike_wind",
     }
     # 雨天环境草稿出现场景（兼容旧常量；2-03《梅雨》、3-03《四天》）
     LW_AUDIO_RAIN_SCENES = ("a2_03", "a3_03")
@@ -85,6 +94,17 @@ init 1 python:
         "ink_a4_05_c_start": "amb_tailor",
         "ink_a4_05_cx_work": "amb_tailor",
         "ink_a4_05_cx_pass": "amb_tailor",
+        # 4-07 同一场景内按结局切换环境（D-072）
+        "ink_a4_07_e_a1": "amb_night_low",
+        "ink_a4_07_e_a2": "amb_night_low",
+        "ink_a4_07_e_b1": "amb_alley_night",
+        "ink_a4_07_e_b2": "amb_night_low",
+        "ink_a4_07_e_c1": "amb_tailor",
+        "ink_a4_07_e_c2": "amb_tailor",
+        "ink_a4_07_e0_a": "amb_night_low",
+        "ink_a4_07_e0_b": "amb_alley_night",
+        "ink_a4_07_e0_c": "amb_tailor",
+        "ink_a4_07_e0_common": "amb_dike_wind",
     }
     # 场景内中途起雨的 label（3-01《涨水》：「傍晚五点半，天忽然黑下来，下了一阵急雨」）
     LW_AUDIO_RAIN_LABELS = ("ink_a3_01_rain_and_umbrella",)
@@ -114,6 +134,10 @@ init 1 python:
         "「你不想说就不说。我送你到巷口，到了你上去，我在这儿站一会儿再走。」": "audio/voice/v_shen_a405_catch.mp3",
         "「你姐那些话，你听不进去就不听。可你要是哪天自己的话也听不进去了，记得跟我说一声。我不劝你，我就陪你骂两句。」": "audio/voice/v_xu_a405_catch.mp3",
         "「你不用好起来，我才能叫你。你不好，也可以来。」": "audio/voice/v_lin_a405_catch.mp3",
+        # 4-07 三结局核心台词（A1 / B1 / C1；E-0 各尾版复用同一原文）
+        "「我买了菜。你要是今天不想让我进去，我把菜放门口就走。」": "audio/voice/v_shen_a407_door.mp3",
+        "「那就第二天再发。我又不催你。」": "audio/voice/v_xu_a407_nextday.mp3",
+        "「这筐大的分得不对。」": "audio/voice/v_lin_a407_buttons.mp3",
     }
 
     def lw_draft_audio_enabled():
@@ -162,9 +186,21 @@ init 1 python:
             return
 
         bgm_key = LW_AUDIO_BGM_SCENES.get(scene_key, "bgm_dike_a")
-        if store.lw_current_bgm_key != bgm_key or not renpy.music.get_playing(channel="bgm_l2"):
-            renpy.music.play(LW_AUDIO_DRAFT_FILES[bgm_key], channel="bgm_l2", loop=True, fadein=2.0)
-            store.lw_current_bgm_key = bgm_key
+        if bgm_key == "bgm_night_low":
+            # BGM-C 双分层：L1 环境铺底 + L2 稀疏旋律（maintenance>=4 时 L2 缓降，见 lw_set_maintenance_layer）
+            if (store.lw_current_bgm_key != bgm_key
+                    or not renpy.music.get_playing(channel="bgm_l1")
+                    or not renpy.music.get_playing(channel="bgm_l2")):
+                renpy.music.stop(channel="bgm_l2", fadeout=0.0)
+                renpy.music.play(LW_AUDIO_DRAFT_FILES["bgm_night_low_l1"], channel="bgm_l1", loop=True, fadein=2.0)
+                renpy.music.play(LW_AUDIO_DRAFT_FILES["bgm_night_low_l2"], channel="bgm_l2", loop=True, fadein=2.0)
+                store.lw_current_bgm_key = bgm_key
+        else:
+            if store.lw_current_bgm_key != bgm_key or not renpy.music.get_playing(channel="bgm_l2"):
+                if renpy.music.get_playing(channel="bgm_l1"):
+                    renpy.music.stop(channel="bgm_l1", fadeout=0.0)
+                renpy.music.play(LW_AUDIO_DRAFT_FILES[bgm_key], channel="bgm_l2", loop=True, fadein=2.0)
+                store.lw_current_bgm_key = bgm_key
 
         # 维持成本缓变（读取当前叙事状态，仅场景切换处更新）
         lw_set_maintenance_layer(getattr(store, "inkv_maintenance", 2))

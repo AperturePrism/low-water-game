@@ -1,0 +1,16 @@
+{
+  "key": "a4_08",
+  "source": "01_narrative/ink/act4/4-08-waterline.ink",
+  "sha256": "6754dca405da1f7f424fb9be37985030e223319d63a4aaff4c2318a3cb54dad1",
+  "entry": "scene_start",
+  "knots": [
+    "scene_start",
+    "credits",
+    "scene_end"
+  ],
+  "scene_cw": [
+    "01"
+  ],
+  "cw_segments": [],
+  "has_cw02": false
+}

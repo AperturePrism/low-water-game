@@ -100,6 +100,25 @@ init python:
             except Exception:
                 pass
 
+    def lw_all_muted():
+        """PB-10 一键静音（D-072）：当前是否所有混音器（含主音量）都已静音。"""
+        try:
+            mixers = list(_preferences.get_all_mixers()) + ["main"]
+            return all(_preferences.get_mute(m) for m in mixers)
+        except Exception:
+            return False
+
+    def lw_toggle_all_mute():
+        """PB-10 一键静音：切换全部混音器静音（不改变音量条数值、不改变草稿开关）。"""
+        try:
+            mixers = list(_preferences.get_all_mixers()) + ["main"]
+            target = not all(_preferences.get_mute(m) for m in mixers)
+            for m in mixers:
+                _preferences.set_mute(m, target)
+        except Exception:
+            pass
+        renpy.restart_interaction()
+
     def lw_apply_on_start():
         lw_apply_accessibility()
 

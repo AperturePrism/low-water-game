@@ -2,8 +2,8 @@
 
 | 字段 | 内容 |
 |---|---|
-| 版本 | v0.4（Phase 2；D-064 / D-066 补 4-01 行；D-067 补 4-02 行；D-068 补 4-03 行） |
-| 日期 | 2026-12-19 |
+| 版本 | v0.5（Phase 2；D-064 / D-066 补 4-01 行；D-067 补 4-02 行；D-068 补 4-03 行；D-072 补 4-06～4-08 与七结局路由） |
+| 日期 | 2026-12-20 |
 | 层级 | **幕级 + 关键选择级**（不是逐节点脚本；逐节点以 `01_narrative/ink/` 为准） |
 | 验证 | `01_narrative/prototypes/low-water-sandbox.twee`（Twine 沙盒，验证“表现成本三轴”在纯文本层是否成立）；`01_narrative/ink/sample-scene.ink`（可编译示例场景） |
 | 关联 | `four-act-outline.md`、`relationship-lines.md`、`endings.md`、`00_docs/mechanism-spec.md` |
@@ -90,6 +90,9 @@
 | — | 4-03 | 一床被单 | M / E / G | ①「（把门打开。）姐，进来坐会儿吧。不过今天别收我屋子。」→ `exposure_A+1`（clamp 3，+共存条件）；②「（把门打开。）……也还好。」→ 无变化；③「（手放在门把上，没有拧。）……我没事。被单你放门口吧。」→ `maintenance+1`（clamp 5） | **已落地（D-068）**：CW-01 + CW-04 三档；`main_line == "A"` 完整展开（3 主选项 + 6 微选项零变量 + 手记 3 组 + `note_self` + `accuracy_A>=2` / `maintenance>=4` 叙述变体；三走向均汇合、无奖惩；① 是 E-A1 入口条件之一：姐姐坐门口不进屋、表先不贴、“这周就见这一次”；③ 不开门隔门说完，不显示立绘）；B / C / 空 为简略背景场景（`scene_start → n_door → n_back`，无主选项、零变量、3 微选项 + 手记 3 组，n_door 显示沈青 worried）；立绘 worried / warm 扩用 |
 | **C-3** | 4-04 | 工作台 | E / G | ①“我想接。一周来三天行吗？”→ **需要 `place ≥ 1` 或 `exposure_C ≥ 2`**；否则收缩（原位旁白，只显 ②③）。达标则 `flag_c3_took = true`、`place + 1`（clamp 2，满足 C1 / E-C1 入口）；②“我想想。”→ 不满足；③“我不行。”→ 不满足 | **已落地（D-069）**：仅 CW-01；`main_line == "C"` 完整展开（3 主选项 + 6 微选项零变量 + 手记 3 组 + `note_self` + `maintenance >= 4` / `flag_c3_took` 叙述变体；三走向均汇合、无奖惩；②③ 不惩罚，“不行就不行。这不丢人。”）；A / B / 空 为简略背景场景（`n_arrive → n_back`，无主选项、零变量、4 微选项 + 手记 3 组）；林秀兰立绘 + 工作台微动背景 + 语音草稿 4 条 + 扣子 SFX |
 | **4-05** | 4-05 | 接住 / 没有发生 | U / G | 入口判定（`scene_start`）：A 接住 = `main_line=="A" and flag_a3_open and accuracy_A==2 and exposure_A==3 and maintenance<=2`；B 接住 = `main_line=="B" and flag_b2_pact and accuracy_B==2 and exposure_B==3 and maintenance<=2`；C 接住 = `main_line=="C" and flag_c3_took and accuracy_C==2 and exposure_C==3 and maintenance<=2` → `flag_e0_happened=true`、`e0_tail=A/B/C`，结算 **E-0**；否则 `flag_e0_happened=false`、`e0_tail="X"`，按 `main_line` 落 A-X（`ax_start`）/ C-X（`cx_start`→`cx_work` 或 `cx_pass`）/ B-X（`bx_start`）。玩家每版有 1 次 3 项“回应”选择（如「谢谢姐。」/「嗯。」/没说话），三种回应**零变量、零判定、全部汇合**，不影响是否触发 E-0；不改写任何轴、`place`、`main_line` | **已落地（D-071）**：仅 CW-01；7,975 汉字 / 17 knots / 59 choices；接住版各 4 处 / X 版各 2 处零变量微选项 + 手记 3 组 + `note_self`；`flag_cwc02_played` 回忆旁白；接住版落点「水位没有变。她知道自己在哪儿了。」（X 版无）；画面 / 音频 / 3 条核心语音 / 雨伞 SFX 已接入 |
+| — | 4-06 | 泥线 | [S] / 母题收束（只读） | 1 次 3 项零变量回应（全部汇合）+ 2 处微选项 + 手记 3 组；无主选项、无结算 | **已落地（D-072）**：2,802 汉字 / 5 knots / 9 choices；不改任何轴、`place`、`main_line`、`ending_*`；按 `maintenance` / `place` / `flag_e0_happened` + `e0_tail` / `main_line` + 入口旗标 / `flag_cwc02_played` / `note_self` 切变体；默认 24 路径 / 1 终态；BG-11 秋日水尺微动 + BGM-C |
+| — | 4-07 | 后来的事 | 结局结算（只读路由） | 每结局 3 组手记 + 2–3 处微选项（零变量）；无主选项结算；写 `ending_id` / `ending_tail` | **已落地（D-072）**：5,571 汉字 / 12 knots / 32 choices；七结局 = `E-0`《对的那句》（`e0_tail` A/B/C 三尾版）/ `E-A1`《在门口》/ `E-A2`《按时》/ `E-B1`《并排》/ `E-B2`《没开灯》/ `E-C1`《有位置》/ `E-C2`《隔壁》；不改任何轴 / `place` / `main_line` / `weight`；无好坏评分；专项走查 52 路径覆盖全部结局 |
+| — | 4-08 | 水位 | 片尾（只读） | 2 处微选项（零变量）；无结算 | **已落地（D-072）**：858 汉字 / 3 knots / 2 choices；按 `ending_id` 三段收束 + `note_self` 三态；默认 2 路径 / 1 终态；结束后进试读结束屏（33 场景 + 求助资源按钮） |
 
 ---
 
@@ -101,7 +104,8 @@
 | `◆ 提前的勾双版本` | 2-08 | `faked_ticks` 为真 → 《提前的勾》；否则 → 《表上的空格》。两个版本出口同一汇合点 |
 | `◆ CW-02 跳过路径` | 3-08 → 3-09 | 跳过路径：摘要（2 句）→ 直接进 3-09；播放路径：原文 → 同一节点 3-09；两条路径变量完全一致 |
 | `◆ 4-05 四变体` | 4-05 | A / B / C / X 四版出口都进入 4-06《泥线》 |
-| `◆ 结局路由` | 4-07 | 按 `endings.md` 第 2 节规则路由到 7 个结局之一；每个结局都接 4-08 片尾与资源页 |
+| `◆ 结局路由` | 4-07 → 4-08 | 按 `endings.md` 第 2 节规则只读路由到 7 个结局之一（`ending_id` = E-0 / E-A1 / E-A2 / E-B1 / E-B2 / E-C1 / E-C2；E-0 另记 `ending_tail` A/B/C）；4-07 后弹结局卡（不评分），再进 4-08 片尾；每个结局都接 4-08 片尾与结束屏求助资源入口 |
+| `◆ 4-06 呼吸口` | 4-06 → 4-07 | 4-06《泥线》只读，不改任何轴与 `ending_*`；A/B/C/X 四版都进入 4-07 |
 
 ---
 
@@ -132,3 +136,4 @@
 | v0.2 | 2026-12-20 | D-064 / D-066 补 4-01《木牌》行（`place+1` / 进店后 BG-08a） |
 | v0.3 | 2026-12-20 | D-067 补 4-02《十点前》行（已落地：B 线三主选项 ① `place+1` ② ③ 无变化；非 B 线简略背景；试读 27 场景；t38 / t39） |
 | v0.4 | 2026-12-20 | D-068 补 4-03《一床被单》行（已落地：A 线三主选项 ① `exposure_A+1` clamp 3 / ② 无变化 / ③ `maintenance+1` clamp 5；非 A 线简略背景；CW-04 三档；沈青立绘扩用；试读 28 场景；t40 / t41） |
+| v0.5 | 2026-12-20 | D-072 补 4-06《泥线》/ 4-07《后来的事》/ 4-08《水位》行（七结局只读路由 `ending_id` / `ending_tail`，不改轴；结局卡不评分；33 场景；t52～t61） |

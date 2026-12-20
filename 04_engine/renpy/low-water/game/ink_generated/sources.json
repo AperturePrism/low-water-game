@@ -55,7 +55,7 @@
       "ink": "01_narrative/ink/act1/1-01-water-gauge.ink",
       "ink_sha256": "e6718c716039abcc5634091a6de589df3b4fe94ab5d76a94d5773fe8ee170276",
       "json": "01_narrative/ink/act1/1-01-water-gauge.json",
-      "json_sha256": "47ec2ce393c610ee3d013b0dc5972851d0a4910d6dca8e1f457a6c5e55e17f08",
+      "json_sha256": "007ffb9a14d637a78b7743e922040104136847488b86a393fb623fee19e55633",
       "rpy": "04_engine/renpy/low-water/game/ink_generated/a1_01.rpy",
       "rpy_sha256": "c1f8218721ab4a703d0e2cb064598b97b671fe6579b9d2607a652d5a9bc3089d",
       "knots": [
@@ -78,7 +78,7 @@
       "ink": "01_narrative/ink/act1/1-02-call-number.ink",
       "ink_sha256": "47982b93a150557d02b1b88212867a1be037037470a1186349a2e37b58d7e31f",
       "json": "01_narrative/ink/act1/1-02-call-number.json",
-      "json_sha256": "e11f47dbefb6473a03368d96957679794e378b684fa1b0ac98ee7aca6c81e46b",
+      "json_sha256": "c0ba4c48a3ea5554d6921bf1fe712a30c80872f91ea27b884a5efbcbd1dfa801",
       "rpy": "04_engine/renpy/low-water/game/ink_generated/a1_02.rpy",
       "rpy_sha256": "d742c00273ccd1e176d685977a4aa54e2df66ec60e7891f0da6ee78bc6d38b79",
       "knots": [
@@ -95,7 +95,7 @@
       "ink": "01_narrative/ink/act1/1-04-alley-mouth.ink",
       "ink_sha256": "ea82ec347a14d81126cf0c60255b0e1a25e84f7211f60403a1f558be4d143716",
       "json": "01_narrative/ink/act1/1-04-alley-mouth.json",
-      "json_sha256": "d791098247f396e29dc114850824efe596b6dbb436eb2aede7e5199435dd1c58",
+      "json_sha256": "7e56f02acf58fa2cffdf223af92abc32908451b1664eb724512d54d80dfe96d8",
       "rpy": "04_engine/renpy/low-water/game/ink_generated/a1_04.rpy",
       "rpy_sha256": "d9d1b6774a91ebbde9367fad7a82d1e111a4cf84fe55ea59bd5c1875053c15e4",
       "knots": [
@@ -113,7 +113,7 @@
       "ink": "01_narrative/ink/act1/1-05-next-wednesday.ink",
       "ink_sha256": "56ee5d3c158148878417a9f8cb8f5260a9cc0bea2b32d3a16295e22ab58f3ff0",
       "json": "01_narrative/ink/act1/1-05-next-wednesday.json",
-      "json_sha256": "f3feeda5e52ea425e7b797aa9bc5a21dc374bbe23486dff9e449f8c1496cf149",
+      "json_sha256": "adababfcb3450de872b70b8e9cf270ecb1a4a52a274419862581ff171769b3fa",
       "rpy": "04_engine/renpy/low-water/game/ink_generated/a1_05.rpy",
       "rpy_sha256": "45cac358fc5f7918775f8092f7386a417e025b00e31da33b9fca01db4335020c",
       "knots": [
@@ -131,7 +131,7 @@
       "ink": "01_narrative/ink/act1/1-06-sunday-dinner.ink",
       "ink_sha256": "296b7d8f4a99dfeeef7eb0b0f48211bb02ef0fe433c2ee0e982667d4e72a5c9e",
       "json": "01_narrative/ink/act1/1-06-sunday-dinner.json",
-      "json_sha256": "cdf90fc21d4148a92a902cbe66fa2e81e4342ef4e39ea60101862d6ddc284917",
+      "json_sha256": "bc71864218fa7361b8cc8276831e9033f73abf2abf4b303c8f7e943784253874",
       "rpy": "04_engine/renpy/low-water/game/ink_generated/a1_06.rpy",
       "rpy_sha256": "badf507e245446983e5c760653ec3168f7969fa9185ea38ca8181cac5b074855",
       "knots": [
@@ -155,7 +155,7 @@
       "ink": "01_narrative/ink/act1/1-07-exposed-mudflat.ink",
       "ink_sha256": "6f52137645bcaa453182fb2d827d63fa7bb62cc64e9270e216d172bc79f0769e",
       "json": "01_narrative/ink/act1/1-07-exposed-mudflat.json",
-      "json_sha256": "75af858af7400d568d32e3baae6857c7a109a1436e3c38dc94589eedffa68a43",
+      "json_sha256": "cb88469192684170f921cac668afcc6184fdf473d06d06771e35b430bb2bf62e",
       "rpy": "04_engine/renpy/low-water/game/ink_generated/a1_07.rpy",
       "rpy_sha256": "b920425074a4fe2dd253b239b25d987ca209b2667d48c53b8baaea9fa1325c90",
       "knots": [
@@ -173,7 +173,7 @@
       "ink": "01_narrative/ink/act1/1-08-first-notch.ink",
       "ink_sha256": "0f838da98a41ba806df55491b40b68a55eb44aad87b6494d4baf651e27087b41",
       "json": "01_narrative/ink/act1/1-08-first-notch.json",
-      "json_sha256": "b11f6da09a216e00c6d90c81a7d404854af878f8a176dd0d24d89c764de9a88d",
+      "json_sha256": "2319b2c2d3ced6de1568cb80aae3953617fc28d54a2de5206b6bdd271565aca8",
       "rpy": "04_engine/renpy/low-water/game/ink_generated/a1_08.rpy",
       "rpy_sha256": "f981ab9597f17f1d71598233247fb3bb5753d8502b198f20edb925bbaf6dd579",
       "knots": [
@@ -190,7 +190,7 @@
       "ink": "01_narrative/ink/act2/2-01-the-table.ink",
       "ink_sha256": "ba413d6577be1b04055e14525a704798bb0b38926fa0fd616c3493253793d872",
       "json": "01_narrative/ink/act2/2-01-the-table.json",
-      "json_sha256": "6aeef44d1402e222fb43a95722d26a2567dfbb471f2f093fa1858a9a95f6b857",
+      "json_sha256": "446dd5b640c06426f3a32522a6d446a92593019e12b8865c38e31d1cb43ac69a",
       "rpy": "04_engine/renpy/low-water/game/ink_generated/a2_01.rpy",
       "rpy_sha256": "95485d868a016e9bb3b7b71938d4562d1e97de63f4203edbef54c3baa30b72ca",
       "knots": [
@@ -212,7 +212,7 @@
       "ink": "01_narrative/ink/act2/2-02-hem.ink",
       "ink_sha256": "92833f3433a5e99648e28a93b6674a0616cd9569a86a05d8db1241946e971c77",
       "json": "01_narrative/ink/act2/2-02-hem.json",
-      "json_sha256": "c9c41dd149b4687193315db891499d9a5d02ecae1713f6c6db457ace1bbce1b5",
+      "json_sha256": "a070fa555d61718ef3126a75ef80c20d67f7ef7c4abbe99c70fb9cdadb7142c8",
       "rpy": "04_engine/renpy/low-water/game/ink_generated/a2_02.rpy",
       "rpy_sha256": "07e47a5135e399a0c440695a89d2aec5fe8a7d915b57275c4dba6889f3450980",
       "knots": [
@@ -235,7 +235,7 @@
       "ink": "01_narrative/ink/act2/2-03-plum-rain.ink",
       "ink_sha256": "31c678ea9771ab55a71ca5c15738a2bca112a4b20ceea779741a576996aff2a9",
       "json": "01_narrative/ink/act2/2-03-plum-rain.json",
-      "json_sha256": "f58b138333218aad8d9d892a0d7c70fc827925b8b68fb394162f9b6e9b63bc76",
+      "json_sha256": "240b8ee867973cbc07cf5d99d568bbae520179846c894bd6bf6b14048b2781f3",
       "rpy": "04_engine/renpy/low-water/game/ink_generated/a2_03.rpy",
       "rpy_sha256": "a096880d69e00dc77901464d8efeceaf7e892fcbdcbe9d843a72b0726311bbcb",
       "knots": [
@@ -253,7 +253,7 @@
       "ink": "01_narrative/ink/act2/2-04-nickname.ink",
       "ink_sha256": "ca52703239da05f16be07a19e412932e36a12b9287396cbb44c54ee242eb7e22",
       "json": "01_narrative/ink/act2/2-04-nickname.json",
-      "json_sha256": "9ca3831c753469fdf8d858668a97f0c36b826aebe54be0f71ef49c55205e1575",
+      "json_sha256": "6b3660da84e227a5c891769b13f0e3a858145f059490a419cd446ea131c953d4",
       "rpy": "04_engine/renpy/low-water/game/ink_generated/a2_04.rpy",
       "rpy_sha256": "090ac0f9c4b9b4c1e32e75c9c13de5149c4226ffe7407dcbf7a53a3111b0bd08",
       "knots": [
@@ -274,7 +274,7 @@
       "ink": "01_narrative/ink/act2/2-05-family-feast.ink",
       "ink_sha256": "ce0153b94f693f4b7ad253b357d336d575a097834f1febc441b253aaf58ec02f",
       "json": "01_narrative/ink/act2/2-05-family-feast.json",
-      "json_sha256": "ab2e5c044e21d42be057a8df583a1657a689db3506b5201bf9a0faf38338f802",
+      "json_sha256": "515d2b8952dd8267ef53274cc7965dd947e30082f6cf4d30c6d61bc3f8a98a60",
       "rpy": "04_engine/renpy/low-water/game/ink_generated/a2_05.rpy",
       "rpy_sha256": "fe82c48b4b620d0b045972f40d74cbdc6db3f44f8127b1931abbb53a0351c088",
       "knots": [
@@ -298,7 +298,7 @@
       "ink": "01_narrative/ink/act2/2-06-chalk-line.ink",
       "ink_sha256": "94fc50323f7eb687e1fb1956cd425fd3d6cdd90fc300e94beee567f73a8702f0",
       "json": "01_narrative/ink/act2/2-06-chalk-line.json",
-      "json_sha256": "29756755a0b9841378f2138aaf39a039212730ca149d9a844a2190831593081b",
+      "json_sha256": "cee08b27728eb27b8b011783497ddd34dde6a82f5d4c5401a0aefc3ec35dabc4",
       "rpy": "04_engine/renpy/low-water/game/ink_generated/a2_06.rpy",
       "rpy_sha256": "e93879dc5bdbd7437b335b500771587e0eb572ba06c7bc17b84b40b31f6ffa32",
       "knots": [
@@ -319,7 +319,7 @@
       "ink": "01_narrative/ink/act2/2-07-two-seventeen.ink",
       "ink_sha256": "6415402045e5bebe210cac74e71beb0446340b4fefb670fd2e8b697258366a08",
       "json": "01_narrative/ink/act2/2-07-two-seventeen.json",
-      "json_sha256": "263974b51a8186f246a9ad290e1b55931927dc2c7e7194f5c9becceabe80b0c1",
+      "json_sha256": "511c08469842fe981701959448a679c04926a5c2fa4bcba4bef5fa9724c05305",
       "rpy": "04_engine/renpy/low-water/game/ink_generated/a2_07.rpy",
       "rpy_sha256": "dfb9ea56dcd5f8b6300ec339992237805eb006ac188a18df8af86bcfb044d0b5",
       "knots": [
@@ -346,7 +346,7 @@
       "ink": "01_narrative/ink/act2/2-08-early-tick.ink",
       "ink_sha256": "7d835b918b4c07ce92e53e203344192be1057a293d77bdbca7bd64bf5ebe9ba3",
       "json": "01_narrative/ink/act2/2-08-early-tick.json",
-      "json_sha256": "dab4e5a294c6113f717a039a1d90695ceaada606a095a39d26cbf01bfef75665",
+      "json_sha256": "ed297a44552f95964ca48e1b6980abac296d20a1696458c317fbf68618c56663",
       "rpy": "04_engine/renpy/low-water/game/ink_generated/a2_08.rpy",
       "rpy_sha256": "4883c63fb90efedc52ede4909f29d8e51e4e997f06ff6690a4d700699b2698c1",
       "knots": [
@@ -377,7 +377,7 @@
       "ink": "01_narrative/ink/act2/2-09-cicada.ink",
       "ink_sha256": "96a287df3f98b9e48863fc01e02273103a91100b63627846c1fdd84d2c7fb03d",
       "json": "01_narrative/ink/act2/2-09-cicada.json",
-      "json_sha256": "ffd2c968e4ba4d01972919a3cb1c0dcceec44329f767bcc0497b4fdebad6d4a5",
+      "json_sha256": "cf8ea7dab9bbc0e01f384d059063b4b3309aff8dc56002dc21e390bb9b7ea496",
       "rpy": "04_engine/renpy/low-water/game/ink_generated/a2_09.rpy",
       "rpy_sha256": "616b4bbec0d37a635117c12716b6282bcd4fb62a0c4ea75ffc8a53daa3f0c664",
       "knots": [
@@ -400,7 +400,7 @@
       "ink": "01_narrative/ink/act3/3-01-flood.ink",
       "ink_sha256": "25663b44c0b328c7214bb1e390d7a479e96d4a2e6a9af6272b75189428b9a128",
       "json": "01_narrative/ink/act3/3-01-flood.json",
-      "json_sha256": "c4fd5746e650b9f68958ee35132cc9ef70a14ba752bf8c8c73d6a20a9c692e39",
+      "json_sha256": "6f08b2ad6e13fcb16f912896db1d55c247a3d25e56095db0966c4fc1dce34ca1",
       "rpy": "04_engine/renpy/low-water/game/ink_generated/a3_01.rpy",
       "rpy_sha256": "71000e3ef8b542899ff54f3513587eaa6c0a4c19ff6bd1d29d07d281235c3426",
       "knots": [
@@ -429,7 +429,7 @@
       "ink": "01_narrative/ink/act3/3-02-busy.ink",
       "ink_sha256": "714b751f4e4b7a0a898b0cef6c48cc99685ee5b8f4614431668ef4e6f8ddad0c",
       "json": "01_narrative/ink/act3/3-02-busy.json",
-      "json_sha256": "31a42db559a4811e66e3b42175b026240a7955a452291a773474036e235c18b4",
+      "json_sha256": "c77cc879317c596439610bf74e1c92163e64bfe283adbe89c77bff568eea8eb5",
       "rpy": "04_engine/renpy/low-water/game/ink_generated/a3_02.rpy",
       "rpy_sha256": "d9c6af377cbba4680ef59e26f1925e97176a3429b54ceb07686364d6695741b2",
       "knots": [
@@ -465,7 +465,7 @@
       "ink": "01_narrative/ink/act3/3-03-four-days.ink",
       "ink_sha256": "6583270bd544fb7fc9bd462450010dadf3f7c64e469b6ef6496af918bf564fef",
       "json": "01_narrative/ink/act3/3-03-four-days.json",
-      "json_sha256": "96757c13da54cdc43c0cc9735ddfeecb8e6d0a3f8f7d9e305ae7ef7edd812473",
+      "json_sha256": "f01775a956d3d66be7a3bf7e39b3ed2561d43c11905021902d3565d839972e5e",
       "rpy": "04_engine/renpy/low-water/game/ink_generated/a3_03.rpy",
       "rpy_sha256": "6984d1739a390470449b34995a19b6ef10e9dcbb0e8180f57536c31848ae1cee",
       "knots": [
@@ -496,7 +496,7 @@
       "ink": "01_narrative/ink/act3/3-04-closed-door.ink",
       "ink_sha256": "fd64d160d9ea02f09fa81a23a850093adc0754e86abdad40f640fde83f4305ad",
       "json": "01_narrative/ink/act3/3-04-closed-door.json",
-      "json_sha256": "2698b4a8521cc6c7588f99564fe5bda0fba2a18d70e0e924a3fb03b0075008c3",
+      "json_sha256": "01257797280178154e567d0f833edb068d12d03dbc544c2ede8689f9fd02aca0",
       "rpy": "04_engine/renpy/low-water/game/ink_generated/a3_04.rpy",
       "rpy_sha256": "d3ecd270512b7d556716cb8ff38ddd6af4ea508fc620e6b0992540e61f17f4f1",
       "knots": [
@@ -523,7 +523,7 @@
       "ink": "01_narrative/ink/act3/3-05-patrol.ink",
       "ink_sha256": "60b46ba3325b7d3cc5609fd53f37cb433e4b3fa4d598a97159fbdf047566c6df",
       "json": "01_narrative/ink/act3/3-05-patrol.json",
-      "json_sha256": "a8b0c323bb3918503c8244109f4fe86e66631ce1a971b00a7fe9b89028dbc2ab",
+      "json_sha256": "07b357bba6e302a990d527e471ed5ad60c6e0b7d267b996385fee52a7fe3a19f",
       "rpy": "04_engine/renpy/low-water/game/ink_generated/a3_05.rpy",
       "rpy_sha256": "d765d8ccdcb3036c6c95200562ea2b0c07c95d8ceee026dc08c34d68c4f8edc4",
       "knots": [
@@ -547,7 +547,7 @@
       "ink": "01_narrative/ink/act3/3-06-receded.ink",
       "ink_sha256": "45f917aa759765dd3eba2997bfec4ef1ad49de7d4739cbe265d72d6033eb5373",
       "json": "01_narrative/ink/act3/3-06-receded.json",
-      "json_sha256": "1c22c1c11e65265206ed24c6798eee9ad52ba54d5902e049c59ecad02d9fdd0a",
+      "json_sha256": "62fcdd40580f8acec585925d09559fc7c5c956a665fbd71b6481b7fe2cdd448a",
       "rpy": "04_engine/renpy/low-water/game/ink_generated/a3_06.rpy",
       "rpy_sha256": "142b2e4c3136ba491178f6e764f7c67d0ea6166d1baada454dae585544a4e9b6",
       "knots": [
@@ -570,7 +570,7 @@
       "ink": "01_narrative/ink/act3/3-07-blank-table.ink",
       "ink_sha256": "54782a761c930567bcc77ea17d75c1e2df2fd0d73e0b6ad98fcaa344fc86f815",
       "json": "01_narrative/ink/act3/3-07-blank-table.json",
-      "json_sha256": "27c51a0ce8a891b0557d8600dacd2b1ad02a2373885742b6e1ad255c8381bdef",
+      "json_sha256": "2f456ae2b3d92fe7064d21fe8032f78645ce3c1c67488477e68647852da0538b",
       "rpy": "04_engine/renpy/low-water/game/ink_generated/a3_07.rpy",
       "rpy_sha256": "ac55c6702ea7d3a2519547cce9b887d61099fa5858d535aad40c2804d03ba345",
       "knots": [
@@ -600,7 +600,7 @@
       "ink": "01_narrative/ink/act3/3-08-person-on-dike.ink",
       "ink_sha256": "4465c1fbe8fe2a61db0d59e6c7866eebe69b59f77c2680cae26665bd775d02ab",
       "json": "01_narrative/ink/act3/3-08-person-on-dike.json",
-      "json_sha256": "cb72cd951657dd5d2b78132729d92e833dae158157ed13942f9351396c700c14",
+      "json_sha256": "c3dce6da11bb49a96c060550c35ad56e35b2e08bda10624959cd652cc51322ce",
       "rpy": "04_engine/renpy/low-water/game/ink_generated/a3_08.rpy",
       "rpy_sha256": "f6e1a14be2701df04762b6d63d87dd9f430af03127f3093fb8670bb5d1984d6f",
       "knots": [
@@ -621,7 +621,7 @@
       "ink": "01_narrative/ink/act3/3-09-lowest-notch.ink",
       "ink_sha256": "c2ccc8a9a6b8466eead3576fc7166aa1110126e3b2a828d7726b13a80688cd39",
       "json": "01_narrative/ink/act3/3-09-lowest-notch.json",
-      "json_sha256": "feba3351f40bd15fb0d5df0df52a97f64880d71afd501d8db2e9d8ec1fdf5803",
+      "json_sha256": "8cf186d8841f74e8b869954053be231660b5879810c3c745d6ea4564ac1e62ea",
       "rpy": "04_engine/renpy/low-water/game/ink_generated/a3_09.rpy",
       "rpy_sha256": "62e4d283449d4efe79204f83bc08212af3fcbf0b6089a05713518abc2096818d",
       "knots": [
@@ -648,7 +648,7 @@
       "ink": "01_narrative/ink/act4/4-01-wooden-sign.ink",
       "ink_sha256": "02909484266108a8da0933dfb27e2e82561e2e0f0d859410a8d3df6027dd77aa",
       "json": "01_narrative/ink/act4/4-01-wooden-sign.json",
-      "json_sha256": "bdc67d09a2bfc889784daf1c5ce981a3de61ee375f66f360d6665353ca9cc2b2",
+      "json_sha256": "f877ae91daee131ebc3f5bd81a92ac847c88951d8c881040e136484cf0314004",
       "rpy": "04_engine/renpy/low-water/game/ink_generated/a4_01.rpy",
       "rpy_sha256": "6e2975d151c9d253b91758acb5be5522f24edde04d530693b828f55f5d7d1e25",
       "knots": [
@@ -674,7 +674,7 @@
       "ink": "01_narrative/ink/act4/4-02-ten-before.ink",
       "ink_sha256": "ce71620e9c6b247280d8002c3409618d40c781e4257d8cc63d0baa94c1fa9e6f",
       "json": "01_narrative/ink/act4/4-02-ten-before.json",
-      "json_sha256": "d68cfae7181bdff9e215a3b7359e501a42747e7d2bf1c6302584c0a583acd69a",
+      "json_sha256": "11754abf8318a9dedf21ff455c097383ca82ffae60a4c689ebdd4d6fe7ee791e",
       "rpy": "04_engine/renpy/low-water/game/ink_generated/a4_02.rpy",
       "rpy_sha256": "2644f013d61b69c3c4cec9e8c4c3d9e59b072298389fe192bcdc272fd5c644cb",
       "knots": [
@@ -703,7 +703,7 @@
       "ink": "01_narrative/ink/act4/4-03-sheet.ink",
       "ink_sha256": "69fe5bea37d1901b3c9608db204c81d0904442e01bb806782c622b6904a4f7d2",
       "json": "01_narrative/ink/act4/4-03-sheet.json",
-      "json_sha256": "601bf5eb183c1f152a9b3e8999d379f8f65fdf3ec6b72d377e3024fb7c620916",
+      "json_sha256": "aa73470abe847364d4ea63d0f4152ac88fa180c643ffa08455ebb690c35d9619",
       "rpy": "04_engine/renpy/low-water/game/ink_generated/a4_03.rpy",
       "rpy_sha256": "60b427badc5e58a9b2cc5e73fe9bd87069a34f8b8f1538f0e13db3d4afa537af",
       "knots": [
@@ -731,7 +731,7 @@
       "ink": "01_narrative/ink/act4/4-04-workbench.ink",
       "ink_sha256": "e473a1244a20f5241e85da97bd02c72ea8ce3c3a338d2c795dd644e2851641f2",
       "json": "01_narrative/ink/act4/4-04-workbench.json",
-      "json_sha256": "97e86af8dbd9a691cdf2a490cf949284fad45846189fe6eb32f2548a3b065a74",
+      "json_sha256": "a303b764ce6dbfb407426a8d6c315215d14a4fdb195e080647f2378e0cf3e733",
       "rpy": "04_engine/renpy/low-water/game/ink_generated/a4_04.rpy",
       "rpy_sha256": "dbe23b487599c8131e1df5ca2ce5f62be4d373e5e619bc392f3950b2f927bfc8",
       "knots": [
@@ -757,7 +757,7 @@
       "ink": "01_narrative/ink/act4/4-05-the-catch.ink",
       "ink_sha256": "9c9dfb3fbdfcd80d332e9377f12e4321325201d130b8cf984294cc46ab2f110e",
       "json": "01_narrative/ink/act4/4-05-the-catch.json",
-      "json_sha256": "39e5f31b9999b0b81a459ea3831d36664d36e8748e9cbca971f91c343d956f0e",
+      "json_sha256": "56a022596cdc7e7e77fb8ebfe8dc6eca544610f03b8a693f739b47106a98d8ec",
       "rpy": "04_engine/renpy/low-water/game/ink_generated/a4_05.rpy",
       "rpy_sha256": "d49701f9483f5bec1cadd3f4f3c7dad6a03ce69a0a9880734f798b3659542f1c",
       "knots": [
@@ -777,6 +777,71 @@
         "cx_work",
         "cx_pass",
         "cx_tail",
+        "scene_end"
+      ],
+      "scene_cw": [
+        "01"
+      ],
+      "cw_segments": []
+    },
+    {
+      "key": "a4_06",
+      "ink": "01_narrative/ink/act4/4-06-mudline.ink",
+      "ink_sha256": "3921dc10c2a85e0dc5a47d47580c5db8e5c32f0d443b56dd17c5342135645b5a",
+      "json": "01_narrative/ink/act4/4-06-mudline.json",
+      "json_sha256": "7c3349a3a0883831a87fc2d25c6cf0a87e81c682aed7e2d32017044e45fb71fb",
+      "rpy": "04_engine/renpy/low-water/game/ink_generated/a4_06.rpy",
+      "rpy_sha256": "fd1a6f7db168d397d74b5033f422095bebead0c18be59c5d17dfeac03847bd9a",
+      "knots": [
+        "scene_start",
+        "dike_path",
+        "water_gauge",
+        "tail",
+        "scene_end"
+      ],
+      "scene_cw": [
+        "01"
+      ],
+      "cw_segments": []
+    },
+    {
+      "key": "a4_07",
+      "ink": "01_narrative/ink/act4/4-07-later.ink",
+      "ink_sha256": "2b05478ba79dc6ca5fd77ad991ce31053682a47ba26e617532cc27e1336fbe92",
+      "json": "01_narrative/ink/act4/4-07-later.json",
+      "json_sha256": "457b8ca303d33ad5b213f1bdc770910682198c47cea00dc29dada68edf5c7e71",
+      "rpy": "04_engine/renpy/low-water/game/ink_generated/a4_07.rpy",
+      "rpy_sha256": "db2711c207ffd8e638e9a485f5f2cca8e1c9c1e6c867ec1395c84bf651ebd859",
+      "knots": [
+        "scene_start",
+        "e_a1",
+        "e_a2",
+        "e_b1",
+        "e_b2",
+        "e_c1",
+        "e_c2",
+        "e0_a",
+        "e0_b",
+        "e0_c",
+        "e0_common",
+        "scene_end"
+      ],
+      "scene_cw": [
+        "01"
+      ],
+      "cw_segments": []
+    },
+    {
+      "key": "a4_08",
+      "ink": "01_narrative/ink/act4/4-08-waterline.ink",
+      "ink_sha256": "6754dca405da1f7f424fb9be37985030e223319d63a4aaff4c2318a3cb54dad1",
+      "json": "01_narrative/ink/act4/4-08-waterline.json",
+      "json_sha256": "e69cd8f7c650df732bce972bcfbe77d02762a3e7a863566b849f4a926c0dfe07",
+      "rpy": "04_engine/renpy/low-water/game/ink_generated/a4_08.rpy",
+      "rpy_sha256": "baf1904ac4f42800ec08e8bdc7f82fe44597f665dec2b92029967404af3e9ecc",
+      "knots": [
+        "scene_start",
+        "credits",
         "scene_end"
       ],
       "scene_cw": [

@@ -1,0 +1,18 @@
+{
+  "key": "a4_06",
+  "source": "01_narrative/ink/act4/4-06-mudline.ink",
+  "sha256": "3921dc10c2a85e0dc5a47d47580c5db8e5c32f0d443b56dd17c5342135645b5a",
+  "entry": "scene_start",
+  "knots": [
+    "scene_start",
+    "dike_path",
+    "water_gauge",
+    "tail",
+    "scene_end"
+  ],
+  "scene_cw": [
+    "01"
+  ],
+  "cw_segments": [],
+  "has_cw02": false
+}

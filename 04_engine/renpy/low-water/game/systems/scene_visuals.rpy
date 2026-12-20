@@ -1,4 +1,4 @@
-# 《低水位》场景画面（D-056 Phase B AI 生成临时美术 + D-066 全素材接入 + D-068 4-03 沈青立绘扩用 + D-069 素材扩充包与 4-04 + D-071 4-05）
+# 《低水位》场景画面（D-056 Phase B AI 生成临时美术 + D-066 全素材接入 + D-068 4-03 沈青立绘扩用 + D-069 素材扩充包与 4-04 + D-071 4-05 + D-072 4-06～4-08）
 #
 # 资产（均为 AI 生成 · demo 临时资产 · 后续打磨逐步替换，D-060）：
 #   images/bg/bg_01_dike_morning.png      BG-01a 安澜堤·晨 · 1920×1080（+ video/bg01_dike_morning_loop.webm 微动循环）
@@ -15,6 +15,8 @@
 #   images/chars/ch_xuye_calm.png        许野立绘 900×1350 透明底（AI 生成 · demo 临时资产）
 #   images/bg/bg_10_bus_stop_rain.png     BG-10 堤下街口公交站·傍晚小雨（4-05 A/A-X）· 1920×1080
 #   video/bg10_bus_stop_rain_loop.webm    BG-10 静帧经 ffmpeg zoompan 生成的 5.0 s / 1280×720 / 24fps / VP9 静音微动循环
+#   images/bg/bg_11_dike_autumn.png       BG-11 安澜堤·秋日水尺与桂花（4-06 / 4-07 E-0 后 / 4-08）· 1920×1080
+#   video/bg11_dike_autumn_loop.webm      BG-11 静帧经 ffmpeg zoompan 生成的 5.0 s / 1280×720 / 24fps / VP9 静音微动循环
 #   video/bg01_gauge_morning_loop.webm   水位标尺·涨水晨（NA-81，5.06 s / 1280×720 / VP9 静音循环）
 #   video/*_loop.webm（新增 6 段）         AI 静帧 + ffmpeg 程序化微动循环，5.0 s / 1280×720 / 24fps / VP9 静音
 #
@@ -39,6 +41,7 @@ image bg_sister_home = "images/bg/bg_09_sister_home.png"
 image bg_tailor_open = "images/bg/bg_08_tailor_open.png"
 image bg_gauge_morning = Movie(play="video/bg01_gauge_morning_loop.webm", loop=True)
 image bg_bus_stop_rain = Movie(play="video/bg10_bus_stop_rain_loop.webm", loop=True)
+image bg_dike_autumn = Movie(play="video/bg11_dike_autumn_loop.webm", loop=True)
 image shenqing warm = "images/chars/shenqing_warm.png"
 image shenqing worried = "images/chars/shenqing_worried.png"
 image linxiulan calm = "images/chars/ch_linxiulan_calm.png"
@@ -69,6 +72,8 @@ define LW_VISUAL_BG = {
     "a3_07": "bg_sister_home",
     "a4_02": "bg_alley_night",
     "a4_04": "bg_tailor_workbench",
+    "a4_06": "bg_dike_autumn",
+    "a4_08": "bg_dike_autumn",
 }
 
 init python:
@@ -243,6 +248,53 @@ init python:
                 renpy.hide("xuye")
                 renpy.hide("linxiulan")
                 lw_swap_bg("bg paper")
+
+        elif k == "a4_06":
+            # 4-06《泥线》：安澜堤秋日水尺微动背景；沈禾独自一人，无立绘（D-072）。
+            if label_name == "ink_a4_06_scene_start":
+                lw_swap_bg("bg_dike_autumn")
+            elif label_name == "ink_a4_06_scene_end":
+                renpy.hide("shenqing")
+                renpy.hide("xuye")
+                renpy.hide("linxiulan")
+
+        elif k == "a4_07":
+            # 4-07《后来的事》：按结局切换地点与立绘（D-072）；结局差异只在文本，不显示评分。
+            if label_name in ("ink_a4_07_e_a1", "ink_a4_07_e_a2"):
+                lw_swap_bg("bg_room_night")
+                renpy.hide("shenqing")
+                renpy.hide("xuye")
+                renpy.hide("linxiulan")
+            elif label_name in ("ink_a4_07_e_b1", "ink_a4_07_e0_b"):
+                lw_swap_bg("bg_alley_night")
+                renpy.show("xuye calm", at_list=[lw_sprite_right])
+            elif label_name == "ink_a4_07_e_b2":
+                lw_swap_bg("bg_room_night")
+                renpy.hide("xuye")
+            elif label_name in ("ink_a4_07_e_c1", "ink_a4_07_e0_c"):
+                lw_swap_bg("bg_tailor_workbench")
+                renpy.show("linxiulan calm", at_list=[lw_sprite_right])
+            elif label_name == "ink_a4_07_e_c2":
+                lw_swap_bg("bg_tailor_closed")
+                renpy.show("linxiulan calm", at_list=[lw_sprite_right])
+            elif label_name in ("ink_a4_07_e0_a", "ink_a4_07_e0_common"):
+                lw_swap_bg("bg_dike_autumn")
+                renpy.hide("shenqing")
+                renpy.hide("xuye")
+                renpy.hide("linxiulan")
+            elif label_name == "ink_a4_07_scene_end":
+                renpy.hide("shenqing")
+                renpy.hide("xuye")
+                renpy.hide("linxiulan")
+
+        elif k == "a4_08":
+            # 4-08《水位》：片尾，回到安澜堤秋日水尺；无立绘（D-072）。
+            if label_name == "ink_a4_08_scene_start":
+                lw_swap_bg("bg_dike_autumn")
+            elif label_name == "ink_a4_08_scene_end":
+                renpy.hide("shenqing")
+                renpy.hide("xuye")
+                renpy.hide("linxiulan")
 
     def lw_visual_label_callback(label, abnormal=False):
         try:

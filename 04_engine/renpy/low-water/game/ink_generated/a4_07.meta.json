@@ -1,0 +1,25 @@
+{
+  "key": "a4_07",
+  "source": "01_narrative/ink/act4/4-07-later.ink",
+  "sha256": "2b05478ba79dc6ca5fd77ad991ce31053682a47ba26e617532cc27e1336fbe92",
+  "entry": "scene_start",
+  "knots": [
+    "scene_start",
+    "e_a1",
+    "e_a2",
+    "e_b1",
+    "e_b2",
+    "e_c1",
+    "e_c2",
+    "e0_a",
+    "e0_b",
+    "e0_c",
+    "e0_common",
+    "scene_end"
+  ],
+  "scene_cw": [
+    "01"
+  ],
+  "cw_segments": [],
+  "has_cw02": false
+}

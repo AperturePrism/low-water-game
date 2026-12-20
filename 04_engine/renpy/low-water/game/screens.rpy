@@ -293,6 +293,7 @@ screen quick_menu():
                 textbutton _("存档") action ShowMenu('save')
                 textbutton _("快存") action QuickSave()
                 textbutton _("快读") action QuickLoad()
+                textbutton ("取消静音" if lw_all_muted() else "静音") action Function(lw_toggle_all_mute) text_size 18
 
 
 ## This code ensures that the quick_menu screen is displayed in-game, whenever
