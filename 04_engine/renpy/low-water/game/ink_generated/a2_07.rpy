@@ -1,4 +1,4 @@
-# GENERATED FROM 01_narrative/ink/act2/2-07-two-seventeen.ink sha256=6415402045e5bebe210cac74e71beb0446340b4fefb670fd2e8b697258366a08 — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
+# GENERATED FROM 01_narrative/ink/act2/2-07-two-seventeen.ink sha256=a9e85e41e6acf0598a65620ccfb9956e2c8c06d7d4890ab3f4826f951a047454 — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
 
 label ink_a2_07_scene_start:
     # tags: cw:01 cw:07
@@ -136,7 +136,7 @@ label ink_a2_07_tail:
     "你站在窗边，看了一会儿。"
     "（你最近白天就不怎么出门了哈。）"
     "（就是随口一问。）"
-    "后来过了很久，你才明白，那天晚上你听见的不是一句问话。是两个人在同一间屋里待得太久，谁也没去开窗。"
+    "屋里安静下来。楼下有人把碗摞在一起，哗啦一声。"
     "你拉开窗帘，天亮了。"
     jump ink_a2_07_scene_end
 

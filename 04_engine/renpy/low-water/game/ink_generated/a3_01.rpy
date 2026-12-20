@@ -1,4 +1,4 @@
-# GENERATED FROM 01_narrative/ink/act3/3-01-flood.ink sha256=25663b44c0b328c7214bb1e390d7a479e96d4a2e6a9af6272b75189428b9a128 — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
+# GENERATED FROM 01_narrative/ink/act3/3-01-flood.ink sha256=a645aa27ced1ed1d98772f2c0d05af8d64096b2548e05e7200ea194876a8ab46 — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
 
 label ink_a3_01_scene_start:
     # tags: cw:01
@@ -59,7 +59,7 @@ label ink_a3_01_moving_books:
     "十点多，二楼的旧书整理室已经码起了一排小山。合订本按年份，报纸按月份，斜着靠稳，压上镇纸。老吴上来瞧了一眼，数了数，说：「行。比我自己摆得齐。」"
     "你把手上的灰在裤子上拍了拍。搁平时，一早上搬这么多箱书，你想都不敢想。今天不光是搬了，连哪一箱该先搬、哪一箱压在上头，都清清楚楚。"
     "手上有东西提着的时候，人是不会往下想的。"
-    "这话不假，可也不全对。手一停，该在的还在。"
+    "等两只手都空下来，靠墙站住，那些东西又一样一样回来了。"
     jump ink_a3_01_noon_street
 
 label ink_a3_01_noon_street:

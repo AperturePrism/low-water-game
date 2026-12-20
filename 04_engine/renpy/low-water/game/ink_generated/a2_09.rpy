@@ -1,4 +1,4 @@
-# GENERATED FROM 01_narrative/ink/act2/2-09-cicada.ink sha256=96a287df3f98b9e48863fc01e02273103a91100b63627846c1fdd84d2c7fb03d — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
+# GENERATED FROM 01_narrative/ink/act2/2-09-cicada.ink sha256=eccc3c6be4bf220579b41ad12b2f3a880f60a39418ae7f23141b79187e3652ce — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
 
 label ink_a2_09_scene_start:
     # tags: cw:01
@@ -143,11 +143,11 @@ label ink_a2_09_tail:
         "这个周末分完了。下周三，还有一包新的在等她。"
     else:
         "还没去分。答应了一整个星期了。"
-    "一样也落不下。你在这头数着它们，它们在各自的地方，也数着你。"
+    "你把这三样在心里过了一遍，一样也落不下。"
     "蝉声忽然停了一下。整条堤一下子静了，只听得见江水在底下轻轻地拍。过了一小会儿，不晓得是哪棵树上的先叫起来，别的跟着应，很快又连成一片。"
     if inkv_maintenance >= 4:
         "你在栏杆边多站了一会儿。手机在口袋里震了一下，你没有拿出来看。你在想：明天要交的，好像不止是一张表。"
-    "水尺上那圈新泥线还在那儿。水又退了一截，可谁都知道，它不会一直这么退下去。"
+    "水尺上那圈新泥线还在那儿。水又退了一截，露出来的石阶，又多了一级。"
     "你往堤下走。堤下街的灯，一盏一盏亮到了巷口。"
     jump ink_a2_09_scene_end
 

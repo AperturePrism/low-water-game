@@ -1,4 +1,4 @@
-# GENERATED FROM 01_narrative/ink/act3/3-03-four-days.ink sha256=6583270bd544fb7fc9bd462450010dadf3f7c64e469b6ef6496af918bf564fef — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
+# GENERATED FROM 01_narrative/ink/act3/3-03-four-days.ink sha256=13b69370e14a2a9bf72f5497d666fdeec8f7541114c33728f4a63bedd9d8be56 — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
 
 label ink_a3_03_scene_start:
     # tags: cw:01 cw:07
@@ -246,7 +246,7 @@ label ink_a3_03_tail_talk:
         "屏幕上很快跳出一行「对方正在输入……」。亮了一会儿，停了，又亮起来。你没有等它输完，把手机扣在了桌上。"
     "窗外，7 号楼一楼的灯亮着。灯罩上的塑料袋被雨打得往下滴水，光聚在门口那一小块地上，还是那个发黄的小方块。"
     "你伸手，把窗帘拉开了一半。"
-    "雨还在下。可是今天，你从那间屋里出来了。"
+    "雨还在下。你把窗帘的拉绳缠了两圈，挂回钩子上，在窗边站了一会儿。"
     jump ink_a3_03_scene_end
 
 label ink_a3_03_scene_end:

@@ -34,14 +34,14 @@ const BASE = {
 };
 const VARIANTS = [
   ['E-0/A', { ending_id: 'E-0', ending_tail: 'A', e0_tail: 'A', flag_e0_happened: true }, '今天想不想吃点热的'],
-  ['E-0/B', { ending_id: 'E-0', ending_tail: 'B', e0_tail: 'B', flag_e0_happened: true }, '有一回你忘了，第二天才补上'],
+  ['E-0/B', { ending_id: 'E-0', ending_tail: 'B', e0_tail: 'B', flag_e0_happened: true }, '昨天睡早了'],
   ['E-0/C', { ending_id: 'E-0', ending_tail: 'C', e0_tail: 'C', flag_e0_happened: true }, '林秀兰回得很短'],
-  ['E-A1', { ending_id: 'E-A1', ending_tail: '' }, '表没有再贴回去'],
-  ['E-A2', { ending_id: 'E-A2', ending_tail: '' }, '先把今天这一格打上'],
-  ['E-B1', { ending_id: 'E-B1', ending_tail: '' }, '谁也没有多问今天做了什么'],
-  ['E-B2', { ending_id: 'E-B2', ending_tail: '' }, '窗帘还是拉着'],
-  ['E-C1', { ending_id: 'E-C1', ending_tail: '' }, '扣子分完了，又倒出来一筐'],
-  ['E-C2', { ending_id: 'E-C2', ending_tail: '' }, '林秀兰坐在小板凳上挑扣子'],
+  ['E-A1', { ending_id: 'E-A1', ending_tail: '' }, '在菜场转了一圈'],
+  ['E-A2', { ending_id: 'E-A2', ending_tail: '' }, '今天打勾了没'],
+  ['E-B1', { ending_id: 'E-B1', ending_tail: '' }, '不爱吃的香菜夹过去'],
+  ['E-B2', { ending_id: 'E-B2', ending_tail: '' }, '一直没删'],
+  ['E-C1', { ending_id: 'E-C1', ending_tail: '' }, '后门的锁已经开了'],
+  ['E-C2', { ending_id: 'E-C2', ending_tail: '' }, '在台阶上蹭了蹭鞋底'],
 ];
 const UNIQUE = VARIANTS.map(v => v[2]);
 const FORBIDDEN = ['Good', 'Bad', 'True', '分数', '完成度', '%', '评分', '治愈', '痊愈', '诊断', '药名'];
