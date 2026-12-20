@@ -1,4 +1,4 @@
-# 《低水位》场景画面（D-056 Phase B AI 生成临时美术 + D-066 全素材接入 + D-068 4-03 沈青立绘扩用 + D-069 素材扩充包与 4-04 + D-071 4-05 + D-072 4-06～4-08）
+# 《低水位》场景画面（D-056 Phase B AI 生成临时美术 + D-066 全素材接入 + D-068 4-03 沈青立绘扩用 + D-069 素材扩充包与 4-04 + D-071 4-05 + D-072 4-06～4-08 + D-080 全场景背景补齐 15 张）
 #
 # 资产（均为 AI 生成 · demo 临时资产 · 后续打磨逐步替换，D-060）：
 #   images/bg/bg_01_dike_morning.png      BG-01a 安澜堤·晨 · 1920×1080（+ video/bg01_dike_morning_loop.webm 微动循环）
@@ -19,6 +19,24 @@
 #   video/bg11_dike_autumn_loop.webm      BG-11 静帧经 ffmpeg zoompan 生成的 5.0 s / 1280×720 / 24fps / VP9 静音微动循环
 #   video/bg01_gauge_morning_loop.webm   水位标尺·涨水晨（NA-81，5.06 s / 1280×720 / VP9 静音循环）
 #   video/*_loop.webm（新增 6 段）         AI 静帧 + ffmpeg 程序化微动循环，5.0 s / 1280×720 / 24fps / VP9 静音
+#
+# —— D-080（2026-12-20）全场景背景补齐：16 个「bg paper 纯暗底」场景 + 1-03 示例场景全部接上 AI 临时背景 ——
+#   images/bg/bg_02_library_reading.png   图书馆老馆一楼借阅室·白天（+ video/bg02_library_reading_loop.webm）
+#   images/bg/bg_03_library_sorting.png   图书馆二楼旧书整理室·白天
+#   images/bg/bg_02b_library_flood.png    图书馆老馆门口·八月涨水沙袋（+ video/bg02b_library_flood_loop.webm）
+#   images/bg/bg_05c_alley_dusk.png       洪闸巷口·五月傍晚
+#   images/bg/bg_05d_alley_autumn.png     洪闸巷口·九月末桂花落满地（+ video/bg05d_alley_autumn_loop.webm）
+#   images/bg/bg_04b_room_morning.png     洪闸巷 5 号楼 3 楼单间·上午（+ video/bg04_room_morning_loop.webm）
+#   images/bg/bg_06_door7_night.png       洪闸巷 7 号楼门口·夏夜
+#   images/bg/bg_06b_xuye_room.png        洪闸巷 7 号楼 1 楼许野出租屋·雨天（+ video/bg06b_xuye_room_loop.webm）
+#   images/bg/bg_01e_dike_night.png       安澜堤·夜（+ video/bg01_dike_night_loop.webm）
+#   images/bg/bg_07c_street_day.png       堤下街·秋初上午（+ video/bg07c_street_day_loop.webm）
+#   images/bg/bg_07d_street_flood.png     堤下街·八月涨水积水
+#   images/bg/bg_08d_tailor_outside.png   秀兰裁缝铺门口·白天（卷帘门半拉）
+#   images/bg/bg_11b_mudflat_night.png    堤下滩涂·夏夜月亮（+ video/bg11b_mudflat_night_loop.webm）
+#   images/bg/bg_11c_dike_summer_evening.png 安澜堤·七月夏暮（+ video/bg11c_dike_summer_evening_loop.webm）
+#   images/bg/bg_11e_mudflat_day.png      澜江滩涂·七月退水后（2-09 w_b）
+#   gui/window_icon.png / icon.icns / icon.ico  《低水位》应用图标（D-080：深青黑底 + 红白水尺 + 低位水线）
 #
 # 说明（D-069：能接入的素材全接入；未凭空新增叙事）：
 #   · 背景：1-01/1-07/3-06 用安澜堤·晨；1-06/2-05/3-07 用姐姐家；2-01 用出租屋夜；2-03 用堤下街雨；
@@ -42,6 +60,22 @@ image bg_tailor_open = "images/bg/bg_08_tailor_open.png"
 image bg_gauge_morning = Movie(play="video/bg01_gauge_morning_loop.webm", loop=True)
 image bg_bus_stop_rain = Movie(play="video/bg10_bus_stop_rain_loop.webm", loop=True)
 image bg_dike_autumn = Movie(play="video/bg11_dike_autumn_loop.webm", loop=True)
+# —— D-080 新增 15 张背景（9 段微动循环 + 6 张静帧）——
+image bg_library_reading = Movie(play="video/bg02_library_reading_loop.webm", loop=True)
+image bg_library_sorting = "images/bg/bg_03_library_sorting.png"
+image bg_library_flood = Movie(play="video/bg02b_library_flood_loop.webm", loop=True)
+image bg_alley_dusk = "images/bg/bg_05c_alley_dusk.png"
+image bg_alley_autumn = Movie(play="video/bg05d_alley_autumn_loop.webm", loop=True)
+image bg_room_morning = Movie(play="video/bg04_room_morning_loop.webm", loop=True)
+image bg_door7_night = "images/bg/bg_06_door7_night.png"
+image bg_xuye_room = Movie(play="video/bg06b_xuye_room_loop.webm", loop=True)
+image bg_dike_night = Movie(play="video/bg01_dike_night_loop.webm", loop=True)
+image bg_street_day = Movie(play="video/bg07c_street_day_loop.webm", loop=True)
+image bg_street_flood = "images/bg/bg_07d_street_flood.png"
+image bg_tailor_outside = "images/bg/bg_08d_tailor_outside.png"
+image bg_mudflat_night = Movie(play="video/bg11b_mudflat_night_loop.webm", loop=True)
+image bg_dike_summer_evening = Movie(play="video/bg11c_dike_summer_evening_loop.webm", loop=True)
+image bg_mudflat_day = "images/bg/bg_11e_mudflat_day.png"
 image shenqing warm = "images/chars/shenqing_warm.png"
 image shenqing worried = "images/chars/shenqing_worried.png"
 image linxiulan calm = "images/chars/ch_linxiulan_calm.png"
@@ -55,25 +89,45 @@ transform lw_sprite_right:
 
 default lw_current_visual_scene = ""
 
-# 每个场景进入时的初始背景（不在表内的场景为纸面底 `bg paper`）
+# 每个场景进入时的初始背景（D-080 起 33 个试读场景 + 1-03 示例 + CW-02 演示全部有背景）
 define LW_VISUAL_BG = {
     "a1_01": "bg_dike_morning",
+    "a1_02": "bg_library_reading",
+    "a1_04": "bg_alley_dusk",
     "a1_05": "bg_tailor_open",
     "a1_06": "bg_sister_home",
     "a1_07": "bg_dike_morning",
+    "a1_08": "bg_dike_dusk",
     "a2_01": "bg_room_night",
     "a2_02": "bg_tailor_open",
     "a2_03": "bg_street_rain",
+    "a2_04": "bg_room_night",
     "a2_05": "bg_sister_home",
     "a2_06": "bg_tailor_open",
     "a2_07": "bg_alley_night",
+    "a2_08": "bg_room_morning",
+    "a2_09": "bg_room_night",
+    "a3_01": "bg_gauge_morning",
+    "a3_02": "bg_room_morning",
+    "a3_03": "bg_xuye_room",
     "a3_04": "bg_tailor_closed",
+    "a3_05": "bg_alley_night",
     "a3_06": "bg_dike_morning",
     "a3_07": "bg_sister_home",
+    "a3_08": "bg_dike_night",
+    "a3_09": "bg_room_morning",
+    "a4_01": "bg_room_morning",
     "a4_02": "bg_alley_night",
+    "a4_03": "bg_room_morning",
     "a4_04": "bg_tailor_workbench",
+    "a4_05": "bg_alley_autumn",
     "a4_06": "bg_dike_autumn",
+    "a4_07": "bg_dike_autumn",
     "a4_08": "bg_dike_autumn",
+    # 1-03 示例场景（不在 33 场景表内，从主菜单演示入口进入）
+    "s_1_03": "bg_room_night",
+    # CW-02 演示占位段落（原型专用）
+    "s_cw02": "bg_dike_night",
 }
 
 init python:
@@ -94,10 +148,31 @@ init python:
             renpy.show("bg paper")
 
     def lw_visual_on_label(label_name, *args):
-        """随剧情节点切换背景 / 立绘（由 label_callback 调用；D-066 / D-068 / D-069 扩展）。"""
+        """随剧情节点切换背景 / 立绘（由 label_callback 调用；D-066 / D-068 / D-069 / D-080 扩展）。
+
+        D-080：16 个原来只剩 bg paper 的场景 + 1-03 示例全部接入 AI 临时背景，
+        并按剧情节点（换地点 / 换时间段）切换；不再把 `bg paper` 当作场景底。
+        """
         k = store.lw_current_visual_scene
 
-        if k == "a1_05":
+        if k == "s_1_03":
+            # 1-03《九点四十》：洪闸巷 5 号楼 3 楼单间·夜
+            if label_name == "ink_sample_scene_entry":
+                lw_swap_bg("bg_room_night")
+
+        elif k == "s_cw02":
+            # CW-02 演示占位段落：堤上深夜
+            if label_name == "ink_cw02_stub_entry":
+                lw_swap_bg("bg_dike_night")
+
+        elif k == "a1_04":
+            # 1-04 巷口：傍晚巷口（7 号楼门口）→ 上楼回屋
+            if label_name == "ink_a1_04_scene_start":
+                lw_swap_bg("bg_alley_dusk")
+            elif label_name == "ink_a1_04_upstairs":
+                lw_swap_bg("bg_room_night")
+
+        elif k == "a1_05":
             if label_name == "ink_a1_05_scene_start":
                 renpy.show("linxiulan calm", at_list=[lw_sprite_right])
             elif label_name == "ink_a1_05_scene_end":
@@ -115,11 +190,21 @@ init python:
             elif label_name == "ink_a1_06_scene_end":
                 renpy.hide("shenqing")
 
+        elif k == "a1_08":
+            # 1-08 第一格：安澜堤（水位标尺旁）·暮
+            if label_name == "ink_a1_08_scene_start":
+                lw_swap_bg("bg_dike_dusk")
+
         elif k == "a2_02":
             if label_name == "ink_a2_02_scene_start":
                 renpy.show("linxiulan calm", at_list=[lw_sprite_right])
             elif label_name == "ink_a2_02_scene_end":
                 renpy.hide("linxiulan")
+
+        elif k == "a2_04":
+            # 2-04 外号：单间夜 → 出门上堤看月亮（b_sleep / b_silent 回到屋内，沿用单间夜）
+            if label_name == "ink_a2_04_b_out":
+                lw_swap_bg("bg_mudflat_night")
 
         elif k == "a2_05":
             if label_name == "ink_a2_05_scene_start":
@@ -138,33 +223,78 @@ init python:
                 renpy.hide("linxiulan")
 
         elif k == "a2_08":
+            # 2-08 提前的勾：洪闸巷 5 号楼单间·上午
             if label_name == "ink_a2_08_saw_table":
                 renpy.show("shenqing worried", at_list=[lw_sprite_right])
             elif label_name == "ink_a2_08_scene_end":
                 renpy.hide("shenqing")
 
         elif k == "a2_09":
+            # 2-09 蝉：单间夜 → 周末选择各自的去处 → 安澜堤·夏暮（收束）
             if label_name == "ink_a2_09_w_a":
+                lw_swap_bg("bg_sister_home")
                 renpy.show("shenqing warm", at_list=[lw_sprite_right])
+            elif label_name == "ink_a2_09_w_b":
+                lw_swap_bg("bg_mudflat_day")
             elif label_name == "ink_a2_09_w_c":
                 lw_swap_bg("bg_tailor_open")
                 renpy.show("linxiulan calm", at_list=[lw_sprite_right])
+            elif label_name == "ink_a2_09_w_none":
+                lw_swap_bg("bg_room_night")
+                renpy.hide("shenqing")
+                renpy.hide("linxiulan")
             elif label_name == "ink_a2_09_tail":
                 renpy.hide("shenqing")
                 renpy.hide("linxiulan")
-                lw_swap_bg("bg paper")
+                lw_swap_bg("bg_dike_summer_evening")
 
         elif k == "a3_01":
+            # 3-01 涨水：堤上晨 → 图书馆门口沙袋 → 二楼整理室 → 堤下街积水 → 馆门口雨 → 堤上·暮
             if label_name == "ink_a3_01_levee_morning":
                 lw_swap_bg("bg_gauge_morning")
-            elif label_name == "ink_a3_01_library_arrive":
-                lw_swap_bg("bg paper")
+            elif label_name in ("ink_a3_01_library_arrive", "ink_a3_01_xuye_arrives",
+                                "ink_a3_01_rain_and_umbrella", "ink_a3_01_pause_steps",
+                                "ink_a3_01_b_honest", "ink_a3_01_b_busy", "ink_a3_01_b_silent"):
+                lw_swap_bg("bg_library_flood")
+            elif label_name in ("ink_a3_01_moving_books", "ink_a3_01_books_with_xuye"):
+                lw_swap_bg("bg_library_sorting")
+            elif label_name == "ink_a3_01_noon_street":
+                lw_swap_bg("bg_street_flood")
+            elif label_name == "ink_a3_01_tail":
+                lw_swap_bg("bg_dike_dusk")
+
+        elif k == "a3_02":
+            # 3-02 占线：单间上午 → 上午十点图书馆二楼整理室 → 傍晚馆门口 → 夜里单间
+            if label_name in ("ink_a3_02_call2", "ink_a3_02_call2_after", "ink_a3_02_c2_short",
+                              "ink_a3_02_c2_explain", "ink_a3_02_c2_quiet"):
+                lw_swap_bg("bg_library_sorting")
+            elif label_name in ("ink_a3_02_call3", "ink_a3_02_c3_short", "ink_a3_02_c3_boundary"):
+                lw_swap_bg("bg_library_flood")
+            elif label_name in ("ink_a3_02_call4", "ink_a3_02_call4_again", "ink_a3_02_call4_ask",
+                                "ink_a3_02_c4_perform", "ink_a3_02_c4_honest", "ink_a3_02_c4_silent",
+                                "ink_a3_02_tail"):
+                lw_swap_bg("bg_room_night")
+
+        elif k == "a3_03":
+            # 3-03 四天：7 号楼 1 楼许野出租屋 → b_leave 上堤（雨夜）→ tail_talk 回到 5 号楼
+            if label_name == "ink_a3_03_b_leave":
+                lw_swap_bg("bg_dike_night")
+            elif label_name == "ink_a3_03_tail_talk":
+                lw_swap_bg("bg_room_morning")
 
         elif k == "a3_04":
             if label_name in ("ink_a3_04_c_knock_2", "ink_a3_04_c_knock_1"):
                 renpy.show("linxiulan calm", at_list=[lw_sprite_right])
             elif label_name in ("ink_a3_04_c_knock_0", "ink_a3_04_c_leave", "ink_a3_04_scene_end"):
                 renpy.hide("linxiulan")
+
+        elif k == "a3_05":
+            # 3-05 巡堤：洪闸巷口夜 → 堤上夜 → 回到巷口
+            if label_name in ("ink_a3_05_on_dike", "ink_a3_05_talk", "ink_a3_05_c_stay",
+                              "ink_a3_05_c_silent", "ink_a3_05_after_choice"):
+                lw_swap_bg("bg_dike_night")
+            elif label_name == "ink_a3_05_tail":
+                lw_swap_bg("bg_alley_night")
 
         elif k == "a3_07":
             if label_name == "ink_a3_07_lunch":
@@ -177,23 +307,37 @@ init python:
                 renpy.hide("shenqing")
 
         elif k == "a3_09":
+            # 3-09 最低的一格：单间白天 → 傍晚出门 → 堤上·暮
             if label_name in ("ink_a3_09_dike", "ink_a3_09_tail"):
                 lw_swap_bg("bg_dike_dusk")
 
         elif k == "a4_01":
-            if label_name == "ink_a4_01_inside":
+            # 4-01 木牌：单间上午 → 洪闸巷/堤下街 → 裁缝铺门口（卷帘门半拉）→ 进店
+            if label_name in ("ink_a4_01_alley", "ink_a4_01_street"):
+                lw_swap_bg("bg_street_day")
+            elif label_name == "ink_a4_01_shop_door":
+                lw_swap_bg("bg_tailor_outside")
+            elif label_name == "ink_a4_01_inside":
                 lw_swap_bg("bg_tailor_open")
                 renpy.show("linxiulan calm", at_list=[lw_sprite_right])
             elif label_name == "ink_a4_01_scene_end":
                 renpy.hide("linxiulan")
 
         elif k == "a4_02":
-            if label_name in ("ink_a4_02_b_stall", "ink_a4_02_n_walk", "ink_a4_02_n_door"):
+            # 4-02 十点前：b_msg 先到 7 号楼门口（亮灯 + 旅行包）→ b_stall 巷口炒粉摊
+            if label_name == "ink_a4_02_b_msg":
+                lw_swap_bg("bg_door7_night")
+                renpy.show("xuye calm", at_list=[lw_sprite_right])
+            elif label_name == "ink_a4_02_b_stall":
+                lw_swap_bg("bg_alley_night")
+                renpy.show("xuye calm", at_list=[lw_sprite_right])
+            elif label_name in ("ink_a4_02_n_walk", "ink_a4_02_n_door"):
                 renpy.show("xuye calm", at_list=[lw_sprite_right])
             elif label_name in ("ink_a4_02_n_back", "ink_a4_02_scene_end"):
                 renpy.hide("xuye")
 
         elif k == "a4_03":
+            # 4-03 一床被单：洪闸巷 5 号楼 3 楼单间 / 门口（上午）
             if label_name == "ink_a4_03_c_yes":
                 renpy.show("shenqing worried", at_list=[lw_sprite_right])
             elif label_name == "ink_a4_03_c_yes_talk":
@@ -213,8 +357,10 @@ init python:
                 renpy.hide("linxiulan")
 
         elif k == "a4_05":
-            # 4-05 入口是纸面公共开场；进入 A/B/C 分支后按地点切入对应背景与立绘（D-071）。
-            if label_name == "ink_a4_05_a_start":
+            # 4-05 入口是巷口桂花的九月末（D-080 起有背景，不再是纸面底）；进入 A/B/C 分支后按地点切入对应背景与立绘。
+            if label_name == "ink_a4_05_scene_start":
+                lw_swap_bg("bg_alley_autumn")
+            elif label_name == "ink_a4_05_a_start":
                 lw_swap_bg("bg_bus_stop_rain")
                 renpy.show("shenqing warm", at_list=[lw_sprite_right])
             elif label_name == "ink_a4_05_ax_start":
@@ -247,7 +393,6 @@ init python:
                 renpy.hide("shenqing")
                 renpy.hide("xuye")
                 renpy.hide("linxiulan")
-                lw_swap_bg("bg paper")
 
         elif k == "a4_06":
             # 4-06《泥线》：安澜堤秋日水尺微动背景；沈禾独自一人，无立绘（D-072）。
@@ -295,6 +440,7 @@ init python:
                 renpy.hide("shenqing")
                 renpy.hide("xuye")
                 renpy.hide("linxiulan")
+
 
     def lw_visual_label_callback(label, abnormal=False):
         try:

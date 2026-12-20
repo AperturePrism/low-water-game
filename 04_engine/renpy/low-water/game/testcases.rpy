@@ -1861,11 +1861,20 @@ testcase lw_t36_act4_wooden_sign:
 # ===========================================================================
 label lw_test_asset_full_start:
     $ lw_apply_accessibility()
+    # D-080：33 个试读场景 + 1-03 示例 + CW-02 演示全部有背景（不再是 bg paper 纯暗底）；逐场景断言可显示
+    $ _lw_cover = [x["key"] for x in LW_READING_SCENES]
+    $ assert len(_lw_cover) == 33, "试读场景数应为 33"
+    $ assert all(k in LW_VISUAL_BG and LW_VISUAL_BG[k] != "bg paper" for k in _lw_cover), "有场景缺背景映射"
+    $ _lw_cover_ok = []
+    $ [(_lw_cover_ok.append(bool(renpy.showing(LW_VISUAL_BG[k]))) if lw_apply_scene_visual(k) is None else None) for k in _lw_cover]
+    $ assert all(_lw_cover_ok) and len(_lw_cover_ok) == 33, "有场景背景未显示"
+    $ assert LW_VISUAL_BG.get("s_1_03") == "bg_room_night" and LW_VISUAL_BG.get("s_cw02") == "bg_dike_night"
+    $ assert len(set(LW_VISUAL_BG[k] for k in _lw_cover)) >= 17, "背景复用过多"
     $ lw_apply_scene_visual("a1_05")
     $ assert renpy.showing("bg_tailor_open")
     "（素材接入测试 1：1-05 下周三·裁缝铺内 BG-08a）"
     $ lw_apply_scene_visual("a3_01")
-    $ assert renpy.showing("bg paper")
+    $ assert renpy.showing("bg_gauge_morning")
     $ lw_sync_scene_audio("a3_01")
     $ assert renpy.music.get_playing(channel="amb") == LW_AUDIO_DRAFT_FILES["amb_dike_wind"]
     $ lw_audio_on_label("ink_a3_01_rain_and_umbrella")
@@ -1876,9 +1885,17 @@ label lw_test_asset_full_start:
     $ assert renpy.showing("bg_gauge_morning")
     "（素材接入测试 2：3-01 涨水·堤上晨 视频草稿循环）"
     $ lw_visual_on_label("ink_a3_01_library_arrive")
-    $ assert renpy.showing("bg paper")
+    $ assert renpy.showing("bg_library_flood")
+    $ lw_visual_on_label("ink_a3_01_moving_books")
+    $ assert renpy.showing("bg_library_sorting")
+    $ lw_visual_on_label("ink_a3_01_noon_street")
+    $ assert renpy.showing("bg_street_flood")
     $ lw_apply_scene_visual("a4_01")
-    $ assert renpy.showing("bg paper")
+    $ assert renpy.showing("bg_room_morning")
+    $ lw_visual_on_label("ink_a4_01_alley")
+    $ assert renpy.showing("bg_street_day")
+    $ lw_visual_on_label("ink_a4_01_shop_door")
+    $ assert renpy.showing("bg_tailor_outside")
     $ lw_visual_on_label("ink_a4_01_inside")
     $ assert renpy.showing("bg_tailor_open")
     "（素材接入测试 3：4-01 木牌·进店后 BG-08a）"
@@ -1903,19 +1920,44 @@ label lw_test_asset_full_start:
     $ lw_visual_on_label("ink_a2_05_scene_end")
     $ assert not renpy.showing("shenqing")
     $ lw_apply_scene_visual("a2_08")
+    $ assert renpy.showing("bg_room_morning")
     $ lw_visual_on_label("ink_a2_08_saw_table")
     $ assert renpy.showing("shenqing worried")
     $ lw_visual_on_label("ink_a2_08_scene_end")
     $ assert not renpy.showing("shenqing")
     $ lw_apply_scene_visual("a2_09")
+    $ assert renpy.showing("bg_room_night")
     $ lw_visual_on_label("ink_a2_09_w_a")
-    $ assert renpy.showing("shenqing warm") and renpy.showing("bg paper")
+    $ assert renpy.showing("shenqing warm") and renpy.showing("bg_sister_home")
     $ lw_visual_on_label("ink_a2_09_tail")
-    $ assert not renpy.showing("shenqing") and renpy.showing("bg paper")
+    $ assert not renpy.showing("shenqing") and renpy.showing("bg_dike_summer_evening")
+    $ lw_visual_on_label("ink_a2_09_w_b")
+    $ assert renpy.showing("bg_mudflat_day")
     $ lw_visual_on_label("ink_a2_09_w_c")
     $ assert renpy.showing("bg_tailor_open")
     $ lw_visual_on_label("ink_a2_09_tail")
-    $ assert renpy.showing("bg paper")
+    $ assert renpy.showing("bg_dike_summer_evening")
+    $ lw_apply_scene_visual("a2_04")
+    $ lw_visual_on_label("ink_a2_04_b_out")
+    $ assert renpy.showing("bg_mudflat_night")
+    $ lw_apply_scene_visual("a3_03")
+    $ lw_visual_on_label("ink_a3_03_b_leave")
+    $ assert renpy.showing("bg_dike_night")
+    $ lw_visual_on_label("ink_a3_03_tail_talk")
+    $ assert renpy.showing("bg_room_morning")
+    $ lw_apply_scene_visual("a4_05")
+    $ assert renpy.showing("bg_alley_autumn")
+    $ lw_visual_on_label("ink_a4_05_scene_end")
+    $ assert renpy.showing("bg_alley_autumn")
+    $ lw_apply_scene_visual("a4_02")
+    $ lw_visual_on_label("ink_a4_02_b_msg")
+    $ assert renpy.showing("bg_door7_night") and renpy.showing("xuye calm")
+    $ lw_visual_on_label("ink_a4_02_b_stall")
+    $ assert renpy.showing("bg_alley_night")
+    $ lw_apply_scene_visual("s_1_03")
+    $ assert renpy.showing("bg_room_night")
+    $ lw_apply_scene_visual("s_cw02")
+    $ assert renpy.showing("bg_dike_night")
     $ lw_apply_scene_visual("a3_07")
     $ assert renpy.showing("bg_sister_home")
     $ lw_stop_all_audio()
@@ -2520,7 +2562,7 @@ label lw_test_asset_expand_start:
     $ lw_visual_on_label("ink_a1_05_scene_end")
     $ assert not renpy.showing("linxiulan")
     $ lw_apply_scene_visual("a3_09")
-    $ assert renpy.showing("bg paper")
+    $ assert renpy.showing("bg_room_morning")
     $ lw_visual_on_label("ink_a3_09_dike")
     $ assert renpy.showing("bg_dike_dusk")
     $ lw_apply_scene_visual("a4_04")
@@ -2668,7 +2710,7 @@ testcase lw_t46_act4_catch_a:
     pause 1.5
     run Start("lw_test_catch_a_start")
     pause 1.0
-    $ assert renpy.showing("bg paper")
+    $ assert renpy.showing("bg_alley_autumn")
     advance until screen "choice" timeout 60
     pause 0.3
     $ assert lw_note_lines() == ["傍晚 下起小雨", "医院门口没上去", "3 路站牌下没带伞"]

@@ -35,6 +35,8 @@ label lw_play_scene_103:
         $ _cw_decision = "play"
 
     if _cw_decision == "play":
+        # D-080：1-03 示例场景接入背景（洪闸巷 5 号楼单间·夜）
+        $ lw_apply_scene_visual("s_1_03")
         call ink_sample_scene_entry from _lw_call_103
     else:
         call screen lw_skipped_note(LW_SCENES["1-03"]["summary"])
@@ -47,5 +49,7 @@ label lw_play_cw02_demo:
 
     call screen lw_scene_prompt_cw02
     $ _cw_decision = _return
+    # D-080：CW-02 演示段落接入背景（安澜堤·夜）
+    $ lw_apply_scene_visual("s_cw02")
     call ink_cw02_stub_entry from _lw_call_cw02
     return
