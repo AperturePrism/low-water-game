@@ -34,7 +34,7 @@
 
 ---
 
-## 2. PB-01 ~ PB-12 逐项验收结果
+## 2. PB-01 ~ PB-13 逐项验收结果
 
 | 编号 | 验收项 | 结果 | 证据（用例 / 截图 / 断言） |
 |---|---|---|---|
@@ -50,6 +50,7 @@
 | PB-10 | 离开入口 | **部分通过** | `lw_leave` 屏（`14-leave`）：「你停下来了。」+「返回标题 / 退出游戏 / 继续刚才的地方」，`lw_t04` 用 `Show("lw_leave")` 验证显示与返回；快捷栏首位与游戏菜单导航首位均为「我现在需要离开」；Esc 打开游戏菜单即可见。资源页 `lw_resources`（`17-resources`）已填入 2026-12-19 核实的热线条目（12356、北京心理援助热线、希望24热线、12355、紧急 110/120，来源见 `06_reference/crisis-resources.md`）；**“静音”仍由设置页主音量条承担，离开屏无单独一键静音按钮** |
 | PB-11 | 工程化 | **通过** | `node 04_engine/tools/ink_build.mjs` 一条命令重建生成物（含 `# GENERATED FROM … sha256=…` 头与 `sources.json`；`sample-scene.json` 重编译 hash 不变）；`verify_assets.py`：校验通过 14 项、失败 0、计划中（无 hash）76 行；`renpy lint` 通过（68 dialogue blocks / 3 menus / 36 screens，0 error）；`routes.py` 全过 |
 | PB-12 | 可交付 | **部分通过** | 已构建 macOS 包 `low-water-0.1.0-prototype-mac.zip`（61,589,801 B，内含 `low-water.app`，CFBundleName「低水位」）与 PC 包 `low-water-0.1.0-prototype-pc.zip`（67,422,185 B，Windows exe + Linux sh），zip 完整性测试通过、未夹带 `testcases.rpy` 与截图；`05_builds/README.md` 已写明运行方式、commit、校验和、待确认项。**未做**：对解压后的 `.app` 单击实机启动（避免用户睡眠中在桌面弹窗）；app 未签名 / 未公证，`CFBundleIdentifier` 为模板默认 `com.domain.game` |
+| PB-13 | Android 包可安装可运行（D-083 追加） | **待验证** | 首个 APK `05_builds/dist/com.apertureprism.lowwater-0.1-release.apk`（201,835,939 B `070ad4b7…`；包名 `com.apertureprism.lowwater`、versionName 0.1 / versionCode 1797809991、minSdk 23 / targetSdk 36、ABI arm64-v8a / armeabi-v7a / x86_64；`apksigner verify` v1 + v2 + v3 通过；包内 37 条语音 / 31 条音频草稿 / 13 张立绘逐字节一致、mipmap 自适应图标已生成）。**未做**：在 Android 真机 / 模拟器安装、启动、触屏快捷栏与存档实测（本机无设备 / 模拟器） |
 
 ---
 
