@@ -3504,11 +3504,21 @@ label lw_test_finale_assets_start:
     $ assert renpy.music.get_playing(channel="voice_ai") == "audio/voice/v_lin_a407_buttons.mp3"
     $ lw_stop_voice()
     $ assert len(LW_ENDING_CARDS) == 7
+    $ assert [LW_ENDING_CARDS[k][0] for k in ("E-0", "E-A1", "E-A2", "E-B1", "E-B2", "E-C1", "E-C2")] == ["对的那句", "在门口", "按时", "并排", "没开灯", "有位置", "隔壁"]
     $ assert all(t not in "".join(x) for x in LW_ENDING_CARDS.values() for t in ("Good", "Bad", "True", "分数", "完成度", "%"))
+    $ assert len(LW_ENDING_E0_TAIL_LINES) == 3 and all(t not in "".join(LW_ENDING_E0_TAIL_LINES.values()) for t in ("Good", "Bad", "True", "分数", "完成度", "%"))
     $ inkv_ending_id = "E-C1"
     $ assert lw_ending_card_data()[0] == "有位置"
     $ inkv_ending_id = "E-0"
-    $ assert lw_ending_card_data()[0] == "对的那句"
+    $ inkv_ending_tail = ""
+    $ assert lw_ending_card_data() == LW_ENDING_CARDS["E-0"]
+    $ inkv_ending_tail = "A"
+    $ assert lw_ending_card_data()[1] == LW_ENDING_E0_TAIL_LINES["A"] and "姐姐没有把表贴回去" in lw_ending_card_data()[1]
+    $ inkv_ending_tail = "B"
+    $ assert lw_ending_card_data()[1] == LW_ENDING_E0_TAIL_LINES["B"] and "回来一个：嗯" in lw_ending_card_data()[1]
+    $ inkv_ending_tail = "C"
+    $ assert lw_ending_card_data()[1] == LW_ENDING_E0_TAIL_LINES["C"] and "谁也没有催谁" in lw_ending_card_data()[1]
+    $ inkv_ending_tail = ""
     $ lw_apply_scene_visual("a4_08")
     $ assert renpy.showing("bg_dike_autumn")
     $ lw_visual_on_label("ink_a4_07_e_c1")
@@ -3585,6 +3595,70 @@ testcase lw_t62_ui_quick_mute:
     click "取消静音"
     pause 0.4
     $ assert not lw_all_muted()
+    ## D-074：鼠标点过快捷栏按钮后键盘焦点留在该按钮上（Space/Enter 会再次触发它而非推进对话），
+    ## 这里用鼠标点对话区推进并回到主菜单，验证真实鼠标阅读路径。
+    click pos (640, 300)
     advance until screen "main_menu" timeout 60
     $ persistent.lw_draft_audio = True
     $ persistent.lw_draft_voice = True
+
+
+# D-074：内部阅读体验走查（快捷栏统一字号 / 历史屏自适应与阅读字号联动 / 175% 历史屏）
+label lw_test_polish_start:
+    $ lw_apply_accessibility()
+    scene bg paper
+    "傍晚的江水退下去一截，堤坡上留着一条发暗的泥线。"
+    "你把外套的拉链往上拉了拉，站在水尺旁边看了一会儿。风从江面上过来，带着一点潮气，吹得桂树叶哗啦响。"
+    "“今天的水，比泥线低。”"
+    "你在堤上又站了一会儿，才顺着台阶往下走。"
+    return
+
+
+testcase lw_t63_ui_reading_polish:
+    $ _test.transition_timeout = 0.05
+    $ persistent.lw_font_scale = 100
+    $ persistent.lw_font_choice = "sans"
+    $ persistent.lw_line_spacing = 1.6
+    $ persistent.lw_text_speed = 40
+    $ persistent.lw_draft_audio = True
+    $ persistent.lw_draft_voice = True
+    $ lw_apply_accessibility()
+    $ assert style.quick_button_text.size == 19
+    $ assert gui.history_height is None and gui.history_spacing > 0
+    $ assert style.history_text.size == 24 and style.history_name_text.size == 20
+    pause 1.5
+    run Start("lw_test_polish_start")
+    pause 1.0
+    assert screen "say"
+    advance
+    pause 0.4
+    advance
+    pause 0.4
+    $ assert len(_history_list) >= 2
+    screenshot "118-t63-quick-menu-100"
+    click "历史"
+    pause 0.8
+    assert screen "history"
+    screenshot "119-t63-history-100"
+    click "返回"
+    pause 0.5
+    $ persistent.lw_font_scale = 175
+    $ persistent.lw_font_choice = "serif"
+    $ persistent.lw_line_spacing = 1.8
+    $ lw_apply_accessibility()
+    $ assert style.say_dialogue.size == 42 and style.history_text.size == 42 and style.history_name_text.size == 35
+    $ assert style.history_text.font == style.say_dialogue.font
+    $ assert style.quick_button_text.size == 19
+    pause 0.5
+    screenshot "120-t63-quick-menu-175"
+    click "历史"
+    pause 0.8
+    assert screen "history"
+    screenshot "121-t63-history-175"
+    click "返回"
+    pause 0.5
+    advance until screen "main_menu" timeout 60
+    $ persistent.lw_font_scale = 100
+    $ persistent.lw_font_choice = "sans"
+    $ persistent.lw_line_spacing = 1.6
+    $ lw_apply_accessibility()

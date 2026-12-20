@@ -342,12 +342,12 @@ define gui.unscrollable = "hide"
 ## The number of blocks of dialogue history Ren'Py will keep.
 define config.history_length = 250
 
-## The height of a history screen entry, or None to make the height variable
-## at the cost of performance.
-define gui.history_height = gui.scale(140)
+## D-074：历史条目改为自适应高度（None），避免固定 140px 在短句之间留下大片空白；
+## 改用 history_spacing 控制条目间距，长段落可连续阅读。
+define gui.history_height = None
 
 ## Additional space to add between history screen entries.
-define gui.history_spacing = 0
+define gui.history_spacing = gui.scale(14)
 
 ## The position, width, and alignment of the label giving the name of the
 ## speaking character.
@@ -457,7 +457,7 @@ init python:
         gui.navigation_spacing = gui.scale(20)
         gui.pref_button_spacing = gui.scale(10)
 
-        gui.history_height = gui.scale(190)
+        gui.history_height = None
         gui.history_text_width = gui.scale(690)
 
         gui.quick_button_text_size = gui.scale(20)

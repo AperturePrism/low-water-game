@@ -195,11 +195,23 @@ define LW_ENDING_CARDS = {
     "E-C2": ("隔壁", "布鞋是新的，走路不响。她没有回头。"),
 }
 
+# D-074：E-0《对的那句》按 4-07 的三条接住尾巴（e0_tail A/B/C）换结局卡台词；
+# 不改标题、不显示路线字母，不出现评分 / 完成度。
+define LW_ENDING_E0_TAIL_LINES = {
+    "A": "冰箱上那块空着的地方还在。姐姐没有把表贴回去。",
+    "B": "十点差五分，手机亮了一下。她发过去一个字：在。过一会儿，回来一个：嗯。",
+    "C": "铺子最里头那张长工作台还在。她分扣子，林秀兰穿针，谁也没有催谁。",
+}
+
 init python:
 
     def lw_ending_card_data():
         eid = getattr(store, "inkv_ending_id", "") or ""
         title, line = LW_ENDING_CARDS.get(eid, ("后来的事", "日子还在往前过。"))
+        if eid == "E-0":
+            tail = getattr(store, "inkv_ending_tail", "") or ""
+            if tail in LW_ENDING_E0_TAIL_LINES:
+                line = LW_ENDING_E0_TAIL_LINES[tail]
         return title, line
 
 
@@ -223,7 +235,8 @@ screen lw_ending_card():
         null height 6
         text _ec_line size 26 color LW_INK xalign 0.5 text_align 0.5
         null height 14
-        textbutton "继续" action Return(True) style "lw_button" xalign 0.5
+        ## D-074：加宽「继续」点击区域（仍为单一继续按钮，不改文案与无评分设计）。
+        textbutton "继续" action Return(True) style "lw_button" xalign 0.5 xminimum 280 padding (36, 14, 36, 14)
 
 
 # ---------------------------------------------------------------------------

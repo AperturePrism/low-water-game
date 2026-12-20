@@ -280,20 +280,28 @@ screen quick_menu():
         frame:
             style "quick_menu_frame"
 
+            ## D-074：快捷栏按「阅读控制｜工具」两组排布，统一字号与点击留白，组间加细分隔线。
             hbox:
                 style_prefix "quick"
                 style "quick_menu"
 
-                textbutton _("我现在需要离开") action [ Function(lw_stop_all_audio), Show("lw_leave") ] text_size 18
-                textbutton _("阅读与内容") action Show("lw_settings") text_size 18
-                textbutton _("回退") action Rollback()
-                textbutton _("历史") action ShowMenu('history')
-                textbutton _("快进") action Skip() alternate Skip(fast=True, confirm=True)
-                textbutton _("自动") action Preference("auto-forward", "toggle")
-                textbutton _("存档") action ShowMenu('save')
-                textbutton _("快存") action QuickSave()
-                textbutton _("快读") action QuickLoad()
-                textbutton ("取消静音" if lw_all_muted() else "静音") action Function(lw_toggle_all_mute) text_size 18
+                hbox:
+                    style "quick_menu_left"
+                    textbutton _("我现在需要离开") action [ Function(lw_stop_all_audio), Show("lw_leave") ]
+                    textbutton _("阅读与内容") action Show("lw_settings")
+
+                add Solid("#C9BFAD") xsize 1 ysize 18 yalign 0.5
+
+                hbox:
+                    style "quick_menu_right"
+                    textbutton _("回退") action Rollback()
+                    textbutton _("历史") action ShowMenu('history')
+                    textbutton _("快进") action Skip() alternate Skip(fast=True, confirm=True)
+                    textbutton _("自动") action Preference("auto-forward", "toggle")
+                    textbutton _("存档") action ShowMenu('save')
+                    textbutton _("快存") action QuickSave()
+                    textbutton _("快读") action QuickLoad()
+                    textbutton ("取消静音" if lw_all_muted() else "静音") action Function(lw_toggle_all_mute)
 
 
 ## This code ensures that the quick_menu screen is displayed in-game, whenever
@@ -309,21 +317,27 @@ style quick_button_text is button_text
 style quick_menu_frame is frame:
     xalign 0.5
     yalign 1.0
-    background Solid("#F4EFE3D6")
-    padding (26, 8, 26, 8)
+    background Solid("#F4EFE3E6")
+    padding (18, 7, 18, 7)
     xmargin 0
     ymargin 0
 
 style quick_menu:
-    spacing 18
+    spacing 10
+
+style quick_menu_left is quick_menu:
+    spacing 2
+
+style quick_menu_right is quick_menu:
+    spacing 2
 
 style quick_button:
     properties gui.button_properties("quick_button")
-    padding (6, 2, 6, 2)
+    padding (10, 3, 10, 3)
 
 style quick_button_text:
     properties gui.text_properties("quick_button")
-    size 18
+    size 19
     color "#4A453D"
     hover_color "#1C2B2C"
     selected_color "#1C2B2C"
@@ -1021,6 +1035,7 @@ style history_label_text is gui_label_text
 style history_window:
     xfill True
     ysize gui.history_height
+    bottom_padding gui.scale(4)
 
 style history_name:
     xpos gui.history_name_xpos
@@ -1618,14 +1633,18 @@ screen quick_menu():
 
     if quick_menu:
 
-        hbox:
-            style "quick_menu"
-            style_prefix "quick"
+        frame:
+            style "quick_menu_frame"
 
-            textbutton _("Back") action Rollback()
-            textbutton _("Skip") action Skip() alternate Skip(fast=True, confirm=True)
-            textbutton _("Auto") action Preference("auto-forward", "toggle")
-            textbutton _("Menu") action ShowMenu()
+            hbox:
+                style "quick_menu"
+                style_prefix "quick"
+
+                textbutton _("回退") action Rollback()
+                textbutton _("快进") action Skip() alternate Skip(fast=True, confirm=True)
+                textbutton _("自动") action Preference("auto-forward", "toggle")
+                textbutton _("菜单") action ShowMenu()
+                textbutton ("取消静音" if lw_all_muted() else "静音") action Function(lw_toggle_all_mute)
 
 
 style window:

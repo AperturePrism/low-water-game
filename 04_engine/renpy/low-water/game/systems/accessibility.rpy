@@ -46,6 +46,13 @@ init python:
         style.say_dialogue.font = f
         style.lw_choice_text.font = f
 
+        # 历史记录（D-074）：标题与正文跟随阅读字号 / 字体 / 行距，避免大字号玩家在历史屏掉回小字
+        style.history_text.font = f
+        style.history_text.size = int(round(base * scale))
+        style.history_text.line_spacing = int(round(base * scale * (persistent.lw_line_spacing - 1.2)))
+        style.history_name_text.font = f
+        style.history_name_text.size = int(round(20 * scale))
+
         # 「此刻手记」自由输入框（D-045）：字号 / 字体随全局设置
         style.lw_note_input.font = f
         style.lw_note_input.size = int(round(22 * scale))

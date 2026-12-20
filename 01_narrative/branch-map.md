@@ -2,7 +2,7 @@
 
 | 字段 | 内容 |
 |---|---|
-| 版本 | v0.5（Phase 2；D-064 / D-066 补 4-01 行；D-067 补 4-02 行；D-068 补 4-03 行；D-072 补 4-06～4-08 与七结局路由） |
+| 版本 | v0.6（Phase 2；D-064 / D-066 补 4-01 行；D-067 补 4-02 行；D-068 补 4-03 行；D-072 补 4-06～4-08 与七结局路由；**D-074 补 4-08 七结局 + E-0 三尾专属收束回响**） |
 | 日期 | 2026-12-20 |
 | 层级 | **幕级 + 关键选择级**（不是逐节点脚本；逐节点以 `01_narrative/ink/` 为准） |
 | 验证 | `01_narrative/prototypes/low-water-sandbox.twee`（Twine 沙盒，验证“表现成本三轴”在纯文本层是否成立）；`01_narrative/ink/sample-scene.ink`（可编译示例场景） |
@@ -92,7 +92,7 @@
 | **4-05** | 4-05 | 接住 / 没有发生 | U / G | 入口判定（`scene_start`）：A 接住 = `main_line=="A" and flag_a3_open and accuracy_A==2 and exposure_A==3 and maintenance<=2`；B 接住 = `main_line=="B" and flag_b2_pact and accuracy_B==2 and exposure_B==3 and maintenance<=2`；C 接住 = `main_line=="C" and flag_c3_took and accuracy_C==2 and exposure_C==3 and maintenance<=2` → `flag_e0_happened=true`、`e0_tail=A/B/C`，结算 **E-0**；否则 `flag_e0_happened=false`、`e0_tail="X"`，按 `main_line` 落 A-X（`ax_start`）/ C-X（`cx_start`→`cx_work` 或 `cx_pass`）/ B-X（`bx_start`）。玩家每版有 1 次 3 项“回应”选择（如「谢谢姐。」/「嗯。」/没说话），三种回应**零变量、零判定、全部汇合**，不影响是否触发 E-0；不改写任何轴、`place`、`main_line` | **已落地（D-071）**：仅 CW-01；7,975 汉字 / 17 knots / 59 choices；接住版各 4 处 / X 版各 2 处零变量微选项 + 手记 3 组 + `note_self`；`flag_cwc02_played` 回忆旁白；接住版落点「水位没有变。她知道自己在哪儿了。」（X 版无）；画面 / 音频 / 3 条核心语音 / 雨伞 SFX 已接入 |
 | — | 4-06 | 泥线 | [S] / 母题收束（只读） | 1 次 3 项零变量回应（全部汇合）+ 2 处微选项 + 手记 3 组；无主选项、无结算 | **已落地（D-072）**：2,802 汉字 / 5 knots / 9 choices；不改任何轴、`place`、`main_line`、`ending_*`；按 `maintenance` / `place` / `flag_e0_happened` + `e0_tail` / `main_line` + 入口旗标 / `flag_cwc02_played` / `note_self` 切变体；默认 24 路径 / 1 终态；BG-11 秋日水尺微动 + BGM-C |
 | — | 4-07 | 后来的事 | 结局结算（只读路由） | 每结局 3 组手记 + 2–3 处微选项（零变量）；无主选项结算；写 `ending_id` / `ending_tail` | **已落地（D-072）**：5,571 汉字 / 12 knots / 32 choices；七结局 = `E-0`《对的那句》（`e0_tail` A/B/C 三尾版）/ `E-A1`《在门口》/ `E-A2`《按时》/ `E-B1`《并排》/ `E-B2`《没开灯》/ `E-C1`《有位置》/ `E-C2`《隔壁》；不改任何轴 / `place` / `main_line` / `weight`；无好坏评分；专项走查 52 路径覆盖全部结局 |
-| — | 4-08 | 水位 | 片尾（只读） | 2 处微选项（零变量）；无结算 | **已落地（D-072）**：858 汉字 / 3 knots / 2 choices；按 `ending_id` 三段收束 + `note_self` 三态；默认 2 路径 / 1 终态；结束后进试读结束屏（33 场景 + 求助资源按钮） |
+| — | 4-08 | 水位 | 片尾（只读） | 1 处微选项（2 项，零变量）；无结算 | **已落地（D-072 / D-074 补写）**：1,337 汉字 / 3 knots / 2 choices；按 7 个结局 + E-0 三尾 A/B/C 各自专属收束回响 + `note_self` 三态；默认 2 路径 / 1 终态；不改任何轴；结束后进试读结束屏（33 场景 + 求助资源按钮） |
 
 ---
 
@@ -137,3 +137,4 @@
 | v0.3 | 2026-12-20 | D-067 补 4-02《十点前》行（已落地：B 线三主选项 ① `place+1` ② ③ 无变化；非 B 线简略背景；试读 27 场景；t38 / t39） |
 | v0.4 | 2026-12-20 | D-068 补 4-03《一床被单》行（已落地：A 线三主选项 ① `exposure_A+1` clamp 3 / ② 无变化 / ③ `maintenance+1` clamp 5；非 A 线简略背景；CW-04 三档；沈青立绘扩用；试读 28 场景；t40 / t41） |
 | v0.5 | 2026-12-20 | D-072 补 4-06《泥线》/ 4-07《后来的事》/ 4-08《水位》行（七结局只读路由 `ending_id` / `ending_tail`，不改轴；结局卡不评分；33 场景；t52～t61） |
+| v0.6 | 2026-12-20 | D-074：4-08《水位》补全 7 结局 + E-0 三尾专属收束回响（858 → 1,337 汉字）；分支拓扑 / 选项 / 变量不变 |

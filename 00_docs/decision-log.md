@@ -763,6 +763,31 @@
 - **决定**：不把 V-04 送审、试玩发布 / 反馈回收、AI 素材替换列为默认下一步或待办催促项；后续继续内部 demo 打磨，方向由用户指定。D-072 的“下一步建议”按本条校正。
 
 
+## D-074 内部 demo 打磨：阅读体验 UI/UX、结局卡三尾与 4-08 收束补写、内部测试补强（2026-12-20）
+
+- **用户指令**：继续内部 UI/UX 与阅读体验打磨、排查内部测试里的问题、继续补剧情 / 分支；边界沿用 D-073（不送审、不发布试玩、不回收反馈、不替换 AI 素材）。
+- **范围**：不新增美术 / 音频 / 视频资产、不改场景顺序 / 三关系线 / 四幕结构 / 7 结局 / `globals.ink` 33 变量、不进入 Phase 7 新工程配置；只改 UI 样式与阅读流程、4-08 片尾文本、内部测试与工具、文档与 manifest。
+- **UI / 阅读体验（`screens.rpy` / `gui.rpy` / `accessibility.rpy`）**：
+  - 快捷栏：桌面版拆为「离开 / 阅读与内容」+ 1 px 细分隔线 + 「回退 / 历史 / 快进 / 自动 / 存档 / 快存 / 快读 / 静音」两组（`quick_menu` 间距 10、组内 2）；去掉 3 处单独 `text_size 18`，统一 `quick_button_text` 19 px、`quick_button` padding `(10,3,10,3)`、纸色底条 `#F4EFE3E6`；175% 字号下快捷栏保持 19 px 不挤出。触屏 `variant "touch"` 快捷栏中文化（回退 / 快进 / 自动 / 菜单）并补「静音 / 取消静音」与纸色底条；触屏真机布局未实机走查（待验证项）。
+  - 历史屏：`gui.history_height = None`（含 small variant）、`gui.history_spacing = gui.scale(14)`、`history_window` 增 `bottom_padding gui.scale(4)`；`lw_apply_accessibility()` 新增 `history_text.font / size / line_spacing` 与 `history_name_text.font / size`（跟随阅读字体、字号、行距；100% 24 / 20 px，175% 42 / 35 px）。短句不再占固定 140 px 留白，大字号玩家在历史屏不再掉回小字。
+  - 结局卡（`reading_flow.rpy`）：新增 `LW_ENDING_E0_TAIL_LINES`（A / B / C），`lw_ending_card_data()` 在 `ending_id == "E-0"` 且 `ending_tail` 为 A/B/C 时替换台词（标题仍《对的那句》，仍只显示「结局」+ 标题 + 一句台词 + 「继续」，无评分词 / 完成度 / 路线字母）；「继续」按钮加 `xminimum 280 padding (36,14,36,14)`。
+- **剧情 / 分支补写（`01_narrative/ink/act4/4-08-waterline.ink`）**：858 → **1,337 汉字**（+479；全库 94,840 汉字，第四幕 35,773），仍 3 knots / 2 choices / 只读 / 零变量。E-0 按 `ending_tail` A/B/C 三尾各自回响；E-A1/B1/C1 共用“小事站住脚”段后各补本结局回响；E-A2/B2/C2 共用“退到水面以下”段后各补本结局回响；`note_self` 三态不变；幕后字幕「叙事顾问审读：未启动（V-04，内部预留）」。已由 `ink_build.mjs` 重新生成 JSON / `a4_08.rpy` / `a4_08.meta.json` / `sources.json`。
+- **内部测试排查与补强（`testcases.rpy` / `04_engine/tools/test_finale_variants.mjs`）**：
+  - 排查结论：t54 / t56 / t58 等 testcase 体短但断言在共享 label `lw_test_ending_route_start`，不是缺口；真实缺口为结局卡标题只验 2 个、历史屏 / 快捷栏大字号无自动化、4-08 变体仅一次性 `/tmp` 走查。
+  - t60 强化：7 张结局卡标题全量断言、`LW_ENDING_E0_TAIL_LINES` 三尾断言、E-0 四种 `ending_tail`（空 / A / B / C）`lw_ending_card_data()` 精确断言、禁用词断言，断言后清空 `inkv_ending_tail`。
+  - 新增 t63（`lw_t63_ui_reading_polish`）：100% 断言 `quick_button_text.size == 19`、`gui.history_height is None`、`gui.history_spacing > 0`、`history_text.size == 24`、`history_name_text.size == 20`；走句并打开历史（截图 `118`～`119`）；切 175% + serif + 行距 1.8 断言对话 / 历史正文 `42`、历史名 `35`、历史字体与正文一致、快捷栏仍 `19`（截图 `120`～`121`）；结束恢复 100% / sans / 1.6。
+  - 新增常驻工具 `04_engine/tools/test_finale_variants.mjs`：4-08 9 变体（E-0 A/B/C + E-A1/A2/B1/B2/C1/C2）× 4 种 `note_self` × 2 路径 = **72 路径全部通过**；校验只读、不改任何轴 / `ending_*`、各变体专属回句不串、禁用词零命中、片尾与落点句及顾问审读行必现。
+- **验证**：
+  - `node 04_engine/tools/ink_build.mjs` + `ink_check.mjs`：35 文件编译通过，全库 94,840 汉字；4-08 走查 72 路径 ALL PASS。
+  - Ren'Py lint：EXIT=0；3,391 dialogue blocks / 3,590 words / 109,536 characters / 143 menus / 17 images / 43 screens；无错误。
+  - 全量自动化：首轮 63 / 64 通过（含 `--overwrite-screenshots` 重建基线，125 张截图；新增 `118`～`121`）；唯一失败 t62 是测试脚本问题——鼠标点过快捷栏「取消静音」后键盘焦点留在该按钮上，`advance` 的 `dismiss` 键被按钮吃掉而超时；改为 `click pos (640, 300)` 用鼠标点对话区推进并回主菜单后，t62 单独重跑 PASSED。合计 64 / 64 用例通过。测试脚本纳入走查经验：t62 注释已写明焦点行为，产品逻辑不变。
+  - `python3 04_engine/tools/verify_assets.py`：通过 **202 项**（manifest v0.25；更新 NA-10 / NA-161 / NA-162 / NA-163 / NA-177 / NA-178 / NA-187～NA-190，新增 NA-198）。
+  - 发行包 v1.21 重建并通过 macOS 实机启动冒烟（详见 `05_builds/README.md`）。
+- **文档同步**：`01_narrative/endings.md`（v0.3）、`four-act-outline.md`（v0.6）、`branch-map.md`（v0.6）、`ink/act4/README.md`（v1.6）、`00_docs/engine-spec.md`（v0.14，§6.9）、`accessibility-spec.md`（v0.8，§4.y + A-18/A-19）、`asset-manifest.md`（v0.25）、`07_playtest/bug-log.md`（v0.2，BUG-002）、根 `README.md`、`05_builds/README.md`。
+- **伦理自查**：pass——本轮文本只写角色日常处境与关系收束，不把疾病当谜底、不把角色简化为病例、无用“善意”包装矫正、无“管理病人”错觉；未写病名 / 药名 / 剂量 / 诊断 / 量表；未美化或奇观化自伤、未把恶化写成怪物化或死亡惩罚；7 结局与结局卡仍无好坏评分，重力中心为共存与位置感；片尾顾问审读口径为“未启动（V-04，内部预留）”，与 D-073 一致。AI 仅用于内部走查 / 文本一致性辅助，未替代叙事顾问，未生成临床描述。
+- **阶段门 / 工具链检查**：未越过任何确认点（本轮属 Phase 7 后内部迭代，引擎 / 美术风格 / 结局数量 / 命名口径均沿用已确认的 D-101～D-104，不改动）；未在 `game/` 之外另建引擎工程；未误用 articy:draft X / 生成式视频等重型工具；AI 临时素材仍如实标注，未当作最终资产，也未开始替换；Git LFS / manifest 仍生效（Gradle 无新增二进制；manifest 更新并校验通过）；不送审、不发布试玩、不回收意见。
+- **遗留 / 待验证**：触屏端快捷栏仅代码层中文化，本机 macOS 桌面无法实机验证触屏布局；PC 包（Windows / Linux）仍未在对应系统实机双击（PB-12 保留）；4-08 新增文本未送叙事顾问审读（V-04 未启动）。
+
 ---
 
 ## 四、变更记录
@@ -817,3 +842,4 @@
 | 2026-12-20 | D-071 | 第四幕 4-05《接住 / 没有发生》落地（7,975 汉字 / 17 knots / 59 choices；E-0 入口判定 + A/B/C 接住版 + A/B/C X 版；`flag_a3_open` / `flag_b2_pact` / `flag_e0_happened` / `e0_tail`，27 → 31 变量；不改写任何轴）+ AI 素材扩充包 v2（BG-10 公交站 + 微动 WebM + 3 条核心语音 + 雨伞 SFX）+ 试读 30 场景 + t46～t50；manifest v0.23（NA-166～NA-178，verify_assets 182 项）；全量 52 用例 / 508 断言 / 108 截图；发行包 v1.19 |
 | 2026-12-20 | D-072 | 第四幕收束 4-06《泥线》/ 4-07《后来的事》（七结局）/ 4-08《水位》（片尾）落地（9,231 汉字 / 全库 94,361；`ending_id` / `ending_tail`，31 → 33 变量；七结局只读路由，不改轴；七结局卡无评分词 + 33 场景 + 结束屏「求助资源」+ PB-10 一键静音）+ BG-11 静帧 / 微动 + BGM-C 程序化双分层 L1/L2（双通道，仅 L2 缓降）+ 3 条结局语音；manifest v0.24（NA-179～NA-197，201 项）；t52～t62，全量 63 用例 / 121 截图；发行包 v1.20 |
 | 2026-12-20 | D-073 | 方向校正：暂不送审、不发布试玩 / 回收反馈、不替换 AI 素材；V-04 说明仅内部预留；继续内部 demo 打磨，方向待用户指定 |
+| 2026-12-20 | D-074 | 内部 demo 打磨：快捷栏双组分隔 / 统一 19 px + 触屏中文化并补静音；历史屏自适应高度 + 跟随阅读字号 / 字体 / 行距（175% 42/35 px）；结局卡 E-0 三尾台词 + 「继续」加宽；4-08《水位》补写 7 结局 + E-0 三尾收束回响（858 → 1,337 汉字，全库 94,840）；t60 强化 + t63 + 常驻走查工具 72 路径（全量 64 用例 / 202 项资产校验 / 发行包 v1.21）；V-04 / 试玩 / AI 素材替换仍未启动（D-073） |

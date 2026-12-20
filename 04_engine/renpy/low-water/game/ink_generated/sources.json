@@ -834,11 +834,11 @@
     {
       "key": "a4_08",
       "ink": "01_narrative/ink/act4/4-08-waterline.ink",
-      "ink_sha256": "6754dca405da1f7f424fb9be37985030e223319d63a4aaff4c2318a3cb54dad1",
+      "ink_sha256": "c5af4a4dcb4a3526d71b1b22802806a3eff5fa0cc0a870fdde945f896080e9f0",
       "json": "01_narrative/ink/act4/4-08-waterline.json",
-      "json_sha256": "e69cd8f7c650df732bce972bcfbe77d02762a3e7a863566b849f4a926c0dfe07",
+      "json_sha256": "6ca8ec89a8d137abe1ebb6f0d0d8e42d49b49428a86f44b81c9a3964c7341fbe",
       "rpy": "04_engine/renpy/low-water/game/ink_generated/a4_08.rpy",
-      "rpy_sha256": "baf1904ac4f42800ec08e8bdc7f82fe44597f665dec2b92029967404af3e9ecc",
+      "rpy_sha256": "45050f689f1353006d41a76438d68520b98f8416c10d48bd27d1890fbb08826a",
       "knots": [
         "scene_start",
         "credits",
