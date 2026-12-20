@@ -1,7 +1,7 @@
 {
   "key": "a3_05",
   "source": "01_narrative/ink/act3/3-05-patrol.ink",
-  "sha256": "60b46ba3325b7d3cc5609fd53f37cb433e4b3fa4d598a97159fbdf047566c6df",
+  "sha256": "fd848e581cb16a4bae9c73ead5cdd262b7451749f5cf6f27b9548d9ce41f2df3",
   "entry": "scene_start",
   "knots": [
     "scene_start",

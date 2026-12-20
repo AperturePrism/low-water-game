@@ -1,4 +1,4 @@
-# GENERATED FROM 01_narrative/ink/act1/1-07-exposed-mudflat.ink sha256=6f52137645bcaa453182fb2d827d63fa7bb62cc64e9270e216d172bc79f0769e — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
+# GENERATED FROM 01_narrative/ink/act1/1-07-exposed-mudflat.ink sha256=7119ff0d211e8436dfb5cd06594fd4a3ea54d197a5ff4d607af53b871604e6e0 — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
 
 label ink_a1_07_scene_start:
     # tags: cw:01
@@ -38,8 +38,10 @@ label ink_a1_07_scene_start:
     menu:
         "接过来。":
             "你伸出手，把螺壳接了过来。壳比看上去要轻，放在掌心里，像一小块凉凉的石头。"
+            "你把它翻了过来。壳背上有一道细细的纹，一圈一圈绕上去，像谁用指甲掐出来的。你把它攥在手里，跟着往前走。"
         "没接。":
             "你摇了摇头。他也没在意，「哦」了一声，弯腰把螺壳又放回了泥地上。"
+            "他把螺壳搁回原处的时候，顺手拨了一下旁边的一根水草。螺壳歪了一下，壳口朝着天，在泥地上留了一个小小的圆印。"
     jump ink_a1_07_after_shell
 
 label ink_a1_07_after_shell:
