@@ -1,6 +1,6 @@
 # 05_builds · 构建产物与运行说明
 
-版本：`v1.23`（`0.1.0-prototype`；Phase 7 最小可玩循环原型 + Phase 7.1 加固 + Phase 7.2 交互接入「试读正式剧本」，含第一幕 8 场 + 第二幕 2-01～2-09 + 第三幕 3-01～3-09 收官 + 第四幕 4-01～4-08 全幕收束，共 **33 场景 / 101,844 汉字**；**D-079 v1.22 观感走查修复**：「此刻」便签（纸面）内 6 个按钮改记录层纸底墨字样式（修 D-075 遗留的对比度 bug）、右上「此刻」入口改深色底 + 浅水色字、输入框改固定宽度底框、便签内滚动条改纸面配色、175% 视口高 420 → 350；t23 增对比度回归断言；主菜单副标决定保留；沿用 D-075～D-078 暗水面界面 / 统一调色 / 混音表 / 四幕假选项 THIN 0 / 格言扫描 / 4-08 九支平铺收束、D-072 七结局卡（无评分词）、结束屏「求助资源」、PB-10 一键静音、BGM-C 双分层、BG-11 静帧 / 微动、3 条结局语音；全量 64 用例 / manifest v0.30 204 项）｜生成日期：2026-12-20｜对应 `main`：D-079 提交（`98ea3c8`，见 `git log`）
+版本：`v1.24`（`0.1.0-prototype`；Phase 7 最小可玩循环原型 + Phase 7.1 加固 + Phase 7.2 交互接入「试读正式剧本」，含第一幕 8 场 + 第二幕 2-01～2-09 + 第三幕 3-01～3-09 收官 + 第四幕 4-01～4-08 全幕收束，共 **33 场景 / 101,844 汉字**；**D-080 全场景背景补齐 + 应用图标替换**（用户实测 v1.23 反馈缺素材 / icon 有问题 → 16 个无背景试读场景 + 1-03 示例 + CW-02 演示全接入 15 张 AI 临时背景，`LW_VISUAL_BG` 33/33、不再有 `bg paper` 场景底；9 段 5 s 静帧微动循环 WebM；应用图标换新：深青黑圆角方 + 红白分段水尺 + 低位纸白水线，`window_icon.png` / `icon.icns` / `icon.ico`）；沿用 **D-079 v1.22 观感走查修复**：「此刻」便签（纸面）内 6 个按钮改记录层纸底墨字样式（修 D-075 遗留的对比度 bug）、右上「此刻」入口改深色底 + 浅水色字、输入框改固定宽度底框、便签内滚动条改纸面配色、175% 视口高 420 → 350；t23 增对比度回归断言；主菜单副标决定保留；沿用 D-075～D-078 暗水面界面 / 统一调色 / 混音表 / 四幕假选项 THIN 0 / 格言扫描 / 4-08 九支平铺收束、D-072 七结局卡（无评分词）、结束屏「求助资源」、PB-10 一键静音、BGM-C 双分层、BG-11 静帧 / 微动、3 条结局语音；全量 64 用例 / manifest v0.31 232 项）｜生成日期：2026-12-20｜对应 `main`：D-080 提交（`e064da7` 代码与资产 + 文档提交，见 `git log`）
 
 > `05_builds/dist/` 下的 zip 为构建产物，按 `.gitignore` **不入 Git**（仅保留本 README / `.gitkeep`）。换机后按下方“重新构建”一条命令可复现。
 
@@ -8,8 +8,8 @@
 
 | 文件 | 大小（bytes） | SHA-256 | 说明 |
 |---|---|---|---|
-| `low-water-0.1.0-prototype-mac.zip` | 116,436,178 | `bf47decbb80bb22e29a2dcfbc007694b7b9b07c8134d7cbb35d7443f5311205c` | macOS 应用包 `low-water.app`（显示名「低水位」，未签名、未公证；**v1.23 已实机解压启动验证运行约 2 分钟仍存活、无 traceback / errors**；含 4-01～4-08、11 张背景 / 4 张立绘（AI 临时素材，已统一调色）、9 段 WebM（含 8 段静帧微动）、BGM-A/B + BGM-C 双分层 L1/L2 + 5 环境 + 3 SFX（12 条草稿）、13 条 AI 语音；暗水面界面；1,743 entries） |
-| `low-water-0.1.0-prototype-pc.zip` | 122,264,515 | `0dc17119a9a5d0e750ba36b04b00c6aaece30cd83d7013e1bb12fed338f8d95e` | PC 包：Windows（`low-water.exe`）+ Linux（`low-water.sh`）；含同批 4-01～4-08 / 11 背景 / 4 立绘 / 9 WebM / 12 条音频草稿 + 13 语音；1,759 entries；**未在 Windows / Linux 实机双击验证（PB-12 仍待实机，需在对应系统解压、双击 exe / 运行 sh，留意杀软误报与未签名提示）** |
+| `low-water-0.1.0-prototype-mac.zip` | 165,632,195 | `f97deb6d8985e2f003a7774bd85dcd9db0ae2df6f809e342a9ce4fd53f40fd84` | macOS 应用包 `low-water.app`（显示名「低水位」，新应用图标 `icon.icns` + `window_icon.png`，未签名、未公证；**v1.24 已实机解压启动验证存活 >30 s、无 traceback / errors、Dock 显示新图标**；含 4-01～4-08、**32 张背景**（D-080 新增 15 张；AI 临时素材，已统一调色）/ 4 张立绘、**18 段 WebM**（含 9 段 D-080 新静帧微动）、BGM-A/B + BGM-C 双分层 L1/L2 + 5 环境 + 3 SFX（12 条草稿）、13 条 AI 语音；暗水面界面；1,767 entries，`testzip()` None） |
+| `low-water-0.1.0-prototype-pc.zip` | 170,634,952 | `9e6ea06a37d71f4590cd5633e541c1a43b8ec21ff66e73336e4503c08e89bf1f` | PC 包：Windows（`low-water.exe`，已嵌入 7 个尺寸的新 `icon.ico`）+ Linux（`low-water.sh`）；含同批 4-01～4-08 / 32 张背景 / 4 张立绘 / 18 段 WebM / 12 条音频草稿 + 13 条语音；1,783 entries，`testzip()` None；**未在 Windows / Linux 实机双击验证（PB-12 仍待实机，需在对应系统解压、双击 exe / 运行 sh，留意杀软误报与未签名提示）** |
 
 校验命令（macOS）：
 
@@ -18,7 +18,7 @@ cd 05_builds/dist
 shasum -a 256 low-water-0.1.0-prototype-*.zip
 ```
 
-两个包均通过 Python `zipfile.testzip()` 完整性检查（mac 1,743 条目 / pc 1,759 条目，`testzip()` 返回 `None`），均含 `game/ink_generated/a4_06.rpy(c)`、`a4_07.rpy(c)`、`a4_08.rpy(c)` 与 `a4_01`～`a4_05`、11 张背景（`bg_01_dike_morning.png` … `bg_10_bus_stop_rain.png` + `bg_11_dike_autumn.png`）、4 张立绘、9 段 WebM（`game/video/`：旧 `bg01_gauge_morning_loop.webm` + 8 段微动循环含 `bg10_bus_stop_rain_loop.webm` / `bg11_dike_autumn_loop.webm`）、`game/audio/drafts/` 12 条 MP3（BGM-A/B、`bgm_night_low_l1_draft` / `bgm_night_low_l2_draft`、`amb_rain` / `amb_tailor` / `amb_alley_night` / `amb_dike_wind` / `amb_night_low`、`sfx_sewing` / `sfx_buttons` / `sfx_rain_umbrella`）与 `game/audio/voice/` 13 条 MP3（含 `v_shen_a407_door` / `v_xu_a407_nextday` / `v_lin_a407_buttons`），且已排除项目 `game/testcases.rpy(c)` 与项目 `tests/` 目录（仅 SDK 依赖自带的 certifi / future 测试文件随包；测试与验收截图不随发行包分发）。
+两个包均通过 Python `zipfile.testzip()` 完整性检查（mac 1,767 条目 / pc 1,783 条目，`testzip()` 返回 `None`），均含 `game/ink_generated/a4_06.rpy(c)`、`a4_07.rpy(c)`、`a4_08.rpy(c)` 与 `a4_01`～`a4_05`、**32 张背景**（`bg_01_dike_morning.png` … `bg_10_bus_stop_rain.png` + `bg_11_dike_autumn.png` + D-080 15 张新背景）、4 张立绘、**18 段 WebM**（D-080 新增 9 段：`bg01_dike_night_loop` / `bg02_library_reading_loop` / `bg02b_library_flood_loop` / `bg04_room_morning_loop` / `bg05d_alley_autumn_loop` / `bg06b_xuye_room_loop` / `bg07c_street_day_loop` / `bg11b_mudflat_night_loop` / `bg11c_dike_summer_evening_loop`）、`game/gui/window_icon.png`（新图标）、`game/audio/drafts/` 12 条 MP3（BGM-A/B、`bgm_night_low_l1_draft` / `bgm_night_low_l2_draft`、`amb_rain` / `amb_tailor` / `amb_alley_night` / `amb_dike_wind` / `amb_night_low`、`sfx_sewing` / `sfx_buttons` / `sfx_rain_umbrella`）与 `game/audio/voice/` 13 条 MP3，且已排除项目 `game/testcases.rpy(c)` 与项目 `tests/` 目录；mac 包内 `low-water.app/Contents/Resources/icon.icns` 与工程 `icon.icns` 逐字节一致，`window_icon.png` 与工程一致。
 
 ## 2. 运行方式
 
@@ -132,6 +132,17 @@ done
 - 包：`low-water-0.1.0-prototype-mac.zip` 116,436,178 B `bf47decb…`（1,743 entries，`testzip()` None；macOS 解压启动运行约 2 分钟存活、无 traceback）；`low-water-0.1.0-prototype-pc.zip` 122,264,515 B `0dc17119…`（1,759 entries，`testzip()` None；未在 Windows / Linux 实机双击，PB-12 保留）。
 - 边界：D-073 不变——不送审、不发布试玩、不回收试玩反馈、不替换 AI 素材；全部美术 / 音频 / 语音仍为 AI 生成 demo 临时资产。
 
+## 8. v1.24（D-080：全场景背景补齐 + 应用图标替换）
+
+- 背景：用户实测 v1.23 反馈「还是缺很多素材啊 而且这个 icon 有问题吧」+ 两张截图（1-03 示例纯暗底 + 默认青绿剪影图标）。审计发现 33 个试读场景中 16 个只剩 `bg paper`（a1_02 / a1_04 / a1_08 / a2_04 / a2_08 / a2_09 / a3_01 / a3_02 / a3_03 / a3_05 / a3_08 / a3_09 / a4_01 / a4_03 / a4_05 / a4_07），另 1-03 示例与 CW-02 演示段无背景；工程缺 `icon.icns` / `icon.ico`。
+- 生成（AI 生成 · demo 临时资产 · 后续打磨逐步替换）：`image_gen`（seedream_5.5）15 张 2048×1152 背景（`bg_04b_room_morning` 首次 CDN 失效重生成 1 次；补生 `bg_11e_mudflat_day`）+ 1 张 1536×1536 图标原图；缩放到 1920×1080 后按 `BG_FILTER` 只对新图统一调色；原图与未调色备份归档 `~/LowWaterAssets/art_src/asset-pack-v4/`、`~/LowWaterAssets/art_src/ungraded-20261220/`。
+- 接入（`systems/scene_visuals.rpy`）：image 17 → 32 张；`LW_VISUAL_BG` 33/33 全覆盖 + `s_1_03`→`bg_room_night`、`s_cw02`→`bg_dike_night`；`lw_visual_on_label` 全分支换景（a2_09 w_a/w_b/w_c/tail；a3_01 六个地点；a3_02 时段；a3_03 b_leave/tail_talk；a3_05；a4_01 alley/street/shop_door/inside；a4_02 b_msg→`bg_door7_night` + show xuye / b_stall→`bg_alley_night`；a4_05→`bg_alley_autumn`）；`systems/scene_flow.rpy` 在 `lw_play_scene_103` / `lw_play_cw02_demo` 入口调用 `lw_apply_scene_visual`。
+- 微动循环：9 张重点新背景 ffmpeg zoompan 正弦微推拉 5.0 s / 1280×720 / 24 fps / VP9 静音 WebM（`bg01_dike_night_loop` 等 9 段）；其余 6 张静帧。
+- 图标：`game/gui/window_icon.png` 256×256（`config.window_icon`）；工程根 `icon.icns`（mac 分发 → `low-water.app/Contents/Resources/icon.icns`）与 `icon.ico`（Win 分发嵌入 `low-water.exe`，7 个尺寸条目已核对）。
+- 测试：t37 重写为全场景背景覆盖断言（33/33 + `s_1_03` / `s_cw02` + 去重 ≥ 17）+ 新背景切换断言；全量 64 用例首轮 62 通过、t45 / t46 两处过期 `bg paper` 断言改为 `bg_room_morning` / `bg_alley_autumn` 后重跑通过（64/64）；lint EXIT=0（3,635 dialogue blocks / 3,834 words / 117,528 characters / 143 menus / 32 images / 43 screens）；`verify_assets.py` 232 项（manifest v0.31，新增 NA-201～NA-228，更新 NA-99 / NA-163）。
+- 包：`low-water-0.1.0-prototype-mac.zip` 165,632,195 B `f97deb6d…`（1,767 entries，`testzip()` None；macOS 解压 `/tmp/lw_verify_v124` 启动存活 >30 s、无 traceback、Dock 显示新图标）；`low-water-0.1.0-prototype-pc.zip` 170,634,952 B `9e6ea06a…`（1,783 entries，`testzip()` None；未在 Windows / Linux 实机双击，PB-12 保留）。
+- 边界：D-073 不变——不送审、不发布试玩、不回收试玩反馈、未开始替换 AI 素材；全部新增背景 / 微动 / 图标均为 AI 生成 demo 临时资产。
+
 | 版本 | 日期 | 变更 |
 |---|---|---|
 | v1.0 | 2026-12-19 | 首版：macOS 与 PC（Windows + Linux）原型包、校验和、运行与重建说明、验收摘要、待确认项 |
@@ -158,3 +169,4 @@ done
 | v1.21 | 2026-12-20 | D-074 内部打磨：4-08《水位》补写 7 结局 + E-0 三尾收束回响（858 → 1,337 汉字；全库 94,840；第四幕 35,773）+ E-0 结局卡三尾台词 + 快捷栏双组分隔 / 统一 19 px / 触屏中文化并补静音 + 历史屏自适应高度与阅读字号 / 字体 / 行距联动 + 结局卡「继续」加宽（`xminimum 280`）+ t60 强化 / t63 / 常驻走查工具（4-08 72 路径）后重建：新校验和（mac `4855cf17…` 110,826,018 B / 1,744 entries；pc `fa049a66…` 116,657,294 B / 1,760 entries，`testzip()` 返回 `None`）；mac 实机解压启动约 55 秒 `ALIVE=1`、无 traceback / errors / log.txt；mac 包内确认含新 `screens.rpy`（`quick_menu_right`）、`reading_flow.rpy`（`LW_ENDING_E0_TAIL_LINES`）与 `a4_08`（新「扣子放筐里」句）；不含 `testcases` 与 `tests/`；PC 包未在 Windows / Linux 实机（PB-12 保留）；未送审 / 未发布试玩 / 未替换 AI 素材 |
 | v1.22 | 2026-12-20 | D-075～D-078 设计重做合并 main：暗水面界面 / 统一调色 / 混音表 / 四幕假选项 THIN 0（D-075 基线 99 处累计清零 99）/ 格言扫描 / 4-08 九支平铺收束（全库 101,844 汉字）；新校验和（mac `8274272d…` 116,431,881 B `ALIVE=1` / pc `24a94167…` 122,261,408 B）；64/64 用例、lint 3,635 blocks、verify_assets 204 项（manifest v0.29） |
 | v1.23 | 2026-12-20 | D-079 v1.22 观感走查修复：此刻便签（纸面）内 6 个按钮改记录层纸底墨字样式（修 D-075 遗留对比度 bug）、右上「此刻」入口改深色底 + 浅水色字、输入框底框 + 纸面滚动条 + 175% 视口 350；t23 增对比度断言；主菜单副标决定保留；新校验和（mac `bf47decb…` 116,436,178 B / 1,743 entries，启动约 2 分钟存活无 traceback；pc `0dc17119…` 122,264,515 B / 1,759 entries）；64/64 用例、lint EXIT=0（3,635 blocks）、verify_assets 204 项（manifest v0.30） |
+| v1.24 | 2026-12-20 | D-080 全场景背景补齐 + 应用图标替换：15 张 AI 背景 + 9 段 5 s 静帧微动 WebM + 新应用图标（`window_icon.png` / `icon.icns` / `icon.ico`）；`LW_VISUAL_BG` 33/33 + `s_1_03` / `s_cw02`，不再有 `bg paper` 场景底；t37 重写 + t45 / t46 过期断言修正；新校验和（mac `f97deb6d…` 165,632,195 B / 1,767 entries，启动存活 >30 s 无 traceback；pc `9e6ea06a…` 170,634,952 B / 1,783 entries）；64/64 用例、lint EXIT=0（32 images）、verify_assets 232 项（manifest v0.31） |
