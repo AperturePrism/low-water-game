@@ -222,20 +222,24 @@ screen lw_ending_card():
 
     $ _ec_title, _ec_line = lw_ending_card_data()
 
-    add Solid(LW_PAPER)
+    ## 世界层：压暗当前场景（结局落在哪个场景，就留在哪个场景上），不铺满纯色。
+    add Solid("#0A1013D9")
 
     vbox:
         xalign 0.5
         yalign 0.5
         xsize 940
-        spacing 26
+        spacing 22
 
-        text "结局" size 22 color LW_INK_SOFT xalign 0.5
-        text "《" + _ec_title + "》" size 50 font LW_FONT_SERIF color LW_INK xalign 0.5
-        null height 6
-        text _ec_line size 26 color LW_INK xalign 0.5 text_align 0.5
+        text "结局" size 22 color LW_WATER_ACCENT xalign 0.5
+        text "《" + _ec_title + "》" size 54 font LW_FONT_SERIF color LW_WATER_TEXT xalign 0.5
+        null height 8
+        ## 记录层：主角自己的那一句，印在纸上（仍然只有一句，不评分、不显示路线）
+        frame:
+            style "lw_record_strip"
+            xalign 0.5
+            text _ec_line size 26 color LW_RECORD_INK xalign 0.5 text_align 0.5
         null height 14
-        ## D-074：加宽「继续」点击区域（仍为单一继续按钮，不改文案与无评分设计）。
         textbutton "继续" action Return(True) style "lw_button" xalign 0.5 xminimum 280 padding (36, 14, 36, 14)
 
 
@@ -247,7 +251,7 @@ screen lw_reading_end():
     modal True
     zorder 195
 
-    add Solid(LW_PAPER)
+    add Solid("#0A1013E6")
 
     vbox:
         xalign 0.5

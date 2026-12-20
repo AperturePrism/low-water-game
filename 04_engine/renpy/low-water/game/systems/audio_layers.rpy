@@ -140,6 +140,42 @@ init 1 python:
         "「这筐大的分得不对。」": "audio/voice/v_lin_a407_buttons.mp3",
     }
 
+    # —— D-075 混音表：把草稿音频的实测响度拉到同一档 ——
+    # 只做线性增益（relative_volume），不改文件、不重编码、不破坏循环接缝。
+    # 实测（ebur128，2026-12-20）与目标：
+    #   BGM -23 LUFS（BGM-C 的 L1/L2 保持原有 1.1 dB 层差） / 环境 -25 LUFS / 音效 -22 LUFS / 语音 -17 LUFS
+    LW_AUDIO_MIX_DB = {
+        "audio/drafts/bgm_dike_a_draft.mp3": -2.7,        # -20.3 → -23.0
+        "audio/drafts/bgm_rel_b_draft.mp3": -3.1,         # -19.9 → -23.0
+        "audio/drafts/bgm_night_low_l1_draft.mp3": 0.9,   # -23.9 → -23.0
+        "audio/drafts/bgm_night_low_l2_draft.mp3": 0.9,   # -25.0 → -24.1（与 L1 同步，保留层差）
+        "audio/drafts/amb_alley_night_draft.mp3": -3.0,   # -22.0 → -25.0
+        "audio/drafts/amb_dike_wind_draft.mp3": -3.2,     # -21.8 → -25.0
+        "audio/drafts/amb_night_low_draft.mp3": -3.0,     # -22.0 → -25.0
+        "audio/drafts/amb_rain_draft.mp3": -2.7,          # -22.3 → -25.0
+        "audio/drafts/amb_tailor_draft.mp3": 0.0,         # -25.0 → -25.0
+        "audio/drafts/sfx_buttons_draft.mp3": -1.7,       # -20.3 → -22.0
+        "audio/drafts/sfx_rain_umbrella_draft.mp3": -0.6, # -21.4 → -22.0
+        "audio/drafts/sfx_sewing_draft.mp3": -1.8,        # -20.2 → -22.0
+        "audio/voice/v_lin_a206_now.mp3": -2.5,           # -14.5 → -17.0
+        "audio/voice/v_lin_a304_open.mp3": 0.2,           # -17.2 → -17.0
+        "audio/voice/v_lin_a404_decline.mp3": -1.8,       # -15.2 → -17.0
+        "audio/voice/v_lin_a404_offer.mp3": -1.9,         # -15.1 → -17.0
+        "audio/voice/v_lin_a404_take.mp3": 0.4,           # -17.4 → -17.0
+        "audio/voice/v_lin_a404_think.mp3": -0.9,         # -16.1 → -17.0
+        "audio/voice/v_lin_a405_catch.mp3": -1.2,         # -15.8 → -17.0
+        "audio/voice/v_lin_a407_buttons.mp3": -0.6,       # -16.4 → -17.0
+        "audio/voice/v_shen_a405_catch.mp3": -1.6,        # -15.4 → -17.0
+        "audio/voice/v_shen_a407_door.mp3": -0.1,         # -16.9 → -17.0
+        "audio/voice/v_xu_a402_rule.mp3": 1.4,            # -18.4 → -17.0
+        "audio/voice/v_xu_a405_catch.mp3": -0.7,          # -16.3 → -17.0
+        "audio/voice/v_xu_a407_nextday.mp3": -2.3,        # -14.7 → -17.0
+    }
+
+    def lw_mix_volume(path):
+        """按混音表返回 linear relative_volume（未登记的文件按 1.0，不动）。"""
+        return 10 ** (LW_AUDIO_MIX_DB.get(path, 0.0) / 20.0)
+
     def lw_draft_audio_enabled():
         """设置项 SET-21：音乐/环境/音效草稿是否允许播放（默认开；可在设置里关闭）。"""
         return bool(getattr(persistent, "lw_draft_audio", True))
@@ -192,14 +228,17 @@ init 1 python:
                     or not renpy.music.get_playing(channel="bgm_l1")
                     or not renpy.music.get_playing(channel="bgm_l2")):
                 renpy.music.stop(channel="bgm_l2", fadeout=0.0)
-                renpy.music.play(LW_AUDIO_DRAFT_FILES["bgm_night_low_l1"], channel="bgm_l1", loop=True, fadein=2.0)
-                renpy.music.play(LW_AUDIO_DRAFT_FILES["bgm_night_low_l2"], channel="bgm_l2", loop=True, fadein=2.0)
+                renpy.music.play(LW_AUDIO_DRAFT_FILES["bgm_night_low_l1"], channel="bgm_l1", loop=True, fadein=2.0,
+                                 relative_volume=lw_mix_volume(LW_AUDIO_DRAFT_FILES["bgm_night_low_l1"]))
+                renpy.music.play(LW_AUDIO_DRAFT_FILES["bgm_night_low_l2"], channel="bgm_l2", loop=True, fadein=2.0,
+                                 relative_volume=lw_mix_volume(LW_AUDIO_DRAFT_FILES["bgm_night_low_l2"]))
                 store.lw_current_bgm_key = bgm_key
         else:
             if store.lw_current_bgm_key != bgm_key or not renpy.music.get_playing(channel="bgm_l2"):
                 if renpy.music.get_playing(channel="bgm_l1"):
                     renpy.music.stop(channel="bgm_l1", fadeout=0.0)
-                renpy.music.play(LW_AUDIO_DRAFT_FILES[bgm_key], channel="bgm_l2", loop=True, fadein=2.0)
+                renpy.music.play(LW_AUDIO_DRAFT_FILES[bgm_key], channel="bgm_l2", loop=True, fadein=2.0,
+                                 relative_volume=lw_mix_volume(LW_AUDIO_DRAFT_FILES[bgm_key]))
                 store.lw_current_bgm_key = bgm_key
 
         # 维持成本缓变（读取当前叙事状态，仅场景切换处更新）
@@ -208,7 +247,8 @@ init 1 python:
         amb_key = LW_AUDIO_AMBIENCE_SCENES.get(scene_key, "")
         if store.lw_current_amb_key != amb_key:
             if amb_key:
-                renpy.music.play(LW_AUDIO_DRAFT_FILES[amb_key], channel="amb", loop=True, fadein=1.5)
+                renpy.music.play(LW_AUDIO_DRAFT_FILES[amb_key], channel="amb", loop=True, fadein=1.5,
+                                 relative_volume=lw_mix_volume(LW_AUDIO_DRAFT_FILES[amb_key]))
             else:
                 renpy.music.stop(channel="amb", fadeout=0.0)
             store.lw_current_amb_key = amb_key
@@ -228,7 +268,8 @@ init 1 python:
         try:
             if renpy.loadable(cue):
                 renpy.music.stop(channel="voice_ai", fadeout=0.0)
-                renpy.music.play(cue, channel="voice_ai", loop=False)
+                renpy.music.play(cue, channel="voice_ai", loop=False,
+                                 relative_volume=lw_mix_volume(cue))
         except Exception:
             pass
 
@@ -256,19 +297,22 @@ init 1 python:
         if label_name in LW_AUDIO_RAIN_LABELS:
             rain_file = LW_AUDIO_DRAFT_FILES["amb_rain"]
             if renpy.music.get_playing(channel="amb") != rain_file:
-                renpy.music.play(rain_file, channel="amb", loop=True, fadein=1.5)
+                renpy.music.play(rain_file, channel="amb", loop=True, fadein=1.5,
+                                 relative_volume=lw_mix_volume(rain_file))
                 store.lw_current_amb_key = "amb_rain"
 
         amb_label_key = LW_AUDIO_AMBIENCE_LABELS.get(label_name)
         if amb_label_key and store.lw_current_amb_key != amb_label_key:
-            renpy.music.play(LW_AUDIO_DRAFT_FILES[amb_label_key], channel="amb", loop=True, fadein=1.5)
+            renpy.music.play(LW_AUDIO_DRAFT_FILES[amb_label_key], channel="amb", loop=True, fadein=1.5,
+                             relative_volume=lw_mix_volume(LW_AUDIO_DRAFT_FILES[amb_label_key]))
             store.lw_current_amb_key = amb_label_key
 
         sfx_key = LW_AUDIO_SFX_LABELS.get(label_name)
         if sfx_key:
             try:
                 if renpy.loadable(LW_AUDIO_DRAFT_FILES[sfx_key]):
-                    renpy.sound.play(LW_AUDIO_DRAFT_FILES[sfx_key], channel="sfx_daily")
+                    renpy.music.play(LW_AUDIO_DRAFT_FILES[sfx_key], channel="sfx_daily", loop=False,
+                                     relative_volume=lw_mix_volume(LW_AUDIO_DRAFT_FILES[sfx_key]))
             except Exception:
                 pass
 

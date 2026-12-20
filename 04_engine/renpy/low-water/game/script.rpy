@@ -5,7 +5,8 @@
 # 正式剧情脚本不在此文件；此文件只负责流程与引擎系统调用。
 # 叙事文本唯一来源：01_narrative/ink/*.ink → ink_generated/*.rpy（生成物）。
 
-image bg paper = Solid("#D9D2C3")
+# 设计预览分支：无背景场景的占位底改为暗水面（世界层）；「纸」只留给主角自己的记录
+image bg paper = Solid("#0F171A")
 
 label start:
 

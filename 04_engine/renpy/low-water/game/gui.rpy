@@ -26,33 +26,33 @@ define config.check_conflicting_properties = True
 
 ## An accent color used throughout the interface to label and highlight
 ## text.
-define gui.accent_color = "#4F6E72"
+define gui.accent_color = "#8FB3B8"
 
 ## The color used for a text button when it is neither selected nor hovered.
-define gui.idle_color = "#5A554C"
+define gui.idle_color = "#C9D0CC"
 
 ## The small color is used for small text, which needs to be
 ## brighter/darker to achieve the same effect.
-define gui.idle_small_color = "#5A554C"
+define gui.idle_small_color = "#A3ADA9"
 
 ## The color that is used for buttons and bars that are hovered.
-define gui.hover_color = "#8A5A2B"
+define gui.hover_color = "#FFFFFF"
 
 ## The color used for a text button when it is selected but not focused.
 ## A button is selected if it is the current screen or preference value.
-define gui.selected_color = "#1C2B2C"
+define gui.selected_color = "#8FB3B8"
 
 ## The color used for a text button when it cannot be selected.
-define gui.insensitive_color = "#8E897E99"
+define gui.insensitive_color = "#6E7A7899"
 
 ## Colors used for the portions of bars that are not filled in. These are
 ## not used directly, but are used when re-generating bar image files.
-define gui.muted_color = "#004e49"
-define gui.hover_muted_color = "#006e75"
+define gui.muted_color = "#1B2A2E"
+define gui.hover_muted_color = "#2A3F45"
 
 ## The colors used for dialogue and menu choice text.
-define gui.text_color = "#23211F"
-define gui.interface_text_color = "#23211F"
+define gui.text_color = "#E9E4D8"
+define gui.interface_text_color = "#E9E4D8"
 
 
 ## Fonts and Font Sizes ########################################################
@@ -88,8 +88,8 @@ define gui.title_text_size = gui.scale(64)
 ## Main and Game Menus #########################################################
 
 ## The images used for the main and game menus.
-define gui.main_menu_background = Solid("#E9E4D9")
-define gui.game_menu_background = Solid("#E9E4D9")
+define gui.main_menu_background = Solid("#0F171A")
+define gui.game_menu_background = Solid("#0F171A")
 
 
 ## Dialogue ####################################################################
@@ -191,9 +191,9 @@ define gui.page_button_borders = Borders(gui.scale(10), gui.scale(4), gui.scale(
 
 define gui.quick_button_borders = Borders(gui.scale(10), gui.scale(4), gui.scale(10), gui.scale(0))
 define gui.quick_button_text_size = gui.scale(18)
-define gui.quick_button_text_idle_color = "#5A554C"
-define gui.quick_button_text_hover_color = "#23211F"
-define gui.quick_button_text_selected_color = "#23211F"
+define gui.quick_button_text_idle_color = "#A3ADA9"
+define gui.quick_button_text_hover_color = "#E9E4D8"
+define gui.quick_button_text_selected_color = "#E9E4D8"
 
 
 ## You can also add your own customizations, by adding properly-named variables.

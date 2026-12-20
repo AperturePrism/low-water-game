@@ -787,11 +787,11 @@
     {
       "key": "a4_06",
       "ink": "01_narrative/ink/act4/4-06-mudline.ink",
-      "ink_sha256": "3921dc10c2a85e0dc5a47d47580c5db8e5c32f0d443b56dd17c5342135645b5a",
+      "ink_sha256": "09b7b9fa5d8cbb717d8c93e1ccbdc0e079e46baefddd659e1ec5d75e7e891e4e",
       "json": "01_narrative/ink/act4/4-06-mudline.json",
-      "json_sha256": "7c3349a3a0883831a87fc2d25c6cf0a87e81c682aed7e2d32017044e45fb71fb",
+      "json_sha256": "7685d0f88d8b3ef572f7f1c01dc39e007008c931b0725fccff28226d9f2e6e7c",
       "rpy": "04_engine/renpy/low-water/game/ink_generated/a4_06.rpy",
-      "rpy_sha256": "fd1a6f7db168d397d74b5033f422095bebead0c18be59c5d17dfeac03847bd9a",
+      "rpy_sha256": "f704d1b2153126b3b3ffcc3f55b27e4aab285da088d0097e953023f34478d2e9",
       "knots": [
         "scene_start",
         "dike_path",
@@ -834,11 +834,11 @@
     {
       "key": "a4_08",
       "ink": "01_narrative/ink/act4/4-08-waterline.ink",
-      "ink_sha256": "c5af4a4dcb4a3526d71b1b22802806a3eff5fa0cc0a870fdde945f896080e9f0",
+      "ink_sha256": "014554459b4eace77f89201f86da3d2e0844c6ec2de545216b579382e88163fd",
       "json": "01_narrative/ink/act4/4-08-waterline.json",
-      "json_sha256": "6ca8ec89a8d137abe1ebb6f0d0d8e42d49b49428a86f44b81c9a3964c7341fbe",
+      "json_sha256": "ffbbec6a0a69fc1f92eabd43fdd934d3d6e330e613d7ca45da7f9845e64409a7",
       "rpy": "04_engine/renpy/low-water/game/ink_generated/a4_08.rpy",
-      "rpy_sha256": "45050f689f1353006d41a76438d68520b98f8416c10d48bd27d1890fbb08826a",
+      "rpy_sha256": "db76d2067d2ceeccd31aedd5ed7f0d24efe4bb7bda494883350923943238c6ad",
       "knots": [
         "scene_start",
         "credits",

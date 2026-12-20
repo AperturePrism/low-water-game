@@ -106,8 +106,8 @@ style lw_note_tab is lw_small_button:
 
 style lw_note_tab_text is lw_small_button_text:
     font LW_FONT_SERIF
-    color LW_ACCENT
-    hover_color LW_ACCENT
+    color LW_RECORD_ACCENT
+    hover_color LW_RECORD_ACCENT
     size 19
 
 style lw_note_flash_button is default:
@@ -120,7 +120,7 @@ style lw_note_flash_button is default:
 style lw_note_input is input:
     font LW_FONT_SANS
     size 22
-    color LW_INK
+    color LW_RECORD_INK
     background Solid("#FFFFFF80")
     padding (10, 6, 10, 6)
     xminimum 240
@@ -173,11 +173,11 @@ screen lw_note_flash_box():
 
             vbox:
                 spacing 4
-                text "此刻" size _bs font LW_FONT_SERIF color LW_ACCENT
+                text "此刻" size _bs font LW_FONT_SERIF color LW_RECORD_ACCENT
                 for _ln in lw_note_flash_prev:
-                    text _ln size _fs color LW_INK_SOFT strikethrough True
+                    text _ln size _fs color LW_RECORD_INK_SOFT strikethrough True
                 for _ln in lw_note_flash_cur:
-                    text _ln size _fs color LW_INK
+                    text _ln size _fs color LW_RECORD_INK
     else:
         button:
             style "lw_note_flash_button"
@@ -188,11 +188,11 @@ screen lw_note_flash_box():
 
             vbox:
                 spacing 4
-                text "此刻" size _bs font LW_FONT_SERIF color LW_ACCENT
+                text "此刻" size _bs font LW_FONT_SERIF color LW_RECORD_ACCENT
                 for _ln in lw_note_flash_prev:
-                    text _ln size _fs color LW_INK_SOFT strikethrough True
+                    text _ln size _fs color LW_RECORD_INK_SOFT strikethrough True
                 for _ln in lw_note_flash_cur:
-                    text _ln size _fs color LW_INK
+                    text _ln size _fs color LW_RECORD_INK
 
 
 # ---------------------------------------------------------------------------
@@ -221,8 +221,8 @@ screen lw_note_card():
         vbox:
             spacing 8
 
-            text "此刻" size _hs font LW_FONT_SERIF color LW_ACCENT
-            text "随手记的一张便签。不评分，也不记数。" size _ss color LW_INK_SOFT
+            text "此刻" size _hs font LW_FONT_SERIF color LW_RECORD_ACCENT
+            text "随手记的一张便签。不评分，也不记数。" size _ss color LW_RECORD_INK_SOFT
 
             # 词条 + 自述放在视口里：175% 字号下内容超出时可在便签内滚动，标题与「合上」始终可见
             viewport:
@@ -239,13 +239,13 @@ screen lw_note_card():
 
                     if _lines:
                         for _ln in _lines:
-                            text _ln size _ns color LW_INK
+                            text _ln size _ns color LW_RECORD_INK
                     else:
-                        text "（还没有写下什么。）" size _ns color LW_INK_SOFT
+                        text "（还没有写下什么。）" size _ns color LW_RECORD_INK_SOFT
 
                     null height 4
 
-                    text "我现在……" size _ns color LW_INK
+                    text "我现在……" size _ns color LW_RECORD_INK
 
                     hbox:
                         spacing 8
@@ -261,9 +261,9 @@ screen lw_note_card():
                         textbutton "留空" action Function(lw_note_set_self, "") style "lw_small_button" text_size _ss
 
                     if inkv_note_self:
-                        text "已写：[inkv_note_self]" size _ss color LW_INK_SOFT
+                        text "已写：[inkv_note_self]" size _ss color LW_RECORD_INK_SOFT
                     else:
-                        text "（可以留空。写下的只是你自己的话，不影响故事。）" size _ss color LW_INK_SOFT
+                        text "（可以留空。写下的只是你自己的话，不影响故事。）" size _ss color LW_RECORD_INK_SOFT
 
             textbutton "合上" action Hide("lw_note_card") style "lw_button" xalign 1.0
 

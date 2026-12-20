@@ -136,8 +136,8 @@ style window:
     yalign 1.0
     ysize None
 
-    background Solid("#F1ECE2F0")
-    padding (104, 24, 104, 52)
+    background Solid(LW_WATER_PANEL)
+    padding (104, 26, 104, 54)
 
 style namebox:
     xalign 0.5
@@ -150,7 +150,7 @@ style namebox:
 style say_label:
     font "fonts/NotoSerifSC-Regular.otf"
     size 26
-    color "#3E5A5E"
+    color LW_WATER_ACCENT
     xalign 0.5
 
 style say_dialogue:
@@ -158,6 +158,7 @@ style say_dialogue:
 
     xsize gui.scale(1060)
     text_align 0.0
+    color LW_WATER_TEXT
 
     adjust_spacing False
 
@@ -208,21 +209,28 @@ screen choice(items):
     style_prefix "choice"
 
     $ _lw_choice_paper = lw_choice_on_paper()
+    $ _lw_choice_bar_h = int(round(24 * (persistent.lw_font_scale / 100.0))) + 30
 
     vbox:
         if _lw_choice_paper:
             xalign 0.5
-            yalign 0.46
+            yalign 0.44
         else:
             xalign 0.0
-            xoffset 56
-            yalign 0.46
+            xoffset 64
+            yalign 0.44
 
         for i in items:
-            button:
-                action i.action
+            hbox:
+                spacing 0
                 xalign (0.5 if _lw_choice_paper else 0.0)
-                text i.caption style "lw_choice_text"
+
+                ## 左侧一条水尺刻线（高度随阅读字号变化，垂直居中）
+                add Solid(LW_WATER_ACCENT) xsize 3 ysize _lw_choice_bar_h yalign 0.5
+
+                button:
+                    action i.action
+                    text i.caption style "lw_choice_text"
 
 
 style choice_vbox is vbox
@@ -231,29 +239,29 @@ style choice_button_text is button_text
 
 style choice_vbox:
     xalign 0.5
-    yalign 0.46
+    yalign 0.44
     spacing 14
 
-## 《低水位》选项（D-070）：半透明纸面色块（86%），宽度按文字自适应并封顶 720px；
-## 有背景图时靠左排（x=56），让出右侧立绘面部；纸面场景居中。hover 时暖色加深到 96%。
+## 《低水位》选项（设计预览：暗水面）：半透明深色条 + 左侧刻线；
+## 有背景图时靠左排（x=64），让出右侧立绘；无背景（暗水面底）时居中。
 style choice_button is default:
-    background Solid("#F4EFE3DC")
-    hover_background Solid("#DCCBA4F5")
-    selected_idle_background Solid("#F4EFE3DC")
-    selected_hover_background Solid("#DCCBA4F5")
-    xminimum 440
-    xmaximum 720
+    background Solid(LW_WATER_CHOICE)
+    hover_background Solid(LW_WATER_CHOICE_HOVER)
+    selected_idle_background Solid(LW_WATER_CHOICE)
+    selected_hover_background Solid(LW_WATER_CHOICE_HOVER)
+    xminimum 480
+    xmaximum 860
     xalign 0.0
-    padding (30, 13, 34, 13)
+    padding (30, 15, 38, 15)
 
 style choice_button_text is default:
     font "fonts/SourceHanSansCN-Regular.otf"
     size 24
-    color "#23211F"
-    hover_color "#23211F"
-    selected_idle_color "#23211F"
-    selected_hover_color "#23211F"
-    insensitive_color "#8E897E"
+    color LW_WATER_TEXT
+    hover_color "#FFFFFF"
+    selected_idle_color LW_WATER_TEXT
+    selected_hover_color "#FFFFFF"
+    insensitive_color LW_WATER_DIM
     xalign 0.0
     text_align 0.0
 
@@ -261,7 +269,7 @@ style choice_button_text is default:
 style lw_choice_text is default:
     font "fonts/SourceHanSansCN-Regular.otf"
     size 24
-    color "#23211F"
+    color LW_WATER_TEXT
     text_align 0.0
 
 
@@ -290,7 +298,7 @@ screen quick_menu():
                     textbutton _("我现在需要离开") action [ Function(lw_stop_all_audio), Show("lw_leave") ]
                     textbutton _("阅读与内容") action Show("lw_settings")
 
-                add Solid("#C9BFAD") xsize 1 ysize 18 yalign 0.5
+                add Solid(LW_WATER_RULE) xsize 1 ysize 18 yalign 0.5
 
                 hbox:
                     style "quick_menu_right"
@@ -317,8 +325,8 @@ style quick_button_text is button_text
 style quick_menu_frame is frame:
     xalign 0.5
     yalign 1.0
-    background Solid("#F4EFE3E6")
-    padding (18, 7, 18, 7)
+    background Solid(LW_WATER_BAR)
+    padding (16, 6, 16, 6)
     xmargin 0
     ymargin 0
 
@@ -338,10 +346,10 @@ style quick_button:
 style quick_button_text:
     properties gui.text_properties("quick_button")
     size 19
-    color "#4A453D"
-    hover_color "#1C2B2C"
-    selected_color "#1C2B2C"
-    insensitive_color "#9A9488"
+    color LW_WATER_SOFT
+    hover_color "#FFFFFF"
+    selected_color LW_WATER_ACCENT
+    insensitive_color LW_WATER_DIM
 
 
 ################################################################################
@@ -404,18 +412,18 @@ style navigation_button_text is gui_button_text
 style navigation_button:
     size_group "navigation"
     background None
-    hover_background Solid("#CFC4AE")
-    selected_background Solid("#C4BBA8")
+    hover_background Solid("#1B272C")
+    selected_background Solid("#22323A")
     padding (16, 9, 16, 9)
     xsize 224
 
 style navigation_button_text:
     font "fonts/NotoSerifSC-Regular.otf"
     size 24
-    color "#4A453D"
-    hover_color "#23211F"
-    selected_color "#1C2B2C"
-    insensitive_color "#8E897E"
+    color "#C9D0CC"
+    hover_color "#FFFFFF"
+    selected_color LW_WATER_ACCENT
+    insensitive_color LW_WATER_DIM
 
 
 ## Main Menu screen ############################################################
@@ -429,24 +437,25 @@ screen main_menu():
     ## This ensures that any other menu screen is replaced.
     tag menu
 
-    ## 《低水位》标题页（D-070）：与内页一致的纸面主题——左侧目录纸带 + 右侧标题与“低水位线”。
+    ## 《低水位》标题页（设计预览：暗水面）——安澜堤·暮压暗作底，左侧暗带放目录，
+    ## 画面下方一条“低水位线”。纸面只留给主角自己的记录，不出现在这里。
     $ _lw_scene_count = len(LW_READING_SCENES)
     $ _lw_last_scene = LW_READING_SCENES[-1]["title"] if LW_READING_SCENES else ""
     $ _lw_version = config.version
 
-    add Solid("#E9E4D9")
-    add Solid("#DDD5C6") xsize 286 ysize 720
-    add Solid("#B9AE9A") xpos 286 xsize 2 ysize 720
+    add "images/bg/bg_01_dike_dusk.png" zoom 0.6667
+    add Solid("#0A1013A8")
+    add Solid("#0A1013D9") xsize 400 ysize 720
+    add Solid(LW_WATER_RULE) xpos 400 xsize 1 ysize 720
 
-    ## 右侧下方的“低水位线”：细线 + 一小段水位标记（静态，无动效）。
-    add Solid("#CFC6B4") xpos 372 ypos 566 xsize 808 ysize 1
-    add Solid("#4F6E72") xpos 372 ypos 563 xsize 148 ysize 4
-    text "低水位线" xpos 372 ypos 578 size 17 color "#7B7568"
-    text "水位低，不是没有水。" xpos 1096 ypos 578 xanchor 1.0 size 17 color "#7B7568"
+    ## 低水位线：横贯画面的细线 + 一小段水位标记（静态，无动效）
+    add Solid("#E9E4D833") xpos 448 ypos 592 xsize 752 ysize 1
+    add Solid(LW_WATER_ACCENT) xpos 448 ypos 589 xsize 132 ysize 4
+    text "低水位线" xpos 448 ypos 604 size 17 color LW_WATER_SOFT
 
     vbox:
         style_prefix "lw_main_nav"
-        xpos 30
+        xpos 44
         yalign 0.5
         spacing 4
 
@@ -459,34 +468,34 @@ screen main_menu():
         textbutton "退出" action Quit(confirm=False)
 
     vbox:
-        xpos 372
-        ypos 104
-        xmaximum 820
+        xpos 448
+        ypos 92
+        xmaximum 760
         spacing 14
 
-        text "低水位" size 112 font "fonts/NotoSerifSC-Regular.otf" color "#23211F"
-        text "一个关于“带着不会消失的东西继续生活”的故事" size 27 color "#4F4A42"
+        text "低水位" size 112 font "fonts/NotoSerifSC-Regular.otf" color LW_WATER_TEXT
+        text "安澜堤，秋末。水位比往年低。" size 27 color "#C9D0CC"
         null height 8
-        add Solid("#B9AE9A") xsize 64 ysize 2
+        add Solid(LW_WATER_RULE) xsize 64 ysize 2
         null height 6
-        text "互动叙事 · 原型 [_lw_version] · 非完整作品" size 20 color "#6E685C"
-        text "含示例场景 1-03 原型，以及第一幕～第四幕（至 [_lw_last_scene]）试读 · 共 [_lw_scene_count] 个场景" size 20 color "#6E685C"
+        text "互动叙事 · 原型 [_lw_version] · 非完整作品" size 20 color LW_WATER_SOFT
+        text "含示例场景 1-03 原型，以及第一幕～第四幕（至 [_lw_last_scene]）试读 · 共 [_lw_scene_count] 个场景" size 20 color LW_WATER_SOFT
 
 
 style lw_main_nav_button is default:
     background None
-    hover_background Solid("#CFC4AE")
-    selected_background Solid("#C4BBA8")
+    hover_background Solid("#1B272C")
+    selected_background Solid("#22323A")
     padding (18, 10, 18, 10)
-    xsize 224
+    xsize 260
 
 style lw_main_nav_button_text is default:
     font "fonts/NotoSerifSC-Regular.otf"
     size 25
-    color "#4A453D"
-    hover_color "#23211F"
-    selected_color "#1C2B2C"
-    insensitive_color "#8E897E"
+    color "#C9D0CC"
+    hover_color "#FFFFFF"
+    selected_color LW_WATER_ACCENT
+    insensitive_color LW_WATER_DIM
     xalign 0.0
 
 
@@ -509,8 +518,8 @@ screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
         add gui.game_menu_background
 
     ## D-070：纸面目录纸带 + 细分隔线（与主菜单一致）
-    add Solid("#DDD5C6") xsize 280 ysize 720
-    add Solid("#B9AE9A") xpos 280 xsize 2 ysize 720
+    add Solid("#0A1013") xsize 280 ysize 720
+    add Solid(LW_WATER_RULE) xpos 280 xsize 1 ysize 720
 
     frame:
         style "game_menu_outer_frame"
@@ -618,7 +627,7 @@ style game_menu_label:
 style game_menu_label_text:
     font "fonts/NotoSerifSC-Regular.otf"
     size gui.scale(44)
-    color "#4F6E72"
+    color LW_WATER_ACCENT
     yalign 0.5
 
 style return_button:
@@ -1046,7 +1055,7 @@ style history_name:
 style history_name_text:
     min_width gui.history_name_width
     textalign gui.history_name_xalign
-    color "#4F6E72"
+    color LW_WATER_ACCENT
     font "fonts/NotoSerifSC-Regular.otf"
     size 22
 
@@ -1249,7 +1258,7 @@ screen confirm(message, yes_action, no_action):
 
     style_prefix "confirm"
 
-    add "gui/overlay/confirm.png"
+    add Solid("#060A0CB8")
 
     frame:
 
@@ -1280,7 +1289,7 @@ style confirm_button is gui_medium_button
 style confirm_button_text is gui_medium_button_text
 
 style confirm_frame:
-    background Solid("#F4EFE3")
+    background Solid("#131C20")
     padding (48, 36, 48, 36)
     xalign .5
     yalign .5
@@ -1288,18 +1297,18 @@ style confirm_frame:
 style confirm_prompt_text:
     textalign 0.5
     layout "subtitle"
-    color "#23211F"
+    color LW_WATER_TEXT
 
 style confirm_button is default:
-    background Solid("#DDD5C4")
-    hover_background Solid("#C4B89E")
+    background Solid("#FFFFFF14")
+    hover_background Solid("#FFFFFF2E")
     padding (28, 10, 28, 10)
 
 style confirm_button_text is default:
     font "fonts/SourceHanSansCN-Regular.otf"
     size 24
-    color "#23211F"
-    hover_color "#23211F"
+    color LW_WATER_TEXT
+    hover_color "#FFFFFF"
     xalign 0.5
 
 style confirm_button:
