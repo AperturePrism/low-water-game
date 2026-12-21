@@ -1,4 +1,20 @@
-# 《低水位》场景画面（D-056 Phase B AI 生成临时美术 + D-066 全素材接入 + D-068 4-03 沈青立绘扩用 + D-069 素材扩充包与 4-04 + D-071 4-05 + D-072 4-06～4-08 + D-080 全场景背景补齐 15 张 + D-081 立绘变体/老吴/9 段静帧微动 + D-082 老吴温和/逐句表情 cue + D-083 老吴严肃/疲惫/逐句表情 cue 扩到 86 条 + D-088 6 张专属背景 + 3 张新立绘表情）
+# 《低水位》场景画面（D-056 Phase B AI 生成临时美术 + D-066 全素材接入 + D-068 4-03 沈青立绘扩用 + D-069 素材扩充包与 4-04 + D-071 4-05 + D-072 4-06～4-08 + D-080 全场景背景补齐 15 张 + D-081 立绘变体/老吴/9 段静帧微动 + D-082 老吴温和/逐句表情 cue + D-083 老吴严肃/疲惫/逐句表情 cue 扩到 86 条 + D-088 6 张专属背景 + 3 张新立绘表情 + D-089 6 张专属背景 + 2 张新立绘表情）
+#
+# —— D-089（2026-12-21）素材打磨第九轮（AI 生成 · demo 临时资产）——
+#   专属背景 +6（各配一段 ffmpeg zoompan 微动循环 WebM，打散旧背景复用）：
+#     images/bg/bg_08f_tailor_morning.png    秀兰裁缝铺·上午（1-05）
+#     images/bg/bg_09c_sister_sunday.png     姐姐家客厅·周日饭桌（1-06）
+#     images/bg/bg_09d_sister_feast.png      姐姐家客厅·七月初家宴（2-05）
+#     images/bg/bg_05e_courtyard_night.png   洪闸巷 7 号楼门口天井·凌晨（2-07）
+#     images/bg/bg_04d_room_august.png       洪闸巷 5 号楼单间·八月白天（3-09）
+#     images/bg/bg_11g_dike_october.png      安澜堤·十月初水尺与桂花树（4-06）
+#   立绘 +2（900×1350 透明底，与既有立绘同滤镜调色；D-089 起立绘共 18 张）：
+#     images/chars/ch_shenqing_smile.png     沈青·真心的笑
+#     images/chars/ch_laowu_smile.png        老吴·乐了笑开
+#   逐句表情 cue 新增 10 条 + 既有 1 条改指新表情（LW_VISUAL_TEXT_CUES 162 → 172 条）：
+#     老吴 smile 1（3-01“这个你也惦记着”改指）+ 1（3-01“管你两顿”）、沈青 smile 3（1-06 / 2-05 / 4-03）、
+#     沈青 worried 2（1-06）、沈青 warm 1（4-07 e_a1）、许野 tired 1（4-07 e_b2）、林秀兰 calm / stern 2（4-07 e_c1）；
+#     只切表情，不改文本、变量、门槛与结局。
 #
 # —— D-088（2026-12-21）素材打磨第八轮（AI 生成 · demo 临时资产）——
 #   专属背景 +6（各配一段 ffmpeg zoompan 微动循环 WebM，减少旧背景复用）：
@@ -137,6 +153,13 @@ image bg_tailor_afternoon = Movie(play="video/bg08e_tailor_afternoon_loop.webm",
 image bg_sister_home_noon = Movie(play="video/bg09b_sister_home_noon_loop.webm", loop=True)
 image bg_room_autumn = Movie(play="video/bg04c_room_autumn_loop.webm", loop=True)
 image bg_dike_evening = Movie(play="video/bg11f_dike_evening_loop.webm", loop=True)
+# —— D-089 新增 6 张专属背景（各配 ffmpeg zoompan 微动循环）——
+image bg_tailor_morning = Movie(play="video/bg08f_tailor_morning_loop.webm", loop=True)
+image bg_sister_sunday = Movie(play="video/bg09c_sister_sunday_loop.webm", loop=True)
+image bg_sister_feast = Movie(play="video/bg09d_sister_feast_loop.webm", loop=True)
+image bg_courtyard_night = Movie(play="video/bg05e_courtyard_night_loop.webm", loop=True)
+image bg_room_august = Movie(play="video/bg04d_room_august_loop.webm", loop=True)
+image bg_dike_october = Movie(play="video/bg11g_dike_october_loop.webm", loop=True)
 # —— 立绘（D-083 起 13 张：4 张既有 + 6 张 D-081 变体 / 老吴 + 1 张老吴温和 + 2 张老吴严肃/疲惫；D-088 起 16 张）——
 image shenqing warm = "images/chars/shenqing_warm.png"
 image shenqing worried = "images/chars/shenqing_worried.png"
@@ -155,6 +178,9 @@ image laowu tired = "images/chars/ch_laowu_tired.png"
 image shenqing tired = "images/chars/ch_shenqing_tired.png"
 image xuye smile = "images/chars/ch_xuye_smile.png"
 image linxiulan smile = "images/chars/ch_linxiulan_smile.png"
+# —— D-089 新增 2 张表情变体（18 张）——
+image shenqing smile = "images/chars/ch_shenqing_smile.png"
+image laowu smile = "images/chars/ch_laowu_smile.png"
 
 # 立绘位置：右侧，底部贴齐，缩放 0.52（900×1350 → 468×702；虚拟分辨率 1280×720）
 transform lw_sprite_right:
@@ -176,7 +202,7 @@ define LW_VISUAL_TEXT_CUES = {
     # —— D-082 逐句表情 cue（24 条；按角色分组，字符串与 ink_generated/*.rpy 原文逐字一致、全库唯一）——
     # 老吴·温和
     "「你这两天脸色不大好。」老吴把饭盒盖扣上，「早饭吃了没有？」": ("show", "laowu soft"),
-    "「哟。」老吴抬头看了一眼，笑了，「这个你也惦记着。」": ("show", "laowu soft"),
+    "「哟。」老吴抬头看了一眼，笑了，「这个你也惦记着。」": ("show", "laowu smile"),
     "你下楼接过话筒。老吴没走，站在旁边擦他的搪瓷杯，擦了两下，低声说：「第三回了啊，今天。」他把杯子放下，又嘟囔了一句，「你脸色不好。楼上那点活儿，慢慢干。」": ("show", "laowu soft"),
     # 林秀兰（1-05 审视 → 温和 → 平静 → 温和；2-02 温和 → 平静；2-06 温和 → 平静；4-01 温和 → 平静；4-05 温和）
     "「剪歪了。」她翻起裤脚给你看，「这么长一截线，走的是斜的。你拿什么剪的？」": ("show", "linxiulan stern"),
@@ -368,6 +394,23 @@ define LW_VISUAL_TEXT_CUES = {
     # 沈青·疲惫仍撑着（shenqing tired；3-07 c_yes_1 / c_yes_0 两处；4-03“姐这周也累”替换原 warm）
     "「你早说啊。」她说。声音不大，像是一下子没力气了，「你早跟姐说一句没做到，姐还能吃了你？你非要这么一格一格地糊弄姐。」": ("show", "shenqing tired"),
     "过了好一会儿，她笑了一声，很短，嗓子里干干的。": ("show", "shenqing tired"),
+    # —— D-089 逐句表情 cue（新增 10 条 + 1 条既有条目改指新表情 = 172 条；新立绘 shenqing smile / laowu smile 接入；字符串与 ink_generated/*.rpy 原文逐字一致、全库唯一）——
+    # 老吴·乐了笑开（laowu smile；3-01“这个你也惦记着”替换原 soft；“管你两顿”新增）
+    "老吴在雨里乐了：「管。管你两顿。」": ("show", "laowu smile"),
+    # 沈青·真心的笑（shenqing smile；1-06“苗苗都比你上心” / 2-05“哪有不好的道理” / 4-03 接过袋子）
+    "姐姐在旁边看着，笑着叹了口气，声音轻快了些：「看，苗苗都比你上心。」": ("show", "shenqing smile"),
+    "姐姐的眼睛一下子亮了。她低头给你碗里又夹了一块排骨，筷子顿了一下，才笑着说：「我就说吧。每天按表来，哪有不好的道理。」": ("show", "shenqing smile"),
+    "你伸手接过袋子。帆布洗得发软，太阳味从袋口透出来。你说：「谢谢姐。」她笑了一下，眼角的细纹挤在一起。": ("show", "shenqing smile"),
+    # 沈青·担忧（1-06 追问医院 / 递表前问苗苗）
+    "「什么叫还是那样？」姐姐把声音放轻了一点，「你姐不是外人。是药没调，还是让你接着吃？」": ("show", "shenqing worried"),
+    "「对，这是小姨的。」姐姐摸了摸她的头，眼睛看着你，「行吗，小禾？」": ("show", "shenqing worried"),
+    # 沈青·温和（4-07 e_a1 门口叮嘱“菜在冰箱”）
+    "「菜在冰箱。你要是今天不想做饭，就点外卖，别饿着。」": ("show", "shenqing warm"),
+    # 许野·疲惫（4-07 e_b2 窗帘拉着“过年再走”）
+    "「那个，我可能过年再走。过完年再说。」": ("show", "xuye tired"),
+    # 林秀兰·平静 / 审视（4-07 e_c1 留台子三个月、试分扣子）
+    "「头我不留了，台子给你留三个月。能不能干下去，看你自己。」": ("show", "linxiulan calm"),
+    "「这筐大的分得不对。」": ("show", "linxiulan stern"),
 }
 # 立绘互斥：同一右侧机位只站一个人（换人时先收起其他人）
 define LW_VISUAL_CHAR_TAGS = ("shenqing", "linxiulan", "xuye", "laowu")
@@ -377,17 +420,17 @@ define LW_VISUAL_BG = {
     "a1_01": "bg_dike_morning",
     "a1_02": "bg_library_reading",
     "a1_04": "bg_alley_dusk",
-    "a1_05": "bg_tailor_open",
-    "a1_06": "bg_sister_home",
+    "a1_05": "bg_tailor_morning",
+    "a1_06": "bg_sister_sunday",
     "a1_07": "bg_mudflat_dusk",
     "a1_08": "bg_dike_dusk",
     "a2_01": "bg_room_night",
     "a2_02": "bg_tailor_afternoon",
     "a2_03": "bg_street_rain",
     "a2_04": "bg_room_night",
-    "a2_05": "bg_sister_home",
+    "a2_05": "bg_sister_feast",
     "a2_06": "bg_tailor_afternoon",
-    "a2_07": "bg_alley_night",
+    "a2_07": "bg_courtyard_night",
     "a2_08": "bg_room_morning",
     "a2_09": "bg_room_night",
     "a3_01": "bg_gauge_morning",
@@ -398,13 +441,13 @@ define LW_VISUAL_BG = {
     "a3_06": "bg_dike_morning",
     "a3_07": "bg_sister_home_noon",
     "a3_08": "bg_dike_night",
-    "a3_09": "bg_room_morning",
+    "a3_09": "bg_room_august",
     "a4_01": "bg_room_morning",
     "a4_02": "bg_alley_night",
     "a4_03": "bg_room_autumn",
     "a4_04": "bg_tailor_workbench",
     "a4_05": "bg_alley_autumn",
-    "a4_06": "bg_dike_autumn",
+    "a4_06": "bg_dike_october",
     "a4_07": "bg_dike_autumn",
     "a4_08": "bg_dike_evening",
     # 1-03 示例场景（不在 33 场景表内，从主菜单演示入口进入）
@@ -784,9 +827,9 @@ init python:
                 renpy.hide("linxiulan")
 
         elif k == "a4_06":
-            # 4-06《泥线》：安澜堤秋日水尺微动背景；沈禾独自一人，无立绘（D-072）。
+            # 4-06《泥线》：安澜堤十月初水尺与桂花树（D-089 换专属背景 bg_dike_october）；沈禾独自一人，无立绘（D-072）。
             if label_name == "ink_a4_06_scene_start":
-                lw_swap_bg("bg_dike_autumn")
+                lw_swap_bg("bg_dike_october")
             elif label_name == "ink_a4_06_scene_end":
                 renpy.hide("shenqing")
                 renpy.hide("xuye")
