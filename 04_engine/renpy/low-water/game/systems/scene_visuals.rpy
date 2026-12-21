@@ -160,6 +160,13 @@ image bg_sister_feast = Movie(play="video/bg09d_sister_feast_loop.webm", loop=Tr
 image bg_courtyard_night = Movie(play="video/bg05e_courtyard_night_loop.webm", loop=True)
 image bg_room_august = Movie(play="video/bg04d_room_august_loop.webm", loop=True)
 image bg_dike_october = Movie(play="video/bg11g_dike_october_loop.webm", loop=True)
+# —— D-090 新增 6 张专属背景（各配 ffmpeg zoompan 微动循环）——
+image bg_tailor_closed_autumn = Movie(play="video/bg08g_tailor_closed_autumn_loop.webm", loop=True)
+image bg_tailor_halfopen = Movie(play="video/bg08h_tailor_halfopen_loop.webm", loop=True)
+image bg_tailor_summer = Movie(play="video/bg08i_tailor_summer_loop.webm", loop=True)
+image bg_sister_home_summer = Movie(play="video/bg09e_sister_home_summer_loop.webm", loop=True)
+image bg_dike_late_autumn = Movie(play="video/bg11h_dike_late_autumn_loop.webm", loop=True)
+image bg_room_winter = Movie(play="video/bg04e_room_winter_loop.webm", loop=True)
 # —— 立绘（D-083 起 13 张：4 张既有 + 6 张 D-081 变体 / 老吴 + 1 张老吴温和 + 2 张老吴严肃/疲惫；D-088 起 16 张）——
 image shenqing warm = "images/chars/shenqing_warm.png"
 image shenqing worried = "images/chars/shenqing_worried.png"
@@ -411,6 +418,32 @@ define LW_VISUAL_TEXT_CUES = {
     # 林秀兰·平静 / 审视（4-07 e_c1 留台子三个月、试分扣子）
     "「头我不留了，台子给你留三个月。能不能干下去，看你自己。」": ("show", "linxiulan calm"),
     "「这筐大的分得不对。」": ("show", "linxiulan stern"),
+    # —— D-090 逐句表情 cue（新增 17 条 = 189 条；重点覆盖新背景节点 2-09 / 3-04 / 4-01 / 4-07 与 3-01 / 3-07；字符串与 ink_generated/*.rpy 原文逐字一致、全库唯一）——
+    # 林秀兰·柔和（2-09 铜扣 / 4-07 E-C2 租个能晒到太阳的屋子）
+    "缝纫机响了一阵，停了。她端起搪瓷缸子喝了口水，从袋子底下翻出一颗掉了漆的铜扣，托在手心里看了看：「这个还结实。旧东西，也有旧东西的用处。」": ("show", "linxiulan soft"),
+    "林秀兰也没多问省城在哪儿、工作做什么、一个月多少钱。她只在你转身的时候说了一句：“到了那边，租个能晒到太阳的屋子。”": ("show", "linxiulan soft"),
+    # 林秀兰·平静（2-09 新扣子 / 3-04 卷帘门半尺 / 4-01 半拉卷帘门底下出声）
+    "「下周三进一批新扣子，」她拔了电熨斗的插头，「你要是有空，来帮我点点数。没空也没事。」": ("show", "linxiulan calm"),
+    "卷帘门从底下往上拉了半尺，停了一下，又拉了一截，拉到人的胸口那么高。林秀兰弯着腰站在门里头，一只手撑着卷帘门的边沿。": ("show", "linxiulan calm"),
+    "「站在外头做什么。」林秀兰的声音从半拉的卷帘门底下传出来，哑的，像砂纸轻轻蹭过木头，「进来。门别往上推了，就这么开着。」": ("show", "linxiulan calm"),
+    # 沈青·温和（2-09 先喝汤 / 下礼拜再来 / 3-07 先吃饭 / 2-05 打包排骨）
+    "桌上的汤还在砂锅里咕嘟着。冬瓜炖得透亮，排骨一夹就离了骨。姐姐给你盛了满满一碗，又往里夹了最大的一块：「先喝汤。」": ("show", "shenqing warm"),
+    "走的时候，姐姐追到楼道口，往你手里塞了一只保鲜盒，里头是大半锅剩汤：「下礼拜再来。」": ("show", "shenqing warm"),
+    "姐姐也没有等你答。她把筷子拿起来，重新摆到你手边：「先吃饭吧。菜都凉了。」": ("show", "shenqing warm"),
+    "姐姐从厨房拎出一个保鲜盒，装了满满一盒排骨，又拿袋子套了两层，塞进你的帆布包：「回去热一热就能吃。」": ("show", "shenqing warm"),
+    # 沈青·真心的笑（2-09 最小的一只）
+    "姐姐笑了一声：「怎么你小姨分到最小的一只。」": ("show", "shenqing smile"),
+    # 许野·柔和（2-09 摸螺 / 十月去云南）
+    "他走在前面，步子不快，时不时蹲下去，把手探进泥窝里一摸，摸出一个螺来，在桶沿上磕掉泥：「你看，这个这么大。」": ("show", "xuye soft"),
+    "「十月去云南，」他忽然说，又像是说给自己听的，「那边也有江。」": ("show", "xuye soft"),
+    # 许野·笑开露虎牙（2-09 比我会挑）
+    "「行啊。」他凑过来看了一眼，笑出虎牙，「比我会挑。」": ("show", "xuye smile"),
+    # 许野·平静（2-09 炒螺蛳）
+    "「螺蛳我会炒。」他想了想，「别的就不会了。」": ("show", "xuye calm"),
+    # 老吴·温和 / 疲惫 / 严肃（3-01 涨水：握手 / 回家看老伴 / 拦许野上楼）
+    "「哦——好，好。」老吴点了点头，伸手跟许野握了一下，握完了才发现自己手上是湿的，「那这袋放这儿。放这儿。」": ("show", "laowu soft"),
+    "老吴看了看表，又看了看外头的雨：「我得回去一趟。老伴儿一个人在家，腿脚不利索。」": ("show", "laowu tired"),
+    "「楼上的活，轮不到你。」老吴摆摆手。": ("show", "laowu stern"),
 }
 # 立绘互斥：同一右侧机位只站一个人（换人时先收起其他人）
 define LW_VISUAL_CHAR_TAGS = ("shenqing", "linxiulan", "xuye", "laowu")
@@ -436,7 +469,7 @@ define LW_VISUAL_BG = {
     "a3_01": "bg_gauge_morning",
     "a3_02": "bg_room_morning",
     "a3_03": "bg_xuye_room",
-    "a3_04": "bg_tailor_closed",
+    "a3_04": "bg_tailor_closed_autumn",
     "a3_05": "bg_alley_night",
     "a3_06": "bg_dike_morning",
     "a3_07": "bg_sister_home_noon",
@@ -615,13 +648,13 @@ init python:
         elif k == "a2_09":
             # 2-09 蝉：单间夜 → 周末选择各自的去处 → 安澜堤·夏暮（收束）
             if label_name == "ink_a2_09_w_a":
-                lw_swap_bg("bg_sister_home")
+                lw_swap_bg("bg_sister_home_summer")
                 renpy.show("shenqing warm", at_list=[lw_sprite_right])
             elif label_name == "ink_a2_09_w_b":
                 lw_swap_bg("bg_mudflat_day")
                 renpy.show("xuye calm", at_list=[lw_sprite_right])
             elif label_name == "ink_a2_09_w_c":
-                lw_swap_bg("bg_tailor_open")
+                lw_swap_bg("bg_tailor_summer")
                 renpy.show("linxiulan calm", at_list=[lw_sprite_right])
             elif label_name == "ink_a2_09_w_none":
                 lw_swap_bg("bg_room_night")
@@ -688,15 +721,15 @@ init python:
             if label_name == "ink_a3_04_c_knock":
                 lw_swap_bg("bg_tailor_outside")
             elif label_name == "ink_a3_04_c_knock_1":
-                lw_swap_bg("bg_tailor_open")
+                lw_swap_bg("bg_tailor_halfopen")
                 lw_show_sprite("linxiulan soft")
             elif label_name == "ink_a3_04_c_knock_2":
                 lw_show_sprite("linxiulan calm")
             elif label_name == "ink_a3_04_c_knock_0":
-                lw_swap_bg("bg_tailor_closed")
+                lw_swap_bg("bg_tailor_closed_autumn")
                 renpy.hide("linxiulan")
             elif label_name in ("ink_a3_04_c_leave", "ink_a3_04_c_wechat"):
-                lw_swap_bg("bg_tailor_closed")
+                lw_swap_bg("bg_tailor_closed_autumn")
                 renpy.hide("linxiulan")
             elif label_name == "ink_a3_04_tail":
                 lw_swap_bg("bg_tailor_outside")
@@ -746,7 +779,7 @@ init python:
             elif label_name == "ink_a4_01_shop_door":
                 lw_swap_bg("bg_tailor_outside")
             elif label_name == "ink_a4_01_inside":
-                lw_swap_bg("bg_tailor_open")
+                lw_swap_bg("bg_tailor_halfopen")
                 renpy.show("linxiulan calm", at_list=[lw_sprite_right])
             elif label_name == "ink_a4_01_scene_end":
                 renpy.hide("linxiulan")
@@ -844,7 +877,7 @@ init python:
                 lw_swap_bg("bg_alley_night")
                 lw_show_sprite("xuye soft")
             elif label_name == "ink_a4_07_e_b2":
-                lw_swap_bg("bg_room_night")
+                lw_swap_bg("bg_room_winter")
                 lw_show_sprite("xuye tired")
             elif label_name in ("ink_a4_07_e_c1", "ink_a4_07_e0_c"):
                 lw_swap_bg("bg_tailor_workbench")
@@ -853,7 +886,7 @@ init python:
                 lw_swap_bg("bg_tailor_closed")
                 lw_show_sprite("linxiulan calm")
             elif label_name == "ink_a4_07_e0_common":
-                lw_swap_bg("bg_dike_autumn")
+                lw_swap_bg("bg_dike_late_autumn")
                 for tag in LW_VISUAL_CHAR_TAGS:
                     renpy.hide(tag)
             elif label_name == "ink_a4_07_scene_end":

@@ -520,6 +520,13 @@ init 1 python:
         "「穿坏了拿回来换。」": "audio/voice/v_lin_a407_hem.mp3",
         "老吴在雨里乐了：「管。管你两顿。」": "audio/voice/v_wu_a301_meals.mp3",
         "「那个，我可能过年再走。过完年再说。」": "audio/voice/v_xu_a407_newyear.mp3",
+        # —— D-090 新增 6 条（林秀兰 4 / 沈青 1 / 许野 1；2-09 / 3-04 / 4-01 关键节点，均为旁白里嵌的台词原文）——
+        "「下周三进一批新扣子，」她拔了电熨斗的插头，「你要是有空，来帮我点点数。没空也没事。」": "audio/voice/v_lin_a209_buttons.mp3",
+        "「我三十多岁那年，也在屋里坐了两个月。」她慢慢地说，「后来我就想，能不能开半天是一半天。开得了就开，开不了，就挂那块牌子。」": "audio/voice/v_lin_a304_halfday.mp3",
+        "「没事。就是腰疼。歇两天。」她抬手掩了一下嘴，像打了个呵欠，「你回吧。我这儿没事。」": "audio/voice/v_lin_a304_tired.mp3",
+        "走的时候，姐姐追到楼道口，往你手里塞了一只保鲜盒，里头是大半锅剩汤：「下礼拜再来。」": "audio/voice/v_shen_a209_soup.mp3",
+        "「螺蛳我会炒。」他想了想，「别的就不会了。」": "audio/voice/v_xu_a209_spiral.mp3",
+        "「站在外头做什么。」林秀兰的声音从半拉的卷帘门底下传出来，哑的，像砂纸轻轻蹭过木头，「进来。门别往上推了，就这么开着。」": "audio/voice/v_lin_a401_door.mp3",
     }
 
     # —— D-075 混音表：把草稿音频的实测响度拉到同一档 ——
@@ -639,6 +646,13 @@ init 1 python:
         "audio/voice/v_lin_a407_hem.mp3": -0.6,            # -16.4 → -17.0
         "audio/voice/v_wu_a301_meals.mp3": -0.6,           # -16.4 → -17.0
         "audio/voice/v_xu_a407_newyear.mp3": -1.5,         # -15.5 → -17.0
+        # —— D-090 新增 6 条（2026-12-22 实测 ebur128）——
+        "audio/voice/v_lin_a209_buttons.mp3": 0.2,          # -17.2 → -17.0
+        "audio/voice/v_lin_a304_halfday.mp3": -0.7,         # -16.3 → -17.0
+        "audio/voice/v_lin_a304_tired.mp3": -0.9,           # -16.1 → -17.0
+        "audio/voice/v_shen_a209_soup.mp3": -1.1,           # -15.9 → -17.0
+        "audio/voice/v_xu_a209_spiral.mp3": -0.7,           # -16.3 → -17.0
+        "audio/voice/v_lin_a401_door.mp3": -2.2,            # -14.8 → -17.0
     }
 
     def lw_mix_volume(path):
