@@ -259,6 +259,7 @@ init 1 python:
         "a2_08": ("amb_alley_voices", 0.18),   # 单间·上午：窗外巷子
         "a4_01": ("amb_alley_voices", 0.16),   # 裁缝铺（含进店后）：门外巷子人声
         "a4_04": ("amb_alley_voices", 0.14),   # 裁缝铺工作台：门外巷子人声
+        "a4_03": ("amb_alley_voices", 0.12),   # D-085 扩面：单间·上午，窗外巷子远处人声（与 2-08 同景）
     }
     LW_AUDIO_OVERLAY_LABELS = {
         # 3-01《涨水》：堤上不叠；馆门口 / 二楼 / 堤下街叠巷口远景人声；起雨之后的段落叠屋檐滴水；回堤上时停
@@ -277,7 +278,7 @@ init 1 python:
         # 3-02《占线》：图书馆二楼整理室叠远景人声；回到街面/夜里单间停
         "ink_a3_02_call2": ("amb_alley_voices", 0.14),
         "ink_a3_02_call2_after": ("amb_alley_voices", 0.14),
-        "ink_a3_02_call3": None,
+        "ink_a3_02_call3": ("amb_alley_voices", 0.14),   # D-085：三楼整理室白天，楼下街坊远景人声
         "ink_a3_02_call4": None,
         # 3-04《关着的门》：雨后的两天叠屋檐滴水；屋里说话两段叠檐滴；tail 卷帘门半开叠隔墙缝纫机
         "ink_a3_04_day_two": ("amb_eaves_drip", 0.16),
@@ -324,6 +325,17 @@ init 1 python:
         "ink_a4_04_tail": ("amb_alley_voices", 0.14),              # 4-04 出铺到街上
         "ink_a4_04_n_arrive": ("amb_sewing_far", 0.18),            # 4-04 N 线回铺
         "ink_a4_04_n_back": ("amb_sewing_far", 0.16),
+        # —— D-085 扩面（2-09 裁缝铺 / 3-02 call3 / 4-02 炒粉摊 / 4-05 起段；复用同三条独立环境声）——
+        "ink_a2_09_w_c": ("amb_sewing_far", 0.20),                 # 2-09 周末去裁缝铺：隔墙缝纫机（下午段）
+        "ink_a2_09_tail": None,                                    # 2-09 收尾：停叠层
+        "ink_a4_02_b_stall": ("amb_alley_voices", 0.10),           # 4-02 炒粉摊（夏夜巷口）：压低的人声远景
+        "ink_a4_02_b_tail": None,                                  # 4-02 摊子收尾：停叠层
+        "ink_a4_02_n_walk": None,                                  # 4-02 N 线走进巷子：停叠层
+        "ink_a4_05_scene_start": ("amb_alley_voices", 0.16),       # 4-05 起段：九月末洪闸巷口，街坊人声
+        "ink_a4_05_a_start": None,                                 # 4-05 A 线公交站（雨声接管）：停叠层
+        "ink_a4_05_ax_start": None,
+        "ink_a4_05_b_start": None,                                 # 4-05 B 线 7 号楼门口（夏夜）：停叠层
+        "ink_a4_05_bx_start": None,
     }
 
     # 场景内音效 label 提示（短音效，叠在环境/语音之外）
@@ -402,6 +414,13 @@ init 1 python:
         "「这三天……怎么都空着？」她的声音轻下来，像怕惊着什么，「怎么了？」": "audio/voice/v_shen_a208_empty.mp3",
         "「催什么。」老吴吹了吹杯口的枸杞，「书架还没刷漆呢。说是九月搬，我看悬。搬过去也好，那边窗户大。」": "audio/voice/v_wu_a102_shelf.mp3",
         "老吴把搪瓷杯端起来，慢悠悠地说了一句：「你姐啊，是真心疼你。」": "audio/voice/v_wu_a302_heart.mp3",
+        # —— D-085 新增 6 条（林秀兰 3 / 许野 1 / 沈青 1 / 老吴 1；高光台词，均为旁白里嵌的台词原文）——
+        "「怕就对了。」她扯了扯嘴角，「我又不是铁打的。你也不是。」": "audio/voice/v_lin_a304_afraid.mp3",
+        "「牌子还是那块牌子。挂出去，是给外头的人看的。收回来，是给我自己看的。今天不挂了——不挂，也不代表以后用不着它。」": "audio/voice/v_lin_a401_sign.mp3",
+        "她把线板翻了个面，接着绕：「比划粉好。划粉一擦就没了，灰线在那儿，你什么时候看，它都在那儿。」": "audio/voice/v_lin_a206_chalk.mp3",
+        "「回去吧。」他说，「我这儿又不是搬走。面还有，想吃就过来。」": "audio/voice/v_xu_a303_back.mp3",
+        "「可上回你把话说到那个份上，姐回去也想了。姐再急，也不能替你把日子过了。」": "audio/voice/v_shen_a403_days.mp3",
+        "「你近什么近。」老吴把伞往回推，「你比我还远一站。」": "audio/voice/v_wu_a301_umbrella.mp3",
     }
 
     # —— D-075 混音表：把草稿音频的实测响度拉到同一档 ——
@@ -486,6 +505,13 @@ init 1 python:
         "audio/voice/v_shen_a208_empty.mp3": -1.5,        # -15.5 → -17.0
         "audio/voice/v_wu_a102_shelf.mp3": -0.3,          # -16.7 → -17.0
         "audio/voice/v_wu_a302_heart.mp3": -0.7,          # -16.3 → -17.0
+        # —— D-085 新增 6 条（2026-12-21 实测 ebur128）——
+        "audio/voice/v_lin_a304_afraid.mp3": -3.5,           # -13.5 → -17.0
+        "audio/voice/v_lin_a401_sign.mp3": -1.3,           # -15.7 → -17.0
+        "audio/voice/v_lin_a206_chalk.mp3": -1.4,           # -15.6 → -17.0
+        "audio/voice/v_xu_a303_back.mp3": -2.1,           # -14.9 → -17.0
+        "audio/voice/v_shen_a403_days.mp3": -1.6,           # -15.4 → -17.0
+        "audio/voice/v_wu_a301_umbrella.mp3": -2.3,           # -14.7 → -17.0
     }
 
     def lw_mix_volume(path):
