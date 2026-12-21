@@ -527,6 +527,13 @@ init 1 python:
         "走的时候，姐姐追到楼道口，往你手里塞了一只保鲜盒，里头是大半锅剩汤：「下礼拜再来。」": "audio/voice/v_shen_a209_soup.mp3",
         "「螺蛳我会炒。」他想了想，「别的就不会了。」": "audio/voice/v_xu_a209_spiral.mp3",
         "「站在外头做什么。」林秀兰的声音从半拉的卷帘门底下传出来，哑的，像砂纸轻轻蹭过木头，「进来。门别往上推了，就这么开着。」": "audio/voice/v_lin_a401_door.mp3",
+        # —— D-091 新增 6 条（林秀兰 2 / 沈青 1 / 许野 3；4-01 / 4-04 / 1-06 / 2-07 / 4-02 关键节点，均为旁白里嵌的台词原文）——
+        "「开了四天了。」林秀兰把热水瓶搁回脚边，「那天歇够了，就把门拉起来了。头一天只开了半个上午。坐不住，腰跟断了似的。」": "audio/voice/v_lin_a401_rested.mp3",
+        "「铺子盘了，我正好歇歇。你也别把这事想得多大。」": "audio/voice/v_lin_a404_shop.mp3",
+        "「姐不是非要你按这个来。」她过了一会儿才说，声音低下去，「姐就是……总得干点什么。」": "audio/voice/v_shen_a106_nottable.mp3",
+        "「哦，我不是说窗帘。就是随口一问。」他低下头，继续拧螺丝，「你别往心里去。」": "audio/voice/v_xu_a207_notcurtain.mp3",
+        "「我不是要查你岗。」他补了一句，声音放轻，「就是……有个动静。」": "audio/voice/v_xu_a402_guard.mp3",
+        "「那什么。」他顿了顿，像是想说什么，末了只说，「回去路上慢点。巷口那盏路灯坏了几天了，黑。」": "audio/voice/v_xu_a402_dark.mp3",
     }
 
     # —— D-075 混音表：把草稿音频的实测响度拉到同一档 ——
@@ -653,6 +660,13 @@ init 1 python:
         "audio/voice/v_shen_a209_soup.mp3": -1.1,           # -15.9 → -17.0
         "audio/voice/v_xu_a209_spiral.mp3": -0.7,           # -16.3 → -17.0
         "audio/voice/v_lin_a401_door.mp3": -2.2,            # -14.8 → -17.0
+        # —— D-091 新增 6 条（2026-12-22 实测 ebur128）——
+        "audio/voice/v_lin_a401_rested.mp3": -1.4,          # -15.6 → -17.0
+        "audio/voice/v_lin_a404_shop.mp3": -0.5,            # -16.5 → -17.0
+        "audio/voice/v_shen_a106_nottable.mp3": -0.6,       # -16.4 → -17.0
+        "audio/voice/v_xu_a207_notcurtain.mp3": -0.2,       # -16.8 → -17.0
+        "audio/voice/v_xu_a402_guard.mp3": -0.8,            # -16.2 → -17.0
+        "audio/voice/v_xu_a402_dark.mp3": -1.6,             # -15.4 → -17.0
     }
 
     def lw_mix_volume(path):
