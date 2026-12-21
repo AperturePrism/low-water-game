@@ -1,6 +1,6 @@
 # 05_builds · 构建产物与运行说明
 
-版本：`v1.29`（`0.1.0-prototype`；**D-085 素材打磨第五轮**（用户「按你的下一轮建议继续往下跑 / 后续你自行决策就行」→ ① 逐句表情 cue 扩面：`scene_visuals.rpy` `LW_VISUAL_TEXT_CUES` 86 → **127 条**（+41：林秀兰 15 / 沈青 13 / 许野 13），覆盖 1-06 / 2-05 / 2-06 / 2-07 / 2-08 / 3-03 / 3-04 / 3-07 / 4-01 / 4-02 / 4-03 / 4-04 / 4-05；② `amb2` 叠层再扩面：`audio_layers.rpy` `LW_AUDIO_OVERLAY_SCENES` 8 → **9**（+a4_03 0.12）、`LW_AUDIO_OVERLAY_LABELS` 58 → **68**（+10 条 / 改 ink_a3_02_call3 人声 0.14）；③ 新增 6 条高光语音（`v_lin_a304_afraid` / `v_lin_a401_sign` / `v_lin_a206_chalk` / `v_xu_a303_back` / `v_shen_a403_days` / `v_wu_a301_umbrella`；语音 42 → **48 条**、`LW_VOICE_TEXT_CUES` 37 → **43 条**、`LW_AUDIO_MIX_DB` 73 → **79**）；④ 新增 t70，t66 / t67 / t69 计数断言同步；lint EXIT=0，全量 **70 用例 70/70 PASSED**；manifest v0.36 verify_assets **308 项**通过 / 失败 0；发行包 v1.29：mac + pc zip + APK 重建）｜沿用 v1.28（D-084 修复主菜单入口「开始」→ 完整四幕，旧 1-03 + CW-02 最小原型移至 `lw_proto_start` 仅测试用；结束屏「这一遍读完了」）+ D-083 素材打磨第三轮 + Android APK 构建接入 + D-081 / D-080 / D-075～D-078 全部素材与暗水面界面、D-072 七结局卡、结束屏「求助资源」、PB-10 一键静音；第一幕 8 场 + 第二幕 9 场 + 第三幕 9 场 + 第四幕 8 场共 **33 场景 / 101,844 汉字 / 7 结局**｜生成日期：2026-12-21｜对应 `main`：D-085 提交（`git log`）
+版本：`v1.30`（`0.1.0-prototype`；**D-086 素材打磨第六轮**（用户「那按你的下一轮建议继续往下跑」→ ① 逐句表情 cue 补第一二幕未覆盖节点：`scene_visuals.rpy` `LW_VISUAL_TEXT_CUES` 127 → **139 条**（+12：老吴 2 / 许野 4 / 林秀兰 6），覆盖 1-02 / 1-04 / 1-05 / 2-02 / 2-04；② `amb2` 叠层补节点：`audio_layers.rpy` `LW_AUDIO_OVERLAY_SCENES` 保持 **9**、`LW_AUDIO_OVERLAY_LABELS` 68 → **81**（+13：3-06 / 4-06 / 4-07）；③ 新增 6 条第四幕高光语音（`v_shen_a403_nosheet` / `v_shen_a403_waitmsg` / `v_xu_a402_explain` / `v_xu_a402_always` / `v_lin_a401_sun` / `v_lin_a404_come`；语音 48 → **54 条**、`LW_VOICE_TEXT_CUES` 43 → **49 条**、`LW_AUDIO_MIX_DB` 79 → **85**）；④ 章节卡副标去「（试读）」；⑤ 新增 t71，t67 / t68 / t70 计数断言同步；lint EXIT=0，全量 **71 用例 71/71 PASSED**；manifest v0.37 verify_assets **314 项**通过 / 失败 0；发行包 v1.30：mac + pc zip + APK 重建）｜沿用 v1.29（D-085 第五轮）+ v1.28（D-084 修复主菜单入口「开始」→ 完整四幕，旧 1-03 + CW-02 最小原型移至 `lw_proto_start` 仅测试用；结束屏「这一遍读完了」）+ D-083 Android APK 构建接入 + D-081 / D-080 / D-075～D-078 全部素材与暗水面界面、D-072 七结局卡、结束屏「求助资源」、PB-10 一键静音；第一幕 8 场 + 第二幕 9 场 + 第三幕 9 场 + 第四幕 8 场共 **33 场景 / 101,844 汉字 / 7 结局**｜生成日期：2026-12-21｜对应 `main`：D-086 提交（`git log`）
 
 > `05_builds/dist/` 下的 zip 为构建产物，按 `.gitignore` **不入 Git**（仅保留本 README / `.gitkeep`）。换机后按下方“重新构建”一条命令可复现。
 
@@ -8,9 +8,9 @@
 
 | 文件 | 大小（bytes） | SHA-256 | 说明 |
 |---|---|---|---|
-| `low-water-0.1.0-prototype-mac.zip` | 189,021,781 | `320b9f3895accdddf91d0780a384793789b9c7ea0e0c13ff021347b79f671a7b` | macOS 应用包 `low-water.app`（显示名「低水位」，应用图标 `icon.icns` + `window_icon.png`，未签名、未公证；**v1.29 已解压至 `/tmp/lw_verify_v129` 启动存活 20 s、stdout/stderr 0 字节日志、无 traceback**；1,839 entries，`testzip()` None；33 场景全量 + 48 条语音 / 31 条音频草稿 / 13 张立绘 / 27 段 WebM 微动背景） |
-| `low-water-0.1.0-prototype-pc.zip` | 194,022,414 | `f172efde7204af1f6bb23a335f961fc61258ddbc7142cadcf77f9f8d12cace64` | PC 包：Windows（`low-water.exe`，已嵌入 7 个尺寸的 `icon.ico`）+ Linux（`low-water.sh`）；1,855 entries，`testzip()` None；内容同 mac 包（D-085 新增 6 条语音已入包）；未在 Windows / Linux 实机双击（PB-12 保留） |
-| `com.apertureprism.lowwater-0.1-release.apk` | 202,806,519 | `bd1038e357c68e0fd26c978ce2f39b0cb231b99cf1b787879c41c33052745b30` | **Android 包（v1.29 重建，D-083 起接入）**：包名 `com.apertureprism.lowwater`、应用名「低水位」、versionName `0.1` / versionCode `1797813632`；minSdk 23 / targetSdk 36 / compileSdk 36；ABI arm64-v8a / armeabi-v7a / x86_64；559 entries，`apksigner verify` v1+v2+v3 通过（证书 `CN=Low Water Demo`，SHA-256 `435025fc…`）；包内 48 条语音（含 D-085 新 6 条）/ 31 条音频草稿 / 13 张立绘；**真机 / 模拟器未测（PB-13，用户「APK 问题后面再测」）** |
+| `low-water-0.1.0-prototype-mac.zip` | 189,491,812 | `8b617006c67c5e02df45e50c014fffffca3acc28f864b2f35dc0f3d9178717db` | macOS 应用包 `low-water.app`（显示名「低水位」，应用图标 `icon.icns` + `window_icon.png`，未签名、未公证；**v1.30 已解压至 `/tmp/lw_verify_v130` 启动存活 20 s、无 traceback（仅 1 行 `sandbox_extension_issue_file_to_process` 系统提示，非错误）**；1,845 entries，`testzip()` None；33 场景全量 + 54 条语音 / 31 条音频草稿 / 13 张立绘 / 27 段 WebM 微动背景） |
+| `low-water-0.1.0-prototype-pc.zip` | 194,491,683 | `af559744d1c032d496ae26373d5e5941de7d21d99f65890857d8dc0e5ebc3267` | PC 包：Windows（`low-water.exe`，已嵌入 7 个尺寸的 `icon.ico`）+ Linux（`low-water.sh`）；1,861 entries，`testzip()` None；内容同 mac 包（D-086 新增 6 条语音已入包）；未在 Windows / Linux 实机双击（PB-12 保留） |
+| `com.apertureprism.lowwater-0.1-release.apk` | 203,334,257 | `cb11fdf1c4a2288b4d56cdcdb658a4d0a9321893591d92f23adeba56d459646d` | **Android 包（v1.30 重建，D-083 起接入）**：包名 `com.apertureprism.lowwater`、应用名「低水位」、versionName `0.1` / versionCode `1797827997`；minSdk 23 / targetSdk 36 / compileSdk 36；ABI arm64-v8a / armeabi-v7a / x86_64；565 entries，`apksigner verify` v1+v2+v3 通过（证书 `CN=Low Water Demo`，SHA-256 `435025fc…`）；包内 54 条语音（含 D-086 新 6 条）/ 31 条音频草稿 / 13 张立绘 / 27 段 WebM；**真机 / 模拟器未测（PB-13，用户「APK 问题后面再测」）** |
 
 校验命令（macOS）：
 
@@ -19,7 +19,7 @@ cd 05_builds/dist
 shasum -a 256 low-water-0.1.0-prototype-*.zip
 ```
 
-两个包均通过 Python `zipfile.testzip()` 完整性检查（mac 1,839 条目 / pc 1,855 条目，`testzip()` 返回 `None`），均含 `game/ink_generated/a4_01.rpy(c)`～`a4_08.rpy(c)`、**26 张背景 PNG / 27 个背景 image**（`scene_visuals.rpy` 全部以 `Movie` 播放 `game/video/` 下的 27 段 WebM）、**13 张立绘**（`ch_shenqing_*` / `ch_linxiulan_*` / `ch_xuye_*` / `ch_laowu_calm`，D-081 新增 6 张与工程逐字节一致）、**27 段 WebM**（D-081 新增 9 段：`bg04_room_night_loop` / `bg09_sister_home_loop` / `bg08_tailor_open_loop` / `bg03_library_sorting_loop` / `bg05c_alley_dusk_loop` / `bg06_door7_night_loop` / `bg07d_street_flood_loop` / `bg08d_tailor_outside_loop` / `bg11e_mudflat_day_loop`）、`game/gui/window_icon.png`、`game/audio/drafts/` 28 条 MP3（BGM-A/B、BGM-C L1/L2、环境 11 条、SFX 13 条；D-081 新增 6 环境 + 10 SFX）与 `game/audio/voice/` 48 条 MP3（D-085 新增 6 条，已退役的 `v_lin_a206_now.mp3` 不在包内），且已排除项目 `game/testcases.rpy(c)` 与项目 `tests/` 目录；mac 包内 `low-water.app/Contents/Resources/icon.icns` 与工程 `icon.icns` 逐字节一致，`window_icon.png` 与工程一致。
+两个包均通过 Python `zipfile.testzip()` 完整性检查（mac 1,845 条目 / pc 1,861 条目，`testzip()` 返回 `None`），均含 `game/ink_generated/a4_01.rpy(c)`～`a4_08.rpy(c)`、**26 张背景 PNG / 27 个背景 image**（`scene_visuals.rpy` 全部以 `Movie` 播放 `game/video/` 下的 27 段 WebM）、**13 张立绘**（`ch_shenqing_*` / `ch_linxiulan_*` / `ch_xuye_*` / `ch_laowu_calm`，D-081 新增 6 张与工程逐字节一致）、**27 段 WebM**（D-081 新增 9 段：`bg04_room_night_loop` / `bg09_sister_home_loop` / `bg08_tailor_open_loop` / `bg03_library_sorting_loop` / `bg05c_alley_dusk_loop` / `bg06_door7_night_loop` / `bg07d_street_flood_loop` / `bg08d_tailor_outside_loop` / `bg11e_mudflat_day_loop`）、`game/gui/window_icon.png`、`game/audio/drafts/` 28 条 MP3（BGM-A/B、BGM-C L1/L2、环境 11 条、SFX 13 条；D-081 新增 6 环境 + 10 SFX）与 `game/audio/voice/` 48 条 MP3（D-085 新增 6 条，已退役的 `v_lin_a206_now.mp3` 不在包内），且已排除项目 `game/testcases.rpy(c)` 与项目 `tests/` 目录；mac 包内 `low-water.app/Contents/Resources/icon.icns` 与工程 `icon.icns` 逐字节一致，`window_icon.png` 与工程一致。
 
 ## 2. 运行方式
 
@@ -39,7 +39,7 @@ shasum -a 256 low-water-0.1.0-prototype-*.zip
 **Android（APK）**
 1. 把 `com.apertureprism.lowwater-0.1-release.apk` 传到 Android 手机（Android 6.0 / API 23 及以上，建议 arm64 机型）。
 2. 允许「安装未知来源应用」后点击安装；首次启动会解压游戏数据，耐心等几秒。
-3. 游戏为横屏；触屏快捷栏、选项与设置与桌面版一致（同包 48 条语音 / 31 条音频草稿 / 13 张立绘 / 动画背景）。
+3. 游戏为横屏；触屏快捷栏、选项与设置与桌面版一致（同包 54 条语音 / 31 条音频草稿 / 13 张立绘 / 动画背景）。
 4. 这是本地调试签名（`CN=Low Water Demo`）的 demo 包，未上架、未送审；**尚未在真机 / 模拟器实测**（PB-13），如遇安装或存档问题请记入 `07_playtest/bug-log.md`。
 
 **操作速查**
@@ -59,7 +59,7 @@ shasum -a 256 low-water-0.1.0-prototype-*.zip
 # 1) 重建 ink 生成物（ink → inkjs JSON → Ren'Py .rpy）
 node 04_engine/tools/ink_build.mjs
 
-# 2) 资产 hash 校验（应为：校验通过 308 项、失败 0，manifest v0.36）
+# 2) 资产 hash 校验（应为：校验通过 314 项、失败 0，manifest v0.37）
 python3 04_engine/tools/verify_assets.py
 
 # 3) lint（应为 0 error）
@@ -76,7 +76,7 @@ python3 04_engine/tools/verify_assets.py
 JAVA_HOME=/opt/homebrew/opt/openjdk@21 ~/Applications/renpy-8.6.2-sdk/renpy.sh ~/Applications/renpy-8.6.2-sdk/launcher android_build "$PWD/04_engine/renpy/low-water" --destination "$PWD/05_builds/dist"
 ```
 
-自动化验收（全量 **70 条用例**，最新清单以 `04_engine/renpy/low-water/game/testcases.rpy` 的 `^testcase ` 行为准；下方为早期最小集示例，单条执行：`~/Applications/renpy-8.6.2-sdk/renpy.sh "$PWD/04_engine/renpy/low-water" test <testcase> --overwrite-screenshots`；截图输出到 `04_engine/renpy/low-water/tests/screenshots/`，重跑前先清空该目录）：
+自动化验收（全量 **71 条用例**，最新清单以 `04_engine/renpy/low-water/game/testcases.rpy` 的 `^testcase ` 行为准；下方为早期最小集示例，单条执行：`~/Applications/renpy-8.6.2-sdk/renpy.sh "$PWD/04_engine/renpy/low-water" test <testcase> --overwrite-screenshots`；截图输出到 `04_engine/renpy/low-water/tests/screenshots/`，重跑前先清空该目录）：
 
 ```bash
 for t in lw_t01_boot lw_t02_honest lw_t03_perform lw_t04_skip_and_leave lw_t05_settings \
@@ -103,17 +103,17 @@ done
 ## 4. 验收结果摘要
 
 - PB-01 ~ PB-12：**通过 10 项**；**部分通过 2 项**（PB-10 离开屏无单独一键静音、当前用设置页主音量条，资源页已核实填入；PB-12 已补 macOS 发行包解压后实机启动验证（D-050 / D-051，两次均进入主菜单、无 `traceback.txt`），但 app 仍未签名、Windows / Linux 未做双击实机记录）。逐项证据见 `00_docs/phase7-report.md` v1.1 与 `07_playtest/bug-log.md` BUG-001。
-- 自动化用例：46 条（t01~t45 + t99）全部 PASSED（0 失败；`testcases.rpy` 内 411 条 `assert` 全过），92 张验收截图（清空 `tests/screenshots/` 后全量重跑实测：编号 01～91 + 04b / 53b 补充图；新增 t42 `87-t42-4-04-choice.png` / `88-t42-4-04-take.png`、t43 `89-t43-4-04-gate-fail.png`、t44 `90-t44-4-04-other.png`、t45 `91-t45-assets-xuye.png`；`79`～`82` 与 `69` / `70` 因新背景 / 立绘升级重建基线；t27–t29 直接调用 ink label 仍为纸面底，不受立绘影响）。
-- `renpy lint`：通过（2,881 dialogue blocks（3,031 words / 90,515 characters）/ 96 menus / 15 images / 42 screens，0 error）。
+- 自动化用例：**71 条（t01~t71 + t99）全部 PASSED**（0 失败；D-086 全量逐用例重跑实测，单例日志见本轮记录；最新自检 t71 `lw_t71_d086_polish` 截图 `150-t71-d086-polish.png`；`--overwrite-screenshots` 重建基线）。
+- `renpy lint`：通过（EXIT=0；**143 menus / 41 images / 43 screens**，0 error；D-086 实测）。
 - `routes.py`：ink 叶子路径与 `ink_paths.mjs` 覆盖全库 31 个 ink 文件（4-01 默认态 128 路径 / 2 终态；4-02 默认态（非 B）4 路径 / 1 终态；4-03 默认态（非 A）8 路径 / 1 终态；4-04 默认态（非 C）16 路径 / 1 终态）；r1–r5 代表路径终态与 Ren'Py 实测一致。3-09 专项走查 150,192 断言 PASS；4-01 专项矩阵 12,288 runs / 159,744 断言 0 失败；4-02 专项矩阵 9,288 runs / 124,848 断言 0 失败；4-03 专项矩阵 18,624 runs / 277,248 断言 0 失败；4-04 专项矩阵 8 组状态 / 1,871 断言 0 失败（C 线 192 路径 / 2 终态，门槛失败 128 路径 / 1 终态，非 C 线 16 路径 / 1 终态）。
-- `verify_assets.py`：校验通过 169 项、失败 0（见 `00_docs/asset-manifest.md` v0.22；新 NA-126～NA-165：4-04 ink / JSON / `a4_04.rpy` / meta、8 张 AI 背景、林秀兰 / 许野立绘、6 段 WebM、BGM-B + 4 环境 + 2 SFX + 7 语音、`audio_layers.rpy` / `accessibility.rpy` / `reading_flow.rpy` / `testcases.rpy` / `ink_build.mjs` / `ink_paths.mjs`；同步更新 NA-09 `ink_vars.rpy`、NA-10 `sources.json`、NA-99 `scene_visuals.rpy` 与 30 个 ink JSON）。
+- `verify_assets.py`：**校验通过 314 项、失败 0**（`00_docs/asset-manifest.md` v0.37；D-086 新 NA-306～NA-311 六条语音 + 更新 NA-84 / NA-99 / NA-160 / NA-163 四项 hash）。
 - 构建环境：Ren'Py 8.6.2.26112614，macOS，本机外部 SDK `~/Applications/renpy-8.6.2-sdk/`。
 
 ## 5. 已知限制与待确认项
 
 1. macOS 包**未签名、未公证**，`CFBundleIdentifier` 仍为模板默认 `com.domain.game`（正式发试玩包前应改为 `com.lowwater.game` 并处理签名）。
 2. macOS 解压后的 `.app` 已实机启动验证通过（D-050 修 `guisupport.rpy` 的 `gui7` 导入后、D-051 接入 3-05 后、D-053 接入 3-06 后、D-054 / D-055 后的 v1.11、D-056 后的 v1.12、D-059 后的 v1.13、D-062 后的 v1.14、D-063～D-066 后的 v1.15、D-067 后的 v1.16、D-068 后的 v1.17、D-069 后的 v1.18 最终包，均进入主菜单且无 `traceback.txt`；v1.18 于 `/tmp/lw_verify_v118` 启动 10 秒存活 `ALIVE=1`）；Windows / Linux 包尚未实机双击启动。
-3. Android 已构建（D-083 起接入，v1.29 重建，PB-13 真机未测）；iOS / Web 未构建。
+3. Android 已构建（D-083 起接入，v1.30 重建，PB-13 真机未测）；iOS / Web 未构建。
 4. 无最终音频 / 美术资产（D-060 / D-069 全 AI 口径：demo 与可预见首版全部使用 AI 素材与 AI 制作，不设人工画师 / 配音 / 混音，后续打磨逐步替换）：`LW_AUDIO_AVAILABLE = False`；运行期音频草稿 9 条 + 语音 7 条——BGM-A（NA-94 R1：59.400 s / −20.3 LUFS / TP −3.4 dBFS / 1,127,817 B）、BGM-B《关系》（1,150,033 B / 59.4 s 循环 / −19.9 LUFS / TP −3.4 dBFS）、`amb_rain`（NA-95 R1：133.857 s / −22.3 LUFS / TP −3.1 dBFS）、`amb_tailor` / `amb_alley_night` / `amb_dike_wind` / `amb_night_low`（4 条环境循环）、`sfx_sewing` / `sfx_buttons`、7 条 AI 合成角色语音（林秀兰 6 + 许野 1，独立开关 SET-22，默认开）；**BGM-C《低水位夜》被平台版权相似性检查拦截未重试**，夜戏用 `amb_night_low` + BGM-A；BGM 仍单轨（`maintenance` 缓降作用于整轨为近似）；MP3 播放器层循环接缝待人工试听复核。美术为 **AI 生成 · demo 临时资产 · 后续打磨逐步替换**：9 张背景（BG-08a + 8 张新 `image_gen` 背景；6 张以 `Movie` 接入 5 s 微动循环）、4 张立绘（沈青 warm / worried、林秀兰 calm、许野 calm）；未接入场景（如 3-09 初始）仍为纸面底；AI 图仅用于 demo 临时资产，`02_art/final/` 留正式替换稿。
 5. 求助资源页已填入 2026-12-19 核实的热线条目（12356、北京市心理援助热线、希望24热线、12355、紧急 110/120；来源见 `06_reference/crisis-resources.md`，每次发版前复核）；分级 16+ 拟议未复核（V-06）；叙事顾问未引入（V-04）。
 6. 设置面板仅为 `accessibility-spec.md` 的最小集合，不含 TTS、改键、文本历史字号/背景不透明度等。
@@ -207,6 +207,17 @@ done
 - 测试（`testcases.rpy`，NA-163）：新增 **t70 `lw_t70_d085_polish`**（计数 127 / 43 / 9 / 68、6 条语音按原文触发、3 条表情 cue 换表情、2-09 / 3-02 / 4-02 / 4-05 / 4-03 amb2 断言；截图 149）；t66 / t67 / t69 计数断言 86 → 127、37 → 43、8 → 9；lint EXIT=0（143 menus / 41 images / 43 screens）；全量逐用例 **70/70 PASSED**；verify_assets **308 项**通过 / 0 失败（manifest v0.36）。
 - 包：`low-water-0.1.0-prototype-mac.zip` 189,021,781 B `320b9f3895accdddf91d0780a384793789b9c7ea0e0c13ff021347b79f671a7b`（1,839 entries，`testzip()` None；解压 `/tmp/lw_verify_v129` 启动存活 20 s、无 traceback / errors）；`low-water-0.1.0-prototype-pc.zip` 194,022,414 B `f172efde7204af1f6bb23a335f961fc61258ddbc7142cadcf77f9f8d12cace64`（1,855 entries，`testzip()` None）；`com.apertureprism.lowwater-0.1-release.apk` 202,806,519 B `bd1038e357c68e0fd26c978ce2f39b0cb231b99cf1b787879c41c33052745b30`（559 entries，versionCode 1797813632，v1+v2+v3 签名通过，48 语音 / 31 音频草稿 / 13 立绘）。PC 与 Android 实机仍待对应设备（PB-12 / PB-13）。
 
+## 14. v1.30（D-086：素材打磨第六轮——表情 cue 补第一二幕 127 → 139 + `amb2` 补 3-06 / 4-06 / 4-07 + 6 条第四幕高光语音 + 章节卡副标去「（试读）」）
+
+- 触发：用户「那按你的下一轮建议继续往下跑」→ 按 D-085 下一轮建议：① 逐句表情 cue 补第一二幕未覆盖节点；② `amb2` 叠层补 3-06 / 4-06 / 4-07；③ 补 6 条第四幕高光台词语音；④ 章节卡副标去「（试读）」。D-073 边界不变：不送审、不发布试玩、不回收试玩反馈、未开始替换 AI 素材。
+- 表情 cue 补缺（`systems/scene_visuals.rpy`，NA-99）：`LW_VISUAL_TEXT_CUES` 127 → **139 条**（+12：老吴 2 / 许野 4 / 林秀兰 6），覆盖 1-02 / 1-04 / 1-05 / 2-02 / 2-04；全部在 `ink_generated/*.rpy` 整行唯一命中，只切表情不改文本 / 变量。原拟 13 条中 4-07 E-C2「穿坏了拿回来换。」既有第 201 行已登记（同值 `linxiulan soft`），去重后不重复登记（首跑 t71 因重复键实测 139 失败，去重后 PASSED）。
+- 第二层环境叠层补节点（`systems/audio_layers.rpy`，NA-160）：`LW_AUDIO_OVERLAY_SCENES` 保持 **9**，`LW_AUDIO_OVERLAY_LABELS` 68 → **81**（+13：`ink_a3_06_street` 人声 0.16、`ink_a3_06_dike` / `mudline` / `flat` / `call` None、`ink_a3_06_tail` 人声 0.16、`ink_a4_06_tail` 人声 0.12、`ink_a4_07_e_b1` 人声 0.10、`ink_a4_07_e_c1` 缝纫机 0.18、`ink_a4_07_e_c2` 缝纫机 0.16、`ink_a4_07_e0_b` 人声 0.10、`ink_a4_07_e0_c` 缝纫机 0.18、`ink_a4_07_e0_common` None；复用 D-083 三条环境声，不新增音频文件）。
+- 高光语音 6 条（AI 生成 · demo 临时资产 · 后续打磨逐步替换；`audio_to_audio_plus` 带各角色既有参考音色：沈青 / 许野 / 林秀兰 + `loudnorm I=-16:TP=-1.5:LRA=11 -ar 44100 -ac 1 -c:a libmp3lame -b:a 96k`）：沈青 `v_shen_a403_nosheet.mp3` 123,551 B / 10.22 s / −14.8 LUFS（4-03「行。先不贴。」…）、`v_shen_a403_waitmsg.mp3` 65,246 B / 5.36 s / −14.6 LUFS（4-03「……成。」…）；许野 `v_xu_a402_explain.mp3` 113,520 B / 9.40 s / −16.4 LUFS（4-02「我不问你在干嘛…」）、`v_xu_a402_always.mp3` 85,622 B / 7.06 s / −16.3 LUFS（4-02「我这边反正每天都在…」）；林秀兰 `v_lin_a401_sun.mp3` 89,383 B / 7.39 s / −16.8 LUFS（4-01「你要是不想说话，就不说…」）、`v_lin_a404_come.mp3` 37,974 B / 3.09 s / −15.9 LUFS（4-04「别跟我说你会好好干。」…）。`LW_VOICE_TEXT_CUES` 43 → **49 条**、`LW_AUDIO_MIX_DB` 79 → **85 条**；语音文件 48 → **54 条**。
+- 章节卡副标（`systems/reading_flow.rpy`，NA-84）：三条 `lw_chapter_card` 副标去掉「（试读）」：`2-01 ～ 2-09` / `3-01 ～ 3-09` / `4-01 ～ 4-08`。
+- 测试（`testcases.rpy`，NA-163）：新增 **t71 `lw_t71_d086_polish`**（计数 139 / 49 / 9 / 81、6 条新语音按原文触发、5 条表情 cue 换表情、3-06 / 4-06 / 4-07 amb2 断言；截图 150）；t67 / t68 / t70 计数断言 127 → 139、43 → 49、68 → 81；lint EXIT=0（143 menus / 41 images / 43 screens）；全量逐用例 **71/71 PASSED**；`verify_assets.py` 通过 **314 项** / 失败 0（manifest v0.37，NA-306～NA-311）。
+- 包：`low-water-0.1.0-prototype-mac.zip` 189,491,812 B `8b617006c67c5e02df45e50c014fffffca3acc28f864b2f35dc0f3d9178717db`（1,845 entries，`testzip()` None；解压 `/tmp/lw_verify_v130` 启动存活 20 s、无 traceback）；`low-water-0.1.0-prototype-pc.zip` 194,491,683 B `af559744d1c032d496ae26373d5e5941de7d21d99f65890857d8dc0e5ebc3267`（1,861 entries，`testzip()` None）；`com.apertureprism.lowwater-0.1-release.apk` 203,334,257 B `cb11fdf1c4a2288b4d56cdcdb658a4d0a9321893591d92f23adeba56d459646d`（565 entries，versionCode 1797827997，v1+v2+v3 签名通过，包内 54 语音 / 31 音频草稿 / 13 立绘 / 27 WebM；真机未测 PB-13）。
+
+
 | 版本 | 日期 | 变更 |
 |---|---|---|
 | v1.0 | 2026-12-19 | 首版：macOS 与 PC（Windows + Linux）原型包、校验和、运行与重建说明、验收摘要、待确认项 |
@@ -239,3 +250,4 @@ done
 | v1.27 | 2026-12-21 | D-083 素材打磨第三轮 + Android APK 构建接入：老吴 `ch_laowu_stern` / `ch_laowu_tired` + 6 条高光语音（语音 37 条 / 立绘 13 张）+ 3 条第二层环境循环（音频草稿 31 条）+ 逐句表情 cue（28 → 86）+ 6 条语音 cue（26 → 32）+ t67 自检（截图 135～145）、t47 适配；`android.json` + 自适应图标 + 首个 APK（`com.apertureprism.lowwater-0.1-release.apk` 201,835,939 B `070ad4b7…`，v1+v2+v3 签名通过，minSdk 23 / targetSdk 36）；全量 67 用例通过、manifest v0.34 296 项；新校验和（mac `3278a6ed…` 188,161,924 B / pc `e8052151…` 193,162,111 B） |
 | v1.28 | 2026-12-21 | D-084 修复主菜单入口（「开始」直接进入完整四幕；旧 1-03 + CW-02 最小原型移至 `lw_proto_start` 仅测试用；主菜单删「试读正式剧本」；结束屏改「这一遍读完了」）+ 素材打磨第四轮（5 条高光语音，语音 42 条 / `LW_VOICE_TEXT_CUES` 37 条；`amb2` 叠层 8 场景 + 58 键）+ t68 / t69 自检、t01–t15 适配；全量 69/69 通过、lint EXIT=0、manifest v0.35 302 项；新校验和（mac `8bb62540…` 188,450,142 B / 1,833 entries；pc `ee236009…` 193,450,413 B / 1,849 entries；APK `d245706c…` 202,156,543 B / 553 entries，42 语音） |
 | v1.29 | 2026-12-21 | D-085 素材打磨第五轮：逐句表情 cue 86 → 127（+41）；`amb2` 叠层 9 场景 / 68 节点键；6 条高光语音（语音 48 条 / `LW_VOICE_TEXT_CUES` 43 条 / `LW_AUDIO_MIX_DB` 79）；新增 t70，t66 / t67 / t69 计数适配；lint EXIT=0、全量 70/70 PASSED、manifest v0.36 308 项；发行包 v1.29（mac `320b9f38…` 189,021,781 B / 1,839 entries；pc `f172efde…` 194,022,414 B / 1,855 entries；APK `bd1038e3…` 202,806,519 B / 559 entries，48 语音） |
+| v1.30 | 2026-12-21 | D-086 素材打磨第六轮：逐句表情 cue 127 → 139（+12，1-02 / 1-04 / 1-05 / 2-02 / 2-04）；`amb2` 叠层 9 场景 / 81 节点键（+13）；6 条第四幕高光语音（语音 54 条 / `LW_VOICE_TEXT_CUES` 49 条 / `LW_AUDIO_MIX_DB` 85）；章节卡副标去「（试读）」；新增 t71，t67 / t68 / t70 计数适配；lint EXIT=0、全量 71/71 PASSED、manifest v0.37 314 项；发行包 v1.30（mac `8b617006…` 189,491,812 B / pc `af559744…` 194,491,683 B / APK `cb11fdf1…` 203,334,257 B，54 语音） |
