@@ -3906,9 +3906,9 @@ label lw_test_d082_start:
     $ assert renpy.loadable("images/chars/ch_laowu_soft.png")
     $ assert all(renpy.loadable("audio/voice/" + n + ".mp3") for n in ("v_shen_a403_notmuch", "v_lin_a206_later", "v_lin_a401_halfday", "v_xu_a301_notpush", "v_wu_a302_slow"))
     $ assert all(n in LW_AUDIO_MIX_DB for n in ("audio/voice/v_shen_a403_notmuch.mp3", "audio/voice/v_lin_a206_later.mp3", "audio/voice/v_lin_a401_halfday.mp3", "audio/voice/v_xu_a301_notpush.mp3", "audio/voice/v_wu_a302_slow.mp3"))
-    $ assert len(LW_VISUAL_TEXT_CUES) == 127, len(LW_VISUAL_TEXT_CUES)
+    $ assert len(LW_VISUAL_TEXT_CUES) == 139, len(LW_VISUAL_TEXT_CUES)
     $ assert all(v[0] == "show" for v in LW_VISUAL_TEXT_CUES.values())
-    $ assert len(LW_VOICE_TEXT_CUES) == 43, len(LW_VOICE_TEXT_CUES)
+    $ assert len(LW_VOICE_TEXT_CUES) == 49, len(LW_VOICE_TEXT_CUES)
     $ assert all(renpy.loadable(n) for n in LW_VOICE_TEXT_CUES.values())
     $ assert all(renpy.loadable(LW_AUDIO_DRAFT_FILES[v[0]]) for v in LW_AUDIO_OVERLAY_SCENES.values())
     $ assert all((v is None) or renpy.loadable(LW_AUDIO_DRAFT_FILES[v[0]]) for v in LW_AUDIO_OVERLAY_LABELS.values())
@@ -4101,9 +4101,9 @@ label lw_test_d083_start:
     $ assert all(renpy.loadable(LW_AUDIO_DRAFT_FILES[k]) for k in ("amb_alley_voices", "amb_sewing_far", "amb_eaves_drip"))
     $ assert all(("audio/voice/" + n + ".mp3") in LW_AUDIO_MIX_DB for n in ("v_lin_a202_nopush", "v_lin_a407_three_months", "v_xu_a305_anyway", "v_shen_a307_dunno", "v_shen_a307_tighter", "v_wu_a301_wholefloor"))
     $ assert all(LW_AUDIO_DRAFT_FILES[k] in LW_AUDIO_MIX_DB for k in ("amb_alley_voices", "amb_sewing_far", "amb_eaves_drip"))
-    $ assert len(LW_VISUAL_TEXT_CUES) == 127, len(LW_VISUAL_TEXT_CUES)
+    $ assert len(LW_VISUAL_TEXT_CUES) == 139, len(LW_VISUAL_TEXT_CUES)
     $ assert all(v[0] == "show" for v in LW_VISUAL_TEXT_CUES.values())
-    $ assert len(LW_VOICE_TEXT_CUES) == 43, len(LW_VOICE_TEXT_CUES)
+    $ assert len(LW_VOICE_TEXT_CUES) == 49, len(LW_VOICE_TEXT_CUES)
     $ assert all(renpy.loadable(n) for n in LW_VOICE_TEXT_CUES.values())
     $ assert all(renpy.loadable(LW_AUDIO_DRAFT_FILES[v[0]]) for v in LW_AUDIO_OVERLAY_SCENES.values())
     $ assert all((v is None) or renpy.loadable(LW_AUDIO_DRAFT_FILES[v[0]]) for v in LW_AUDIO_OVERLAY_LABELS.values())
@@ -4344,7 +4344,7 @@ label lw_test_d084_start:
     # —— 1. 新资产可加载 / 已登记 / 计数 ——
     $ assert all(renpy.loadable("audio/voice/" + n + ".mp3") for n in ("v_xu_a303_fine", "v_shen_a403_doorstep", "v_shen_a208_empty", "v_wu_a102_shelf", "v_wu_a302_heart"))
     $ assert all(("audio/voice/" + n + ".mp3") in LW_AUDIO_MIX_DB for n in ("v_xu_a303_fine", "v_shen_a403_doorstep", "v_shen_a208_empty", "v_wu_a102_shelf", "v_wu_a302_heart"))
-    $ assert len(LW_VOICE_TEXT_CUES) == 43, len(LW_VOICE_TEXT_CUES)
+    $ assert len(LW_VOICE_TEXT_CUES) == 49, len(LW_VOICE_TEXT_CUES)
     $ assert all(renpy.loadable(n) for n in LW_VOICE_TEXT_CUES.values())
     $ assert all(renpy.loadable(LW_AUDIO_DRAFT_FILES[v[0]]) for v in LW_AUDIO_OVERLAY_SCENES.values())
     $ assert all((v is None) or renpy.loadable(LW_AUDIO_DRAFT_FILES[v[0]]) for v in LW_AUDIO_OVERLAY_LABELS.values())
@@ -4438,10 +4438,10 @@ label lw_test_d085_start:
     $ lw_apply_accessibility()
 
     # —— 1. 计数与可加载 ——
-    $ assert len(LW_VISUAL_TEXT_CUES) == 127, len(LW_VISUAL_TEXT_CUES)
-    $ assert len(LW_VOICE_TEXT_CUES) == 43, len(LW_VOICE_TEXT_CUES)
+    $ assert len(LW_VISUAL_TEXT_CUES) == 139, len(LW_VISUAL_TEXT_CUES)
+    $ assert len(LW_VOICE_TEXT_CUES) == 49, len(LW_VOICE_TEXT_CUES)
     $ assert len(LW_AUDIO_OVERLAY_SCENES) == 9, len(LW_AUDIO_OVERLAY_SCENES)
-    $ assert len(LW_AUDIO_OVERLAY_LABELS) == 68, len(LW_AUDIO_OVERLAY_LABELS)
+    $ assert len(LW_AUDIO_OVERLAY_LABELS) == 81, len(LW_AUDIO_OVERLAY_LABELS)
     $ _n = ("v_lin_a304_afraid", "v_lin_a401_sign", "v_lin_a206_chalk", "v_xu_a303_back", "v_shen_a403_days", "v_wu_a301_umbrella")
     $ assert all(renpy.loadable("audio/voice/" + n + ".mp3") for n in _n)
     $ assert all(("audio/voice/" + n + ".mp3") in LW_AUDIO_MIX_DB for n in _n)
@@ -4515,3 +4515,106 @@ testcase lw_t70_d085_polish:
     run Start("lw_test_d085_start")
     pause 1.0
     screenshot "149-t70-d085-polish"
+
+
+
+# ===========================================================================
+# D-086 素材打磨第六轮自检：逐句表情 cue 补第一二幕（127 → 139）+ 6 条第四幕高光语音（43 → 49）+ amb2 扩面（68 → 81）+ 章节卡副标去「（试读）」
+# ===========================================================================
+label lw_test_d086_start:
+    $ lw_apply_accessibility()
+    $ persistent.lw_draft_audio = True
+    $ persistent.lw_draft_voice = True
+    $ lw_apply_accessibility()
+
+    # —— 1. 计数与可加载 ——
+    $ assert len(LW_VISUAL_TEXT_CUES) == 139, len(LW_VISUAL_TEXT_CUES)
+    $ assert len(LW_VOICE_TEXT_CUES) == 49, len(LW_VOICE_TEXT_CUES)
+    $ assert len(LW_AUDIO_OVERLAY_SCENES) == 9, len(LW_AUDIO_OVERLAY_SCENES)
+    $ assert len(LW_AUDIO_OVERLAY_LABELS) == 81, len(LW_AUDIO_OVERLAY_LABELS)
+    $ _n = ("v_shen_a403_nosheet", "v_shen_a403_waitmsg", "v_xu_a402_explain", "v_xu_a402_always", "v_lin_a401_sun", "v_lin_a404_come")
+    $ assert all(renpy.loadable("audio/voice/" + n + ".mp3") for n in _n)
+    $ assert all(("audio/voice/" + n + ".mp3") in LW_AUDIO_MIX_DB for n in _n)
+    $ assert all(renpy.loadable(LW_AUDIO_DRAFT_FILES[v[0]]) for v in LW_AUDIO_OVERLAY_SCENES.values())
+    $ assert all((v is None) or renpy.loadable(LW_AUDIO_DRAFT_FILES[v[0]]) for v in LW_AUDIO_OVERLAY_LABELS.values())
+    $ assert LW_AUDIO_OVERLAY_LABELS["ink_a3_06_street"] == ("amb_alley_voices", 0.16)
+    $ assert LW_AUDIO_OVERLAY_LABELS["ink_a3_06_dike"] is None
+    $ assert LW_AUDIO_OVERLAY_LABELS["ink_a4_07_e0_common"] is None
+
+    # —— 2. 6 条新语音按台词原文触发 ——
+    $ lw_stop_voice()
+    $ lw_voice_on_text("「行。先不贴。」她说得很干脆，说完又停了停，像在习惯这三个字，「姐拿回去，收在抽屉里。你要哪天想贴，你跟姐说。你不说，姐不贴。」")
+    $ assert renpy.music.get_playing(channel="voice_ai") == "audio/voice/v_shen_a403_nosheet.mp3", renpy.music.get_playing(channel="voice_ai")
+    $ lw_stop_voice()
+    $ lw_voice_on_text("「……成。」她点头，点得很慢，「姐等你消息。你不发，姐就不来。」")
+    $ assert renpy.music.get_playing(channel="voice_ai") == "audio/voice/v_shen_a403_waitmsg.mp3"
+    $ lw_stop_voice()
+    $ lw_voice_on_text("「我不问你在干嘛，也不问你这天过得怎么样。你就发一个字。我回一个字。证明一下今天这人还在，就行。」")
+    $ assert renpy.music.get_playing(channel="voice_ai") == "audio/voice/v_xu_a402_explain.mp3"
+    $ lw_stop_voice()
+    $ lw_voice_on_text("「我这边反正每天都在。你哪天想起来，发个‘在’，我就回。隔了三天、五天，都没关系。」")
+    $ assert renpy.music.get_playing(channel="voice_ai") == "audio/voice/v_xu_a402_always.mp3"
+    $ lw_stop_voice()
+    $ lw_voice_on_text("「你要是不想说话，就不说。坐着看外头也行。门口那点太阳，一会儿就晒到台阶上了。」")
+    $ assert renpy.music.get_playing(channel="voice_ai") == "audio/voice/v_lin_a401_sun.mp3"
+    $ lw_stop_voice()
+    $ lw_voice_on_text("「别跟我说你会好好干。」她弯腰把纸箱往边上挪，「来就是了。」")
+    $ assert renpy.music.get_playing(channel="voice_ai") == "audio/voice/v_lin_a404_come.mp3"
+    $ lw_stop_voice()
+
+    # —— 3. 逐句表情 cue：抽五条新 cue 验证换表情 ——
+    $ lw_apply_scene_visual("a1_02")
+    $ lw_visual_on_text("「今天那小孩来了？」")
+    $ assert renpy.showing("laowu soft"), [t for t in LW_VISUAL_CHAR_TAGS if renpy.showing(t)]
+    $ lw_apply_scene_visual("a1_04")
+    $ lw_visual_on_text("「好，」他笑了一下，露出一颗虎牙，「以后好记，秋天割你。」")
+    $ assert renpy.showing("xuye soft")
+    $ lw_apply_scene_visual("a1_05")
+    $ lw_visual_on_text("「你自己改过？」")
+    $ assert renpy.showing("linxiulan stern")
+    $ lw_visual_on_text("「本来就是好的，」她把卷尺往脖子上一挂，「是你自己剪歪了。」")
+    $ assert renpy.showing("linxiulan soft")
+
+    # —— 4. amb2 扩面：3-06 街上与收尾 / 4-06 收尾巷口 / 4-07 结局 ——
+    $ lw_test_audio_reset()
+    $ lw_apply_scene_visual("a3_06")
+    $ lw_sync_scene_audio("a3_06")
+    $ assert not renpy.music.get_playing(channel="amb2")
+    $ lw_audio_on_label("ink_a3_06_street")
+    $ assert renpy.music.get_playing(channel="amb2") == LW_AUDIO_DRAFT_FILES["amb_alley_voices"], ("amb2@306street", renpy.music.get_playing(channel="amb2"))
+    $ lw_audio_on_label("ink_a3_06_dike")
+    $ assert not renpy.music.get_playing(channel="amb2") and store.lw_current_amb2_key == ""
+    $ lw_audio_on_label("ink_a3_06_tail")
+    $ assert renpy.music.get_playing(channel="amb2") == LW_AUDIO_DRAFT_FILES["amb_alley_voices"], ("amb2@306tail", renpy.music.get_playing(channel="amb2"))
+    $ lw_test_audio_reset()
+    $ lw_apply_scene_visual("a4_06")
+    $ lw_sync_scene_audio("a4_06")
+    $ assert not renpy.music.get_playing(channel="amb2")
+    $ lw_audio_on_label("ink_a4_06_tail")
+    $ assert renpy.music.get_playing(channel="amb2") == LW_AUDIO_DRAFT_FILES["amb_alley_voices"], ("amb2@406tail", renpy.music.get_playing(channel="amb2"))
+    $ lw_test_audio_reset()
+    $ lw_apply_scene_visual("a4_07")
+    $ lw_sync_scene_audio("a4_07")
+    $ assert not renpy.music.get_playing(channel="amb2")
+    $ lw_audio_on_label("ink_a4_07_e_b1")
+    $ assert renpy.music.get_playing(channel="amb2") == LW_AUDIO_DRAFT_FILES["amb_alley_voices"], ("amb2@407b1", renpy.music.get_playing(channel="amb2"))
+    $ lw_audio_on_label("ink_a4_07_e_c1")
+    $ assert renpy.music.get_playing(channel="amb2") == LW_AUDIO_DRAFT_FILES["amb_sewing_far"], ("amb2@407c1", renpy.music.get_playing(channel="amb2"))
+    $ lw_audio_on_label("ink_a4_07_e_c2")
+    $ assert renpy.music.get_playing(channel="amb2") == LW_AUDIO_DRAFT_FILES["amb_sewing_far"]
+    $ lw_audio_on_label("ink_a4_07_e0_b")
+    $ assert renpy.music.get_playing(channel="amb2") == LW_AUDIO_DRAFT_FILES["amb_alley_voices"], ("amb2@407e0b", renpy.music.get_playing(channel="amb2"))
+    $ lw_audio_on_label("ink_a4_07_e0_c")
+    $ assert renpy.music.get_playing(channel="amb2") == LW_AUDIO_DRAFT_FILES["amb_sewing_far"], ("amb2@407e0c", renpy.music.get_playing(channel="amb2"))
+    $ lw_audio_on_label("ink_a4_07_e0_common")
+    $ assert not renpy.music.get_playing(channel="amb2") and store.lw_current_amb2_key == ""
+    $ lw_stop_all_audio()
+    return
+
+
+testcase lw_t71_d086_polish:
+    $ _test.transition_timeout = 0.05
+    pause 1.5
+    run Start("lw_test_d086_start")
+    pause 1.0
+    screenshot "150-t71-d086-polish"

@@ -14,6 +14,15 @@
 #   - 草稿音频可在设置里关闭（音乐/环境/SFX 与角色语音分开开关）；全程无声也能通关。语音开启时也不替代字幕。
 #   - 正式资产导入 03_audio/final/ 并登记 manifest 后，替换草稿路径并把 LW_AUDIO_AVAILABLE 置 True。
 #
+# —— D-086（2026-12-21）素材打磨第六轮（全部 AI 生成 · demo 临时资产）——
+#   - 角色语音 +6（audio_to_audio_plus，沿用既有虚构合成音色作参考，不克隆任何真实人物）：
+#     沈青 2（4-03 c_yes_talk：先不贴表 / 等你消息）/ 许野 2（4-02：最低限度解释 / 每天在）/
+#     林秀兰 2（4-01 门口晒太阳 / 4-04“来就是了”），按台词原文触发（LW_VOICE_TEXT_CUES 43 → 49 条）。
+#   - amb2 第二层环境叠层扩面（不新增音频文件，复用 D-083 三条独立环境声）：
+#     label 级新增 13 条：3-06 街上与收尾（巷口人声）、途中上堤四处停叠层、4-06 收尾经过巷口炒粉摊（人声 0.12）、
+#     4-07 E-B1 / E0-B 炒粉摊（0.10）、E-C1 / E-C2 / E0-C 裁缝铺（缝纫机）、E0-common 回堤停叠层。
+#   - 混音表补 6 条语音增益（LW_AUDIO_MIX_DB，目标语音 −17 LUFS）。
+#
 # —— D-084（2026-12-21）素材打磨第四轮（全部 AI 生成 · demo 临时资产）——
 #   - 角色语音 +5（audio_to_audio_plus，沿用既有虚构合成音色作参考，不克隆任何真实人物）：
 #     许野 1（3-03“这样也挺好的。谁也不用装。”）/ 沈青 2（2-08、4-03）/ 老吴 2（1-02、3-02），
@@ -336,6 +345,20 @@ init 1 python:
         "ink_a4_05_ax_start": None,
         "ink_a4_05_b_start": None,                                 # 4-05 B 线 7 号楼门口（夏夜）：停叠层
         "ink_a4_05_bx_start": None,
+        # —— D-086 扩面（3-06 水退了 / 4-06 泥线 / 4-07 结局；复用同三条独立环境声）——
+        "ink_a3_06_street": ("amb_alley_voices", 0.16),            # 3-06 堤下街清晨（卷帘门 / 早点摊 / 裁缝铺）：街坊远处人声
+        "ink_a3_06_dike": None,                                    # 3-06 上堤：风底接管，停叠层
+        "ink_a3_06_mudline": None,
+        "ink_a3_06_flat": None,
+        "ink_a3_06_call": None,
+        "ink_a3_06_tail": ("amb_alley_voices", 0.16),              # 3-06 回到街上 / 巷子：街坊人声回来
+        "ink_a4_06_tail": ("amb_alley_voices", 0.12),              # 4-06 下堤经过巷口炒粉摊：压低的人声远景
+        "ink_a4_07_e_b1": ("amb_alley_voices", 0.10),              # 4-07 E-B1 巷口炒粉摊（十月夜）：压低的人声远景
+        "ink_a4_07_e_c1": ("amb_sewing_far", 0.18),                # 4-07 E-C1 铺子里（半张工作台）：隔墙缝纫机
+        "ink_a4_07_e_c2": ("amb_sewing_far", 0.16),                # 4-07 E-C2 铺子门口 / 里屋：隔墙缝纫机
+        "ink_a4_07_e0_b": ("amb_alley_voices", 0.10),              # 4-07 E-0 B 巷口炒粉摊：压低的人声远景
+        "ink_a4_07_e0_c": ("amb_sewing_far", 0.18),                # 4-07 E-0 C 铺子里：隔墙缝纫机
+        "ink_a4_07_e0_common": None,                               # 4-07 E-0 收束回到安澜堤：停叠层
     }
 
     # 场景内音效 label 提示（短音效，叠在环境/语音之外）
@@ -421,6 +444,13 @@ init 1 python:
         "「回去吧。」他说，「我这儿又不是搬走。面还有，想吃就过来。」": "audio/voice/v_xu_a303_back.mp3",
         "「可上回你把话说到那个份上，姐回去也想了。姐再急，也不能替你把日子过了。」": "audio/voice/v_shen_a403_days.mp3",
         "「你近什么近。」老吴把伞往回推，「你比我还远一站。」": "audio/voice/v_wu_a301_umbrella.mp3",
+        # —— D-086 新增 6 条（沈青 2 / 许野 2 / 林秀兰 2；第四幕高光台词，均为旁白里嵌的台词原文）——
+        "「行。先不贴。」她说得很干脆，说完又停了停，像在习惯这三个字，「姐拿回去，收在抽屉里。你要哪天想贴，你跟姐说。你不说，姐不贴。」": "audio/voice/v_shen_a403_nosheet.mp3",
+        "「……成。」她点头，点得很慢，「姐等你消息。你不发，姐就不来。」": "audio/voice/v_shen_a403_waitmsg.mp3",
+        "「我不问你在干嘛，也不问你这天过得怎么样。你就发一个字。我回一个字。证明一下今天这人还在，就行。」": "audio/voice/v_xu_a402_explain.mp3",
+        "「我这边反正每天都在。你哪天想起来，发个‘在’，我就回。隔了三天、五天，都没关系。」": "audio/voice/v_xu_a402_always.mp3",
+        "「你要是不想说话，就不说。坐着看外头也行。门口那点太阳，一会儿就晒到台阶上了。」": "audio/voice/v_lin_a401_sun.mp3",
+        "「别跟我说你会好好干。」她弯腰把纸箱往边上挪，「来就是了。」": "audio/voice/v_lin_a404_come.mp3",
     }
 
     # —— D-075 混音表：把草稿音频的实测响度拉到同一档 ——
@@ -512,6 +542,13 @@ init 1 python:
         "audio/voice/v_xu_a303_back.mp3": -2.1,           # -14.9 → -17.0
         "audio/voice/v_shen_a403_days.mp3": -1.6,           # -15.4 → -17.0
         "audio/voice/v_wu_a301_umbrella.mp3": -2.3,           # -14.7 → -17.0
+        # —— D-086 新增 6 条（2026-12-21 实测 ebur128）——
+        "audio/voice/v_shen_a403_nosheet.mp3": -2.2,      # -14.8 → -17.0
+        "audio/voice/v_shen_a403_waitmsg.mp3": -2.4,      # -14.6 → -17.0
+        "audio/voice/v_xu_a402_explain.mp3": -0.6,        # -16.4 → -17.0
+        "audio/voice/v_xu_a402_always.mp3": -0.7,         # -16.3 → -17.0
+        "audio/voice/v_lin_a401_sun.mp3": -0.2,           # -16.8 → -17.0
+        "audio/voice/v_lin_a404_come.mp3": -1.1,          # -15.9 → -17.0
     }
 
     def lw_mix_volume(path):
