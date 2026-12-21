@@ -1,7 +1,7 @@
 # 《低水位》正式剧本试读流程（Phase 7.2 交互接入：第一幕 → 第四幕 4-08，共 33 场景 / 7 结局）
 # 画面（D-056 / D-068 / D-069 / D-072）：试读进入场景时调用 lw_apply_scene_visual(key)；多背景、微动循环、林秀兰 / 许野 / 沈青立绘按剧情节点显示。
 # 数据来源：01_narrative/ink/act1、act2、act3、act4（经 04_engine/tools/ink_build.mjs 转换 → game/ink_generated/）
-# 入口：主菜单「试读正式剧本」→ label lw_reading_start
+# 入口：主菜单「开始」→ Start() → label start → jump lw_reading_start（D-084）
 # 说明：本流程不改变既有原型入口（Start() → label start → 1-03 + CW-02 演示）；两者共用 L1 总警告与设置。
 # CW 规则与 content-warning-plan.md 一致：
 #   · CW-04 场景：遵循 lw_cw04_mode（play / skip_summary / skip_no_summary）；提示卡受 lw_prompt_cards 控制。
@@ -244,7 +244,8 @@ screen lw_ending_card():
 
 
 # ---------------------------------------------------------------------------
-# 试读结束屏
+# 读完之后
+# 原「试读结束屏」；D-084 主菜单合并入口后改为「这一遍读完了」，并提示还有别的结局）
 # ---------------------------------------------------------------------------
 screen lw_reading_end():
 
@@ -259,13 +260,13 @@ screen lw_reading_end():
         xsize 920
         spacing 22
 
-        text "试读结束" size 46 font LW_FONT_SERIF color LW_INK
+        text "这一遍读完了" size 46 font LW_FONT_SERIF color LW_INK
 
-        text "你读完了第一幕 1-01 ～ 1-08、第二幕 2-01 ～ 2-09、第三幕 3-01 ～ 3-09 与第四幕 4-01 ～ 4-08（共 33 个场景，1-03 沿用示例场景）。" size 24 color LW_INK
+        text "你读完了第一幕 1-01 ～ 1-08、第二幕 2-01 ～ 2-09、第三幕 3-01 ～ 3-09 与第四幕 4-01 ～ 4-08：33 个正式场景加示例场景 1-03，走到七个结局中的一个。" size 24 color LW_INK
 
-        text "七个结局与片尾字幕已经接入；台词与故事线将由团队继续打磨。" size 24 color LW_INK
+        text "另外六个结局藏在别的选择里——可以读取存档，或者重新开始，换一条路再走一遍。" size 24 color LW_INK
 
-        text "这段试读里没有任何数值、进度条、图标或提示音出现。" size 22 color LW_INK_SOFT
+        text "这段 demo 里没有任何数值、进度条、图标或提示音出现。" size 22 color LW_INK_SOFT
 
         hbox:
             spacing 20

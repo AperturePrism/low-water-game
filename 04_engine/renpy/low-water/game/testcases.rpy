@@ -25,7 +25,8 @@ testcase lw_t01_boot:
     $ _test.transition_timeout = 0.05
     pause 2.0
     screenshot "01-main-menu"
-    click "开始"
+    run Start("lw_proto_start")
+    pause 0.8
     pause 1.0
     assert screen "lw_cw_intro"
     screenshot "02-cw-intro"
@@ -40,7 +41,8 @@ testcase lw_t02_honest:
     $ persistent.lw_cw02_allow_play = False
     $ persistent.lw_cw02_summary = True
     pause 1.5
-    click "开始"
+    run Start("lw_proto_start")
+    pause 0.8
     pause 0.8
     assert screen "lw_cw_intro"
     click "开始前查看完整内容清单"
@@ -93,7 +95,8 @@ testcase lw_t03_perform:
     $ persistent.lw_cw02_summary = True
     $ persistent.lw_cw04_mode = "play"
     pause 1.5
-    click "开始"
+    run Start("lw_proto_start")
+    pause 0.8
     pause 0.8
     assert screen "lw_cw_intro"
     click "我准备好了，开始"
@@ -133,7 +136,8 @@ testcase lw_t04_skip_and_leave:
     $ persistent.lw_prompt_cards = True
     $ persistent.lw_timeout_skip = False
     pause 1.5
-    click "开始"
+    run Start("lw_proto_start")
+    pause 0.8
     pause 0.8
     assert screen "lw_cw_intro"
     click "我准备好了，开始"
@@ -223,7 +227,8 @@ testcase lw_t07_cw04_skip_summary:
     $ persistent.lw_cw02_allow_play = False
     $ persistent.lw_cw02_summary = True
     pause 1.5
-    click "开始"
+    run Start("lw_proto_start")
+    pause 0.8
     pause 0.8
     assert screen "lw_cw_intro"
     click "我准备好了，开始"
@@ -246,7 +251,8 @@ testcase lw_t08_prompt_cards_off:
     $ persistent.lw_cw02_allow_play = False
     $ persistent.lw_cw02_summary = True
     pause 1.5
-    click "开始"
+    run Start("lw_proto_start")
+    pause 0.8
     pause 0.8
     assert screen "lw_cw_intro"
     click "我准备好了，开始"
@@ -268,7 +274,8 @@ testcase lw_t10_midtruth:
     $ persistent.lw_cw02_allow_play = False
     $ persistent.lw_cw02_summary = True
     pause 1.5
-    click "开始"
+    run Start("lw_proto_start")
+    pause 0.8
     pause 0.8
     assert screen "lw_cw_intro"
     click "我准备好了，开始"
@@ -305,7 +312,8 @@ testcase lw_t11_q3_decline_low_exposure:
     $ persistent.lw_cw02_allow_play = False
     $ persistent.lw_cw02_summary = True
     pause 1.5
-    click "开始"
+    run Start("lw_proto_start")
+    pause 0.8
     pause 0.8
     assert screen "lw_cw_intro"
     click "我准备好了，开始"
@@ -342,7 +350,8 @@ testcase lw_t12_q3_accept:
     $ persistent.lw_cw02_allow_play = False
     $ persistent.lw_cw02_summary = True
     pause 1.5
-    click "开始"
+    run Start("lw_proto_start")
+    pause 0.8
     pause 0.8
     assert screen "lw_cw_intro"
     click "我准备好了，开始"
@@ -384,7 +393,8 @@ testcase lw_t13_font175:
     $ lw_apply_accessibility()
     $ assert style.say_dialogue.size == 42 and style.lw_choice_text.size == 42
     pause 1.5
-    click "开始"
+    run Start("lw_proto_start")
+    pause 0.8
     pause 0.8
     assert screen "lw_cw_intro"
     screenshot "27-intro-175pct-serif"
@@ -415,7 +425,8 @@ testcase lw_t14_pb08:
     $ persistent.lw_skip_enabled = False
     $ lw_apply_accessibility()
     pause 1.5
-    click "开始"
+    run Start("lw_proto_start")
+    pause 0.8
     pause 0.8
     assert screen "lw_cw_intro"
     click "我准备好了，开始"
@@ -513,7 +524,8 @@ testcase lw_t09_big_font:
     $ persistent.lw_cw02_summary = True
     $ lw_apply_accessibility()
     pause 1.5
-    click "开始"
+    run Start("lw_proto_start")
+    pause 0.8
     pause 0.8
     assert screen "lw_cw_intro"
     screenshot "24-intro-150pct-serif"
@@ -535,7 +547,7 @@ testcase lw_t15_reading_smoke:
     $ persistent.lw_prompt_cards = True
     $ persistent.lw_timeout_skip = False
     pause 1.5
-    click "试读正式剧本"
+    click "开始"
     pause 0.8
     assert screen "lw_cw_intro"
     click "我准备好了，开始"
@@ -3896,7 +3908,7 @@ label lw_test_d082_start:
     $ assert all(n in LW_AUDIO_MIX_DB for n in ("audio/voice/v_shen_a403_notmuch.mp3", "audio/voice/v_lin_a206_later.mp3", "audio/voice/v_lin_a401_halfday.mp3", "audio/voice/v_xu_a301_notpush.mp3", "audio/voice/v_wu_a302_slow.mp3"))
     $ assert len(LW_VISUAL_TEXT_CUES) == 86, len(LW_VISUAL_TEXT_CUES)
     $ assert all(v[0] == "show" for v in LW_VISUAL_TEXT_CUES.values())
-    $ assert len(LW_VOICE_TEXT_CUES) == 32, len(LW_VOICE_TEXT_CUES)
+    $ assert len(LW_VOICE_TEXT_CUES) == 37, len(LW_VOICE_TEXT_CUES)
     $ assert all(renpy.loadable(n) for n in LW_VOICE_TEXT_CUES.values())
     $ assert all(renpy.loadable(LW_AUDIO_DRAFT_FILES[v[0]]) for v in LW_AUDIO_OVERLAY_SCENES.values())
     $ assert all((v is None) or renpy.loadable(LW_AUDIO_DRAFT_FILES[v[0]]) for v in LW_AUDIO_OVERLAY_LABELS.values())
@@ -4091,7 +4103,7 @@ label lw_test_d083_start:
     $ assert all(LW_AUDIO_DRAFT_FILES[k] in LW_AUDIO_MIX_DB for k in ("amb_alley_voices", "amb_sewing_far", "amb_eaves_drip"))
     $ assert len(LW_VISUAL_TEXT_CUES) == 86, len(LW_VISUAL_TEXT_CUES)
     $ assert all(v[0] == "show" for v in LW_VISUAL_TEXT_CUES.values())
-    $ assert len(LW_VOICE_TEXT_CUES) == 32, len(LW_VOICE_TEXT_CUES)
+    $ assert len(LW_VOICE_TEXT_CUES) == 37, len(LW_VOICE_TEXT_CUES)
     $ assert all(renpy.loadable(n) for n in LW_VOICE_TEXT_CUES.values())
     $ assert all(renpy.loadable(LW_AUDIO_DRAFT_FILES[v[0]]) for v in LW_AUDIO_OVERLAY_SCENES.values())
     $ assert all((v is None) or renpy.loadable(LW_AUDIO_DRAFT_FILES[v[0]]) for v in LW_AUDIO_OVERLAY_LABELS.values())
@@ -4287,6 +4299,130 @@ testcase lw_t67_d083_polish:
     pause 0.3
     $ assert renpy.showing("xuye soft")
     screenshot "145-t67-4-02-xuye-soft"
+    advance until screen "main_menu" timeout 120
+    $ persistent.lw_draft_audio = True
+    $ persistent.lw_draft_voice = True
+
+
+# D-084 入口回归：主菜单「开始」直接进入完整四幕（总警告 → 第一幕章节卡 → 1-01 首个选项），
+# 不再落入 Phase 6 最小原型循环（1-03 + CW-02 占位 → 「原型演示结束」）
+testcase lw_t68_entry_full_story:
+    $ _test.transition_timeout = 0.05
+    $ persistent.lw_cw04_mode = "play"
+    $ persistent.lw_prompt_cards = True
+    $ persistent.lw_timeout_skip = False
+    pause 1.8
+    assert screen "main_menu"
+    screenshot "146-t68-main-menu"
+    click "开始"
+    pause 0.8
+    assert screen "lw_cw_intro"
+    click "我准备好了，开始"
+    pause 1.0
+    assert screen "lw_chapter_card"
+    $ assert not renpy.get_screen("lw_scene_prompt_103")
+    screenshot "147-t68-chapter-card-act1"
+    click "继续"
+    pause 1.0
+    advance until screen "choice" timeout 60
+    pause 0.3
+    assert screen "choice"
+    $ assert not renpy.get_screen("lw_proto_end")
+    screenshot "148-t68-1-01-choice"
+    $ assert inkv_maintenance == 2 and inkv_exposure_A == 0
+
+
+# ===========================================================================
+# D-084 素材打磨第四轮自检：5 条高光语音（32 → 37）+ amb2 第二层环境叠层扩面
+# ===========================================================================
+label lw_test_d084_start:
+    $ lw_apply_accessibility()
+    $ persistent.lw_draft_audio = True
+    $ persistent.lw_draft_voice = True
+    $ lw_apply_accessibility()
+
+    # —— 1. 新资产可加载 / 已登记 / 计数 ——
+    $ assert all(renpy.loadable("audio/voice/" + n + ".mp3") for n in ("v_xu_a303_fine", "v_shen_a403_doorstep", "v_shen_a208_empty", "v_wu_a102_shelf", "v_wu_a302_heart"))
+    $ assert all(("audio/voice/" + n + ".mp3") in LW_AUDIO_MIX_DB for n in ("v_xu_a303_fine", "v_shen_a403_doorstep", "v_shen_a208_empty", "v_wu_a102_shelf", "v_wu_a302_heart"))
+    $ assert len(LW_VOICE_TEXT_CUES) == 37, len(LW_VOICE_TEXT_CUES)
+    $ assert all(renpy.loadable(n) for n in LW_VOICE_TEXT_CUES.values())
+    $ assert all(renpy.loadable(LW_AUDIO_DRAFT_FILES[v[0]]) for v in LW_AUDIO_OVERLAY_SCENES.values())
+    $ assert all((v is None) or renpy.loadable(LW_AUDIO_DRAFT_FILES[v[0]]) for v in LW_AUDIO_OVERLAY_LABELS.values())
+    $ assert len(LW_AUDIO_OVERLAY_SCENES) == 8, len(LW_AUDIO_OVERLAY_SCENES)
+
+    # —— 2. 5 条新语音按台词原文触发 ——
+    $ lw_stop_voice()
+    $ lw_voice_on_text("「哎。」他说，「这样也挺好的。谁也不用装。」")
+    $ assert renpy.music.get_playing(channel="voice_ai") == "audio/voice/v_xu_a303_fine.mp3", renpy.music.get_playing(channel="voice_ai")
+    $ lw_stop_voice()
+    $ lw_voice_on_text("「姐就不进去了。你开个门，姐搁在门口就走。」")
+    $ assert renpy.music.get_playing(channel="voice_ai") == "audio/voice/v_shen_a403_doorstep.mp3"
+    $ lw_stop_voice()
+    $ lw_voice_on_text("「这三天……怎么都空着？」她的声音轻下来，像怕惊着什么，「怎么了？」")
+    $ assert renpy.music.get_playing(channel="voice_ai") == "audio/voice/v_shen_a208_empty.mp3"
+    $ lw_stop_voice()
+    $ lw_voice_on_text("「催什么。」老吴吹了吹杯口的枸杞，「书架还没刷漆呢。说是九月搬，我看悬。搬过去也好，那边窗户大。」")
+    $ assert renpy.music.get_playing(channel="voice_ai") == "audio/voice/v_wu_a102_shelf.mp3"
+    $ lw_stop_voice()
+    $ lw_voice_on_text("老吴把搪瓷杯端起来，慢悠悠地说了一句：「你姐啊，是真心疼你。」")
+    $ assert renpy.music.get_playing(channel="voice_ai") == "audio/voice/v_wu_a302_heart.mp3"
+    $ lw_stop_voice()
+
+    # —— 3. amb2 扩面：1-04 巷口（场景级人声 → 上楼停）——
+    $ lw_test_audio_reset()
+    $ lw_apply_scene_visual("a1_04")
+    $ lw_sync_scene_audio("a1_04")
+    $ assert renpy.music.get_playing(channel="amb2") == LW_AUDIO_DRAFT_FILES["amb_alley_voices"], ("amb2@104", renpy.music.get_playing(channel="amb2"))
+    $ lw_audio_on_label("ink_a1_04_upstairs")
+    $ assert not renpy.music.get_playing(channel="amb2") and store.lw_current_amb2_key == "", ("amb2@104up", renpy.music.get_playing(channel="amb2"))
+
+    # —— 4. 1-05 裁缝铺（场景级缝纫机 → 出铺改巷口人声）——
+    $ lw_test_audio_reset()
+    $ lw_apply_scene_visual("a1_05")
+    $ lw_sync_scene_audio("a1_05")
+    $ assert renpy.music.get_playing(channel="amb2") == LW_AUDIO_DRAFT_FILES["amb_sewing_far"], ("amb2@105", renpy.music.get_playing(channel="amb2"))
+    $ lw_audio_on_label("ink_a1_05_leave_shop")
+    $ assert renpy.music.get_playing(channel="amb2") == LW_AUDIO_DRAFT_FILES["amb_alley_voices"], ("amb2@105leave", renpy.music.get_playing(channel="amb2"))
+
+    # —— 5. 2-02 进店改缝纫机（label 级覆盖场景级）→ 收尾回巷口人声 ——
+    $ lw_test_audio_reset()
+    $ lw_apply_scene_visual("a2_02")
+    $ lw_sync_scene_audio("a2_02")
+    $ assert renpy.music.get_playing(channel="amb2") == LW_AUDIO_DRAFT_FILES["amb_alley_voices"]
+    $ lw_audio_on_label("ink_a2_02_scene_start")
+    $ assert renpy.music.get_playing(channel="amb2") == LW_AUDIO_DRAFT_FILES["amb_sewing_far"], ("amb2@202", renpy.music.get_playing(channel="amb2"))
+    $ lw_audio_on_label("ink_a2_02_tail")
+    $ assert renpy.music.get_playing(channel="amb2") == LW_AUDIO_DRAFT_FILES["amb_alley_voices"], ("amb2@202tail", renpy.music.get_playing(channel="amb2"))
+
+    # —— 6. 4-01 进店 / 出铺；4-04 进铺 / 出铺 ——
+    $ lw_test_audio_reset()
+    $ lw_apply_scene_visual("a4_01")
+    $ lw_sync_scene_audio("a4_01")
+    $ lw_audio_on_label("ink_a4_01_inside")
+    $ assert renpy.music.get_playing(channel="amb2") == LW_AUDIO_DRAFT_FILES["amb_sewing_far"], ("amb2@401in", renpy.music.get_playing(channel="amb2"))
+    $ lw_audio_on_label("ink_a4_01_tail")
+    $ assert renpy.music.get_playing(channel="amb2") == LW_AUDIO_DRAFT_FILES["amb_alley_voices"], ("amb2@401tail", renpy.music.get_playing(channel="amb2"))
+    $ lw_test_audio_reset()
+    $ lw_apply_scene_visual("a4_04")
+    $ lw_sync_scene_audio("a4_04")
+    $ lw_audio_on_label("ink_a4_04_arrive")
+    $ assert renpy.music.get_playing(channel="amb2") == LW_AUDIO_DRAFT_FILES["amb_sewing_far"], ("amb2@404in", renpy.music.get_playing(channel="amb2"))
+    $ lw_audio_on_label("ink_a4_04_tail")
+    $ assert renpy.music.get_playing(channel="amb2") == LW_AUDIO_DRAFT_FILES["amb_alley_voices"], ("amb2@404tail", renpy.music.get_playing(channel="amb2"))
+    $ lw_stop_all_audio()
+    return
+
+
+testcase lw_t69_d084_polish:
+    $ _test.transition_timeout = 0.05
+    pause 1.5
+    run Start("lw_test_d084_start")
+    pause 1.0
+    $ assert LW_AUDIO_OVERLAY_SCENES["a1_04"] == ("amb_alley_voices", 0.14)
+    $ assert LW_AUDIO_OVERLAY_SCENES["a1_05"] == ("amb_sewing_far", 0.20)
+    $ assert LW_AUDIO_OVERLAY_LABELS["ink_a1_04_upstairs"] is None
+    $ assert LW_AUDIO_OVERLAY_LABELS["ink_a4_01_inside"] == ("amb_sewing_far", 0.18)
+    $ assert LW_AUDIO_OVERLAY_LABELS["ink_a4_04_arrive"] == ("amb_sewing_far", 0.18)
     advance until screen "main_menu" timeout 120
     $ persistent.lw_draft_audio = True
     $ persistent.lw_draft_voice = True

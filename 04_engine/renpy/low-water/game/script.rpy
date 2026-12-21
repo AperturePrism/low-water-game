@@ -1,14 +1,23 @@
-﻿# 《低水位》主流程（Phase 7 原型：最小可玩循环）
+﻿# 《低水位》主流程入口（D-084）
 #
-# 流程：标题 → 开场总警告 (L1) → 1-03《九点四十》(CW-04 提示卡) → CW-02 演示占位段落 (模板 B)
-#       → 原型结束屏 → 返回标题
+#   · 主菜单「开始」→ Start() → label start → jump lw_reading_start
+#     完整四幕：1-01～1-08 / 2-01～2-09 / 3-01～3-09 / 4-01～4-08（33 个正式场景 + 示例场景 1-03，7 个结局）
+#   · 旧 Phase 6 最小原型循环（1-03《九点四十》+ CW-02 演示占位 → 「原型演示结束」）自 D-084 起
+#     不再挂主菜单，只保留给自动化测试 t01～t14（label lw_proto_start）。
 # 正式剧情脚本不在此文件；此文件只负责流程与引擎系统调用。
 # 叙事文本唯一来源：01_narrative/ink/*.ink → ink_generated/*.rpy（生成物）。
 
 # 设计预览分支：无背景场景的占位底改为暗水面（世界层）；「纸」只留给主角自己的记录
 image bg paper = Solid("#0F171A")
 
+
+# 主菜单「开始」：进入完整四幕试读（D-084 修复：此前 Start() 误指向 Phase 6 最小原型循环，两分钟即到「原型演示结束」）
 label start:
+    jump lw_reading_start
+
+
+# 旧 Phase 6 最小可玩循环（仅自动化测试使用；主菜单不再提供入口）
+label lw_proto_start:
 
     $ lw_apply_accessibility()
     scene bg paper

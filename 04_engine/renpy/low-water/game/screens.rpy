@@ -375,8 +375,6 @@ screen navigation():
 
             textbutton _("开始") action Start()
 
-            textbutton _("试读正式剧本") action Start("lw_reading_start")
-
         else:
 
             textbutton _("我现在需要离开") action [ Function(lw_stop_all_audio), Show("lw_leave") ]
@@ -460,7 +458,6 @@ screen main_menu():
         spacing 4
 
         textbutton "开始" action Start()
-        textbutton "试读正式剧本" action Start("lw_reading_start")
         textbutton "读取存档" action ShowMenu("load")
         textbutton "设置" action ShowMenu("preferences")
         textbutton "阅读与内容设置" action Show("lw_settings")
@@ -478,8 +475,8 @@ screen main_menu():
         null height 8
         add Solid(LW_WATER_RULE) xsize 64 ysize 2
         null height 6
-        text "互动叙事 · 原型 [_lw_version] · 非完整作品" size 20 color LW_WATER_SOFT
-        text "含示例场景 1-03 原型，以及第一幕～第四幕（至 [_lw_last_scene]）试读 · 共 [_lw_scene_count] 个场景" size 20 color LW_WATER_SOFT
+        text "互动叙事 · 内部 demo [_lw_version] · 非完整作品" size 20 color LW_WATER_SOFT
+        text "第一幕～第四幕（至 [_lw_last_scene]）· 33 个正式场景 + 示例场景 1-03 · 7 个结局" size 20 color LW_WATER_SOFT
 
 
 style lw_main_nav_button is default:

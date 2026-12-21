@@ -14,6 +14,16 @@
 #   - 草稿音频可在设置里关闭（音乐/环境/SFX 与角色语音分开开关）；全程无声也能通关。语音开启时也不替代字幕。
 #   - 正式资产导入 03_audio/final/ 并登记 manifest 后，替换草稿路径并把 LW_AUDIO_AVAILABLE 置 True。
 #
+# —— D-084（2026-12-21）素材打磨第四轮（全部 AI 生成 · demo 临时资产）——
+#   - 角色语音 +5（audio_to_audio_plus，沿用既有虚构合成音色作参考，不克隆任何真实人物）：
+#     许野 1（3-03“这样也挺好的。谁也不用装。”）/ 沈青 2（2-08、4-03）/ 老吴 2（1-02、3-02），
+#     全部按台词原文触发（LW_VOICE_TEXT_CUES 32 → 37 条）。
+#   - amb2 第二层环境叠层扩面（不新增音频文件，复用 D-083 三条独立环境声）：
+#     场景级 6 → 8（新增 1-04 巷口 = 巷口人声、1-05 裁缝铺 = 隔墙缝纫机）；
+#     label 级新增 1-04 上楼停叠层、1-05 出铺改巷口人声、2-02 铺内各支改缝纫机、2-06 收尾缝纫机、
+#     4-01 进店/门口/出铺、4-04 街上/进铺/出铺/回铺 合计 28 条。
+#   - 混音表补 5 条语音增益（LW_AUDIO_MIX_DB，目标语音 −17 LUFS）。
+#
 # —— D-083（2026-12-21）素材打磨第三轮（全部 AI 生成 · demo 临时资产）——
 #   - 角色语音 +6（audio_to_audio_plus，沿用既有虚构合成音色作参考，不克隆任何真实人物）：
 #     林秀兰 2（2-02 / 4-04、4-07 E-C1 复用）/ 许野 1（3-05）/ 沈青 2（3-07）/ 老吴 1（3-01），
@@ -242,8 +252,10 @@ init 1 python:
     #        amb_eaves_drip（雨停后屋檐慢滴水）；音量压到约 0.12～0.22（相对底噪再低约 13～18 dB），听感上只是背景更厚一点。
     LW_AUDIO_OVERLAY_SCENES = {
         "a1_02": ("amb_alley_voices", 0.16),   # 图书馆借阅室：门外街坊的远景人声
-        "a2_02": ("amb_alley_voices", 0.16),   # 裁缝铺：门外巷口人声
-        "a2_06": ("amb_alley_voices", 0.16),   # 裁缝铺门口：巷口人声
+        "a1_04": ("amb_alley_voices", 0.14),   # 傍晚巷口（D-084 扩面）：街坊远处人声（上楼回屋后停）
+        "a1_05": ("amb_sewing_far", 0.20),     # 秀兰裁缝铺（D-084 扩面）：隔墙远处缝纫机（出门后改巷口人声）
+        "a2_02": ("amb_alley_voices", 0.16),   # 裁缝铺：门外巷口人声（进店后由 label 级改隔墙缝纫机，D-084）
+        "a2_06": ("amb_alley_voices", 0.16),   # 裁缝铺门口：巷口人声（收尾在铺内改缝纫机，D-084）
         "a2_08": ("amb_alley_voices", 0.18),   # 单间·上午：窗外巷子
         "a4_01": ("amb_alley_voices", 0.16),   # 裁缝铺（含进店后）：门外巷子人声
         "a4_04": ("amb_alley_voices", 0.14),   # 裁缝铺工作台：门外巷子人声
@@ -283,6 +295,35 @@ init 1 python:
         "ink_a4_05_cx_pass": ("amb_alley_voices", 0.16),
         "ink_a4_05_c_tail": ("amb_sewing_far", 0.20),
         "ink_a4_05_cx_tail": None,
+        # —— D-084 扩面：白天巷口 / 裁缝铺内 / 铺子门口（都复用 D-083 三条独立第二层环境文件）——
+        "ink_a1_04_upstairs": None,                                # 1-04 上楼回屋：停巷口人声
+        "ink_a1_05_leave_shop": ("amb_alley_voices", 0.14),        # 1-05 出铺子到街上：街坊人声
+        "ink_a2_02_scene_start": ("amb_sewing_far", 0.20),         # 2-02 裁缝铺内（起段与各分支）：隔墙缝纫机
+        "ink_a2_02_c1_yes": ("amb_sewing_far", 0.20),
+        "ink_a2_02_c1_try": ("amb_sewing_far", 0.20),
+        "ink_a2_02_c1_honest": ("amb_sewing_far", 0.20),
+        "ink_a2_02_c1_silent": ("amb_sewing_far", 0.20),
+        "ink_a2_02_tail": ("amb_alley_voices", 0.14),              # 2-02 收尾出门：回巷口人声
+        "ink_a2_06_tail": ("amb_sewing_far", 0.20),                # 2-06 收尾在铺内分扣子
+        "ink_a4_01_alley": ("amb_alley_voices", 0.16),             # 4-01 巷子：巷口人声
+        "ink_a4_01_street": ("amb_alley_voices", 0.16),            # 4-01 街上：巷口人声
+        "ink_a4_01_shop_door": ("amb_sewing_far", 0.22),           # 4-01 铺子门口：门里传出翻布声
+        "ink_a4_01_inside": ("amb_sewing_far", 0.18),              # 4-01 进店
+        "ink_a4_01_buttons": ("amb_sewing_far", 0.18),
+        "ink_a4_01_turn": ("amb_sewing_far", 0.18),
+        "ink_a4_01_stay": ("amb_sewing_far", 0.18),
+        "ink_a4_01_sit": ("amb_sewing_far", 0.18),
+        "ink_a4_01_tail": ("amb_alley_voices", 0.16),              # 4-01 出铺回到巷子
+        "ink_a4_04_scene_start": ("amb_alley_voices", 0.14),       # 4-04 街上去铺子
+        "ink_a4_04_street": ("amb_alley_voices", 0.14),
+        "ink_a4_04_arrive": ("amb_sewing_far", 0.18),              # 4-04 进铺
+        "ink_a4_04_offer": ("amb_sewing_far", 0.18),
+        "ink_a4_04_c_take": ("amb_sewing_far", 0.18),
+        "ink_a4_04_c_think": ("amb_sewing_far", 0.18),
+        "ink_a4_04_c_decline": ("amb_sewing_far", 0.18),
+        "ink_a4_04_tail": ("amb_alley_voices", 0.14),              # 4-04 出铺到街上
+        "ink_a4_04_n_arrive": ("amb_sewing_far", 0.18),            # 4-04 N 线回铺
+        "ink_a4_04_n_back": ("amb_sewing_far", 0.16),
     }
 
     # 场景内音效 label 提示（短音效，叠在环境/语音之外）
@@ -355,6 +396,12 @@ init 1 python:
         "「姐不知道该怎么接你这句话。」她说，「姐想了两个月，想的都是怎么把这张表画得再细一点。姐没想到这一层。」": "audio/voice/v_shen_a307_dunno.mp3",
         "「姐天天打电话，天天问你打没打勾。姐以为是在帮你。」她笑了一下，笑得很短，「是不是把你逼得更紧了？」": "audio/voice/v_shen_a307_tighter.mp3",
         "「一楼靠地的，全搬。」老吴把蛇皮袋往沙袋堆上一压，拍了拍手上的沙，「合订本先搬，那些泡不起。别的书泡了还能晾，合订本泡了就是一堆纸浆。」": "audio/voice/v_wu_a301_wholefloor.mp3",
+        # —— D-084 新增 5 条（许野 1 / 沈青 2 / 老吴 2；高光台词，均为旁白里嵌的台词原文）——
+        "「哎。」他说，「这样也挺好的。谁也不用装。」": "audio/voice/v_xu_a303_fine.mp3",
+        "「姐就不进去了。你开个门，姐搁在门口就走。」": "audio/voice/v_shen_a403_doorstep.mp3",
+        "「这三天……怎么都空着？」她的声音轻下来，像怕惊着什么，「怎么了？」": "audio/voice/v_shen_a208_empty.mp3",
+        "「催什么。」老吴吹了吹杯口的枸杞，「书架还没刷漆呢。说是九月搬，我看悬。搬过去也好，那边窗户大。」": "audio/voice/v_wu_a102_shelf.mp3",
+        "老吴把搪瓷杯端起来，慢悠悠地说了一句：「你姐啊，是真心疼你。」": "audio/voice/v_wu_a302_heart.mp3",
     }
 
     # —— D-075 混音表：把草稿音频的实测响度拉到同一档 ——
@@ -433,6 +480,12 @@ init 1 python:
         "audio/drafts/amb_alley_voices_draft.mp3": -5.3,  # -19.7 → -25.0
         "audio/drafts/amb_sewing_far_draft.mp3": -5.0,    # -20.0 → -25.0
         "audio/drafts/amb_eaves_drip_draft.mp3": -4.0,    # -21.0 → -25.0
+        # —— D-084 新增 5 条（2026-12-21 实测 ebur128）——
+        "audio/voice/v_xu_a303_fine.mp3": -3.4,           # -13.6 → -17.0
+        "audio/voice/v_shen_a403_doorstep.mp3": -2.5,     # -14.5 → -17.0
+        "audio/voice/v_shen_a208_empty.mp3": -1.5,        # -15.5 → -17.0
+        "audio/voice/v_wu_a102_shelf.mp3": -0.3,          # -16.7 → -17.0
+        "audio/voice/v_wu_a302_heart.mp3": -0.7,          # -16.3 → -17.0
     }
 
     def lw_mix_volume(path):
