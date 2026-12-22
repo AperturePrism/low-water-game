@@ -1,4 +1,14 @@
-# 《低水位》场景画面（D-056 Phase B AI 生成临时美术 + D-066 全素材接入 + D-068 4-03 沈青立绘扩用 + D-069 素材扩充包与 4-04 + D-071 4-05 + D-072 4-06～4-08 + D-080 全场景背景补齐 15 张 + D-081 立绘变体/老吴/9 段静帧微动 + D-082 老吴温和/逐句表情 cue + D-083 老吴严肃/疲惫/逐句表情 cue 扩到 86 条 + D-088 6 张专属背景 + 3 张新立绘表情 + D-089 6 张专属背景 + 2 张新立绘表情）
+# 《低水位》场景画面（D-056 Phase B AI 生成临时美术 + D-066 全素材接入 + D-068 4-03 沈青立绘扩用 + D-069 素材扩充包与 4-04 + D-071 4-05 + D-072 4-06～4-08 + D-080 全场景背景补齐 15 张 + D-081 立绘变体/老吴/9 段静帧微动 + D-082 老吴温和/逐句表情 cue + D-083 老吴严肃/疲惫/逐句表情 cue 扩到 86 条 + D-088 6 张专属背景 + 3 张新立绘表情 + D-089 6 张专属背景 + 2 张新立绘表情 + D-099 5 张专属背景回补高频复用组）
+#
+# —— D-099（2026-12-22）素材打磨第十九轮（AI 生成 · demo 临时资产）——
+#   专属背景 +5（各配一段 ffmpeg zoompan 微动循环 WebM，按 D-097 复用审计补最严重的 5 组默认背景）：
+#     images/bg/bg_04g_room_night_table.png      洪闸巷 5 号楼单间·六月初夜·床头墙贴方格表（1-03 / 2-01）
+#     images/bg/bg_04h_room_night_summer.png     洪闸巷 5 号楼单间·七月末夏夜·开窗台扇凉席（2-09 初始 / w_none）
+#     images/bg/bg_04i_room_morning_july.png     洪闸巷 5 号楼单间·七月中旬上午亮窗（2-08）
+#     images/bg/bg_01f_dike_morning_receded.png  安澜堤·八月末退水清晨·水尺泥线/收警戒线（3-06 dike）
+#     images/bg/bg_08l_tailor_afternoon_july.png 秀兰裁缝铺·七月上旬午后·深蓝布料粉笔灰线（2-06）
+#   逐句表情 cue +12（LW_VISUAL_TEXT_CUES 288 → 300：show 289 / hide 2 / bg 9）；语音 +6（120 → 126）。
+#   只切表情/背景，不改文本、变量、门槛与结局。
 #
 #
 # —— D-096（2026-12-22）素材打磨第十六轮（AI 生成 · demo 临时资产）——
@@ -258,6 +268,12 @@ image xuye hurt = "images/chars/ch_xuye_hurt.png"
 image linxiulan firm = "images/chars/ch_linxiulan_firm.png"
 # D-098：老吴第 7 张表情变体（沉稳笃定）
 image laowu firm = "images/chars/ch_laowu_firm.png"
+# —— D-099 新增 5 张专属背景（各配 ffmpeg zoompan 微动循环；D-097 复用审计补景）——
+image bg_room_night_table = Movie(play="video/bg04g_room_night_table_loop.webm", loop=True)
+image bg_room_night_summer = Movie(play="video/bg04h_room_night_summer_loop.webm", loop=True)
+image bg_room_morning_july = Movie(play="video/bg04i_room_morning_july_loop.webm", loop=True)
+image bg_dike_morning_receded = Movie(play="video/bg01f_dike_morning_receded_loop.webm", loop=True)
+image bg_tailor_afternoon_july = Movie(play="video/bg08l_tailor_afternoon_july_loop.webm", loop=True)
 
 # 立绘位置：右侧，底部贴齐，缩放 0.52（900×1350 → 468×702；虚拟分辨率 1280×720）
 transform lw_sprite_right:
@@ -666,6 +682,31 @@ define LW_VISUAL_TEXT_CUES = {
     "“吃吧。吃完把门带上。”": ("show", "linxiulan soft"),
     # 4-07 林秀兰 交钥匙后送别「车不等人」
     "“走吧。车不等人。”": ("show", "linxiulan calm"),
+    # —— D-099 重点台词表情 cue（12 条新增；林秀兰 4 / 沈青 4 / 许野 4；字符串与 ink_generated/*.rpy 原文逐字一致、全库唯一）——
+    # 1-05 林秀兰 夸自家手艺
+    "「秀兰的手艺。」她点点头，像在夸自家的东西。": ("show", "linxiulan smile"),
+    # 2-02 林秀兰 第一次叫住你分扣子
+    "「进来。帮我把这筐扣子分了。」": ("show", "linxiulan calm"),
+    # 2-06 林秀兰「好不好的，我不也这么过了这些年。」
+    "「好不好的，我不也这么过了这些年。」": ("show", "linxiulan calm"),
+    # 4-01 林秀兰「开半天也是开……谁也不欠谁的」
+    "「我就想，开半天也是开。开半天，下午回去躺着，谁也不欠谁的。」": ("show", "linxiulan soft"),
+    # 3-07 沈青「姐不知道该怎么接你这句话……姐没想到这一层。」
+    "「姐不知道该怎么接你这句话。」她说，「姐想了两个月，想的都是怎么把这张表画得再细一点。姐没想到这一层。」": ("show", "shenqing hurt"),
+    # 4-03 沈青 收住话头「你看，又来了。姐不说了。」
+    "「你听姐说——」话到嘴边，她自己先顿住了，摆了摆手，「你看，又来了。姐不说了。」": ("show", "shenqing worried"),
+    # 4-03 沈青 门口叮嘱「姐就不进去了」
+    "「姐就不进去了。」她退后半步，「被单你记得铺上。窗户别老关着，太阳好的时候开一开。」": ("show", "shenqing warm"),
+    # 4-05 沈青 雨天站台「你不想说就不说……我在这儿站一会儿再走」
+    "「你不想说就不说。我送你到巷口，到了你上去，我在这儿站一会儿再走。」": ("show", "shenqing warm"),
+    # 1-04 许野 把炒粉塞给你「下次你买，买两份」
+    "「说了付过了。」他把盒子往你手里一塞，「下次你买，买两份。」": ("show", "xuye smile"),
+    # 3-03 许野 递伞叮嘱「台阶滑。回去慢点。」
+    "「台阶滑。回去慢点。」": ("show", "xuye soft"),
+    # 4-02 许野 约定说明「字面意思……证明一下今天人还在。」
+    "「字面意思。」他清了清嗓子，「以后每天十点前，你发我一个‘在’字。我回你一个‘嗯’。别的什么都不用说。」": ("show", "xuye soft"),
+    # 4-02 许野 拍板约定「那就这么说定了。」
+    "「成。」他把嘴里的东西咽下去，「那就这么说定了。」": ("show", "xuye firm"),
 }
 # 立绘互斥：同一右侧机位只站一个人（换人时先收起其他人）
 define LW_VISUAL_CHAR_TAGS = ("shenqing", "linxiulan", "xuye", "laowu")
@@ -679,21 +720,21 @@ define LW_VISUAL_BG = {
     "a1_06": "bg_sister_sunday",
     "a1_07": "bg_mudflat_dusk",
     "a1_08": "bg_dike_dusk",
-    "a2_01": "bg_room_night",
+    "a2_01": "bg_room_night_table",
     "a2_02": "bg_tailor_afternoon",
     "a2_03": "bg_street_rain",
     "a2_04": "bg_room_night",
     "a2_05": "bg_sister_feast",
-    "a2_06": "bg_tailor_afternoon",
+    "a2_06": "bg_tailor_afternoon_july",
     "a2_07": "bg_courtyard_night",
-    "a2_08": "bg_room_morning",
-    "a2_09": "bg_room_night",
+    "a2_08": "bg_room_morning_july",
+    "a2_09": "bg_room_night_summer",
     "a3_01": "bg_gauge_morning",
     "a3_02": "bg_room_morning",
     "a3_03": "bg_xuye_room",
     "a3_04": "bg_tailor_closed_autumn",
     "a3_05": "bg_alley_night",
-    "a3_06": "bg_dike_morning",
+    "a3_06": "bg_dike_morning_receded",
     "a3_07": "bg_sister_home_noon",
     "a3_08": "bg_dike_steps_night",
     "a3_09": "bg_room_august",
@@ -888,7 +929,7 @@ init python:
                 lw_swap_bg("bg_tailor_summer")
                 renpy.show("linxiulan calm", at_list=[lw_sprite_right])
             elif label_name == "ink_a2_09_w_none":
-                lw_swap_bg("bg_room_night")
+                lw_swap_bg("bg_room_night_summer")
                 renpy.hide("shenqing")
                 renpy.hide("linxiulan")
             elif label_name == "ink_a2_09_tail":
@@ -989,7 +1030,7 @@ init python:
             elif label_name == "ink_a3_06_street":
                 lw_swap_bg("bg_lane_market")
             elif label_name == "ink_a3_06_dike":
-                lw_swap_bg("bg_dike_morning")
+                lw_swap_bg("bg_dike_morning_receded")
             elif label_name == "ink_a3_06_flat":
                 lw_swap_bg("bg_mudflat_day")
             elif label_name == "ink_a3_06_tail":
