@@ -603,7 +603,14 @@ init 1 python:
         "姐姐：「今天不问你。记得吃口饭。」": "audio/voice/v_shen_a309_food.mp3",
         "过了一会儿，姐姐回：「好。风大，外套穿好。」没有问走了多久，没有问和谁，也没有问表。": "audio/voice/v_shen_a406_wind.mp3",
         "林秀兰回得很短：“知道了。扣子放筐里。”": "audio/voice/v_lin_a408_buttons.mp3",
-    }
+            # —— D-097 新增 6 条（2026-12-22；老吴 2 / 沈青 2 / 许野 1 / 林秀兰 1）——
+        "「那就慢慢过。」": "audio/voice/v_wu_a102_slow.mp3",
+        "「这雨下得，」他把一摞书往架子里推，「书都要返潮。你上午把窗户关小一点，别让雨扑进来。」": "audio/voice/v_wu_a203_rain.mp3",
+        "「姐今天不让你补。」她说，「也不问你哪几格是真的。你不想说，就先不说。」": "audio/voice/v_shen_a307_nopatch.mp3",
+        "「姐把那张表收起来了。」她说，「没往你门上贴。你要是……你要是哪天觉得能行，跟姐说一声。不行就算了。」": "audio/voice/v_shen_a403_table.mp3",
+        "「睡一觉，明天就缓过来了。你就是累的。」": "audio/voice/v_xu_a303_rest.mp3",
+        "有回你分完最后一格，她把老花镜摘下来，说：“明天那筐大的，你早点来。”": "audio/voice/v_lin_a408_early.mp3",
+}
 
     # —— D-075 混音表：把草稿音频的实测响度拉到同一档 ——
     # 只做线性增益（relative_volume），不改文件、不重编码、不破坏循环接缝。
@@ -764,7 +771,14 @@ init 1 python:
         "audio/voice/v_shen_a309_food.mp3": -3.2,           # -13.8 → -17.0；D-096 峰值 ≤ -0.5（-1.6）
         "audio/voice/v_shen_a406_wind.mp3": -0.2,           # -16.8 → -17.0；D-096 峰值 ≤ -0.5（-3.0）
         "audio/voice/v_lin_a408_buttons.mp3": -0.3,           # -16.7 → -17.0；D-096 峰值 ≤ -0.5（-1.9）
-    }
+            # —— D-097 新增 6 条（2026-12-22 实测 ebur128）——
+        "audio/voice/v_wu_a102_slow.mp3": -1.5,             # -16.8 → -18.3；峰值 ≤ -0.5（-0.5）
+        "audio/voice/v_wu_a203_rain.mp3": -1.7,             # -15.3 → -17.0；峰值 ≤ -0.5（-1.4）
+        "audio/voice/v_shen_a307_nopatch.mp3": -0.8,        # -16.8 → -17.6；峰值 ≤ -0.5（-0.5）
+        "audio/voice/v_shen_a403_table.mp3": -1.2,          # -15.8 → -17.0；峰值 ≤ -0.5（-0.5）
+        "audio/voice/v_xu_a303_rest.mp3": -3.1,             # -13.9 → -17.0；峰值 ≤ -0.5（-1.4）
+        "audio/voice/v_lin_a408_early.mp3": -0.6,           # -16.4 → -17.0；峰值 ≤ -0.5（-2.2）
+}
 
     def lw_mix_volume(path):
         """按混音表返回 linear relative_volume（未登记的文件按 1.0，不动）。"""

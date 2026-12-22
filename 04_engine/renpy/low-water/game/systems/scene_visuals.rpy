@@ -252,6 +252,10 @@ image shenqing hurt = "images/chars/ch_shenqing_hurt.png"
 # —— D-093 新增 2 张表情变体（24 张）——
 image linxiulan worried = "images/chars/ch_linxiulan_worried.png"
 image xuye firm = "images/chars/ch_xuye_firm.png"
+# D-097：3 个新表情变体
+image shenqing stern = "images/chars/ch_shenqing_stern.png"
+image xuye hurt = "images/chars/ch_xuye_hurt.png"
+image linxiulan firm = "images/chars/ch_linxiulan_firm.png"
 
 # 立绘位置：右侧，底部贴齐，缩放 0.52（900×1350 → 468×702；虚拟分辨率 1280×720）
 transform lw_sprite_right:
@@ -610,6 +614,31 @@ define LW_VISUAL_TEXT_CUES = {
     "你把后门钥匙从钥匙串上取下来，递到她手里。她接过去，在掌心里掂了一下，说：“这把锁起雾天爱卡，要往左多带半圈。”": ("show", "linxiulan calm"),
     # 4-07 E-A1/E0-A 沈青门口「我买了菜……放门口就走」
     "「我买了菜。你要是今天不想让我进去，我把菜放门口就走。」": ("show", "shenqing worried"),
+    # —— D-097 重点台词表情 cue（12 条；含 3 个新表情：沈青 stern / 许野 hurt / 林秀兰 firm）——
+    # 2-08 沈青 绷着脸
+    "「你糊弄姐？」声音一下子高了上去。她自己也被吓了一跳，压低了些：「姐天天惦记你这张表，一格一格地问，你就这么糊弄姐？」": ("show", "shenqing stern"),
+    # 3-03 许野 受伤（笑意收起）
+    "他把身子转回去，眼睛又落到屏幕上：「我也歇两天。咱俩都歇歇。」": ("show", "xuye hurt"),
+    # 4-04 林秀兰 把话说定
+    "「行。你回去想。月底前给我个话。」": ("show", "linxiulan firm"),
+    # 1-04 许野 担忧
+    "他抬头看了你一眼：「你脸怎么这么白？没吃早饭啊？」": ("show", "xuye worried"),
+    # 1-05 林秀兰 担忧
+    "针停了。林秀兰头也没回：「昨晚没睡？」": ("show", "linxiulan worried"),
+    # 2-05 沈青 担忧
+    "她说着，声音低下去，瞟了一眼妈和二姨，把后半句咽了回去。再开口时，带着一点小心：「是不是这几天太热了，没睡好？药按时吃了没有？」": ("show", "shenqing worried"),
+    # 3-04 林秀兰 疲惫
+    "「不是头一回了，也不是最后一回。」": ("show", "linxiulan tired"),
+    # 3-07 沈青 笃定
+    "「你不是想骗姐。」她说得很慢，像是一边想一边说，「你是怕姐。不对——你是怕姐失望。怕姐一失望，就不管你了。」": ("show", "shenqing firm"),
+    # 3-08 许野 温和
+    "过了一会儿，他说：「堤上夜里风硬。坐久了，肩膀要受凉。」": ("show", "xuye soft"),
+    # 4-07 许野 疲惫
+    "许野夹了一筷子粉，吹了吹：“还没定。走之前跟你说。”": ("show", "xuye tired"),
+    # 4-03 沈青 稳定（warm）
+    "「可姐这张嘴，还是没忍住。」她指了指自己的嘴，轻轻拍了一下，「你继续说。姐听着。」": ("show", "shenqing warm"),
+    # 4-04 林秀兰 平静
+    "「我也不是非留给谁。没人接，就让他们搬走，省得占地方。」": ("show", "linxiulan calm"),
 }
 # 立绘互斥：同一右侧机位只站一个人（换人时先收起其他人）
 define LW_VISUAL_CHAR_TAGS = ("shenqing", "linxiulan", "xuye", "laowu")
