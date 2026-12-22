@@ -1,5 +1,20 @@
 # 《低水位》场景画面（D-056 Phase B AI 生成临时美术 + D-066 全素材接入 + D-068 4-03 沈青立绘扩用 + D-069 素材扩充包与 4-04 + D-071 4-05 + D-072 4-06～4-08 + D-080 全场景背景补齐 15 张 + D-081 立绘变体/老吴/9 段静帧微动 + D-082 老吴温和/逐句表情 cue + D-083 老吴严肃/疲惫/逐句表情 cue 扩到 86 条 + D-088 6 张专属背景 + 3 张新立绘表情 + D-089 6 张专属背景 + 2 张新立绘表情）
 #
+# —— D-092（2026-12-22）素材打磨第十二轮（AI 生成 · demo 临时资产）——
+#   专属背景 +6（各配一段 ffmpeg zoompan 微动循环 WebM，打散 4-07 七结局 / 4-02 / 3-01 / 3-02 / 3-08 的旧背景复用）：
+#     images/bg/bg_02c_library_rain.png      图书馆二楼旧书整理室·涨水暴雨天（3-01 moving_books / books_with_xuye；3-02 call2 / call2_after）
+#     images/bg/bg_04f_room_overcast.png     洪闸巷 5 号楼单间·白天阴天（4-07 e_a1 / e_a2 / e0_a）
+#     images/bg/bg_05f_alley_stall_night.png 洪闸巷口·秋夜炒粉摊（4-02 b_stall；4-07 e_b1 / e0_b）
+#     images/bg/bg_08j_tailor_dryclean.png   秀兰裁缝铺门口·十月底阴天·干洗店新招牌（4-07 e_c2）
+#     images/bg/bg_08k_tailor_halfempty.png  秀兰裁缝铺内·搬空后的半张工作台（4-07 e_c1 / e0_c）
+#     images/bg/bg_11i_dike_steps_night.png  安澜堤·八月下旬夜·水尺旁石阶（3-08 初始背景）
+#   立绘 +2（900×1350 透明底，与既有立绘同滤镜调色；D-092 起立绘共 22 张）：
+#     images/chars/ch_laowu_worried.png      老吴·担忧
+#     images/chars/ch_shenqing_hurt.png      沈青·眼圈发红忍着
+#   逐句表情 cue 新增 11 条 + 既有 1 条改指新表情（LW_VISUAL_TEXT_CUES 200 → 211 条）：
+#     老吴 worried 2（2-03 / 3-01）、沈青 hurt 2（3-07 新增 / 2-08 改指）、沈青 firm 1（4-05）、沈青 warm 2（4-05 / 4-03）、
+#     许野 soft 3（4-05 / 4-07 / 3-03）、林秀兰 soft 1（3-04）；只切表情，不改文本、变量、门槛与结局。
+#
 # —— D-089（2026-12-21）素材打磨第九轮（AI 生成 · demo 临时资产）——
 #   专属背景 +6（各配一段 ffmpeg zoompan 微动循环 WebM，打散旧背景复用）：
 #     images/bg/bg_08f_tailor_morning.png    秀兰裁缝铺·上午（1-05）
@@ -191,6 +206,16 @@ image laowu smile = "images/chars/ch_laowu_smile.png"
 # —— D-091 新增 2 张表情变体（20 张）——
 image linxiulan tired = "images/chars/ch_linxiulan_tired.png"
 image xuye worried = "images/chars/ch_xuye_worried.png"
+# —— D-092 新增 6 张专属背景（各配 ffmpeg zoompan 微动循环，打散旧背景复用）——
+image bg_library_rain = Movie(play="video/bg02c_library_rain_loop.webm", loop=True)
+image bg_room_overcast = Movie(play="video/bg04f_room_overcast_loop.webm", loop=True)
+image bg_alley_stall_night = Movie(play="video/bg05f_alley_stall_night_loop.webm", loop=True)
+image bg_tailor_dryclean = Movie(play="video/bg08j_tailor_dryclean_loop.webm", loop=True)
+image bg_tailor_halfempty = Movie(play="video/bg08k_tailor_halfempty_loop.webm", loop=True)
+image bg_dike_steps_night = Movie(play="video/bg11i_dike_steps_night_loop.webm", loop=True)
+# —— D-092 新增 2 张表情变体（22 张）——
+image laowu worried = "images/chars/ch_laowu_worried.png"
+image shenqing hurt = "images/chars/ch_shenqing_hurt.png"
 
 # 立绘位置：右侧，底部贴齐，缩放 0.52（900×1350 → 468×702；虚拟分辨率 1280×720）
 transform lw_sprite_right:
@@ -322,7 +347,7 @@ define LW_VISUAL_TEXT_CUES = {
     "「你拿回去看看，」她说，「看完了再给姐回话。」": ("show", "shenqing worried"),
     "姐姐脸上的笑僵了一下，很快又回来：「怎么没好？你这两天不是都十一点前睡的吗？」": ("show", "shenqing worried"),
     "她低下头，把抹布又叠了一遍，好一会儿才开口，声音很缓：「没出门啊。那……是不是天太热了？等凉快点儿就好了。没事。姐不怪你。」": ("show", "shenqing worried"),
-    "她抬起头看你，眼圈红着，硬挤出一点笑来，比哭还难看：「那你跟姐说，姐不怪你。真的。」": ("show", "shenqing warm"),
+    "她抬起头看你，眼圈红着，硬挤出一点笑来，比哭还难看：「那你跟姐说，姐不怪你。真的。」": ("show", "shenqing hurt"),
     "「被套先换上吧。」她说，「中午回去我给你炖汤。」": ("show", "shenqing warm"),
     "「路上看车。到了发个消息。」": ("show", "shenqing warm"),
     "「姐这周也累。」她说，「到你这门口，姐本来没想说这个。以前姐总觉着，姐得先把你这头按住了，姐这心里才有底。你要是不好，姐这个当姐的，就像哪儿做错了一样。」": ("show", "shenqing tired"),
@@ -459,6 +484,18 @@ define LW_VISUAL_TEXT_CUES = {
     "「哑了？」林秀兰等了一会儿，见你还是没吭声，把老花镜摘下来擦了擦，「行。回去想想。想好了再说。」": ("show", "linxiulan stern"),
     "秀兰裁缝铺门口也垒了沙袋。卷帘门拉到一半，林秀兰在里头，把一捆一捆的布往高架子的最上层码。她听见脚步声，也没回头：「看什么。你的书搬完了？」": ("show", "linxiulan stern"),
     "你说了句“谢谢林师傅”。林秀兰摆摆手，没抬头：「谢什么。干活吧，东家还等着呢。」语气跟平常一样，像刚才那句话只是顺嘴。": ("show", "linxiulan stern"),
+    # —— D-092 新增 11 条 + 改指 1 条（老吴 worried 2 / 沈青 hurt 2 / 沈青 firm 1 / 沈青 warm 2 / 许野 soft 3 / 林秀兰 soft 1）——
+    "「昨晚没睡？」老吴看了你一眼，「脸色比墙皮还白。」": ("show", "laowu worried"),
+    "老吴看看你，又看看雨，最后没再争。他撑着伞下了台阶，走出去几步，回头喊：「门关严。水再涨就都别管了，人先回去！」走了几步，又补了一句，「你那脸色，回去早点睡。」": ("show", "laowu worried"),
+    "她的眼圈慢慢红了，别过脸去，拿手背按了一下眼角，才转回来。": ("show", "shenqing hurt"),
+    "「你怎么……」她的声音有点哑，「你怎么不早跟姐说。」": ("show", "shenqing hurt"),
+    "你说了“谢谢姐”。声音出来有点哑，自己都吓了一跳。姐侧过头看了你一眼，说：「跟我客气什么。」语气不怎么温柔，像在说一件早就定好的事。": ("show", "shenqing firm"),
+    "姐低头看了一眼，没推回来，只是往你这边又靠了半步。伞面晃了一下，雨水顺着伞骨甩出去，落在马路上。": ("show", "shenqing warm"),
+    "姐的嘴角松了一点。她“哦”了一声，像是把心口那块悬着的东西放下来了一半。可她的目光还在你脸上停着，看了两秒，又往你身后的屋子里看了一眼——看见床没叠，桌角搁着半杯水。": ("show", "shenqing warm"),
+    "他冲老王喊了一嗓子「加个蛋」，然后从筷筒里抽出两双一次性筷子。他掰筷子的时候很用力，“啪”一声，木刺扎了一下大拇指，他拿指甲掐掉，把两双筷子并齐，推到你面前。": ("show", "xuye soft"),
+    "「我跟你约个事。每天十点前，你发我一个‘在’字。我回你一个‘嗯’。别的什么都不用说。」": ("show", "xuye soft"),
+    "「我这儿有床。……你不回去也行。」": ("show", "xuye soft"),
+    "「我三十多岁那年，也在屋里坐了两个月。」她慢慢地说，「后来我就想，能不能开半天是一半天。开得了就开，开不了，就挂那块牌子。」": ("show", "linxiulan soft"),
 }
 # 立绘互斥：同一右侧机位只站一个人（换人时先收起其他人）
 define LW_VISUAL_CHAR_TAGS = ("shenqing", "linxiulan", "xuye", "laowu")
@@ -488,7 +525,7 @@ define LW_VISUAL_BG = {
     "a3_05": "bg_alley_night",
     "a3_06": "bg_dike_morning",
     "a3_07": "bg_sister_home_noon",
-    "a3_08": "bg_dike_night",
+    "a3_08": "bg_dike_steps_night",
     "a3_09": "bg_room_august",
     "a4_01": "bg_room_morning",
     "a4_02": "bg_alley_night",
@@ -689,7 +726,7 @@ init python:
                 lw_swap_bg("bg_library_flood")
                 lw_show_sprite("laowu calm")
             elif label_name == "ink_a3_01_moving_books":
-                lw_swap_bg("bg_library_sorting")
+                lw_swap_bg("bg_library_rain")
                 lw_show_sprite("laowu calm")
             elif label_name == "ink_a3_01_noon_street":
                 lw_swap_bg("bg_street_flood")
@@ -699,7 +736,7 @@ init python:
                 lw_swap_bg("bg_library_flood")
                 lw_show_sprite("xuye calm")
             elif label_name == "ink_a3_01_books_with_xuye":
-                lw_swap_bg("bg_library_sorting")
+                lw_swap_bg("bg_library_rain")
                 lw_show_sprite("xuye calm")
             elif label_name == "ink_a3_01_tail":
                 lw_swap_bg("bg_dike_dusk")
@@ -707,10 +744,10 @@ init python:
         elif k == "a3_02":
             # 3-02 占线：单间上午 → 上午十点图书馆二楼整理室（老吴在场，D-081）→ 傍晚馆门口 → 夜里单间
             if label_name == "ink_a3_02_call2":
-                lw_swap_bg("bg_library_sorting")
+                lw_swap_bg("bg_library_rain")
                 lw_show_sprite("laowu calm")
             elif label_name == "ink_a3_02_call2_after":
-                lw_swap_bg("bg_library_sorting")
+                lw_swap_bg("bg_library_rain")
                 renpy.hide("laowu")
             elif label_name in ("ink_a3_02_call3", "ink_a3_02_c3_short", "ink_a3_02_c3_boundary"):
                 lw_swap_bg("bg_library_flood")
@@ -805,7 +842,7 @@ init python:
                 lw_swap_bg("bg_door7_night")
                 lw_show_sprite("xuye tired")
             elif label_name == "ink_a4_02_b_stall":
-                lw_swap_bg("bg_alley_night")
+                lw_swap_bg("bg_alley_stall_night")
                 lw_show_sprite("xuye calm")
             elif label_name in ("ink_a4_02_n_walk", "ink_a4_02_n_door"):
                 renpy.show("xuye calm", at_list=[lw_sprite_right])
@@ -886,19 +923,19 @@ init python:
         elif k == "a4_07":
             # 4-07《后来的事》：按结局切换地点与立绘（D-072；D-081 各结局补上对应表情变体）；结局差异只在文本，不显示评分。
             if label_name in ("ink_a4_07_e_a1", "ink_a4_07_e_a2", "ink_a4_07_e0_a"):
-                lw_swap_bg("bg_room_night")
+                lw_swap_bg("bg_room_overcast")
                 lw_show_sprite("shenqing warm")
             elif label_name in ("ink_a4_07_e_b1", "ink_a4_07_e0_b"):
-                lw_swap_bg("bg_alley_night")
+                lw_swap_bg("bg_alley_stall_night")
                 lw_show_sprite("xuye soft")
             elif label_name == "ink_a4_07_e_b2":
                 lw_swap_bg("bg_room_winter")
                 lw_show_sprite("xuye tired")
             elif label_name in ("ink_a4_07_e_c1", "ink_a4_07_e0_c"):
-                lw_swap_bg("bg_tailor_workbench")
+                lw_swap_bg("bg_tailor_halfempty")
                 lw_show_sprite("linxiulan soft")
             elif label_name == "ink_a4_07_e_c2":
-                lw_swap_bg("bg_tailor_closed")
+                lw_swap_bg("bg_tailor_dryclean")
                 lw_show_sprite("linxiulan calm")
             elif label_name == "ink_a4_07_e0_common":
                 lw_swap_bg("bg_dike_late_autumn")

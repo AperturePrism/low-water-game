@@ -16,6 +16,9 @@ define gui.about = _p("""
 ## 可执行文件 / 目录短名（ASCII）
 define build.name = "low-water"
 
+# D-092：macOS 包 Info.plist 的 CFBundleIdentifier（此前为 SDK 默认 com.domain.game）
+define build.mac_info_plist["CFBundleIdentifier"] = "com.lowwater.game"
+
 
 ## 声音 ########################################################################
 
