@@ -1,4 +1,4 @@
-# GENERATED FROM 01_narrative/ink/act4/4-03-sheet.ink sha256=782e511994dcf747f0200b70f05ab876daec4002f5afe914e985a01f335afc98 — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
+# GENERATED FROM 01_narrative/ink/act4/4-03-sheet.ink sha256=ec4833ec0214920869388e15eddbe6196dbee1335c346ab9219aff14bf902ef9 — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
 
 label ink_a4_03_scene_start:
     # tags: cw:01 cw:04
@@ -248,7 +248,7 @@ label ink_a4_03_tail:
             "你看了两眼，没有伸手。空着就空着吧。手放到冰箱把手上，拉开门，里头还有半盒鸡蛋，一根蔫了边的黄瓜。"
             "冰箱里的灯亮起来，凉气扑在脸上。你把门多开了一会儿，才关上。"
     if inkv_note_self == "还撑得住":
-        "肩膀还有点紧，可胸口不像早上那样闷了。刚才那些话没有一句是背好的，说出来的时候磕磕绊绊，说出来以后，屋里倒像是比刚才亮了一点。"
+        "肩膀还有点紧，胸口倒不像早上那么闷。刚才那些话没有一句是背好的，说出来磕磕绊绊。你低头看见脚边的拖鞋，一只朝里，一只朝外。"
     else:
         if inkv_note_self == "不太行":
             "你抱着被单在床边站了一会儿。刚才那些话把力气都用完了，腿有点软。你慢慢坐下来，等这一阵过去，才把被单往床头拢了拢。"

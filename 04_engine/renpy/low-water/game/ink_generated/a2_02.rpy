@@ -1,4 +1,4 @@
-# GENERATED FROM 01_narrative/ink/act2/2-02-hem.ink sha256=92833f3433a5e99648e28a93b6674a0616cd9569a86a05d8db1241946e971c77 — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
+# GENERATED FROM 01_narrative/ink/act2/2-02-hem.ink sha256=7af2a7fe403c579cdf8d1166f7beba84bbcb80ea6454ba26297f4a0e1f23b043 — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
 
 label ink_a2_02_scene_start:
     # tags: cw:01 cw:03
@@ -111,7 +111,7 @@ label ink_a2_02_tail:
     "你走出裁缝铺的时候，雨还是没下下来。"
     "手里一兜东西：那盒扣子用蓝布包着，十五块钱在裤兜里，叠得方方正正。"
     if inkv_place >= 1:
-        "明天上午，这张小板凳上会有一个人坐着。不是谁硬塞给谁的位置，是你自己点了一下头，它就在那儿了。"
+        "明天上午，这张小板凳上会坐着一个人。是你自己点的头。"
     "路过堤上，你习惯性地朝水位标尺看了一眼。河面比上星期高了一点，水漫上了最底下一格，把那片晒得发白的漆皮盖住了。"
     "（梅雨要来了。）"
     jump ink_a2_02_scene_end

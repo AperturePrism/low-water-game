@@ -1,4 +1,4 @@
-# GENERATED FROM 01_narrative/ink/act4/4-01-wooden-sign.ink sha256=d5ea5d5dfeb6055120ae90ce92010fcb5356bbd57c3ad52ac5726cfed2d45077 — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
+# GENERATED FROM 01_narrative/ink/act4/4-01-wooden-sign.ink sha256=d0c07786d815cafe9f7973cf97d005a4289161f736624ba5202d0cf70aebc53e — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
 
 label ink_a4_01_scene_start:
     # tags: cw:01
@@ -126,7 +126,7 @@ label ink_a4_01_inside:
     "铺子的卷帘门只拉起来一半，外头的晨光从底下斜斜地照进来，在地上铺了一小块亮。光里有很多细小的灰，慢慢地飘。"
     "「铺子开着啦。」你说。"
     "「开了四天了。」林秀兰把热水瓶搁回脚边，「那天歇够了，就把门拉起来了。头一天只开了半个上午。坐不住，腰跟断了似的。」"
-    "她顿了顿。"
+    "她把剪刀放下，在围裙上蹭了蹭手。"
     "「我就想，开半天也是开。开半天，下午回去躺着，谁也不欠谁的。」"
     "她说这话的时候，手上没停，正拿一把小剪刀，把裤子上的线头一根一根剪掉。剪一下，拿指头捻一下。"
     "你发现她的嗓子比上回还哑些。"

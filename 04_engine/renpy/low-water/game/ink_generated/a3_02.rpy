@@ -1,4 +1,4 @@
-# GENERATED FROM 01_narrative/ink/act3/3-02-busy.ink sha256=714b751f4e4b7a0a898b0cef6c48cc99685ee5b8f4614431668ef4e6f8ddad0c — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
+# GENERATED FROM 01_narrative/ink/act3/3-02-busy.ink sha256=e358a0ab979bd86c1f5151fa8ac486cd2aa95fea5d4757dbafa63aa1e578e0bb — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
 
 label ink_a3_02_scene_start:
     # tags: cw:01 cw:04
@@ -173,7 +173,7 @@ label ink_a3_02_call4_ask:
     "「小禾，还没睡吧？」"
     "「没有。」"
     "「姐就问你一句。不催你。」"
-    "她停了一下。你听见她轻轻吸了口气。"
+    "电话那头静了一拍。你听见她吸了口气。"
     "「姐今天站在河边，看那水。……心里有点慌。姐忽然就想，要是你一个人在那边，出了什么事，姐都不知道。」"
     "「姐不是要你搬过来。姐就是想……」她说着说着，停了，「你跟姐说句实话。你这两天，到底怎么样？」"
     "她说「不催你」的时候，声音是真的软下来了。"

@@ -1,4 +1,4 @@
-# GENERATED FROM 01_narrative/ink/act4/4-05-the-catch.ink sha256=70639d5aeaadbce6a15ae3f2eb5ad8bfaeeb3bcad2169198578aef02d8f45d8d — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
+# GENERATED FROM 01_narrative/ink/act4/4-05-the-catch.ink sha256=00b4bb9fc5ce380cfac18645176dc971eac783e468b0f5af015dfb04db3ce484 — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
 
 label ink_a4_05_scene_start:
     # tags: cw:01
@@ -420,7 +420,7 @@ label ink_a4_05_c_start:
             "一撮深色的扣子里混进了一颗白的。你把它挑出来，搁在台面边上，打算等会儿再分。"
         "（没说话，把针线盒的盖子盖好，放到她手边。）":
             "你没说话，把桌上的针线盒盖子盖好，放到她手边。盒盖上的磁铁“啪”地吸住。"
-            "她伸手拿线，指尖碰到盒沿，停了一下，才低头继续穿针。"
+            "她伸手拿线，指尖在盒沿上碰了一下，才低头继续穿针。"
     jump ink_a4_05_c_tail
 
 label ink_a4_05_c_tail:

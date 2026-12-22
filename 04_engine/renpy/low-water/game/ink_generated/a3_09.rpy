@@ -1,4 +1,4 @@
-# GENERATED FROM 01_narrative/ink/act3/3-09-lowest-notch.ink sha256=74bd42adb7533348c2f1175aaecfc2859a75d8cc3f7fd3d3499b2298195503fb — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
+# GENERATED FROM 01_narrative/ink/act3/3-09-lowest-notch.ink sha256=db661902a8ce585c8ed0a9f6c9590c43c329e82c70b51c4829e1be0b21494841 — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
 
 label ink_a3_09_scene_start:
     # tags: cw:01
@@ -111,7 +111,7 @@ label ink_a3_09_moment:
     "堤下街的灯一盏一盏亮起来。不是一下子全亮，是隔一段亮一盏，像有人在很远的地方，不紧不慢地把这一排灯数过去。"
     "你坐在石阶上，第一次，在心里很清楚地对自己说了一句："
     "我撑不住了。"
-    "不是“我有点累”，不是“我最近不太好”，也不是说给谁听的那一种。就是这五个字。说出来的时候，你在心里听见了。"
+    "就这五个字。没有铺垫，也不打算说给谁听。它在心里搁住了。"
     "没有眼泪，也没有哪根弦“啪”地断掉。天没有塌。旁边遛狗的人从你身后走过去，狗在石阶底下闻了闻，又被叫走了。"
     "你等了一会儿。好像该有下一步：打电话，发消息，或者站起来回去。可是没有。你只是坐着。"
     "然后，一个名字浮上来。"

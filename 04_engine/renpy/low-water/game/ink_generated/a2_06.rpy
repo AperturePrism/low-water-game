@@ -1,4 +1,4 @@
-# GENERATED FROM 01_narrative/ink/act2/2-06-chalk-line.ink sha256=94fc50323f7eb687e1fb1956cd425fd3d6cdd90fc300e94beee567f73a8702f0 — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
+# GENERATED FROM 01_narrative/ink/act2/2-06-chalk-line.ink sha256=bbaa0dbb202f1c297063ff69f1de03175cbf916494770d69af444fc240744f5c — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
 
 label ink_a2_06_scene_start:
     # tags: cw:01
@@ -32,7 +32,7 @@ label ink_a2_06_scene_start:
     "收音机里的评书说完了，换成一段卖药的广告，声音闹哄哄的。她伸手把收音机关了。铺子里一下子静得能听见巷子对面谁家在切菜。"
     "过了一会儿，她开口了，声音不高，像在说别人家的事："
     "「我三十多那会儿，也在屋里待过。」"
-    "你手里的扣子停了一下。"
+    "你捏着扣子的手停在半空，没往格子里放。"
     "「在省城服装厂做了六年流水线。后来厂子不行了，我就回来了。回来头两年，遇上点事，在屋里待着。门都不想出。窗帘拉着，白天黑夜一个样。」"
     "她说到这儿，停了。蒲扇在手里慢慢摇着，像在等什么。"
     "> 她闭着眼睛，晒着太阳，没有再往下说的意思。"

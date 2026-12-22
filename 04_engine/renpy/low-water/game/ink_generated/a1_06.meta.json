@@ -1,7 +1,7 @@
 {
   "key": "a1_06",
   "source": "01_narrative/ink/act1/1-06-sunday-dinner.ink",
-  "sha256": "296b7d8f4a99dfeeef7eb0b0f48211bb02ef0fe433c2ee0e982667d4e72a5c9e",
+  "sha256": "d6daf4ffd1ddd7e568b0516b433ae8551500956bb9dc4322ac69f477a618659f",
   "entry": "scene_start",
   "knots": [
     "scene_start",
