@@ -1,5 +1,13 @@
 # 《低水位》场景画面（D-056 Phase B AI 生成临时美术 + D-066 全素材接入 + D-068 4-03 沈青立绘扩用 + D-069 素材扩充包与 4-04 + D-071 4-05 + D-072 4-06～4-08 + D-080 全场景背景补齐 15 张 + D-081 立绘变体/老吴/9 段静帧微动 + D-082 老吴温和/逐句表情 cue + D-083 老吴严肃/疲惫/逐句表情 cue 扩到 86 条 + D-088 6 张专属背景 + 3 张新立绘表情 + D-089 6 张专属背景 + 2 张新立绘表情）
 #
+# —— D-094（2026-12-22）素材打磨第十四轮（AI 生成 · demo 临时资产）——
+#   本轮不改 ink 文本，只补接入缺口（复用既有 24 张立绘 / 50 张背景，无新增 PNG）：
+#     1-07 退水滩涂：新增 label 块（scene_start 显示 xuye calm → scene_end 隐藏）+ 5 条逐句表情 cue；
+#     2-03 梅雨：4 条文字换景 cue（单间阴天 → 图书馆阅览室 → 堤下街梅雨 → 单间夜）+ 老吴 2 条表情 cue + 1 条 hide；
+#     2-04 外号：许野在门槛上就已出场，前段补 7 条表情 cue（smile 5 / worried 1 / calm 1）+ 1 条 hide；
+#     3-06 水退了：新增 label 块（单间八月 → 早市 → 堤上晨景 → 白滩涂 → 回早市）；
+#     LW_VISUAL_TEXT_CUES 221 → 241 条（show 235 / hide 2 / bg 4）；lw_visual_on_text 新增 bg 动作。
+#
 # —— D-093（2026-12-22）素材打磨第十三轮（AI 生成 · demo 临时资产）——
 #   立绘 +2（900×1350 透明底，与既有立绘同滤镜调色；四角色表情齐平各 6 张，D-093 起立绘共 24 张）：
 #     images/chars/ch_linxiulan_worried.png  林秀兰·担忧（4-04 问「你要不要接」/ 门口叮嘱「路上下雨就躲一躲」）
@@ -519,6 +527,30 @@ define LW_VISUAL_TEXT_CUES = {
     "「最低限度的。」他说，「比没有强。」": ("show", "xuye firm"),
     "许野点点头，没什么意外的样子：「那就记不住。想起来再发。」": ("show", "xuye soft"),
     "许野等了你几秒，见你不说话，自己先把话岔开了：「行吧。不急着今天说。从明天开始也行。」": ("show", "xuye worried"),
+    # —— D-094 新增 20 条（show 14 / hide 2 / bg 4；1-07 / 2-03 / 2-04 接入补齐）——
+    # 1-07 退水滩涂：许野（立绘由 label 块 scene_start 显示）
+    "「水退了也挺好看的。」许野说。": ("show", "xuye soft"),
+    "他递过来的时候碰到了你的手指，顿了一下：「你手怎么这么凉。」": ("show", "xuye worried"),
+    "「以前在省城修车，」他站起来，把螺壳随手递给你，「哪有工夫看这些。回来这三年，大水没见着几回，滩涂倒是年年看好几遍。」": ("show", "xuye soft"),
+    "他说完，自己先觉得这说法有点好笑，笑了一声，露出虎牙。": ("show", "xuye smile"),
+    "「你问得跟查户口似的。」他笑了一声，也没生气。": ("show", "xuye smile"),
+    # 2-03 梅雨：4 段换景（单间阴天 → 图书馆阅览室 → 堤下街梅雨 → 单间夜）+ 老吴
+    "梅雨下了三天。": ("bg", "bg_room_overcast"),
+    "馆里也潮。阅览室靠墙那排书架摸上去发凉，书页软塌塌的，翻的时候没有平时那种脆响。": ("bg", "bg_library_reading"),
+    "「中午趴一会儿。别硬扛。」": ("show", "laowu soft"),
+    "「这雨下得，」他把一摞书往架子里推，「书都要返潮。你上午把窗户关小一点，别让雨扑进来。」": ("show", "laowu calm"),
+    "雨到晚上还没停。": ("hide", "laowu"),
+    "下班的时候，你专门绕到堤上站了一会儿。河面比星期六高了两格，水位标尺旁边多了一圈湿漉漉的水痕，涨上去，又落回去了一点点。钓鱼的位置空着，只剩一个插在地上的塑料桶。": ("bg", "bg_street_rain"),
+    "回屋，换下潮袜子。屋里东西好像又多了：晾不干的衣服、没来得及倒的垃圾、桌上的旧书。": ("bg", "bg_room_night"),
+    # 2-04 外号：许野在门槛上就已出场（前段补表情，结尾 hide）
+    "许野盘腿坐在门槛上，手里拿着把螺丝刀，抬头看见你，露出一颗虎牙。": ("show", "xuye smile"),
+    "「哟，藏经阁肯下来了。」": ("show", "xuye smile"),
+    "「那叫什么？叫沈禾多生分。」他拧了一下螺丝，又拔下来，「你天天在一屋子旧书里待着，不是藏经阁是什么。」": ("show", "xuye smile"),
+    "他抬眼看了看你：「你今天这脸，怎么跟刚从水里捞出来似的。又没睡？」": ("show", "xuye worried"),
+    "「成了。」他直起腰，脸上带点得意，「还有声儿呢。」": ("show", "xuye smile"),
+    "「今年十月，我就走了。」他说，「去云南。那边有个修摩托的改装店，包吃住。」": ("show", "xuye calm"),
+    "「说了三年了。」他自己先笑了，「我知道。去年是去年，前年是前年。」": ("show", "xuye smile"),
+    "回到家，你洗了把脸，躺下了。": ("hide", "xuye"),
 }
 # 立绘互斥：同一右侧机位只站一个人（换人时先收起其他人）
 define LW_VISUAL_CHAR_TAGS = ("shenqing", "linxiulan", "xuye", "laowu")
@@ -574,7 +606,7 @@ init python:
         renpy.show(name, at_list=[lw_sprite_right])
 
     def lw_visual_on_text(what):
-        """按台词原文触发立绘显示/隐藏（LW_VISUAL_TEXT_CUES，D-081）。"""
+        """按台词原文触发立绘显示/隐藏或换景（LW_VISUAL_TEXT_CUES，D-081；D-094 起支持 bg 动作）。"""
         cue = LW_VISUAL_TEXT_CUES.get(what or "")
         if not cue:
             return
@@ -583,6 +615,8 @@ init python:
                 lw_show_sprite(cue[1])
             elif cue[0] == "hide":
                 renpy.hide(cue[1])
+            elif cue[0] == "bg":
+                lw_swap_bg(cue[1])
         except Exception:
             pass
 
@@ -670,6 +704,13 @@ init python:
                 renpy.show("shenqing warm", at_list=[lw_sprite_right])
             elif label_name == "ink_a1_06_scene_end":
                 renpy.hide("shenqing")
+
+        elif k == "a1_07":
+            # 1-07 退水滩涂：傍晚滩涂（bg_mudflat_dusk 初始）；许野全程在场（D-094 补接立绘）
+            if label_name == "ink_a1_07_scene_start":
+                lw_show_sprite("xuye calm")
+            elif label_name == "ink_a1_07_scene_end":
+                renpy.hide("xuye")
 
         elif k == "a1_08":
             # 1-08 第一格：安澜堤（水位标尺旁）·暮
@@ -825,6 +866,19 @@ init python:
                 lw_show_sprite("xuye calm")
             elif label_name == "ink_a3_05_scene_end":
                 renpy.hide("xuye")
+
+        elif k == "a3_06":
+            # 3-06 水退了：单间八月 → 早市 → 堤上晨景（警戒线已收）→ 白滩涂 → 回早市（D-094）
+            if label_name == "ink_a3_06_scene_start":
+                lw_swap_bg("bg_room_august")
+            elif label_name == "ink_a3_06_street":
+                lw_swap_bg("bg_lane_market")
+            elif label_name == "ink_a3_06_dike":
+                lw_swap_bg("bg_dike_morning")
+            elif label_name == "ink_a3_06_flat":
+                lw_swap_bg("bg_mudflat_day")
+            elif label_name == "ink_a3_06_tail":
+                lw_swap_bg("bg_lane_market")
 
         elif k == "a3_07":
             if label_name == "ink_a3_07_lunch":
