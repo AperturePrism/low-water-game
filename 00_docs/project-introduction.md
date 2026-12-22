@@ -2,7 +2,7 @@
 
 | 字段 | 内容 |
 |---|---|
-| 版本 | v1.0（2026-12-22，对应内部 Alpha v1.43 / D-105） |
+| 版本 | v1.1（2026-12-22，对应内部 Alpha v1.44 / D-106；同步 D-106 文本精修数据） |
 | 用途 | 官网文案、知识库条目、团队对外介绍与媒体资料 |
 | 项目团队 | 光圈棱镜（AperturePrism） |
 | 项目代号 | `low-water` |
@@ -107,7 +107,7 @@
 | 叙事脚本 | ink（`01_narrative/ink/` 为唯一文本源，编译后接入 Ren'Py） |
 | 语言 | 简体中文 |
 | 建议受众 | 18 岁以上，喜欢文学化、慢节奏、关系驱动叙事的读者型玩家 |
-| 版本 | 内部 Alpha v1.43（`0.1.0-prototype`；Android versionName `0.1`） |
+| 版本 | 内部 Alpha v1.44（`0.1.0-prototype`；Android versionName `0.1`） |
 | 仓库 | `low-water-game` |
 
 ---
@@ -133,10 +133,10 @@
 | 关系线角色 | 沈青（A 善意修理者）、许野（B 共谋沉没者）、林秀兰（C 示范另一种可能的人） |
 | 四幕结构 | 低水位日常 / 关系产生代价 / 维持策略失效 / 学会在低水位里站立 |
 | 结局数 | 7 个（E-A1、E-A2、E-B1、E-B2、E-C1、E-C2、E-0） |
-| 当前体量 | 33 个正式场景 + 示例场景 1-03；全篇约 101,844 汉字（lint 统计 120,665 字符、3,742 dialogue blocks、143 menus、82 images、43 screens） |
+| 当前体量 | 33 个正式场景 + 示例场景 1-03；全篇约 101,756 汉字（lint 统计 120,580 字符、3,741 dialogue blocks、143 menus、82 images、43 screens） |
 | 引擎 / 语言 | Ren'Py 8.6.2 / ink（叙事唯一来源）；Twine 仅作叙事沙盒 |
 | 平台 | macOS、Windows、Linux、Android（本地构建包）；iOS / Web 未构建 |
-| 当前版本 | 内部 Alpha v1.43（`0.1.0-prototype`；APK versionName `0.1` / versionCode `1797948298`） |
+| 当前版本 | 内部 Alpha v1.44（`0.1.0-prototype`；APK versionName `0.1` / versionCode `1797948298`） |
 | 素材口径 | 全 AI 临时素材与 AI 制作（D-060 / D-069 / D-072），后续逐步替换；不设人工画师、配音、混音 |
 | 当前阶段 | 内部打磨（Phase 7 完成后的持续迭代）；未送审、未发布试玩、未回收反馈、未开始替换 AI 素材 |
 | 核心文档 | `00_docs/project-charter.md`、`00_docs/ethics-guidelines.md`、`00_docs/content-warning-plan.md`、`00_docs/mechanism-spec.md`、`01_narrative/`、`00_docs/decision-log.md` |
@@ -315,8 +315,8 @@
 | 叙事脚本 | `01_narrative/ink/`（33 个正式场景 + 示例 + globals）；`ink2renpy.mjs` 转为 Ren'Py 脚本，转换器跳过字符串字面量，保证唯一文本源 |
 | 叙事沙盒 | `01_narrative/prototypes/low-water-sandbox.html`（Twine / Harlowe 3，仅验证分支，不进入引擎工程） |
 | 自动化测试 | `testcases.rpy`：**84 条用例 84/84 PASSED**（含 t84 素材包自检与 t99 收尾；234 张基线截图）；`tests/screenshots/` |
-| 静态检查 | `renpy lint` EXIT=0：3,742 dialogue blocks / 4,379 words / 120,665 characters / 143 menus / 82 images / 43 screens |
-| 资产校验 | `verify_assets.py`：**453 项通过 / 外部归档 6 项 / 失败 0**；`00_docs/asset-manifest.md` v0.50（NA-441～NA-456 + §1.28） |
+| 静态检查 | `renpy lint` EXIT=0：3,741 dialogue blocks / 4,379 words / 120,580 characters / 143 menus / 82 images / 43 screens |
+| 资产校验 | `verify_assets.py`：**453 项通过 / 外部归档 6 项 / 失败 0**；`00_docs/asset-manifest.md` v0.51（§1.29；D-106 文本精修同步 38 行 ink / JSON / 生成 rpy 记录） |
 | 版本控制 | Git + Git LFS（`.gitattributes` 覆盖 png/jpg/psd/tga/wav/mp3/ogg/mp4/mov/m4a/aac/webm/字体/图标）；`.gitignore` 排除 `cache/`、`saves/` 与构建产物；`main` 为唯一主干 |
 | 构建包 | `05_builds/dist/`：macOS zip 312,255,725 B（1,984 entries）；PC zip 317,253,257 B（2,000 entries）；Android APK 326,714,787 B（704 entries，versionCode 1797948298，targetSdk 36，v1+v2+v3 本地调试签名通过） |
 | 已验证 | 三包 `testzip()` 无错误；mac `Info.plist`（`com.lowwater.game` / `低水位` / `0.1.0-prototype`）与图标逐字节一致；解压后启动 15 s 无 traceback；16 个新增素材逐字节 SHA-256 与工程一致 |
@@ -345,7 +345,7 @@
 - 引擎规格：`00_docs/engine-spec.md`
 - 制作计划：`00_docs/production-plan.md`
 - 资产清单：`00_docs/asset-manifest.md`（v0.50）
-- 决策日志：`00_docs/decision-log.md`（当前最新 D-099；本介绍文档记录为 D-105）
+- 决策日志：`00_docs/decision-log.md`（当前最新 D-106；本介绍文档初版记录为 D-105，v1.1 随 D-106 同步）
 - 世界观 / 角色 / 关系线 / 四幕 / 分支 / 结局：`01_narrative/world-bible.md`、`characters.md`、`relationship-lines.md`、`four-act-outline.md`、`branch-map.md`、`endings.md`
 - 运行与构建：`05_builds/README.md`
 - 语音听审：`03_audio/voice-listening-checklist-d099.md`
@@ -398,4 +398,4 @@ git push -u origin main
 
 ---
 
-*本文档由《低水位》项目组维护；更新记录见 `00_docs/decision-log.md`（D-105）。*
+*本文档由《低水位》项目组维护；更新记录见 `00_docs/decision-log.md`（D-106）。*
