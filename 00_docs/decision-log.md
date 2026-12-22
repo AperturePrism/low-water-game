@@ -1177,6 +1177,37 @@
 - **遗留 / 待确认**：① 语音 cue 覆盖 33/33 场景（103 条 text cue + 5 条 knot 级），但全量听审仍未做（6 条新语音与 2 条偏慢条目待试听）；② MP3 真峰值过冲列为已知技术项（32 条有效峰值 > −0.1 dBFS，最高 +2.7 dBFS；4 条 > +0.9 dBFS 可在听感确认后单独重导）；③ `LW_VISUAL_TEXT_CUES` 247 条仍按重点台词覆盖（非逐句全量）；④ 正式包签名 / 公证留待发试玩前处理（Gatekeeper 手动放行不变）；⑤ Android 真机安装运行（PB-13，用户「APK 问题后面再测」）；⑥ PC 包未在 Windows / Linux 实机双击（PB-12）；⑦ V-04 顾问审读 / 试玩发布 / AI 素材替换未启动、未排期（D-073）。
 
 
+## D-096 素材打磨第十六轮：语音收尾 QA（6 条去冗余停顿重编 + 全量 108 条有效峰值封顶）+ 重点台词表情 cue +17 + t81（2026-12-22）
+
+- **触发**：用户「待决定决策和下一轮建议都按你的建议往下做」→ 按 D-095 下一轮建议执行第十六轮：① 语音收尾 QA（D-095 留下的 6 条新语音/2 条偏慢条目 + 全量有效峰值 > −0.1 dBFS 的 32 条）；② 重点台词表情 cue 扩面（补 1-06 / 2-02 / 3-07 / 4-02～4-05 / 4-07 的关键情绪落点）；③ 新增 t81、全量回归、构建 v1.40 三端包、文档同步与提交 main。不改 ink 文本、不改变量 / 门槛 / 结局；不送审、不发布试玩、不回收试玩反馈、未开始替换 AI 素材（D-073 / D-084）。
+- **语音收尾 QA（新报告 `03_audio/audio-qa-d096.md`）**：
+  - **去冗余停顿重编 6 条**（20 ms 帧 RMS 静音裁剪：`v_shen_a201_tick` 阈值 −36 dB、其余 −38 dB；首 0.08 s / 尾 0.14 s、内部 >0.55 s 静音留 0.30 s、拼接 4 ms 淡入淡出；44.1 kHz 单声道 96 kbps MP3；未改字幕与 cue；原 MP3 备份 `~/LowWaterAssets/audio_src/asset-pack-v16/orig_mp3/`，副件 `trimmed_mp3/`）：
+    - `v_shen_a108_sticker.mp3`（NA-420，沈青 1-08）5.77 → **4.95 s**，I −15.4 / TP +0.5 / LRA 1.1，60,231 B，sha `8a8bf948…944e`，mix −1.8 → **−1.6**；
+    - `v_shen_a201_tick.mp3`（NA-421，沈青 2-01）2.57 → **1.23 s**（中段 1.04 s 死区），I −16.7 / TP −3.3 / LRA 0.0，15,405 B，sha `c8b48778…8a8e`，mix −0.7 → **−0.3**；
+    - `v_shen_a309_food.mp3`（NA-422，沈青 3-09）4.69 → **3.60 s**，I −13.8 / TP +1.6 / LRA 0.7，43,930 B，sha `5cf08251…5c05`，mix −3.6 → **−3.2**；
+    - `v_shen_a406_wind.mp3`（NA-423，沈青 4-06）2.70 → **2.29 s**，I −16.8 / TP −2.8 / LRA 0.0，28,257 B，sha `512310f5…3c04`，mix −0.6 → **−0.2**；
+    - `v_lin_a408_buttons.mp3`（NA-424，林秀兰 4-08）2.32 → **1.86 s**，I −16.7 / TP −1.6 / LRA 0.0，23,241 B，sha `a0f4cf8c…f40f`，mix −0.6 → **−0.3**；
+    - `v_shen_a405_light.mp3`（NA-338，沈青 4-05）4.93 → **3.47 s**，I −14.2 / TP +1.4 / LRA 0.2，42,363 B，sha `12a96a97…c2bb`，mix −3.2 → **−2.8**；
+    - `v_wu_a101_arrive.mp3` 仅 0.53 s 未重编。
+  - **全量有效峰值封顶**：对 108 条语音重算 `new = min(round(−17 − I, 1), floor10(−0.5 − TP))`，只调线性混音增益、不重编码不压动态：共 **49 条**混音变动（32 条原有效峰值 > −0.1 dBFS、含最高 `v_wu_a302_slow` +2.7 → **−0.5**；11 条补足 −0.5 边际；6 条重编后重配）。结果 **108/108 有效峰值 ≤ −0.5 dBFS**（−3.7 ～ −0.5），有效响度 **−20.2 ～ −16.7 LUFS**（78 条在 −17.0 ± 0.5 LU，97 条在 ±1.0 LU；11 条因峰值上限低于 −18.0：`v_wu_a302_slow` −20.2、`v_xu_a402_rule` −19.3、`v_shen_a407_door` / `v_xu_a305_lamp` / `v_lin_a304_open` / `v_lin_a401_sun` / `v_xu_a305_anyway` / `v_xu_a207_curtain` / `v_xu_a402_explain` / `v_shen_a405_catch` / `v_xu_a207_cat` −18.1～−18.4）。
+  - **已知项**：未重编条目原始 MP3 解码真峰值仍有过冲（81/108 TP > −0.5 dBFS），叠加混音增益后的有效峰值全部达标；仍未做人工听审（V-04 挂起）。
+- **表情 cue 扩面**（`systems/scene_visuals.rpy` NA-99）：`LW_VISUAL_TEXT_CUES` 247 → **264 条**（show 253 / hide 2 / bg 9；+17，全部在 `ink_generated/*.rpy` 整行唯一命中，只切表情）：
+  - 1-06（沈青 firm / smile）：「先做一个月。」…「你只要做到这些，肯定就缓过来了。」→ `shenqing firm`；「嗯！」…「姐信你。」→ `shenqing smile`；
+  - 2-02（林秀兰 soft）：「中午吃了没？」她问，头也没抬。→ `linxiulan soft`；
+  - 3-07（沈青 hurt / tired）：「小禾。」…「是不是想着，只要姐看了高兴，就能消停一点？」→ `shenqing hurt`；「你怕姐失望，怕到连一句『没做到』都不敢说。」…→ `shenqing tired`；
+  - 4-02（许野 firm / smile）：「你发‘在’，我回‘嗯’。哪天你发不了，就发‘今天不行’。我也回你一个‘嗯’。别的都不问。」→ `xuye firm`；「那今天不算。」…「从明天开始。十点前。我给你打个样。」→ `xuye smile`；
+  - 4-03（沈青 worried / warm）：「不贴了？」她问。→ `shenqing worried`；「……成。」…「姐等你消息。你不发，姐就不来。」→ `shenqing warm`；
+  - 4-04（林秀兰 calm / soft）：「铺子我盘给隔壁了，月底交钥匙。」→ `linxiulan calm`；「卷尺、划粉、扣子盒，都搁在台子左边第二个抽屉…」→ `linxiulan soft`；
+  - 4-05（沈青 warm / 许野 soft）：「站一会儿。」她看着前面，「你放心，不上楼。」→ `shenqing warm`；许野看见掰坏的伞→「我重新给你拿一双」→ `xuye soft`；
+  - 4-07（沈青 smile / worried、许野 tired、林秀兰 calm）：E-A2「我就说吧，按表来总是有用的。」→ `shenqing smile`；E-A2「你也别多想。我又不是什么重要的人。」→ `xuye tired`；E-A2 后门钥匙「这把锁起雾天爱卡…」→ `linxiulan calm`；E-0 三尾共同「我买了菜。你要是今天不想让我进去，我把菜放门口就走。」→ `shenqing worried`。
+- **测试**（`testcases.rpy` NA-163）：新增 `label lw_test_d096_start` + **t81 `lw_t81_d096_polish`**：计数 264 / 103 / 139 与动作分布 show 253 / hide 2 / bg 9；语音文件 108、10 个混音代表值（6 条重编条目 + 4 条封顶代表）；17 条新 cue 表项逐条 `lw_apply_scene_visual` + `lw_visual_on_text` 驱动并做场景背景修正；截图 `207-t81-d096-a106-shenqing-firm` ～ `212-t81-d096-a407-shenqing-smile`（6 张）；全局 `LW_VISUAL_TEXT_CUES == 247` 断言 12 处同步为 264；同步旧断言：t53 4-07 E-A1 首菜单前 `shenqing warm` → `shenqing worried`（新 cue「我买了菜…」）、t79 / t80 动作分布 show 236 → 253、t80 旧混音 `v_shen_a403_nosheet` −1.0 → −1.9 / `v_shen_a403_waitmsg` −0.7 → −1.6。t81 单跑 PASSED；全量 **81 条用例** 81/81 PASSED（首轮 78 通过 + 3 条断言同步后重跑通过，见 `/tmp/lw_d96_percase_final.txt`）。
+- **lint / 校验**：lint EXIT=0（3,720 dialogue blocks / 4,229 words / 119,839 characters / 143 menus / 73 images / 43 screens）；`verify_assets.py --quiet` **421 项通过 / 外部归档 6 项 / 0 失败**（9 处不符随 manifest v0.47 全部修正）。
+- **发行包 v1.40**：`low-water-0.1.0-prototype-mac.zip` 288,872,573 B `297ff68e4ab0658937cfc527f7421cdcbfdc31fe4063a984cb948dfa93ae6cff`（1,952 entries，`testzip()` None；解压 `/tmp/lw_verify_v140/mac` 完整；`Info.plist` `CFBundleIdentifier` = `com.lowwater.game` / `CFBundleName` = `低水位` / `CFBundleShortVersionString` = `0.1.0-prototype`，`icon.icns` 与 `window_icon.png` 与工程逐字节一致）；`low-water-0.1.0-prototype-pc.zip` 293,869,136 B `fd2c589f943507e6157f3132c85177663f010023efb27b29ab10de495304bc01`（1,968 entries，`testzip()` None；解压 `/tmp/lw_verify_v140/pc` 完整）；`com.apertureprism.lowwater-0.1-release.apk` 303,221,877 B `8523ac491d218216c017a35ae7b49194e58fc46a735d31fec49f0cb731a898fa`（672 entries，versionCode 1797934689 / versionName `0.1`；`apksigner verify` v1+v2+v3 通过、`aapt2 dump badging` 正常）；三包一致：108 语音 / 24 立绘 / 47 背景 PNG / 48 WebM / 31 音频草稿。
+- **文档同步**：本条（含变更记录行）；`03_audio/audio-qa-d096.md` 新增；`00_docs/asset-manifest.md`（v0.47：版本行 + §1.25 D-096 语音收尾 QA、NA-338 / NA-420～NA-424 重编后大小 / SHA / 实测值、NA-99 / NA-160 / NA-163 更新、变更记录 v0.47）；`05_builds/README.md`（v1.40，顶部说明 / §1 / §2 / §3 / §4 / §5 / §24 新增 v1.40（D-096）/ 版本表）；根 `README.md`（当前阶段 D-096 摘要、资产计数、下一步）。
+- **伦理自查**：pass——仅做现有语音的停顿裁剪 / 电平校准与既有台词的立绘表情切换（无新增叙事文本 / 变量 / 门槛 / 结局）；不改写任何角色台词与疾病表述，不新增临床描述或污名化表达；语音仍为虚构合成音色、不克隆真人；SET-21 / SET-22、分项内容警告与可跳过机制不变；素材仍标「AI 生成 · demo 临时资产 · 后续打磨逐步替换」，不称终稿、不进 `02_art/final/`。
+- **阶段门 / 工具链检查**：未越过任何确认点（Ren'Py 8.6.2 / 暗水面 / 七结局 / 不命名疾病）；未引入重型工具；AI 资产标注与边界（D-073 / D-084）不变；manifest v0.47 与 `verify_assets.py` 0 失败；不送审、不发布试玩、不回收试玩反馈。
+- **遗留 / 待确认**：① 全量语音仍缺人工听审（6 条重编后自然度 / 断句待用户试听，V-04 顾问未启动）；② 81/108 条原始 MP3 解码真峰值仍有过冲，但有效峰值全部 ≤ −0.5 dBFS；③ 11 条语音有效响度低于 −18 LUFS（峰值上限所致，若需提升需重导母带）；④ `LW_VISUAL_TEXT_CUES` 264 条仍按重点台词覆盖，非逐句全量；⑤ macOS 签名 / 公证、Windows / Linux 实机（PB-12）、Android 真机（PB-13，用户「APK 问题后面再测」）、V-04 顾问审读均未启动。
+
 ## 四、变更记录
 
 | 日期 | 编号 | 变更摘要 |
@@ -1256,3 +1287,5 @@
 | 2026-12-22 | D-094 | **素材打磨第十四轮**：复用点审计后不改 ink 文本、不新增 PNG，补接入缺口（1-07 许野立绘 + 5 表情 cue；2-03 四段文字换景 + 老吴 2 表情 + hide；2-04 许野前段 7 表情 + hide；3-06 五段 label 换景）、`LW_VISUAL_TEXT_CUES` 221 → 241（show 235 / hide 2 / bg 4，`lw_visual_on_text` 新增 `bg` 动作）、新增 NA-413～NA-418（6 条语音：许野 3 / 沈青 2 / 老吴 1，语音 96 → 102 条，`LW_VOICE_TEXT_CUES` 91 → 97，`LW_AUDIO_MIX_DB` 127 → 133）；`testcases.rpy` 新增 t79（截图 195～200）并同步全局计数断言与 show-only 断言；lint EXIT=0（76 images）、全量 79/79 PASSED、manifest v0.45 421 项；发行包 v1.38（mac / pc / APK） |
 
 | 2026-12-22 | D-095 | **素材打磨第十五轮**：108 条语音全量 ebur128 审计（`03_audio/audio-qa-d095.md`）并修正 2 条混音错配（`v_shen_a403_nosheet` −2.2 → −1.0、`v_shen_a403_waitmsg` −2.4 → −0.7；108/108 有效响度 −17.1～−16.7 LUFS；MP3 真峰值过冲列为已知技术项）；新增 NA-419～NA-424（6 条语音：沈青 4 / 老吴 1 / 林秀兰 1，补齐最后 6 个零语音短场，语音 102 → 108 条 / `LW_VOICE_TEXT_CUES` 97 → 103 / `LW_AUDIO_MIX_DB` 133 → 139）；清理 3 个未引用遗留 image 定义并将 3 PNG + 3 WebM 外置归档（背景 PNG 50 → 47 / 定义 51 → 48 / WebM 51 → 48）；新增 6 条重点台词 / 换景 cue（1-01 老吴 soft；1-08 / 4-06 / 4-08 换景，`LW_VISUAL_TEXT_CUES` 241 → 247：show 236 / hide 2 / bg 9）；`testcases.rpy` 新增 t80（截图 201～206）并同步全局计数 / t79 分布断言、t65 移除 `bg_09_sister_home.png` 断言；lint EXIT=0（73 images）、全量 80/80 PASSED、verify_assets 421 项通过 + 外部归档 6 项 / 0 失败（manifest v0.46）；发行包 v1.39（mac / pc / APK） |
+
+| 2026-12-22 | D-096 | **素材打磨第十六轮**：语音收尾 QA（`03_audio/audio-qa-d096.md`）——6 条去冗余停顿重编（`v_shen_a108_sticker` 5.77→4.95 s / `v_shen_a201_tick` 2.57→1.23 s / `v_shen_a309_food` 4.69→3.60 s / `v_shen_a406_wind` 2.70→2.29 s / `v_lin_a408_buttons` 2.32→1.86 s / `v_shen_a405_light` 4.93→3.47 s），全量 108 条有效峰值封顶 −0.5 dBFS（49 条混音增益重算；有效峰值 −3.7～−0.5 / 有效响度 −20.2～−16.7 LUFS；原始 MP3 备份 `asset-pack-v16/orig_mp3/`）；重点台词表情 cue +17（`scene_visuals.rpy` `LW_VISUAL_TEXT_CUES` 247 → 264：show 253 / hide 2 / bg 9；1-06 / 2-02 / 3-07 / 4-02 / 4-03 / 4-04 / 4-05 / 4-07）；`testcases.rpy` 新增 `lw_test_d096_start` + t81（截图 207～212；计数 264 / 103 / 139、动作分布、10 个混音代表值、17 条 cue 驱动），全局计数断言 247 → 264（12 处）；lint EXIT=0（3,720 dialogue blocks / 73 images / 43 screens）、全量 81/81 PASSED、verify_assets 421 项通过 + 外部归档 6 项 / 0 失败（manifest v0.47）；发行包 v1.40（mac / pc / APK） |
