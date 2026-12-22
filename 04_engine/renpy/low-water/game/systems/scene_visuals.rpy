@@ -1,5 +1,14 @@
 # 《低水位》场景画面（D-056 Phase B AI 生成临时美术 + D-066 全素材接入 + D-068 4-03 沈青立绘扩用 + D-069 素材扩充包与 4-04 + D-071 4-05 + D-072 4-06～4-08 + D-080 全场景背景补齐 15 张 + D-081 立绘变体/老吴/9 段静帧微动 + D-082 老吴温和/逐句表情 cue + D-083 老吴严肃/疲惫/逐句表情 cue 扩到 86 条 + D-088 6 张专属背景 + 3 张新立绘表情 + D-089 6 张专属背景 + 2 张新立绘表情）
 #
+# —— D-093（2026-12-22）素材打磨第十三轮（AI 生成 · demo 临时资产）——
+#   立绘 +2（900×1350 透明底，与既有立绘同滤镜调色；四角色表情齐平各 6 张，D-093 起立绘共 24 张）：
+#     images/chars/ch_linxiulan_worried.png  林秀兰·担忧（4-04 问「你要不要接」/ 门口叮嘱「路上下雨就躲一躲」）
+#     images/chars/ch_xuye_firm.png          许野·坚定（4-02「最低限度的」「证明一下今天这人还在」）
+#   逐句表情 cue 新增 10 条（LW_VISUAL_TEXT_CUES 211 → 221 条）：
+#     林秀兰 worried 2（4-04 ×2，新增表情）、林秀兰 soft 2（4-04 / 3-09）、林秀兰 calm 1（4-04）、林秀兰 stern 1（4-04）、
+#     许野 firm 2（4-02 ×2，新增表情）、许野 soft 1（4-02）、许野 worried 1（4-02）；
+#     只切表情，不改文本、变量、门槛与结局。
+#
 # —— D-092（2026-12-22）素材打磨第十二轮（AI 生成 · demo 临时资产）——
 #   专属背景 +6（各配一段 ffmpeg zoompan 微动循环 WebM，打散 4-07 七结局 / 4-02 / 3-01 / 3-02 / 3-08 的旧背景复用）：
 #     images/bg/bg_02c_library_rain.png      图书馆二楼旧书整理室·涨水暴雨天（3-01 moving_books / books_with_xuye；3-02 call2 / call2_after）
@@ -216,6 +225,9 @@ image bg_dike_steps_night = Movie(play="video/bg11i_dike_steps_night_loop.webm",
 # —— D-092 新增 2 张表情变体（22 张）——
 image laowu worried = "images/chars/ch_laowu_worried.png"
 image shenqing hurt = "images/chars/ch_shenqing_hurt.png"
+# —— D-093 新增 2 张表情变体（24 张）——
+image linxiulan worried = "images/chars/ch_linxiulan_worried.png"
+image xuye firm = "images/chars/ch_xuye_firm.png"
 
 # 立绘位置：右侧，底部贴齐，缩放 0.52（900×1350 → 468×702；虚拟分辨率 1280×720）
 transform lw_sprite_right:
@@ -496,6 +508,17 @@ define LW_VISUAL_TEXT_CUES = {
     "「我跟你约个事。每天十点前，你发我一个‘在’字。我回你一个‘嗯’。别的什么都不用说。」": ("show", "xuye soft"),
     "「我这儿有床。……你不回去也行。」": ("show", "xuye soft"),
     "「我三十多岁那年，也在屋里坐了两个月。」她慢慢地说，「后来我就想，能不能开半天是一半天。开得了就开，开不了，就挂那块牌子。」": ("show", "linxiulan soft"),
+    # —— D-093 新增 10 条（林秀兰 worried 2 / soft 2 / calm 1 / stern 1 / 许野 firm 2 / soft 1 / worried 1）——
+    "「你要不要接？」她问。": ("show", "linxiulan worried"),
+    "你站起来说走。林秀兰把你送到门口，说：「路上下雨就躲一躲，别淋着。」": ("show", "linxiulan worried"),
+    "「一周来三天。上午九点到下午四点。按件算钱，一星期三四十块，多劳多得。先三个月。三个月以后，你要还想干，我们再谈。干不下去，也没什么。」": ("show", "linxiulan soft"),
+    "「凉了就再倒。」林秀兰说了一句，低头接着捆她的报纸。": ("show", "linxiulan calm"),
+    "林师傅：「今儿铺子开着。路过就进来坐，不路过也没事。」": ("show", "linxiulan soft"),
+    "「我跟他们讲了，台子先别动。」林秀兰抬起眼皮看着你，「你要是想接，我给你留个头。」": ("show", "linxiulan stern"),
+    "「我不问你在干嘛，也不问你这天过得怎么样。你就发一个字。我回一个字。证明一下今天这人还在，就行。」": ("show", "xuye firm"),
+    "「最低限度的。」他说，「比没有强。」": ("show", "xuye firm"),
+    "许野点点头，没什么意外的样子：「那就记不住。想起来再发。」": ("show", "xuye soft"),
+    "许野等了你几秒，见你不说话，自己先把话岔开了：「行吧。不急着今天说。从明天开始也行。」": ("show", "xuye worried"),
 }
 # 立绘互斥：同一右侧机位只站一个人（换人时先收起其他人）
 define LW_VISUAL_CHAR_TAGS = ("shenqing", "linxiulan", "xuye", "laowu")
