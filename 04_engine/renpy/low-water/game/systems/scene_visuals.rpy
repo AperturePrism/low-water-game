@@ -1,5 +1,12 @@
 # 《低水位》场景画面（D-056 Phase B AI 生成临时美术 + D-066 全素材接入 + D-068 4-03 沈青立绘扩用 + D-069 素材扩充包与 4-04 + D-071 4-05 + D-072 4-06～4-08 + D-080 全场景背景补齐 15 张 + D-081 立绘变体/老吴/9 段静帧微动 + D-082 老吴温和/逐句表情 cue + D-083 老吴严肃/疲惫/逐句表情 cue 扩到 86 条 + D-088 6 张专属背景 + 3 张新立绘表情 + D-089 6 张专属背景 + 2 张新立绘表情）
 #
+# —— D-095（2026-12-22）素材打磨第十五轮（AI 生成 · demo 临时资产）——
+#   不新增 PNG / WebM、不改 ink 文本；清理 3 个未引用遗留 image 定义（bg_library_sorting / bg_sister_home / bg_tailor_open；
+#   对应 3 PNG + 3 WebM 外置归档至 ~/LowWaterAssets/retired/asset-pack-d095/，背景定义 51 → 48、WebM 51 → 48）；
+#   重点台词 / 换景 cue +6（LW_VISUAL_TEXT_CUES 241 → 247：show 236 / hide 2 / bg 9）：
+#     1-01 「来了。」→ laowu soft；1-08 回巷 → bg_alley_night、上楼 → bg_room_night；
+#     4-06 巷口炒粉摊 → bg_alley_stall_night、进门 → bg_room_night；4-08 走进亮灯的街 → bg_alley_night。
+#
 # —— D-094（2026-12-22）素材打磨第十四轮（AI 生成 · demo 临时资产）——
 #   本轮不改 ink 文本，只补接入缺口（复用既有 24 张立绘 / 50 张背景，无新增 PNG）：
 #     1-07 退水滩涂：新增 label 块（scene_start 显示 xuye calm → scene_end 隐藏）+ 5 条逐句表情 cue；
@@ -157,14 +164,11 @@ image bg_alley_night = Movie(play="video/bg05_alley_night_loop.webm", loop=True)
 image bg_street_rain = Movie(play="video/bg07_street_rain_loop.webm", loop=True)
 image bg_tailor_closed = Movie(play="video/bg08_tailor_closed_loop.webm", loop=True)
 image bg_tailor_workbench = Movie(play="video/bg08_workbench_loop.webm", loop=True)
-image bg_sister_home = Movie(play="video/bg09_sister_home_loop.webm", loop=True)
-image bg_tailor_open = Movie(play="video/bg08_tailor_open_loop.webm", loop=True)
 image bg_gauge_morning = Movie(play="video/bg01_gauge_morning_loop.webm", loop=True)
 image bg_bus_stop_rain = Movie(play="video/bg10_bus_stop_rain_loop.webm", loop=True)
 image bg_dike_autumn = Movie(play="video/bg11_dike_autumn_loop.webm", loop=True)
 # —— D-080 新增 15 张背景（D-081 起 15/15 全部为微动循环）——
 image bg_library_reading = Movie(play="video/bg02_library_reading_loop.webm", loop=True)
-image bg_library_sorting = Movie(play="video/bg03_library_sorting_loop.webm", loop=True)
 image bg_library_flood = Movie(play="video/bg02b_library_flood_loop.webm", loop=True)
 image bg_alley_dusk = Movie(play="video/bg05c_alley_dusk_loop.webm", loop=True)
 image bg_alley_autumn = Movie(play="video/bg05d_alley_autumn_loop.webm", loop=True)
@@ -551,6 +555,13 @@ define LW_VISUAL_TEXT_CUES = {
     "「今年十月，我就走了。」他说，「去云南。那边有个修摩托的改装店，包吃住。」": ("show", "xuye calm"),
     "「说了三年了。」他自己先笑了，「我知道。去年是去年，前年是前年。」": ("show", "xuye smile"),
     "回到家，你洗了把脸，躺下了。": ("hide", "xuye"),
+    # —— D-095 新增 6 条（1-01 表情 1；1-08 换景 2；4-06 换景 2；4-08 换景 1；均为原文整句）——
+    "「来了。」他说。": ("show", "laowu soft"),
+    "然后你站起来，把纸照原样折好，塞回去，把手机揣回兜里，往洪闸巷走。": ("bg", "bg_alley_night"),
+    "上到三楼，你掏钥匙开门。屋里和你早上走的时候一样，水池里的碗还泡着。": ("bg", "bg_room_night"),
+    "经过巷口，卖炒粉的摊子已经支起来了。油烟混着桂花的味道，有点怪，又有点让人踏实。": ("bg", "bg_alley_stall_night"),
+    "进了门，你把钥匙放在鞋柜上，站了一会儿，才想起来开灯。": ("bg", "bg_room_night"),
+    "你从堤上走下去，走进那条亮着灯的街。": ("bg", "bg_alley_night"),
 }
 # 立绘互斥：同一右侧机位只站一个人（换人时先收起其他人）
 define LW_VISUAL_CHAR_TAGS = ("shenqing", "linxiulan", "xuye", "laowu")

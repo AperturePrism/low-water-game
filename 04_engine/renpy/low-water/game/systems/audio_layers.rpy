@@ -1,6 +1,16 @@
 # 《低水位》音频分层通道 + AI 生成临时音频 / 语音接入
 # 依据：03_audio/audio-plan.md（3 组 × 3 层 BGM、7 条无缝环境循环、SFX 清单）与 D-069 素材扩充包
 #
+# —— D-095（2026-12-22）素材打磨第十五轮（全部 AI 生成 · demo 临时资产）——
+#   - 音频 QA（108 条语音全量 ebur128 复测，详见 03_audio/audio-qa-d095.md）：修正 2 条既有语音的混音增益误差——
+#     v_shen_a403_nosheet.mp3 −2.2 → −1.0 dB（-16.0 → −17.0）、v_shen_a403_waitmsg.mp3 −2.4 → −0.7 dB（-16.3 → −17.0）；
+#   - 角色语音 +6（audio_to_audio_plus，沿用既有虚构合成音色作参考，不克隆任何真实人物）：
+#     沈青 4（1-08 “贴好了。第一天，从今晚开始。十一点前睡哦” / 2-01 “今天打勾了吗？” /
+#             3-09 “今天不问你。记得吃口饭。” / 4-06 “好。风大，外套穿好。”）/
+#     老吴 1（1-01 “来了。”）/ 林秀兰 1（4-08 “知道了。扣子放筐里。”），
+#     按台词原文触发（LW_VOICE_TEXT_CUES 97 → 103 条；33 个剧情场景全部至少有 1 条语音 cue，零语音短场清零）。
+#   - 混音表补 6 条语音增益（LW_AUDIO_MIX_DB 133 → 139 条，目标语音 −17 LUFS）。
+#
 # —— D-094（2026-12-22）素材打磨第十四轮（全部 AI 生成 · demo 临时资产）——
 #   - 角色语音 +6（audio_to_audio_plus，沿用既有虚构合成音色作参考，不克隆任何真实人物）：
 #     许野 3（1-07 “水退了也挺好看的” / “以前在省城修车，哪有工夫看这些……” / 2-04 “今年十月，我就走了……”）/
@@ -578,6 +588,13 @@ init 1 python:
         "「中午趴一会儿。别硬扛。」": "audio/voice/v_wu_a203_noon.mp3",
         "「哟，」姐姐的声音亮了起来，「我就说嘛。你按表来，准没错。」": "audio/voice/v_shen_a203_table.mp3",
         "「你要是懒得出门，姐给你送过去也行。」她说得很快，像怕你拒绝，又像在给你留一条后路，「不过你要是愿意来——」": "audio/voice/v_shen_a306_deliver.mp3",
+        # —— D-095 新增 6 条（沈青 4 / 老吴 1 / 林秀兰 1；补齐 1-01 / 1-08 / 2-01 / 3-09 / 4-06 / 4-08，均为原文整句）——
+        "「来了。」他说。": "audio/voice/v_wu_a101_arrive.mp3",
+        "「贴好了。第一天，从今晚开始。十一点前睡哦。」": "audio/voice/v_shen_a108_sticker.mp3",
+        "「今天打勾了吗？」": "audio/voice/v_shen_a201_tick.mp3",
+        "姐姐：「今天不问你。记得吃口饭。」": "audio/voice/v_shen_a309_food.mp3",
+        "过了一会儿，姐姐回：「好。风大，外套穿好。」没有问走了多久，没有问和谁，也没有问表。": "audio/voice/v_shen_a406_wind.mp3",
+        "林秀兰回得很短：“知道了。扣子放筐里。”": "audio/voice/v_lin_a408_buttons.mp3",
     }
 
     # —— D-075 混音表：把草稿音频的实测响度拉到同一档 ——
@@ -670,8 +687,8 @@ init 1 python:
         "audio/voice/v_shen_a403_days.mp3": -1.6,           # -15.4 → -17.0
         "audio/voice/v_wu_a301_umbrella.mp3": -2.3,           # -14.7 → -17.0
         # —— D-086 新增 6 条（2026-12-21 实测 ebur128）——
-        "audio/voice/v_shen_a403_nosheet.mp3": -2.2,      # -14.8 → -17.0
-        "audio/voice/v_shen_a403_waitmsg.mp3": -2.4,      # -14.6 → -17.0
+        "audio/voice/v_shen_a403_nosheet.mp3": -1.0,      # -16.0 → -17.0（D-095 复测修正）
+        "audio/voice/v_shen_a403_waitmsg.mp3": -0.7,      # -16.3 → -17.0（D-095 复测修正）
         "audio/voice/v_xu_a402_explain.mp3": -0.6,        # -16.4 → -17.0
         "audio/voice/v_xu_a402_always.mp3": -0.7,         # -16.3 → -17.0
         "audio/voice/v_lin_a401_sun.mp3": -0.2,           # -16.8 → -17.0
@@ -732,6 +749,13 @@ init 1 python:
         "audio/voice/v_wu_a203_noon.mp3": -0.6,             # -16.4 → -17.0
         "audio/voice/v_shen_a203_table.mp3": -1.0,          # -16.0 → -17.0
         "audio/voice/v_shen_a306_deliver.mp3": -1.5,        # -15.5 → -17.0
+        # —— D-095 新增 6 条（2026-12-22 实测 ebur128）——
+        "audio/voice/v_wu_a101_arrive.mp3": -0.6,           # -16.4 → -17.0
+        "audio/voice/v_shen_a108_sticker.mp3": -1.8,        # -15.2 → -17.0
+        "audio/voice/v_shen_a201_tick.mp3": -0.7,           # -16.3 → -17.0
+        "audio/voice/v_shen_a309_food.mp3": -3.6,           # -13.4 → -17.0
+        "audio/voice/v_shen_a406_wind.mp3": -0.6,           # -16.4 → -17.0
+        "audio/voice/v_lin_a408_buttons.mp3": -0.6,         # -16.4 → -17.0
     }
 
     def lw_mix_volume(path):
