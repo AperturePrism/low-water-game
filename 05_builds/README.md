@@ -360,7 +360,7 @@ done
 - 触发：用户给出 GitHub 仓库 `https://github.com/AperturePrism/low-water-game` 并长期授权「待决定决策和下一轮建议都按你的建议往下做」→ 按 D-099 下一轮建议做文本精修第一轮，回应群聊「ai 味好像有点太厚重了」的 Alpha 反馈；只改叙述句，不改结构 / 变量 / 门槛 / 结局 / 选项 / 300 条表情换景 cue / 121 条语音 cue。
 - 文本精修（12 文件 21 处）：`1-02` / `1-06` / `2-02` / `2-05`（5 处）/ `2-06` / `2-08`（4 处）/ `3-02` / `3-09` / `4-01` / `4-02`（2 处）/ `4-03` / `4-05`；集中在删解释句、金句化收束与「停了一下 / 顿了顿 / 慢慢地」套话，改写落在具体动作、日常物件与口语停顿上（逐条见 `00_docs/decision-log.md` D-106）。正文汉字 101,844 → **101,756**（−88）。
 - 编译：`node 04_engine/tools/ink_build.mjs` 35 文件全部通过，重生成 12 场景 JSON / `ink_generated/*.rpy` / `meta.json` / `sources.json`；`ink_check.mjs` 0 失败；lint EXIT=0（3,741 dialogue blocks / 4,379 words / 120,580 characters / 143 menus / 82 images / 43 screens）。
-- 测试 / 校验：`--overwrite-screenshots` 刷新截图基线一轮 **84/84 PASSED**；manifest v0.51 更新 38 行 hash/size（§1.29），`verify_assets.py --quiet` **453 项通过 / 外部归档 6 项 / 失败 0**；未新增 / 未替换图像、音频或视频素材。
+- 测试 / 校验：文本变更后清空 `tests/screenshots/` 并以正常比对模式重跑全量一轮 **84/84 PASSED / 0 失败**（截图基线按新文本生成，`/tmp/lw_d106_full_results.txt`）；manifest v0.51 更新 38 行 hash/size（§1.29），`verify_assets.py --quiet` **453 项通过 / 外部归档 6 项 / 失败 0**；未新增 / 未替换图像、音频或视频素材。
 - 包（v1.44 三包重建）：
   - `low-water-0.1.0-prototype-mac.zip` 312,255,955 B `f66fcb1298d7480eac2c9380780028d47f3befbd74ddc98414b1885a14267705`（1,984 entries，`testzip()` None）。
   - `low-water-0.1.0-prototype-pc.zip` 317,252,510 B `8ebc9e098a9ad1c83542e3edabcc94d868eed614baaaad2cb5952edc39709e11`（2,000 entries，`testzip()` None）。

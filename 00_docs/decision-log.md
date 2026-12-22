@@ -1311,7 +1311,7 @@
   - `4-05`（1）：`指尖碰到盒沿，停了一下` → `指尖在盒沿上碰了一下`。
 - **兼容性核对**：改写前用脚本核对所有原句——不在 `LW_VISUAL_TEXT_CUES`（300 条，show 289 / hide 2 / bg 9）与 `LW_VOICE_TEXT_CUES`（121 条）键中，且前 14 字不在 `testcases.rpy` 断言中；未动任何选项文本、变量赋值、`~` 行、条件门槛与 `->` 路由；`ink_check.mjs` 0 失败；`node 04_engine/tools/ink_build.mjs` 35 文件全部通过，重生成对应 JSON / `ink_generated/*.rpy` / `meta.json` / `ink_vars.rpy` / `sources.json`。
 - **体量变化**：正文汉字 101,844 → **101,756**（−88）；lint EXIT=0（**3,741 dialogue blocks / 4,379 words / 120,580 characters / 143 menus / 82 images / 43 screens**；blocks −1 因 2-08 合并一段，characters −85）。
-- **测试 / 校验**：全量自动化 **84/84 PASSED**（含 t84 与 t99；`/tmp/lw_d106_full_results.txt`、`/tmp/lw_d106_case_*.log`）；`verify_assets.py --quiet` **453 项通过 / 外部归档 6 项 / 0 失败**（`00_docs/asset-manifest.md` v0.51：版本行 + §1.29、38 行 ink / JSON / 生成 rpy / meta / sources.json 大小与 hash 更新、变更记录 v0.51）。
+- **测试 / 校验**：全量自动化 **84/84 PASSED**（含 t84 与 t99；`/tmp/lw_d106_full_results.txt`、`/tmp/lw_d106_case_*.log`）；文本变更导致截图基线刷新后，`tests/screenshots/` 清空并以正常比对模式重跑全量一轮，**84/84 PASSED / 0 失败**（截图基线按新文本重新生成）。`verify_assets.py --quiet` **453 项通过 / 外部归档 6 项 / 0 失败**（`00_docs/asset-manifest.md` v0.51：版本行 + §1.29、38 行 ink / JSON / 生成 rpy / meta / sources.json 大小与 hash 更新、变更记录 v0.51）。
 - **发行包 v1.44**：mac 312,255,955 B `f66fcb1298d7480eac2c9380780028d47f3befbd74ddc98414b1885a14267705`（1,984 entries，`testzip()` None）；pc 317,252,510 B `8ebc9e098a9ad1c83542e3edabcc94d868eed614baaaad2cb5952edc39709e11`（2,000 entries，`testzip()` None）；APK 326,714,669 B `892314eea7bb0c87e44b6857eda9d66373e405c2532e112fe30327a7207c0ce9`（704 entries，`testzip()` None；versionCode `1797952454`，versionName `0.1`；`apksigner verify` v1+v2+v3 通过；`aapt2 dump badging` 正常）。详见 `05_builds/README.md` §28 与版本表。
 - **文档同步**：本条（含变更记录行）；`00_docs/asset-manifest.md`（v0.51）；`README.md`（当前阶段体量、D-106 摘要、下一步）；`00_docs/project-introduction.md`（v1.1，同步 v1.44 / D-106 数据）；`05_builds/README.md`（v1.44 / §28 / 版本表）。
 - **伦理自查**：pass——仅润色叙述句，未新增剧情事件、症状描述、诊断标签或污名化表达；删去的是「替角色下结论 / 解释真心」的句子，保留并突出具体动作与关系里的未说出口部分；分项内容警告、可跳过机制与七结局重力中心不变。
@@ -1325,7 +1325,7 @@
 - **历史合流**：远程初始提交 `1bbf7d6 Initial commit`（仅 1 行 README.md）与本地历史无共同祖先；先提交 D-106 文档（`96f0f47 docs(d106)`），再用 `git merge -s ours --allow-unrelated-histories origin/main` 生成合流提交 `ecc6255`（保留本地完整目录树与历史，远程初始提交作为第二父提交保留）。
 - **首次推送**：`git push -u origin main` 成功（`1bbf7d6..ecc6255 main -> main`），远程 `main` 指向 `ecc6255`；本地 `main` 已设 upstream。
 - **LFS 上传**：全历史共 **431 个 LFS 对象 / 366,573,110 B（约 367 MB）**（当前工作树 369 个文件 / 326.1 MB，其余为历史版本）已全部上传；`git push` 输出 `Uploading LFS objects: 100% (431/431), 367 MB`；另用 LFS batch download 接口按 80 个一批核对全部 431 个 OID，**431/431 远程存在，0 缺失**。本机网络直连 GitHub LFS 批次接口不稳定，本轮通过临时本地 HTTPS 代理（仅用于本机 git-lfs 请求）完成上传；该代理与临时脚本不在仓库内、不随项目交付，后续换网络环境推送时可重新按需处理（不影响仓库内容与克隆）。
-- **验证**：`git ls-remote origin main` = `ecc62553d2b89f815ed4316487cddea6b5ecb3d9 refs/heads/main`；`gh repo view` 返回 PUBLIC / default branch main / Description / Topics 均正确；v1.44 三端包与 D-106 文本均在提交历史内（构建产物 `05_builds/dist/` 按 `.gitignore` 不入 Git）。
+- **验证**：`git ls-remote origin main` = `ecc62553d2b89f815ed4316487cddea6b5ecb3d9 refs/heads/main`（本 D-107 文档提交为 `c17b88b`，随后已推送）；`gh repo view` 返回 PUBLIC / default branch main / Description / Topics 均正确；v1.44 三端包与 D-106 文本均在提交历史内（构建产物 `05_builds/dist/` 按 `.gitignore` 不入 Git）。
 - **README 同步**：新增 D-107 完成 bullet；下一步建议顺延至 D-108。
 - **伦理自查**：pass——仅远程仓库接入与推送，不改任何叙事文本、素材、机制或结局；不送审、不发布试玩、不回收试玩反馈、未开始替换 AI 素材的边界不变（D-073 / D-084）。
 - **阶段门 / 工具链检查**：未越过任何确认点；未改引擎 / 美术风格 / 结局数量 / 疾病命名四项既定决策；未引入重型工具；LFS 与 manifest 配置保持（`.gitattributes` 覆盖图片 / 音频 / 视频 / 字体等）；未把 AI 临时素材称终稿。
