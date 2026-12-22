@@ -3906,9 +3906,9 @@ label lw_test_d082_start:
     $ assert renpy.loadable("images/chars/ch_laowu_soft.png")
     $ assert all(renpy.loadable("audio/voice/" + n + ".mp3") for n in ("v_shen_a403_notmuch", "v_lin_a206_later", "v_lin_a401_halfday", "v_xu_a301_notpush", "v_wu_a302_slow"))
     $ assert all(n in LW_AUDIO_MIX_DB for n in ("audio/voice/v_shen_a403_notmuch.mp3", "audio/voice/v_lin_a206_later.mp3", "audio/voice/v_lin_a401_halfday.mp3", "audio/voice/v_xu_a301_notpush.mp3", "audio/voice/v_wu_a302_slow.mp3"))
-    $ assert len(LW_VISUAL_TEXT_CUES) == 276, len(LW_VISUAL_TEXT_CUES)
+    $ assert len(LW_VISUAL_TEXT_CUES) == 288, len(LW_VISUAL_TEXT_CUES)
     $ assert all(v[0] in ("show", "hide", "bg") for v in LW_VISUAL_TEXT_CUES.values())
-    $ assert len(LW_VOICE_TEXT_CUES) == 109, len(LW_VOICE_TEXT_CUES)
+    $ assert len(LW_VOICE_TEXT_CUES) == 115, len(LW_VOICE_TEXT_CUES)
     $ assert all(renpy.loadable(n) for n in LW_VOICE_TEXT_CUES.values())
     $ assert all(renpy.loadable(LW_AUDIO_DRAFT_FILES[v[0]]) for v in LW_AUDIO_OVERLAY_SCENES.values())
     $ assert all((v is None) or renpy.loadable(LW_AUDIO_DRAFT_FILES[v[0]]) for v in LW_AUDIO_OVERLAY_LABELS.values())
@@ -4101,9 +4101,9 @@ label lw_test_d083_start:
     $ assert all(renpy.loadable(LW_AUDIO_DRAFT_FILES[k]) for k in ("amb_alley_voices", "amb_sewing_far", "amb_eaves_drip"))
     $ assert all(("audio/voice/" + n + ".mp3") in LW_AUDIO_MIX_DB for n in ("v_lin_a202_nopush", "v_lin_a407_three_months", "v_xu_a305_anyway", "v_shen_a307_dunno", "v_shen_a307_tighter", "v_wu_a301_wholefloor"))
     $ assert all(LW_AUDIO_DRAFT_FILES[k] in LW_AUDIO_MIX_DB for k in ("amb_alley_voices", "amb_sewing_far", "amb_eaves_drip"))
-    $ assert len(LW_VISUAL_TEXT_CUES) == 276, len(LW_VISUAL_TEXT_CUES)
+    $ assert len(LW_VISUAL_TEXT_CUES) == 288, len(LW_VISUAL_TEXT_CUES)
     $ assert all(v[0] in ("show", "hide", "bg") for v in LW_VISUAL_TEXT_CUES.values())
-    $ assert len(LW_VOICE_TEXT_CUES) == 109, len(LW_VOICE_TEXT_CUES)
+    $ assert len(LW_VOICE_TEXT_CUES) == 115, len(LW_VOICE_TEXT_CUES)
     $ assert all(renpy.loadable(n) for n in LW_VOICE_TEXT_CUES.values())
     $ assert all(renpy.loadable(LW_AUDIO_DRAFT_FILES[v[0]]) for v in LW_AUDIO_OVERLAY_SCENES.values())
     $ assert all((v is None) or renpy.loadable(LW_AUDIO_DRAFT_FILES[v[0]]) for v in LW_AUDIO_OVERLAY_LABELS.values())
@@ -4344,7 +4344,7 @@ label lw_test_d084_start:
     # —— 1. 新资产可加载 / 已登记 / 计数 ——
     $ assert all(renpy.loadable("audio/voice/" + n + ".mp3") for n in ("v_xu_a303_fine", "v_shen_a403_doorstep", "v_shen_a208_empty", "v_wu_a102_shelf", "v_wu_a302_heart"))
     $ assert all(("audio/voice/" + n + ".mp3") in LW_AUDIO_MIX_DB for n in ("v_xu_a303_fine", "v_shen_a403_doorstep", "v_shen_a208_empty", "v_wu_a102_shelf", "v_wu_a302_heart"))
-    $ assert len(LW_VOICE_TEXT_CUES) == 109, len(LW_VOICE_TEXT_CUES)
+    $ assert len(LW_VOICE_TEXT_CUES) == 115, len(LW_VOICE_TEXT_CUES)
     $ assert all(renpy.loadable(n) for n in LW_VOICE_TEXT_CUES.values())
     $ assert all(renpy.loadable(LW_AUDIO_DRAFT_FILES[v[0]]) for v in LW_AUDIO_OVERLAY_SCENES.values())
     $ assert all((v is None) or renpy.loadable(LW_AUDIO_DRAFT_FILES[v[0]]) for v in LW_AUDIO_OVERLAY_LABELS.values())
@@ -4438,8 +4438,8 @@ label lw_test_d085_start:
     $ lw_apply_accessibility()
 
     # —— 1. 计数与可加载 ——
-    $ assert len(LW_VISUAL_TEXT_CUES) == 276, len(LW_VISUAL_TEXT_CUES)
-    $ assert len(LW_VOICE_TEXT_CUES) == 109, len(LW_VOICE_TEXT_CUES)
+    $ assert len(LW_VISUAL_TEXT_CUES) == 288, len(LW_VISUAL_TEXT_CUES)
+    $ assert len(LW_VOICE_TEXT_CUES) == 115, len(LW_VOICE_TEXT_CUES)
     $ assert len(LW_AUDIO_OVERLAY_SCENES) == 15, len(LW_AUDIO_OVERLAY_SCENES)
     $ assert len(LW_AUDIO_OVERLAY_LABELS) == 96, len(LW_AUDIO_OVERLAY_LABELS)
     $ _n = ("v_lin_a304_afraid", "v_lin_a401_sign", "v_lin_a206_chalk", "v_xu_a303_back", "v_shen_a403_days", "v_wu_a301_umbrella")
@@ -4528,8 +4528,8 @@ label lw_test_d086_start:
     $ lw_apply_accessibility()
 
     # —— 1. 计数与可加载 ——
-    $ assert len(LW_VISUAL_TEXT_CUES) == 276, len(LW_VISUAL_TEXT_CUES)
-    $ assert len(LW_VOICE_TEXT_CUES) == 109, len(LW_VOICE_TEXT_CUES)
+    $ assert len(LW_VISUAL_TEXT_CUES) == 288, len(LW_VISUAL_TEXT_CUES)
+    $ assert len(LW_VOICE_TEXT_CUES) == 115, len(LW_VOICE_TEXT_CUES)
     $ assert len(LW_AUDIO_OVERLAY_SCENES) == 15, len(LW_AUDIO_OVERLAY_SCENES)
     $ assert len(LW_AUDIO_OVERLAY_LABELS) == 96, len(LW_AUDIO_OVERLAY_LABELS)
     $ _n = ("v_shen_a403_nosheet", "v_shen_a403_waitmsg", "v_xu_a402_explain", "v_xu_a402_always", "v_lin_a401_sun", "v_lin_a404_come")
@@ -4629,8 +4629,8 @@ label lw_test_d087_start:
     $ lw_apply_accessibility()
 
     # —— 1. 计数与可加载 ——
-    $ assert len(LW_VISUAL_TEXT_CUES) == 276, len(LW_VISUAL_TEXT_CUES)
-    $ assert len(LW_VOICE_TEXT_CUES) == 109, len(LW_VOICE_TEXT_CUES)
+    $ assert len(LW_VISUAL_TEXT_CUES) == 288, len(LW_VISUAL_TEXT_CUES)
+    $ assert len(LW_VOICE_TEXT_CUES) == 115, len(LW_VOICE_TEXT_CUES)
     $ assert len(LW_AUDIO_OVERLAY_SCENES) == 15, len(LW_AUDIO_OVERLAY_SCENES)
     $ assert len(LW_AUDIO_OVERLAY_LABELS) == 96, len(LW_AUDIO_OVERLAY_LABELS)
     $ _n = ("v_shen_a106_plan", "v_shen_a106_tick", "v_shen_a205_notalk", "v_xu_a207_cat", "v_xu_a207_curtain", "v_shen_a208_notlazy")
@@ -4672,7 +4672,7 @@ label lw_test_d087_start:
     # —— 3. 逐句表情 cue：抽三条新 cue 验证换表情 ——
     $ lw_apply_scene_visual("a3_01")
     $ lw_visual_on_text("「来了？」他直起腰，扶着后腰，也没问你怎么来得这么早，「我就说你今天会来。」")
-    $ assert renpy.showing("laowu soft"), [t for t in LW_VISUAL_CHAR_TAGS if renpy.showing(t)]
+    $ assert renpy.showing("laowu firm"), [t for t in LW_VISUAL_CHAR_TAGS if renpy.showing(t)]
     $ lw_apply_scene_visual("a3_05")
     $ lw_visual_on_text("「知道。」他走了两步才接话，「吵了一架。后来谁也不提了。」")
     $ assert renpy.showing("xuye tired")
@@ -4761,8 +4761,8 @@ label lw_test_d088_start:
     $ lw_apply_accessibility()
 
     # —— 1. 计数与可加载 ——
-    $ assert len(LW_VISUAL_TEXT_CUES) == 276, len(LW_VISUAL_TEXT_CUES)
-    $ assert len(LW_VOICE_TEXT_CUES) == 109, len(LW_VOICE_TEXT_CUES)
+    $ assert len(LW_VISUAL_TEXT_CUES) == 288, len(LW_VISUAL_TEXT_CUES)
+    $ assert len(LW_VOICE_TEXT_CUES) == 115, len(LW_VOICE_TEXT_CUES)
     $ assert len(LW_VISUAL_BG) == 35, len(LW_VISUAL_BG)
     $ assert len(set(LW_VISUAL_BG.values())) == 27, len(set(LW_VISUAL_BG.values()))
     $ assert all(renpy.loadable("images/bg/" + n + ".png") for n in ("bg_12_lane_market", "bg_13_mudflat_dusk", "bg_08e_tailor_afternoon", "bg_09b_sister_home_noon", "bg_04c_room_autumn", "bg_11f_dike_evening"))
@@ -4897,8 +4897,8 @@ label lw_test_d089_start:
     $ lw_apply_accessibility()
 
     # —— 1. 计数与可加载 ——
-    $ assert len(LW_VISUAL_TEXT_CUES) == 276, len(LW_VISUAL_TEXT_CUES)
-    $ assert len(LW_VOICE_TEXT_CUES) == 109, len(LW_VOICE_TEXT_CUES)
+    $ assert len(LW_VISUAL_TEXT_CUES) == 288, len(LW_VISUAL_TEXT_CUES)
+    $ assert len(LW_VOICE_TEXT_CUES) == 115, len(LW_VOICE_TEXT_CUES)
     $ assert len(LW_VISUAL_BG) == 35, len(LW_VISUAL_BG)
     $ assert len(set(LW_VISUAL_BG.values())) == 27, len(set(LW_VISUAL_BG.values()))
     $ assert all(renpy.loadable("images/bg/" + n + ".png") for n in ("bg_08f_tailor_morning", "bg_09c_sister_sunday", "bg_09d_sister_feast", "bg_05e_courtyard_night", "bg_04d_room_august", "bg_11g_dike_october"))
@@ -5047,8 +5047,8 @@ label lw_test_d090_start:
     $ lw_apply_accessibility()
 
     # —— 1. 计数与可加载 ——
-    $ assert len(LW_VISUAL_TEXT_CUES) == 276, len(LW_VISUAL_TEXT_CUES)
-    $ assert len(LW_VOICE_TEXT_CUES) == 109, len(LW_VOICE_TEXT_CUES)
+    $ assert len(LW_VISUAL_TEXT_CUES) == 288, len(LW_VISUAL_TEXT_CUES)
+    $ assert len(LW_VOICE_TEXT_CUES) == 115, len(LW_VOICE_TEXT_CUES)
     $ assert len(LW_VISUAL_BG) == 35, len(LW_VISUAL_BG)
     $ assert len(set(LW_VISUAL_BG.values())) == 27, len(set(LW_VISUAL_BG.values()))
     $ assert all(renpy.loadable("images/bg/" + n + ".png") for n in ("bg_08g_tailor_closed_autumn", "bg_08h_tailor_halfopen", "bg_08i_tailor_summer", "bg_09e_sister_home_summer", "bg_11h_dike_late_autumn", "bg_04e_room_winter"))
@@ -5196,9 +5196,9 @@ label lw_test_d091_start:
     $ lw_apply_accessibility()
 
     # —— 1. 计数与可加载 ——
-    $ assert len(LW_VISUAL_TEXT_CUES) == 276, len(LW_VISUAL_TEXT_CUES)
-    $ assert len(LW_VOICE_TEXT_CUES) == 109, len(LW_VOICE_TEXT_CUES)
-    $ assert len(LW_AUDIO_MIX_DB) == 145, len(LW_AUDIO_MIX_DB)
+    $ assert len(LW_VISUAL_TEXT_CUES) == 288, len(LW_VISUAL_TEXT_CUES)
+    $ assert len(LW_VOICE_TEXT_CUES) == 115, len(LW_VOICE_TEXT_CUES)
+    $ assert len(LW_AUDIO_MIX_DB) == 151, len(LW_AUDIO_MIX_DB)
     $ assert renpy.loadable("images/chars/ch_linxiulan_tired.png")
     $ assert renpy.loadable("images/chars/ch_xuye_worried.png")
     $ _n = ("v_lin_a401_rested", "v_lin_a404_shop", "v_shen_a106_nottable", "v_xu_a207_notcurtain", "v_xu_a402_guard", "v_xu_a402_dark")
@@ -5348,9 +5348,9 @@ label lw_test_d092_start:
     $ lw_apply_accessibility()
 
     # —— 1. 计数与可加载 ——
-    $ assert len(LW_VISUAL_TEXT_CUES) == 276, len(LW_VISUAL_TEXT_CUES)
-    $ assert len(LW_VOICE_TEXT_CUES) == 109, len(LW_VOICE_TEXT_CUES)
-    $ assert len(LW_AUDIO_MIX_DB) == 145, len(LW_AUDIO_MIX_DB)
+    $ assert len(LW_VISUAL_TEXT_CUES) == 288, len(LW_VISUAL_TEXT_CUES)
+    $ assert len(LW_VOICE_TEXT_CUES) == 115, len(LW_VOICE_TEXT_CUES)
+    $ assert len(LW_AUDIO_MIX_DB) == 151, len(LW_AUDIO_MIX_DB)
     $ _bg = ("bg_02c_library_rain", "bg_04f_room_overcast", "bg_05f_alley_stall_night", "bg_08j_tailor_dryclean", "bg_08k_tailor_halfempty", "bg_11i_dike_steps_night")
     $ assert all(renpy.loadable("images/bg/" + n + ".png") for n in _bg)
     $ _wm = ("bg02c_library_rain_loop", "bg04f_room_overcast_loop", "bg05f_alley_stall_night_loop", "bg08j_tailor_dryclean_loop", "bg08k_tailor_halfempty_loop", "bg11i_dike_steps_night_loop")
@@ -5542,9 +5542,9 @@ label lw_test_d093_start:
     $ lw_apply_accessibility()
 
     # —— 1. 计数与可加载 ——
-    $ assert len(LW_VISUAL_TEXT_CUES) == 276, len(LW_VISUAL_TEXT_CUES)
-    $ assert len(LW_VOICE_TEXT_CUES) == 109, len(LW_VOICE_TEXT_CUES)
-    $ assert len(LW_AUDIO_MIX_DB) == 145, len(LW_AUDIO_MIX_DB)
+    $ assert len(LW_VISUAL_TEXT_CUES) == 288, len(LW_VISUAL_TEXT_CUES)
+    $ assert len(LW_VOICE_TEXT_CUES) == 115, len(LW_VOICE_TEXT_CUES)
+    $ assert len(LW_AUDIO_MIX_DB) == 151, len(LW_AUDIO_MIX_DB)
     $ assert renpy.loadable("images/chars/ch_linxiulan_worried.png")
     $ assert renpy.loadable("images/chars/ch_xuye_firm.png")
     $ _n = ("v_lin_a404_close", "v_lin_a404_ask", "v_lin_a404_rain", "v_xu_a402_min", "v_xu_a405_eat", "v_xu_a402_sample")
@@ -5667,13 +5667,13 @@ label lw_test_d094_start:
     $ lw_apply_accessibility()
 
     # —— 1. 计数、动作分布与可加载 ——
-    $ assert len(LW_VISUAL_TEXT_CUES) == 276, len(LW_VISUAL_TEXT_CUES)
-    $ assert sum(1 for v in LW_VISUAL_TEXT_CUES.values() if v[0] == "show") == 265
+    $ assert len(LW_VISUAL_TEXT_CUES) == 288, len(LW_VISUAL_TEXT_CUES)
+    $ assert sum(1 for v in LW_VISUAL_TEXT_CUES.values() if v[0] == "show") == 277
     $ assert sum(1 for v in LW_VISUAL_TEXT_CUES.values() if v[0] == "hide") == 2
     $ assert sum(1 for v in LW_VISUAL_TEXT_CUES.values() if v[0] == "bg") == 9
     $ assert all(v[0] in ("show", "hide", "bg") for v in LW_VISUAL_TEXT_CUES.values())
-    $ assert len(LW_VOICE_TEXT_CUES) == 109, len(LW_VOICE_TEXT_CUES)
-    $ assert len(LW_AUDIO_MIX_DB) == 145, len(LW_AUDIO_MIX_DB)
+    $ assert len(LW_VOICE_TEXT_CUES) == 115, len(LW_VOICE_TEXT_CUES)
+    $ assert len(LW_AUDIO_MIX_DB) == 151, len(LW_AUDIO_MIX_DB)
     $ assert len(LW_VISUAL_BG) == 35 and len(set(LW_VISUAL_BG.values())) == 27
     $ assert LW_VISUAL_BG["a2_03"] == "bg_street_rain" and LW_VISUAL_BG["a3_06"] == "bg_dike_morning"
     $ _n = ("v_xu_a107_view", "v_xu_a107_repair", "v_xu_a204_leave", "v_wu_a203_noon", "v_shen_a203_table", "v_shen_a306_deliver")
@@ -5867,13 +5867,13 @@ label lw_test_d095_start:
     $ lw_apply_accessibility()
 
     # —— 1. 计数、动作分布与可加载 ——
-    $ assert len(LW_VISUAL_TEXT_CUES) == 276, len(LW_VISUAL_TEXT_CUES)
-    $ assert sum(1 for v in LW_VISUAL_TEXT_CUES.values() if v[0] == "show") == 265
+    $ assert len(LW_VISUAL_TEXT_CUES) == 288, len(LW_VISUAL_TEXT_CUES)
+    $ assert sum(1 for v in LW_VISUAL_TEXT_CUES.values() if v[0] == "show") == 277
     $ assert sum(1 for v in LW_VISUAL_TEXT_CUES.values() if v[0] == "hide") == 2
     $ assert sum(1 for v in LW_VISUAL_TEXT_CUES.values() if v[0] == "bg") == 9
     $ assert all(v[0] in ("show", "hide", "bg") for v in LW_VISUAL_TEXT_CUES.values())
-    $ assert len(LW_VOICE_TEXT_CUES) == 109, len(LW_VOICE_TEXT_CUES)
-    $ assert len(LW_AUDIO_MIX_DB) == 145, len(LW_AUDIO_MIX_DB)
+    $ assert len(LW_VOICE_TEXT_CUES) == 115, len(LW_VOICE_TEXT_CUES)
+    $ assert len(LW_AUDIO_MIX_DB) == 151, len(LW_AUDIO_MIX_DB)
     $ assert len(LW_VISUAL_BG) == 35 and len(set(LW_VISUAL_BG.values())) == 27
     $ _n95 = ("v_wu_a101_arrive", "v_shen_a108_sticker", "v_shen_a201_tick", "v_shen_a309_food", "v_shen_a406_wind", "v_lin_a408_buttons")
     $ assert all(renpy.loadable("audio/voice/" + n + ".mp3") for n in _n95)
@@ -6005,13 +6005,13 @@ label lw_test_d096_start:
     $ lw_apply_accessibility()
 
     # —— 1. 计数、动作分布与混音/语音条目 ——
-    $ assert len(LW_VISUAL_TEXT_CUES) == 276, len(LW_VISUAL_TEXT_CUES)
-    $ assert sum(1 for v in LW_VISUAL_TEXT_CUES.values() if v[0] == "show") == 265
+    $ assert len(LW_VISUAL_TEXT_CUES) == 288, len(LW_VISUAL_TEXT_CUES)
+    $ assert sum(1 for v in LW_VISUAL_TEXT_CUES.values() if v[0] == "show") == 277
     $ assert sum(1 for v in LW_VISUAL_TEXT_CUES.values() if v[0] == "hide") == 2
     $ assert sum(1 for v in LW_VISUAL_TEXT_CUES.values() if v[0] == "bg") == 9
-    $ assert len(LW_VOICE_TEXT_CUES) == 109, len(LW_VOICE_TEXT_CUES)
-    $ assert len(LW_AUDIO_MIX_DB) == 145, len(LW_AUDIO_MIX_DB)
-    $ assert sum(1 for k in LW_AUDIO_MIX_DB if k.startswith("audio/voice/")) == 114
+    $ assert len(LW_VOICE_TEXT_CUES) == 115, len(LW_VOICE_TEXT_CUES)
+    $ assert len(LW_AUDIO_MIX_DB) == 151, len(LW_AUDIO_MIX_DB)
+    $ assert sum(1 for k in LW_AUDIO_MIX_DB if k.startswith("audio/voice/")) == 120
     $ assert len(LW_VISUAL_BG) == 35 and len(set(LW_VISUAL_BG.values())) == 27
     $ assert all(renpy.loadable(n) for n in LW_VOICE_TEXT_CUES.values())
 
@@ -6160,13 +6160,13 @@ label lw_test_d097_start:
     $ lw_apply_accessibility()
 
     # —— 1. 计数、动作分布与可加载 ——
-    $ assert len(LW_VISUAL_TEXT_CUES) == 276, len(LW_VISUAL_TEXT_CUES)
-    $ assert sum(1 for v in LW_VISUAL_TEXT_CUES.values() if v[0] == "show") == 265
+    $ assert len(LW_VISUAL_TEXT_CUES) == 288, len(LW_VISUAL_TEXT_CUES)
+    $ assert sum(1 for v in LW_VISUAL_TEXT_CUES.values() if v[0] == "show") == 277
     $ assert sum(1 for v in LW_VISUAL_TEXT_CUES.values() if v[0] == "hide") == 2
     $ assert sum(1 for v in LW_VISUAL_TEXT_CUES.values() if v[0] == "bg") == 9
-    $ assert len(LW_VOICE_TEXT_CUES) == 109, len(LW_VOICE_TEXT_CUES)
-    $ assert len(LW_AUDIO_MIX_DB) == 145, len(LW_AUDIO_MIX_DB)
-    $ assert sum(1 for k in LW_AUDIO_MIX_DB if k.startswith("audio/voice/")) == 114
+    $ assert len(LW_VOICE_TEXT_CUES) == 115, len(LW_VOICE_TEXT_CUES)
+    $ assert len(LW_AUDIO_MIX_DB) == 151, len(LW_AUDIO_MIX_DB)
+    $ assert sum(1 for k in LW_AUDIO_MIX_DB if k.startswith("audio/voice/")) == 120
     $ assert len(LW_VISUAL_BG) == 35 and len(set(LW_VISUAL_BG.values())) == 27
     $ assert all(v[0] in ("show", "hide", "bg") for v in LW_VISUAL_TEXT_CUES.values())
     $ assert all(renpy.loadable("images/chars/" + n + ".png") for n in ("ch_shenqing_stern", "ch_xuye_hurt", "ch_linxiulan_firm"))
@@ -6310,6 +6310,168 @@ testcase lw_t82_d097_polish:
     pause 0.3
     $ assert renpy.showing("xuye tired")
     screenshot "218-t82-d097-a407-xuye-tired"
+    advance until screen "main_menu" timeout 120
+    $ persistent.lw_draft_audio = True
+    $ persistent.lw_draft_voice = True
+
+
+# ===========================================================================
+# D-098 素材打磨第十八轮自检：老吴第 7 张表情（laowu firm）
+# + 6 条老吴高光语音 + 12 条新表情 cue（LW_VISUAL_TEXT_CUES 276 → 288：show 277 / hide 2 / bg 9）
+# + 1 条既有 cue 重挂（3-01 [23] laowu soft → firm）
+# ===========================================================================
+label lw_test_d098_start:
+    $ lw_apply_accessibility()
+    $ persistent.lw_draft_audio = True
+    $ persistent.lw_draft_voice = True
+    $ lw_apply_accessibility()
+
+    # —— 1. 计数与可加载 ——
+    $ assert len(LW_VISUAL_TEXT_CUES) == 288, len(LW_VISUAL_TEXT_CUES)
+    $ assert sum(1 for v in LW_VISUAL_TEXT_CUES.values() if v[0] == "show") == 277
+    $ assert sum(1 for v in LW_VISUAL_TEXT_CUES.values() if v[0] == "hide") == 2
+    $ assert sum(1 for v in LW_VISUAL_TEXT_CUES.values() if v[0] == "bg") == 9
+    $ assert len(LW_VOICE_TEXT_CUES) == 115, len(LW_VOICE_TEXT_CUES)
+    $ assert len(LW_AUDIO_MIX_DB) == 151, len(LW_AUDIO_MIX_DB)
+    $ assert sum(1 for k in LW_AUDIO_MIX_DB if k.startswith("audio/voice/")) == 120
+    $ assert len(LW_VISUAL_BG) == 35 and len(set(LW_VISUAL_BG.values())) == 27
+    $ assert renpy.loadable("images/chars/ch_laowu_firm.png")
+    $ assert all(renpy.loadable(n) for n in LW_VOICE_TEXT_CUES.values())
+
+    # —— 2. 6 条老吴新语音（原文键 + 文件 + 混音数值）——
+    $ assert LW_VOICE_TEXT_CUES["「换季清点，」他把一摞书往你这边推了推，「二楼那批旧的先过一遍。编号乱的，重贴。书放对了就行，别的不用管。」"] == "audio/voice/v_wu_a102_inventory.mp3"
+    $ assert LW_VOICE_TEXT_CUES["吃完，老吴说：「下午有个小孩老来问那套《十万个为什么》，你帮着看看。」"] == "audio/voice/v_wu_a102_kid.mp3"
+    $ assert LW_VOICE_TEXT_CUES["「嗯。」他把搪瓷杯里最后一口水喝完，「明天那批旧书还过不完？」"] == "audio/voice/v_wu_a102_unfinished.mp3"
+    $ assert LW_VOICE_TEXT_CUES["「来了？」他直起腰，扶着后腰，也没问你怎么来得这么早，「我就说你今天会来。」"] == "audio/voice/v_wu_a301_coming.mp3"
+    $ assert LW_VOICE_TEXT_CUES["十点多，二楼的旧书整理室已经码起了一排小山。合订本按年份，报纸按月份，斜着靠稳，压上镇纸。老吴上来瞧了一眼，数了数，说：「行。比我自己摆得齐。」"] == "audio/voice/v_wu_a301_tidy.mp3"
+    $ assert LW_VOICE_TEXT_CUES["「早上出门天好。忘了。」"] == "audio/voice/v_wu_a301_forgot.mp3"
+    $ assert LW_AUDIO_MIX_DB["audio/voice/v_wu_a102_inventory.mp3"] == -1.1
+    $ assert LW_AUDIO_MIX_DB["audio/voice/v_wu_a102_kid.mp3"] == -0.6
+    $ assert LW_AUDIO_MIX_DB["audio/voice/v_wu_a102_unfinished.mp3"] == -0.6
+    $ assert LW_AUDIO_MIX_DB["audio/voice/v_wu_a301_coming.mp3"] == -0.6
+    $ assert LW_AUDIO_MIX_DB["audio/voice/v_wu_a301_tidy.mp3"] == -0.6
+    $ assert LW_AUDIO_MIX_DB["audio/voice/v_wu_a301_forgot.mp3"] == -0.6
+
+    # —— 3. 6 条新语音触发 ——
+    $ lw_stop_voice()
+    $ lw_voice_on_text("「换季清点，」他把一摞书往你这边推了推，「二楼那批旧的先过一遍。编号乱的，重贴。书放对了就行，别的不用管。」")
+    $ assert renpy.music.get_playing(channel="voice_ai") == "audio/voice/v_wu_a102_inventory.mp3", renpy.music.get_playing(channel="voice_ai")
+    $ lw_stop_voice()
+    $ lw_voice_on_text("吃完，老吴说：「下午有个小孩老来问那套《十万个为什么》，你帮着看看。」")
+    $ assert renpy.music.get_playing(channel="voice_ai") == "audio/voice/v_wu_a102_kid.mp3", renpy.music.get_playing(channel="voice_ai")
+    $ lw_stop_voice()
+    $ lw_voice_on_text("「嗯。」他把搪瓷杯里最后一口水喝完，「明天那批旧书还过不完？」")
+    $ assert renpy.music.get_playing(channel="voice_ai") == "audio/voice/v_wu_a102_unfinished.mp3", renpy.music.get_playing(channel="voice_ai")
+    $ lw_stop_voice()
+    $ lw_voice_on_text("「来了？」他直起腰，扶着后腰，也没问你怎么来得这么早，「我就说你今天会来。」")
+    $ assert renpy.music.get_playing(channel="voice_ai") == "audio/voice/v_wu_a301_coming.mp3", renpy.music.get_playing(channel="voice_ai")
+    $ lw_stop_voice()
+    $ lw_voice_on_text("十点多，二楼的旧书整理室已经码起了一排小山。合订本按年份，报纸按月份，斜着靠稳，压上镇纸。老吴上来瞧了一眼，数了数，说：「行。比我自己摆得齐。」")
+    $ assert renpy.music.get_playing(channel="voice_ai") == "audio/voice/v_wu_a301_tidy.mp3", renpy.music.get_playing(channel="voice_ai")
+    $ lw_stop_voice()
+    $ lw_voice_on_text("「早上出门天好。忘了。」")
+    $ assert renpy.music.get_playing(channel="voice_ai") == "audio/voice/v_wu_a301_forgot.mp3", renpy.music.get_playing(channel="voice_ai")
+    $ lw_stop_voice()
+
+    # —— 4. 12 条新表情 cue + 1 条重挂 ——
+    $ assert LW_VISUAL_TEXT_CUES["「来了？」他直起腰，扶着后腰，也没问你怎么来得这么早，「我就说你今天会来。」"] == ("show", "laowu firm")
+    $ assert LW_VISUAL_TEXT_CUES["「换季清点，」他把一摞书往你这边推了推，「二楼那批旧的先过一遍。编号乱的，重贴。书放对了就行，别的不用管。」"] == ("show", "laowu calm")
+    $ assert LW_VISUAL_TEXT_CUES["老吴把二楼那台旧除湿机搬了下来，插上电，机器嗡地一声响起来，像个老头清了清嗓子。"] == ("show", "laowu calm")
+    $ assert LW_VISUAL_TEXT_CUES["老吴正弯着腰，拖一只湿了半边的蛇皮袋。裤脚卷到膝盖上头，一只脚踩在台阶下的水里，那只搪瓷杯搁在台阶最高一级，还在冒热气。"] == ("show", "laowu tired")
+    $ assert LW_VISUAL_TEXT_CUES["「早上出门天好。忘了。」"] == ("show", "laowu soft")
+    $ assert LW_VISUAL_TEXT_CUES["她提着一袋苹果，站在门口，没进来。说了一会儿话：早点睡，别总关在屋里，白天出去走走，晒晒太阳；又说她托人问了社区那边有没有什么活动。临走的时候，她把苹果放在鞋柜上，往里看了一眼，说：「你最近是不是又没好好吃饭。」"] == ("show", "shenqing worried")
+    $ assert LW_VISUAL_TEXT_CUES["「扣子按颜色分。深色的放左边这格，浅色的放右边。别串色。分完再叫我。」"] == ("show", "linxiulan calm")
+    $ assert LW_VISUAL_TEXT_CUES["你“嗯”了一声，把红扣子放进左边的格子。林秀兰说：「那就好。手上有事做，人就不容易胡思乱想。」她说完，低头换了线。"] == ("show", "linxiulan soft")
+    $ assert LW_VISUAL_TEXT_CUES["你“嗯”了一声，说再想想。她点头：「行。想不明白就别硬想。也不是什么非做不可的事。」"] == ("show", "linxiulan soft")
+    $ assert LW_VISUAL_TEXT_CUES["“那就好。”姐在那头长长出了一口气，“那姐就放心了。下周姐给你带新被单，啊。”"] == ("show", "shenqing warm")
+    $ assert LW_VISUAL_TEXT_CUES["你问他。话一出口，你自己先愣了。许野也愣了一下，然后低头笑了笑：“发给我就行。人在不在，手机总是在的。”"] == ("show", "xuye soft")
+    $ assert LW_VISUAL_TEXT_CUES["“吃吧。吃完把门带上。”"] == ("show", "linxiulan soft")
+    $ assert LW_VISUAL_TEXT_CUES["“走吧。车不等人。”"] == ("show", "linxiulan calm")
+
+    # —— 5. 行为：逐场景 apply 后触发 ——
+    $ lw_apply_scene_visual("a3_01")
+    $ lw_visual_on_text("老吴正弯着腰，拖一只湿了半边的蛇皮袋。裤脚卷到膝盖上头，一只脚踩在台阶下的水里，那只搪瓷杯搁在台阶最高一级，还在冒热气。")
+    $ assert renpy.showing("laowu tired"), "laowu tired"
+    $ lw_visual_on_text("「来了？」他直起腰，扶着后腰，也没问你怎么来得这么早，「我就说你今天会来。」")
+    $ assert renpy.showing("laowu firm"), "laowu firm"
+    $ lw_visual_on_text("「早上出门天好。忘了。」")
+    $ assert renpy.showing("laowu soft"), "laowu soft"
+    $ lw_apply_scene_visual("a1_02")
+    $ lw_visual_on_text("「换季清点，」他把一摞书往你这边推了推，「二楼那批旧的先过一遍。编号乱的，重贴。书放对了就行，别的不用管。」")
+    $ assert renpy.showing("laowu calm"), "laowu calm"
+    $ lw_apply_scene_visual("a2_03")
+    $ lw_visual_on_text("老吴把二楼那台旧除湿机搬了下来，插上电，机器嗡地一声响起来，像个老头清了清嗓子。")
+    $ assert renpy.showing("laowu calm"), "laowu calm"
+    $ lw_apply_scene_visual("a4_05")
+    $ lw_visual_on_text("她提着一袋苹果，站在门口，没进来。说了一会儿话：早点睡，别总关在屋里，白天出去走走，晒晒太阳；又说她托人问了社区那边有没有什么活动。临走的时候，她把苹果放在鞋柜上，往里看了一眼，说：「你最近是不是又没好好吃饭。」")
+    $ assert renpy.showing("shenqing worried"), "shenqing worried"
+    $ lw_visual_on_text("「扣子按颜色分。深色的放左边这格，浅色的放右边。别串色。分完再叫我。」")
+    $ assert renpy.showing("linxiulan calm"), "linxiulan calm"
+    $ lw_visual_on_text("你“嗯”了一声，把红扣子放进左边的格子。林秀兰说：「那就好。手上有事做，人就不容易胡思乱想。」她说完，低头换了线。")
+    $ assert renpy.showing("linxiulan soft"), "linxiulan soft"
+    $ lw_visual_on_text("你“嗯”了一声，说再想想。她点头：「行。想不明白就别硬想。也不是什么非做不可的事。」")
+    $ assert renpy.showing("linxiulan soft"), "linxiulan soft"
+    $ lw_apply_scene_visual("a4_07")
+    $ lw_visual_on_text("“那就好。”姐在那头长长出了一口气，“那姐就放心了。下周姐给你带新被单，啊。”")
+    $ assert renpy.showing("shenqing warm"), "shenqing warm"
+    $ lw_visual_on_text("你问他。话一出口，你自己先愣了。许野也愣了一下，然后低头笑了笑：“发给我就行。人在不在，手机总是在的。”")
+    $ assert renpy.showing("xuye soft"), "xuye soft"
+    $ lw_visual_on_text("“吃吧。吃完把门带上。”")
+    $ assert renpy.showing("linxiulan soft"), "linxiulan soft"
+    $ lw_visual_on_text("“走吧。车不等人。”")
+    $ assert renpy.showing("linxiulan calm"), "linxiulan calm"
+
+    # —— 6. 截图：6 张（219～224）——
+    $ lw_apply_scene_visual("a3_01")
+    $ lw_visual_on_text("老吴正弯着腰，拖一只湿了半边的蛇皮袋。裤脚卷到膝盖上头，一只脚踩在台阶下的水里，那只搪瓷杯搁在台阶最高一级，还在冒热气。")
+    $ lw_visual_on_text("「来了？」他直起腰，扶着后腰，也没问你怎么来得这么早，「我就说你今天会来。」")
+    "（D-098 自检 1：3-01 老吴「我就说你今天会来」+ laowu firm 新表情）"
+    $ lw_apply_scene_visual("a3_01")
+    $ lw_visual_on_text("「早上出门天好。忘了。」")
+    "（D-098 自检 2：3-01 老吴忘带伞 + laowu soft）"
+    $ lw_apply_scene_visual("a4_05")
+    $ lw_visual_on_text("她提着一袋苹果，站在门口，没进来。说了一会儿话：早点睡，别总关在屋里，白天出去走走，晒晒太阳；又说她托人问了社区那边有没有什么活动。临走的时候，她把苹果放在鞋柜上，往里看了一眼，说：「你最近是不是又没好好吃饭。」")
+    "（D-098 自检 3：4-05 姐姐门口 + shenqing worried）"
+    $ lw_apply_scene_visual("a4_05")
+    $ lw_visual_on_text("你“嗯”了一声，把红扣子放进左边的格子。林秀兰说：「那就好。手上有事做，人就不容易胡思乱想。」她说完，低头换了线。")
+    "（D-098 自检 4：4-05 林秀兰「手上有事做」+ linxiulan soft）"
+    $ lw_apply_scene_visual("a4_07")
+    $ lw_visual_on_text("你问他。话一出口，你自己先愣了。许野也愣了一下，然后低头笑了笑：“发给我就行。人在不在，手机总是在的。”")
+    "（D-098 自检 5：4-07 许野「发给我就行」+ xuye soft）"
+    $ lw_apply_scene_visual("a4_07")
+    $ lw_visual_on_text("“走吧。车不等人。”")
+    "（D-098 自检 6：4-07 林秀兰送别「车不等人」+ linxiulan calm）"
+    $ lw_stop_all_audio()
+    return
+
+
+testcase lw_t83_d098_polish:
+    $ _test.transition_timeout = 0.05
+    pause 1.5
+    run Start("lw_test_d098_start")
+    pause 1.0
+    $ assert renpy.showing("laowu firm")
+    screenshot "219-t83-d098-a301-laowu-firm"
+    advance
+    pause 0.3
+    $ assert renpy.showing("laowu soft")
+    screenshot "220-t83-d098-a301-laowu-soft"
+    advance
+    pause 0.3
+    $ assert renpy.showing("shenqing worried")
+    screenshot "221-t83-d098-a405-shenqing-worried"
+    advance
+    pause 0.3
+    $ assert renpy.showing("linxiulan soft")
+    screenshot "222-t83-d098-a405-linxiulan-soft"
+    advance
+    pause 0.3
+    $ assert renpy.showing("xuye soft")
+    screenshot "223-t83-d098-a407-xuye-soft"
+    advance
+    pause 0.3
+    $ assert renpy.showing("linxiulan calm")
+    screenshot "224-t83-d098-a407-linxiulan-calm"
     advance until screen "main_menu" timeout 120
     $ persistent.lw_draft_audio = True
     $ persistent.lw_draft_voice = True
