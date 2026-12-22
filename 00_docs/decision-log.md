@@ -1318,6 +1318,19 @@
 - **阶段门 / 工具链检查**：未越过任何确认点；未改 ink 结构 / 变量 / 门槛 / 结局；未引入重型工具（仍 Ren'Py 8.6.2 + ink，不启用 articy）；未把 AI 素材称终稿；manifest 已同步并 0 失败。
 - **遗留 / 待确认**：① 本轮只做叙述句去模板化，对白层（说明腔 / 过分工整）留待第二轮；② 4-05 / 4-07 等长场景仍有若干「像是 / 其实 / 只是」高频词，需逐句判断保留；③ 语音仍为 AI 合成占位，未人工听审；V-04 顾问未启动；PB-12 / PB-13 未测；④ GitHub 推送与仓库展示见 D-107。
 
+## D-107 GitHub 远程仓库接入、本地历史合流与首次推送（2026-12-22）
+
+- **触发**：用户创建远程仓库 `https://github.com/AperturePrism/low-water-game` 并授权「待决定决策和下一轮建议都按你的建议往下做」；本轮在完成 D-106 文本精修与 v1.44 三端包后，把本地 `main` 全量历史与 LFS 资产接入远程仓库。
+- **远程状态**：`origin` = `git@github.com:AperturePrism/low-water-game.git`；默认分支 `main`；仓库可见性 **PUBLIC**（用户创建时选择公开；D-105 曾建议 Private，但未擅自改可见性，如需转私有可在 GitHub Settings 切换）；Description = 「《低水位》互动叙事游戏 — 文学化视觉小说 / Ren'Py 8.6.2 + ink。内部 Alpha 开发中。」；Topics = `interactive-fiction`、`visual-novel`、`renpy`、`ink`、`narrative-game`、`low-water`、`mental-health-narrative`。
+- **历史合流**：远程初始提交 `1bbf7d6 Initial commit`（仅 1 行 README.md）与本地历史无共同祖先；先提交 D-106 文档（`96f0f47 docs(d106)`），再用 `git merge -s ours --allow-unrelated-histories origin/main` 生成合流提交 `ecc6255`（保留本地完整目录树与历史，远程初始提交作为第二父提交保留）。
+- **首次推送**：`git push -u origin main` 成功（`1bbf7d6..ecc6255 main -> main`），远程 `main` 指向 `ecc6255`；本地 `main` 已设 upstream。
+- **LFS 上传**：全历史共 **431 个 LFS 对象 / 366,573,110 B（约 367 MB）**（当前工作树 369 个文件 / 326.1 MB，其余为历史版本）已全部上传；`git push` 输出 `Uploading LFS objects: 100% (431/431), 367 MB`；另用 LFS batch download 接口按 80 个一批核对全部 431 个 OID，**431/431 远程存在，0 缺失**。本机网络直连 GitHub LFS 批次接口不稳定，本轮通过临时本地 HTTPS 代理（仅用于本机 git-lfs 请求）完成上传；该代理与临时脚本不在仓库内、不随项目交付，后续换网络环境推送时可重新按需处理（不影响仓库内容与克隆）。
+- **验证**：`git ls-remote origin main` = `ecc62553d2b89f815ed4316487cddea6b5ecb3d9 refs/heads/main`；`gh repo view` 返回 PUBLIC / default branch main / Description / Topics 均正确；v1.44 三端包与 D-106 文本均在提交历史内（构建产物 `05_builds/dist/` 按 `.gitignore` 不入 Git）。
+- **README 同步**：新增 D-107 完成 bullet；下一步建议顺延至 D-108。
+- **伦理自查**：pass——仅远程仓库接入与推送，不改任何叙事文本、素材、机制或结局；不送审、不发布试玩、不回收试玩反馈、未开始替换 AI 素材的边界不变（D-073 / D-084）。
+- **阶段门 / 工具链检查**：未越过任何确认点；未改引擎 / 美术风格 / 结局数量 / 疾病命名四项既定决策；未引入重型工具；LFS 与 manifest 配置保持（`.gitattributes` 覆盖图片 / 音频 / 视频 / 字体等）；未把 AI 临时素材称终稿。
+- **遗留 / 待确认**：① 仓库当前 PUBLIC——若属内部 Alpha 需转为 Private，用户可在 GitHub 仓库 Settings → Danger Zone 切换（本轮不擅自变更）；② 后续每次带大文件的推送前建议先确认 LFS 上传状态（本机网络可能需要代理）；③ D-108 第二轮文本精修（对白说明腔 / 过分工整台词）待做；④ 人工听审 / PB-12 / PB-13 / V-04 仍挂起。
+
 ## 四、变更记录
 
 | 日期 | 编号 | 变更摘要 |
@@ -1404,3 +1417,4 @@
 | 2026-12-22 | D-099 | **素材打磨第十九轮**：5 组高频默认背景专属化（NA-441～NA-450：5 张 PNG `bg_04g_room_night_table` / `bg_04h_room_night_summer` / `bg_04i_room_morning_july` / `bg_01f_dike_morning_receded` / `bg_08l_tailor_afternoon_july`，1920×1080 统一调色 + 5 段 5 s / 24 fps / 1280×720 VP9 微动 WebM；背景 PNG 47 → 52 / 定义 48 → 53 / WebM 48 → 53；`LW_VISUAL_BG` 5 键换新、唯一背景 27 → 32；a2_09 w_none 与 a3_06 dike 换景改新背景）+ 6 条新语音（NA-451～NA-456：老吴 1 / 林秀兰 2 / 沈青 1 / 许野 2；语音 120 → 126，`LW_VOICE_TEXT_CUES` 115 → 121，`LW_AUDIO_MIX_DB` 151 → 157；6 条有效响度 −18.8～−17.0 LUFS、有效峰值 −3.8～−0.5 dBFS）+ 12 条重点台词表情 cue（`LW_VISUAL_TEXT_CUES` 288 → 300：show 289 / hide 2 / bg 9；林秀兰 4 / 沈青 4 / 许野 4）+ 听审清单 `03_audio/voice-listening-checklist-d099.md`（126 条 + P1 35 条）+ 新增 t84 `lw_t84_d099_polish`（截图 225～234），全局计数断言 288→300 / show 277→289 / 115→121 / 151→157 / 语音 120→126 / 唯一背景 27→32 并适配 t31 / t37 / t45 / t73 / t77 / t79 背景断言；全量 **84/84 PASSED**、lint EXIT=0（3,742 blocks / 4,379 words / 120,665 chars / 82 images）、verify_assets 453 项通过 + 外部归档 6 项 / 0 失败（manifest v0.50）；v1.43 三端包（mac `b34d81f8…` 312,255,725 B / 1,984 entries，pc `0b9bfca4…` 317,253,257 B / 2,000 entries，APK `83a2e9e7…` 326,714,787 B / 704 entries，v1+v2+v3 签名通过）；未送审 / 未发布试玩 / 未替换 AI 素材 |
 | 2026-12-22 | D-105 | **项目完整介绍稿 + 仓库命名建议**：新建 `00_docs/project-introduction.md` v1.0（官网版 + 知识库完整条目 + Git 仓库命名建议；统一 D-099 / v1.43 口径，含 33 正式场景 + 示例 1-03、约 10.2 万字、7 结局、126 语音、453 项校验、全 AI 临时素材与 D-073 / D-084 边界）；推荐仓库名 `low-water-game`（`AperturePrism/low-water-game`，默认分支 `main`，空仓库创建 + 启用 LFS 后推送本地 main）；根 README「先读哪份」加介绍稿链接；未改代码与设定。 |
 | 2026-12-22 | D-106 | **文本精修第一轮**：12 场 21 处叙述句去模板化 / 口语化（删解释句、金句化收束与「停了一下 / 顿了顿」类套话，改具体动作与日常物件；不改结构 / 变量 / 门槛 / 结局 / 选项 / 300 条表情换景 cue / 121 条语音 cue）；ink 35 文件重编译 0 失败，正文汉字 101,844 → 101,756（−88）；lint EXIT=0（3,741 blocks / 4,379 words / 120,580 chars / 143 menus / 82 images / 43 screens）；全量 **84/84 PASSED**；verify_assets 453 项通过 / 外部归档 6 项 / 0 失败（manifest v0.51，§1.29）；v1.44 三端包（mac / pc / APK） |
+| 2026-12-22 | D-107 | **GitHub 远程仓库接入**：`origin` 接 `git@github.com:AperturePrism/low-water-game.git`；合流远程初始提交 `1bbf7d6`（`git merge -s ours --allow-unrelated-histories` → `ecc6255`）；首次 `git push -u origin main` 成功；全历史 **431 个 LFS 对象 / 367 MB** 上传完成并经 batch 核对 **431/431 远程存在**；仓库 PUBLIC / main / Description / Topics 已核对；不送审 / 不发布试玩 / 未替换 AI 素材边界不变 |
