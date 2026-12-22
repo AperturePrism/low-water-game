@@ -30,6 +30,7 @@
 
 ## 先读哪份
 
+0. `00_docs/project-introduction.md` —— 项目完整介绍（官网 / 知识库版；含仓库命名建议）
 1. `00_docs/project-charter.md` —— 项目宪法（最高约束文档，含工具与管线约束）
 2. `00_docs/ethics-guidelines.md` —— 伦理边界与写作守则
 3. `00_docs/content-warning-plan.md` —— 内容警告与可跳过机制
