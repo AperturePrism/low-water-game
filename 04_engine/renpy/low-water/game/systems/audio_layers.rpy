@@ -1,6 +1,14 @@
 # 《低水位》音频分层通道 + AI 生成临时音频 / 语音接入
 # 依据：03_audio/audio-plan.md（3 组 × 3 层 BGM、7 条无缝环境循环、SFX 清单）与 D-069 素材扩充包
 #
+# —— D-096（2026-12-22）素材打磨第十六轮（全部 AI 生成 · demo 临时资产）——
+#   - 语音收尾 QA（详见 03_audio/audio-qa-d096.md）：
+#     1) 6 条语音做“去冗余停顿”重编（v_shen_a108_sticker 5.77→4.95s / v_shen_a201_tick 2.57→1.23s /
+#        v_shen_a309_food 4.69→3.59s / v_shen_a406_wind 2.70→2.30s / v_lin_a408_buttons 2.32→1.86s /
+#        v_shen_a405_light 4.93→3.47s），按实测响度重配混音增益；原 MP3 备份于 ~/LowWaterAssets/audio_src/asset-pack-v16/orig_mp3/；
+#     2) 全量 108 条语音加“有效峰值 ≤ -0.5 dBFS”上限：49 条混音增益下调（其中 32 条为原本有效峰值高于 -0.1 的条目，
+#        最高 v_wu_a302_slow 有效峰值 +2.7 → -0.5），不改文件、只改线性增益；有效响度 -20.2～-16.7 LUFS。
+#
 # —— D-095（2026-12-22）素材打磨第十五轮（全部 AI 生成 · demo 临时资产）——
 #   - 音频 QA（108 条语音全量 ebur128 复测，详见 03_audio/audio-qa-d095.md）：修正 2 条既有语音的混音增益误差——
 #     v_shen_a403_nosheet.mp3 −2.2 → −1.0 dB（-16.0 → −17.0）、v_shen_a403_waitmsg.mp3 −2.4 → −0.7 dB（-16.3 → −17.0）；
@@ -614,17 +622,17 @@ init 1 python:
         "audio/drafts/sfx_buttons_draft.mp3": -1.7,       # -20.3 → -22.0
         "audio/drafts/sfx_rain_umbrella_draft.mp3": -0.6, # -21.4 → -22.0
         "audio/drafts/sfx_sewing_draft.mp3": -1.8,        # -20.2 → -22.0
-        "audio/voice/v_lin_a304_open.mp3": 0.2,           # -17.2 → -17.0
+        "audio/voice/v_lin_a304_open.mp3": -1.1,           # -17.2 → -18.3；D-096 峰值 ≤ -0.5（-0.5）
         "audio/voice/v_lin_a404_decline.mp3": -1.8,       # -15.2 → -17.0
         "audio/voice/v_lin_a404_offer.mp3": -1.9,         # -15.1 → -17.0
-        "audio/voice/v_lin_a404_take.mp3": 0.4,           # -17.4 → -17.0
-        "audio/voice/v_lin_a404_think.mp3": -0.9,         # -16.1 → -17.0
-        "audio/voice/v_lin_a405_catch.mp3": -1.2,         # -15.8 → -17.0
-        "audio/voice/v_lin_a407_buttons.mp3": -0.6,       # -16.4 → -17.0
-        "audio/voice/v_shen_a405_catch.mp3": -1.6,        # -15.4 → -17.0
-        "audio/voice/v_shen_a407_door.mp3": -0.1,         # -16.9 → -17.0
-        "audio/voice/v_xu_a402_rule.mp3": 1.4,            # -18.4 → -17.0
-        "audio/voice/v_xu_a405_catch.mp3": -0.7,          # -16.3 → -17.0
+        "audio/voice/v_lin_a404_take.mp3": -0.6,           # -17.4 → -18.0；D-096 峰值 ≤ -0.5（-0.5）
+        "audio/voice/v_lin_a404_think.mp3": -1.2,           # -16.1 → -17.3；D-096 峰值 ≤ -0.5（-0.5）
+        "audio/voice/v_lin_a405_catch.mp3": -1.8,           # -15.8 → -17.6；D-096 峰值 ≤ -0.5（-0.5）
+        "audio/voice/v_lin_a407_buttons.mp3": -0.8,           # -16.4 → -17.2；D-096 峰值 ≤ -0.5（-0.5）
+        "audio/voice/v_shen_a405_catch.mp3": -2.7,           # -15.4 → -18.1；D-096 峰值 ≤ -0.5（-0.5）
+        "audio/voice/v_shen_a407_door.mp3": -1.5,           # -16.9 → -18.4；D-096 峰值 ≤ -0.5（-0.5）
+        "audio/voice/v_xu_a402_rule.mp3": -0.9,           # -18.4 → -19.3；D-096 峰值 ≤ -0.5（-0.5）
+        "audio/voice/v_xu_a405_catch.mp3": -1.7,           # -16.3 → -18.0；D-096 峰值 ≤ -0.5（-0.5）
         "audio/voice/v_xu_a407_nextday.mp3": -2.3,        # -14.7 → -17.0
         # —— D-081 新增 30 条（2026-12-20 实测 ebur128）——
         "audio/drafts/amb_alley_day_draft.mp3": -3.0,     # -22.0 → -25.0
@@ -645,31 +653,31 @@ init 1 python:
         "audio/drafts/sfx_wood_sign_draft.mp3": 0.8,      # -22.8 → -22.0
         "audio/voice/v_lin_a105_color.mp3": -0.8,         # -16.2 → -17.0
         "audio/voice/v_lin_a202_door.mp3": -2.7,          # -14.3 → -17.0
-        "audio/voice/v_lin_a206_pass.mp3": -0.6,          # -16.4 → -17.0
+        "audio/voice/v_lin_a206_pass.mp3": -1.4,           # -16.4 → -17.8；D-096 峰值 ≤ -0.5（-0.5）
         "audio/voice/v_lin_a308_sit.mp3": 0.2,            # -17.2 → -17.0
         "audio/voice/v_shen_a106_month.mp3": -1.6,        # -15.4 → -17.0
         "audio/voice/v_shen_a205_ticks.mp3": -0.8,        # -16.2 → -17.0
         "audio/voice/v_shen_a307_afraid.mp3": -1.2,       # -15.8 → -17.0
         "audio/voice/v_shen_a308_ask.mp3": -0.6,          # -16.4 → -17.0
-        "audio/voice/v_wu_a102_care.mp3": -1.2,           # -15.8 → -17.0
+        "audio/voice/v_wu_a102_care.mp3": -1.5,           # -15.8 → -17.3；D-096 峰值 ≤ -0.5（-0.5）
         "audio/voice/v_xu_a104_name.mp3": -2.2,           # -14.8 → -17.0
-        "audio/voice/v_xu_a207_teacher.mp3": -0.7,        # -16.3 → -17.0
-        "audio/voice/v_xu_a303_curtain.mp3": -0.8,        # -16.2 → -17.0
-        "audio/voice/v_xu_a305_lamp.mp3": -0.5,           # -16.5 → -17.0
+        "audio/voice/v_xu_a207_teacher.mp3": -1.7,           # -16.3 → -18.0；D-096 峰值 ≤ -0.5（-0.5）
+        "audio/voice/v_xu_a303_curtain.mp3": -1.8,           # -16.2 → -18.0；D-096 峰值 ≤ -0.5（-0.5）
+        "audio/voice/v_xu_a305_lamp.mp3": -1.9,           # -16.5 → -18.4；D-096 峰值 ≤ -0.5（-0.5）
         "audio/voice/v_xu_a308_sit.mp3": -0.6,            # -16.4 → -17.0
         # —— D-082 新增 5 条（2026-12-21 实测 ebur128）——
         "audio/voice/v_shen_a403_notmuch.mp3": -1.0,      # -16.0 → -17.0
         "audio/voice/v_lin_a206_later.mp3": -1.4,         # -15.6 → -17.0
-        "audio/voice/v_lin_a401_halfday.mp3": -0.6,       # -16.4 → -17.0
+        "audio/voice/v_lin_a401_halfday.mp3": -1.5,           # -16.4 → -17.9；D-096 峰值 ≤ -0.5（-0.5）
         "audio/voice/v_xu_a301_notpush.mp3": -2.0,        # -15.0 → -17.0
-        "audio/voice/v_wu_a302_slow.mp3": 1.6,            # -18.6 → -17.0
+        "audio/voice/v_wu_a302_slow.mp3": -1.6,           # -18.6 → -20.2；D-096 峰值 ≤ -0.5（-0.5）
         # —— D-083 新增 9 条（2026-12-21 实测 ebur128；语音 6 + 环境叠层 3）——
         "audio/voice/v_lin_a202_nopush.mp3": -1.2,        # -15.8 → -17.0
-        "audio/voice/v_lin_a407_three_months.mp3": -0.3,  # -16.7 → -17.0
-        "audio/voice/v_xu_a305_anyway.mp3": -0.5,         # -16.5 → -17.0
-        "audio/voice/v_shen_a307_dunno.mp3": -1.2,        # -15.8 → -17.0
+        "audio/voice/v_lin_a407_three_months.mp3": -0.4,           # -16.7 → -17.1；D-096 峰值 ≤ -0.5（-0.5）
+        "audio/voice/v_xu_a305_anyway.mp3": -1.8,           # -16.5 → -18.3；D-096 峰值 ≤ -0.5（-0.5）
+        "audio/voice/v_shen_a307_dunno.mp3": -1.6,           # -15.8 → -17.4；D-096 峰值 ≤ -0.5（-0.5）
         "audio/voice/v_shen_a307_tighter.mp3": -3.0,      # -14.0 → -17.0
-        "audio/voice/v_wu_a301_wholefloor.mp3": -0.5,     # -16.5 → -17.0
+        "audio/voice/v_wu_a301_wholefloor.mp3": -1.1,           # -16.5 → -17.6；D-096 峰值 ≤ -0.5（-0.5）
         "audio/drafts/amb_alley_voices_draft.mp3": -5.3,  # -19.7 → -25.0
         "audio/drafts/amb_sewing_far_draft.mp3": -5.0,    # -20.0 → -25.0
         "audio/drafts/amb_eaves_drip_draft.mp3": -4.0,    # -21.0 → -25.0
@@ -677,66 +685,66 @@ init 1 python:
         "audio/voice/v_xu_a303_fine.mp3": -3.4,           # -13.6 → -17.0
         "audio/voice/v_shen_a403_doorstep.mp3": -2.5,     # -14.5 → -17.0
         "audio/voice/v_shen_a208_empty.mp3": -1.5,        # -15.5 → -17.0
-        "audio/voice/v_wu_a102_shelf.mp3": -0.3,          # -16.7 → -17.0
-        "audio/voice/v_wu_a302_heart.mp3": -0.7,          # -16.3 → -17.0
+        "audio/voice/v_wu_a102_shelf.mp3": -0.9,           # -16.7 → -17.6；D-096 峰值 ≤ -0.5（-0.5）
+        "audio/voice/v_wu_a302_heart.mp3": -0.8,           # -16.3 → -17.1；D-096 峰值 ≤ -0.5（-0.5）
         # —— D-085 新增 6 条（2026-12-21 实测 ebur128）——
         "audio/voice/v_lin_a304_afraid.mp3": -3.5,           # -13.5 → -17.0
-        "audio/voice/v_lin_a401_sign.mp3": -1.3,           # -15.7 → -17.0
+        "audio/voice/v_lin_a401_sign.mp3": -1.7,           # -15.7 → -17.4；D-096 峰值 ≤ -0.5（-0.5）
         "audio/voice/v_lin_a206_chalk.mp3": -1.4,           # -15.6 → -17.0
         "audio/voice/v_xu_a303_back.mp3": -2.1,           # -14.9 → -17.0
         "audio/voice/v_shen_a403_days.mp3": -1.6,           # -15.4 → -17.0
         "audio/voice/v_wu_a301_umbrella.mp3": -2.3,           # -14.7 → -17.0
         # —— D-086 新增 6 条（2026-12-21 实测 ebur128）——
-        "audio/voice/v_shen_a403_nosheet.mp3": -1.0,      # -16.0 → -17.0（D-095 复测修正）
-        "audio/voice/v_shen_a403_waitmsg.mp3": -0.7,      # -16.3 → -17.0（D-095 复测修正）
-        "audio/voice/v_xu_a402_explain.mp3": -0.6,        # -16.4 → -17.0
-        "audio/voice/v_xu_a402_always.mp3": -0.7,         # -16.3 → -17.0
-        "audio/voice/v_lin_a401_sun.mp3": -0.2,           # -16.8 → -17.0
+        "audio/voice/v_shen_a403_nosheet.mp3": -1.9,           # -16.0 → -17.9；D-096 峰值 ≤ -0.5（-0.5）
+        "audio/voice/v_shen_a403_waitmsg.mp3": -1.6,           # -16.3 → -17.9；D-096 峰值 ≤ -0.5（-0.5）
+        "audio/voice/v_xu_a402_explain.mp3": -1.7,           # -16.5 → -18.2；D-096 峰值 ≤ -0.5（-0.5）
+        "audio/voice/v_xu_a402_always.mp3": -1.9,           # -16.0 → -17.9；D-096 峰值 ≤ -0.5（-0.5）
+        "audio/voice/v_lin_a401_sun.mp3": -1.5,           # -16.8 → -18.3；D-096 峰值 ≤ -0.5（-0.5）
         "audio/voice/v_lin_a404_come.mp3": -1.1,          # -15.9 → -17.0
         # —— D-087 新增 6 条（2026-12-21 实测 ebur128）——
         "audio/voice/v_shen_a106_plan.mp3": -1.9,      # -15.1 → -17.0
         "audio/voice/v_shen_a106_tick.mp3": -0.7,      # -16.3 → -17.0
         "audio/voice/v_shen_a205_notalk.mp3": -1.1,      # -15.9 → -17.0
-        "audio/voice/v_xu_a207_cat.mp3": -0.5,      # -16.5 → -17.0
-        "audio/voice/v_xu_a207_curtain.mp3": -0.4,      # -16.6 → -17.0
+        "audio/voice/v_xu_a207_cat.mp3": -1.6,           # -16.5 → -18.1；D-096 峰值 ≤ -0.5（-0.5）
+        "audio/voice/v_xu_a207_curtain.mp3": -1.6,           # -16.6 → -18.2；D-096 峰值 ≤ -0.5（-0.5）
         "audio/voice/v_shen_a208_notlazy.mp3": -0.6,      # -16.4 → -17.0
         # —— D-088 新增 6 条（2026-12-21 实测 ebur128）——
-        "audio/voice/v_wu_a301_earlysleep.mp3": -1.3,      # -15.7 → -17.0
+        "audio/voice/v_wu_a301_earlysleep.mp3": -1.6,           # -15.7 → -17.3；D-096 峰值 ≤ -0.5（-0.5）
         "audio/voice/v_wu_a301_cup.mp3": -1.6,             # -15.4 → -17.0
-        "audio/voice/v_xu_a305_stay.mp3": -0.3,            # -16.7 → -17.0
+        "audio/voice/v_xu_a305_stay.mp3": -0.8,           # -16.7 → -17.5；D-096 峰值 ≤ -0.5（-0.5）
         "audio/voice/v_xu_a305_oranges.mp3": -2.6,         # -14.4 → -17.0
-        "audio/voice/v_lin_a404_key.mp3": -1.6,            # -15.4 → -17.0
-        "audio/voice/v_shen_a405_light.mp3": -3.2,         # -13.8 → -17.0
+        "audio/voice/v_lin_a404_key.mp3": -1.7,           # -15.4 → -17.1；D-096 峰值 ≤ -0.5（-0.5）
+        "audio/voice/v_shen_a405_light.mp3": -2.8,           # -14.2 → -17.0；D-096 峰值 ≤ -0.5（-1.4）
         # —— D-089 新增 6 条（2026-12-21 实测 ebur128）——
-        "audio/voice/v_lin_a206_curtain.mp3": -0.6,        # -16.4 → -17.0
+        "audio/voice/v_lin_a206_curtain.mp3": -1.2,           # -16.4 → -17.6；D-096 峰值 ≤ -0.5（-0.5）
         "audio/voice/v_lin_a206_bench.mp3": -2.0,          # -15.0 → -17.0
-        "audio/voice/v_lin_a304_doorwatch.mp3": -1.0,      # -16.0 → -17.0
+        "audio/voice/v_lin_a304_doorwatch.mp3": -1.8,           # -16.0 → -17.8；D-096 峰值 ≤ -0.5（-0.5）
         "audio/voice/v_lin_a407_hem.mp3": -0.6,            # -16.4 → -17.0
         "audio/voice/v_wu_a301_meals.mp3": -0.6,           # -16.4 → -17.0
         "audio/voice/v_xu_a407_newyear.mp3": -1.5,         # -15.5 → -17.0
         # —— D-090 新增 6 条（2026-12-22 实测 ebur128）——
         "audio/voice/v_lin_a209_buttons.mp3": 0.2,          # -17.2 → -17.0
-        "audio/voice/v_lin_a304_halfday.mp3": -0.7,         # -16.3 → -17.0
-        "audio/voice/v_lin_a304_tired.mp3": -0.9,           # -16.1 → -17.0
+        "audio/voice/v_lin_a304_halfday.mp3": -1.5,           # -16.3 → -17.8；D-096 峰值 ≤ -0.5（-0.5）
+        "audio/voice/v_lin_a304_tired.mp3": -1.6,           # -16.1 → -17.7；D-096 峰值 ≤ -0.5（-0.5）
         "audio/voice/v_shen_a209_soup.mp3": -1.1,           # -15.9 → -17.0
         "audio/voice/v_xu_a209_spiral.mp3": -0.7,           # -16.3 → -17.0
         "audio/voice/v_lin_a401_door.mp3": -2.2,            # -14.8 → -17.0
         # —— D-091 新增 6 条（2026-12-22 实测 ebur128）——
-        "audio/voice/v_lin_a401_rested.mp3": -1.4,          # -15.6 → -17.0
-        "audio/voice/v_lin_a404_shop.mp3": -0.5,            # -16.5 → -17.0
+        "audio/voice/v_lin_a401_rested.mp3": -1.7,           # -15.6 → -17.3；D-096 峰值 ≤ -0.5（-0.5）
+        "audio/voice/v_lin_a404_shop.mp3": -0.8,           # -16.5 → -17.3；D-096 峰值 ≤ -0.5（-0.5）
         "audio/voice/v_shen_a106_nottable.mp3": -0.6,       # -16.4 → -17.0
         "audio/voice/v_xu_a207_notcurtain.mp3": -0.2,       # -16.8 → -17.0
-        "audio/voice/v_xu_a402_guard.mp3": -0.8,            # -16.2 → -17.0
+        "audio/voice/v_xu_a402_guard.mp3": -1.6,           # -16.2 → -17.8；D-096 峰值 ≤ -0.5（-0.5）
         "audio/voice/v_xu_a402_dark.mp3": -1.6,             # -15.4 → -17.0
         # —— D-092 新增 6 条（2026-12-22 实测 ebur128）——
         "audio/voice/v_wu_a203_pale.mp3": -3.2,             # -13.8 → -17.0
-        "audio/voice/v_wu_a301_wife.mp3": -0.8,             # -16.2 → -17.0
-        "audio/voice/v_shen_a307_ask.mp3": -1.9,            # -15.1 → -17.0
+        "audio/voice/v_wu_a301_wife.mp3": -1.6,           # -16.2 → -17.8；D-096 峰值 ≤ -0.5（-0.5）
+        "audio/voice/v_shen_a307_ask.mp3": -2.9,           # -15.1 → -18.0；D-096 峰值 ≤ -0.5（-0.5）
         "audio/voice/v_shen_a208_hoarse.mp3": -0.6,         # -16.4 → -17.0
         "audio/voice/v_xu_a303_bed.mp3": -4.5,              # -12.5 → -17.0
         "audio/voice/v_lin_a404_noshame.mp3": -0.6,         # -16.4 → -17.0
         # —— D-093 新增 6 条（2026-12-22 实测 ebur128）——
-        "audio/voice/v_lin_a404_close.mp3": -1.0,           # -16.0 → -17.0
+        "audio/voice/v_lin_a404_close.mp3": -1.2,           # -16.0 → -17.2；D-096 峰值 ≤ -0.5（-0.5）
         "audio/voice/v_lin_a404_ask.mp3": -0.6,             # -16.4 → -17.0
         "audio/voice/v_lin_a404_rain.mp3": -2.3,            # -14.7 → -17.0
         "audio/voice/v_xu_a402_min.mp3": -3.0,              # -14.0 → -17.0
@@ -751,11 +759,11 @@ init 1 python:
         "audio/voice/v_shen_a306_deliver.mp3": -1.5,        # -15.5 → -17.0
         # —— D-095 新增 6 条（2026-12-22 实测 ebur128）——
         "audio/voice/v_wu_a101_arrive.mp3": -0.6,           # -16.4 → -17.0
-        "audio/voice/v_shen_a108_sticker.mp3": -1.8,        # -15.2 → -17.0
-        "audio/voice/v_shen_a201_tick.mp3": -0.7,           # -16.3 → -17.0
-        "audio/voice/v_shen_a309_food.mp3": -3.6,           # -13.4 → -17.0
-        "audio/voice/v_shen_a406_wind.mp3": -0.6,           # -16.4 → -17.0
-        "audio/voice/v_lin_a408_buttons.mp3": -0.6,         # -16.4 → -17.0
+        "audio/voice/v_shen_a108_sticker.mp3": -1.6,           # -15.4 → -17.0；D-096 峰值 ≤ -0.5（-1.1）
+        "audio/voice/v_shen_a201_tick.mp3": -0.3,           # -16.7 → -17.0；D-096 峰值 ≤ -0.5（-3.6）
+        "audio/voice/v_shen_a309_food.mp3": -3.2,           # -13.8 → -17.0；D-096 峰值 ≤ -0.5（-1.6）
+        "audio/voice/v_shen_a406_wind.mp3": -0.2,           # -16.8 → -17.0；D-096 峰值 ≤ -0.5（-3.0）
+        "audio/voice/v_lin_a408_buttons.mp3": -0.3,           # -16.7 → -17.0；D-096 峰值 ≤ -0.5（-1.9）
     }
 
     def lw_mix_volume(path):
