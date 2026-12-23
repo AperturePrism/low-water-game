@@ -1,4 +1,4 @@
-# GENERATED FROM 01_narrative/ink/act4/4-02-ten-before.ink sha256=92346b2c4c17acdb1238b2393a7499d1c39cde46aff8e30318527be5868b85c1 — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
+# GENERATED FROM 01_narrative/ink/act4/4-02-ten-before.ink sha256=b9cf317808c64fedc8bccb773d57d59c6930430b9ce94e7efbaa78fe6d670c7b — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
 
 label ink_a4_02_scene_start:
     # tags: cw:01
@@ -185,7 +185,7 @@ label ink_a4_02_b_forget:
     "「你不生气？」"
     "「生什么气。我自己还经常忘了吃饭。」他拿筷子敲了一下盘子边，「本来就是最低限度的。能发就发，发不了就算。」"
     "他停了停，又补了一句："
-    "「我这边反正每天都在。你哪天想起来，发个‘在’，我就回。隔了三天、五天，都没关系。」"
+    "「我这边反正每天都在。你哪天想起来了，发个‘在’就行。隔三天五天，都没事。」"
     "「那要是……一直想不起来呢。」"
     "「那就一直想不起来呗。」他耸了一下肩，「我又不会因为这个跑来找你算账。」"
     "他说完自己先笑了一声，低头继续吃粉。你看着他，心里有什么东西松动了一点，又说不上来是什么。"

@@ -517,7 +517,7 @@ init 1 python:
         "「我年轻的时候，也在这堤上坐到半夜过。」她捧着缸子，看着前头，没有往下解释，「坐吧。我不催你。」": "audio/voice/v_lin_a308_sit.mp3",
         # —— D-082 新增 5 条（沈青 1 / 林秀兰 2 / 许野 1 / 老吴 1；高光台词，均为旁白里嵌的台词原文）——
         "「你这周还能下楼买盐，还能在巷子里站一会儿。」她说得很慢，「姐听着，觉得这已经不算少了。」": "audio/voice/v_shen_a403_notmuch.mp3",
-        "她低头看了看手里的蒲扇：「没什么好的。就那么过。衣裳破了就补，人又不是衣裳。」": "audio/voice/v_lin_a206_later.mp3",
+        "她低头看了看手里的蒲扇：「没什么好的。就那么过。衣裳破了就补。」": "audio/voice/v_lin_a206_later.mp3",
         "「我就想，开半天也是开。开半天，下午回去躺着，谁也不欠谁的。」": "audio/voice/v_lin_a401_halfday.mp3",
         "「我还以为你回你姐那儿了。」他说这话的时候语气很平常，跟问今天吃了没一样。他拧开瓶盖，喝了一口，也没看你，「没催你。就是问一声。」": "audio/voice/v_xu_a301_notpush.mp3",
         "你下楼接过话筒。老吴没走，站在旁边擦他的搪瓷杯，擦了两下，低声说：「第三回了啊，今天。」他把杯子放下，又嘟囔了一句，「你脸色不好。楼上那点活儿，慢慢干。」": "audio/voice/v_wu_a302_slow.mp3",
@@ -525,7 +525,7 @@ init 1 python:
         "「起不来就起不来。」她说，「上午没有，就下午。我是问你，又不是给你派活。」": "audio/voice/v_lin_a202_nopush.mp3",
         "「头我不留了，台子给你留三个月。能不能干下去，看你自己。」": "audio/voice/v_lin_a407_three_months.mp3",
         "「那就再说。」他抬起头，「到时候你想回来，就回来。想换个地方，就去换个地方。反正不会比眼下更差。」": "audio/voice/v_xu_a305_anyway.mp3",
-        "「姐不知道该怎么接你这句话。」她说，「姐想了两个月，想的都是怎么把这张表画得再细一点。姐没想到这一层。」": "audio/voice/v_shen_a307_dunno.mp3",
+        "「姐不知道该怎么接你这句话。」她说，「姐想了两个月，就想着把这张表再画细一点。这一层，姐没想到。」": "audio/voice/v_shen_a307_dunno.mp3",
         "「姐天天打电话，天天问你打没打勾。姐以为是在帮你。」她笑了一下，笑得很短，「是不是把你逼得更紧了？」": "audio/voice/v_shen_a307_tighter.mp3",
         "「一楼靠地的，全搬。」老吴把蛇皮袋往沙袋堆上一压，拍了拍手上的沙，「合订本先搬，那些泡不起。别的书泡了还能晾，合订本泡了就是一堆纸浆。」": "audio/voice/v_wu_a301_wholefloor.mp3",
         # —— D-084 新增 5 条（许野 1 / 沈青 2 / 老吴 2；高光台词，均为旁白里嵌的台词原文）——
@@ -542,10 +542,10 @@ init 1 python:
         "「可上回你把话说到那个份上，姐回去也想了。姐再急，也不能替你把日子过了。」": "audio/voice/v_shen_a403_days.mp3",
         "「你近什么近。」老吴把伞往回推，「你比我还远一站。」": "audio/voice/v_wu_a301_umbrella.mp3",
         # —— D-086 新增 6 条（沈青 2 / 许野 2 / 林秀兰 2；第四幕高光台词，均为旁白里嵌的台词原文）——
-        "「行。先不贴。」她说得很干脆，说完又停了停，像在习惯这三个字，「姐拿回去，收在抽屉里。你要哪天想贴，你跟姐说。你不说，姐不贴。」": "audio/voice/v_shen_a403_nosheet.mp3",
+        "「行。先不贴。」她说得很干脆，说完又停了停，像在习惯这三个字，「姐拿回去，收抽屉里。哪天你想贴了，跟姐说。你不说，姐不贴。」": "audio/voice/v_shen_a403_nosheet.mp3",
         "「……成。」她点头，点得很慢，「姐等你消息。你不发，姐就不来。」": "audio/voice/v_shen_a403_waitmsg.mp3",
         "「我不问你在干嘛，也不问你这天过得怎么样。你就发一个字。我回一个字。证明一下今天这人还在，就行。」": "audio/voice/v_xu_a402_explain.mp3",
-        "「我这边反正每天都在。你哪天想起来，发个‘在’，我就回。隔了三天、五天，都没关系。」": "audio/voice/v_xu_a402_always.mp3",
+        "「我这边反正每天都在。你哪天想起来了，发个‘在’就行。隔三天五天，都没事。」": "audio/voice/v_xu_a402_always.mp3",
         "「你要是不想说话，就不说。坐着看外头也行。门口那点太阳，一会儿就晒到台阶上了。」": "audio/voice/v_lin_a401_sun.mp3",
         "「别跟我说你会好好干。」她弯腰把纸箱往边上挪，「来就是了。」": "audio/voice/v_lin_a404_come.mp3",
         # —— D-087 新增 6 条（沈青 4 / 许野 2；第一二幕高光台词，均为旁白里嵌的台词原文）——
@@ -565,7 +565,7 @@ init 1 python:
         # —— D-089 新增 6 条（林秀兰 4 / 老吴 1 / 许野 1；2-06 / 3-04 / 4-07 关键节点，均为旁白里嵌的台词原文）——
         "「后来有一天，我掀开窗帘看了一眼，巷子里有人出摊，有人买菜。我就想，再待下去，人要发霉了。第二天，我把这扇门开了。」": "audio/voice/v_lin_a206_curtain.mp3",
         "走到巷口，她在身后说了一句：「下回来，不用挑有活的时候。来坐也行。铺子里别的没有，板凳有。」": "audio/voice/v_lin_a206_bench.mp3",
-        "「谁都有躺在床上起不来的时候。我这儿挂了三天牌，你就当我也歇了三天。歇够了，门就开了。你不用替我把门看着。」": "audio/voice/v_lin_a304_doorwatch.mp3",
+        "「我也有躺在床上起不来的时候。这三天牌挂着，你就当我也歇了三天。歇够了我自己会开门。不用你替我看门。」": "audio/voice/v_lin_a304_doorwatch.mp3",
         "「穿坏了拿回来换。」": "audio/voice/v_lin_a407_hem.mp3",
         "老吴在雨里乐了：「管。管你两顿。」": "audio/voice/v_wu_a301_meals.mp3",
         "「那个，我可能过年再走。过完年再说。」": "audio/voice/v_xu_a407_newyear.mp3",
@@ -696,7 +696,7 @@ init 1 python:
         "audio/voice/v_xu_a308_sit.mp3": -0.6,            # -16.4 → -17.0
         # —— D-082 新增 5 条（2026-12-21 实测 ebur128）——
         "audio/voice/v_shen_a403_notmuch.mp3": -1.0,      # -16.0 → -17.0
-        "audio/voice/v_lin_a206_later.mp3": -1.4,         # -15.6 → -17.0
+        "audio/voice/v_lin_a206_later.mp3": -2.2,           # D-109 重生成：-14.8 → -17.0
         "audio/voice/v_lin_a401_halfday.mp3": -1.5,           # -16.4 → -17.9；D-096 峰值 ≤ -0.5（-0.5）
         "audio/voice/v_xu_a301_notpush.mp3": -2.0,        # -15.0 → -17.0
         "audio/voice/v_wu_a302_slow.mp3": -1.6,           # -18.6 → -20.2；D-096 峰值 ≤ -0.5（-0.5）
@@ -704,7 +704,7 @@ init 1 python:
         "audio/voice/v_lin_a202_nopush.mp3": -1.2,        # -15.8 → -17.0
         "audio/voice/v_lin_a407_three_months.mp3": -0.4,           # -16.7 → -17.1；D-096 峰值 ≤ -0.5（-0.5）
         "audio/voice/v_xu_a305_anyway.mp3": -1.8,           # -16.5 → -18.3；D-096 峰值 ≤ -0.5（-0.5）
-        "audio/voice/v_shen_a307_dunno.mp3": -1.6,           # -15.8 → -17.4；D-096 峰值 ≤ -0.5（-0.5）
+        "audio/voice/v_shen_a307_dunno.mp3": -1.2,           # D-109 重生成：-15.8 → -17.0；峰值 -1.5
         "audio/voice/v_shen_a307_tighter.mp3": -3.0,      # -14.0 → -17.0
         "audio/voice/v_wu_a301_wholefloor.mp3": -1.1,           # -16.5 → -17.6；D-096 峰值 ≤ -0.5（-0.5）
         "audio/drafts/amb_alley_voices_draft.mp3": -5.3,  # -19.7 → -25.0
@@ -724,10 +724,10 @@ init 1 python:
         "audio/voice/v_shen_a403_days.mp3": -1.6,           # -15.4 → -17.0
         "audio/voice/v_wu_a301_umbrella.mp3": -2.3,           # -14.7 → -17.0
         # —— D-086 新增 6 条（2026-12-21 实测 ebur128）——
-        "audio/voice/v_shen_a403_nosheet.mp3": -1.9,           # -16.0 → -17.9；D-096 峰值 ≤ -0.5（-0.5）
+        "audio/voice/v_shen_a403_nosheet.mp3": -1.1,           # D-109 重生成：-16.9 → -18.0；峰值 -0.5
         "audio/voice/v_shen_a403_waitmsg.mp3": -1.6,           # -16.3 → -17.9；D-096 峰值 ≤ -0.5（-0.5）
         "audio/voice/v_xu_a402_explain.mp3": -1.7,           # -16.5 → -18.2；D-096 峰值 ≤ -0.5（-0.5）
-        "audio/voice/v_xu_a402_always.mp3": -1.9,           # -16.0 → -17.9；D-096 峰值 ≤ -0.5（-0.5）
+        "audio/voice/v_xu_a402_always.mp3": -1.5,           # D-109 重生成：-15.9 → -17.4；峰值 -0.5
         "audio/voice/v_lin_a401_sun.mp3": -1.5,           # -16.8 → -18.3；D-096 峰值 ≤ -0.5（-0.5）
         "audio/voice/v_lin_a404_come.mp3": -1.1,          # -15.9 → -17.0
         # —— D-087 新增 6 条（2026-12-21 实测 ebur128）——
@@ -747,7 +747,7 @@ init 1 python:
         # —— D-089 新增 6 条（2026-12-21 实测 ebur128）——
         "audio/voice/v_lin_a206_curtain.mp3": -1.2,           # -16.4 → -17.6；D-096 峰值 ≤ -0.5（-0.5）
         "audio/voice/v_lin_a206_bench.mp3": -2.0,          # -15.0 → -17.0
-        "audio/voice/v_lin_a304_doorwatch.mp3": -1.8,           # -16.0 → -17.8；D-096 峰值 ≤ -0.5（-0.5）
+        "audio/voice/v_lin_a304_doorwatch.mp3": -1.6,           # D-109 重生成：-15.8 → -17.4；峰值 -0.5
         "audio/voice/v_lin_a407_hem.mp3": -0.6,            # -16.4 → -17.0
         "audio/voice/v_wu_a301_meals.mp3": -0.6,           # -16.4 → -17.0
         "audio/voice/v_xu_a407_newyear.mp3": -1.5,         # -15.5 → -17.0

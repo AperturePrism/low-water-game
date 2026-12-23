@@ -3986,7 +3986,7 @@ label lw_test_d082_start:
     $ lw_voice_on_text("「你这周还能下楼买盐，还能在巷子里站一会儿。」她说得很慢，「姐听着，觉得这已经不算少了。」")
     $ assert renpy.music.get_playing(channel="voice_ai") == "audio/voice/v_shen_a403_notmuch.mp3", renpy.music.get_playing(channel="voice_ai")
     $ lw_stop_voice()
-    $ lw_voice_on_text("她低头看了看手里的蒲扇：「没什么好的。就那么过。衣裳破了就补，人又不是衣裳。」")
+    $ lw_voice_on_text("她低头看了看手里的蒲扇：「没什么好的。就那么过。衣裳破了就补。」")
     $ assert renpy.music.get_playing(channel="voice_ai") == "audio/voice/v_lin_a206_later.mp3"
     $ lw_stop_voice()
     $ lw_voice_on_text("「我就想，开半天也是开。开半天，下午回去躺着，谁也不欠谁的。」")
@@ -4153,7 +4153,7 @@ label lw_test_d083_start:
     $ lw_visual_on_text("「那就再说。」他抬起头，「到时候你想回来，就回来。想换个地方，就去换个地方。反正不会比眼下更差。」")
     $ assert renpy.showing("xuye soft") and not renpy.showing("xuye calm")
     "（D-083 自检 5：3-05 巡堤·许野·认真）"
-    $ lw_visual_on_text("他顿了一下，自己先摇了摇头：「我知道那不一样。不是换个地方就好了。可我想不出别的办法。」")
+    $ lw_visual_on_text("他顿了一下，自己先摇了摇头：「我知道不一样。换个地方，也不见得就好了。可我想不出别的办法。」")
     $ assert renpy.showing("xuye tired") and not renpy.showing("xuye soft")
     "（D-083 自检 6：3-05 巡堤·许野·疲惫）"
     $ lw_visual_on_text("「行。」他说，「上回你说不想再那样待下去的时候，我就想过，你不一定肯走。」")
@@ -4195,7 +4195,7 @@ label lw_test_d083_start:
     $ lw_visual_on_text("「怕就对了。」她扯了扯嘴角，「我又不是铁打的。你也不是。」")
     $ assert renpy.showing("linxiulan soft") and not renpy.showing("linxiulan calm")
     "（D-083 自检 10：3-04 关着的门·林师傅·温和）"
-    $ lw_visual_on_text("「谁都有躺在床上起不来的时候。我这儿挂了三天牌，你就当我也歇了三天。歇够了，门就开了。你不用替我把门看着。」")
+    $ lw_visual_on_text("「我也有躺在床上起不来的时候。这三天牌挂着，你就当我也歇了三天。歇够了我自己会开门。不用你替我看门。」")
     $ assert renpy.showing("linxiulan calm")
     $ lw_test_audio_reset()
     $ lw_audio_on_label("ink_a3_04_tail")
@@ -4222,7 +4222,7 @@ label lw_test_d083_start:
     $ lw_voice_on_text("「那就再说。」他抬起头，「到时候你想回来，就回来。想换个地方，就去换个地方。反正不会比眼下更差。」")
     $ assert renpy.music.get_playing(channel="voice_ai") == "audio/voice/v_xu_a305_anyway.mp3"
     $ lw_stop_voice()
-    $ lw_voice_on_text("「姐不知道该怎么接你这句话。」她说，「姐想了两个月，想的都是怎么把这张表画得再细一点。姐没想到这一层。」")
+    $ lw_voice_on_text("「姐不知道该怎么接你这句话。」她说，「姐想了两个月，就想着把这张表再画细一点。这一层，姐没想到。」")
     $ assert renpy.music.get_playing(channel="voice_ai") == "audio/voice/v_shen_a307_dunno.mp3"
     $ lw_stop_voice()
     $ lw_voice_on_text("「姐天天打电话，天天问你打没打勾。姐以为是在帮你。」她笑了一下，笑得很短，「是不是把你逼得更紧了？」")
@@ -4543,7 +4543,7 @@ label lw_test_d086_start:
 
     # —— 2. 6 条新语音按台词原文触发 ——
     $ lw_stop_voice()
-    $ lw_voice_on_text("「行。先不贴。」她说得很干脆，说完又停了停，像在习惯这三个字，「姐拿回去，收在抽屉里。你要哪天想贴，你跟姐说。你不说，姐不贴。」")
+    $ lw_voice_on_text("「行。先不贴。」她说得很干脆，说完又停了停，像在习惯这三个字，「姐拿回去，收抽屉里。哪天你想贴了，跟姐说。你不说，姐不贴。」")
     $ assert renpy.music.get_playing(channel="voice_ai") == "audio/voice/v_shen_a403_nosheet.mp3", renpy.music.get_playing(channel="voice_ai")
     $ lw_stop_voice()
     $ lw_voice_on_text("「……成。」她点头，点得很慢，「姐等你消息。你不发，姐就不来。」")
@@ -4552,7 +4552,7 @@ label lw_test_d086_start:
     $ lw_voice_on_text("「我不问你在干嘛，也不问你这天过得怎么样。你就发一个字。我回一个字。证明一下今天这人还在，就行。」")
     $ assert renpy.music.get_playing(channel="voice_ai") == "audio/voice/v_xu_a402_explain.mp3"
     $ lw_stop_voice()
-    $ lw_voice_on_text("「我这边反正每天都在。你哪天想起来，发个‘在’，我就回。隔了三天、五天，都没关系。」")
+    $ lw_voice_on_text("「我这边反正每天都在。你哪天想起来了，发个‘在’就行。隔三天五天，都没事。」")
     $ assert renpy.music.get_playing(channel="voice_ai") == "audio/voice/v_xu_a402_always.mp3"
     $ lw_stop_voice()
     $ lw_voice_on_text("「你要是不想说话，就不说。坐着看外头也行。门口那点太阳，一会儿就晒到台阶上了。」")
@@ -4845,7 +4845,7 @@ label lw_test_d088_start:
     $ lw_visual_on_text("「你早说啊。」她说。声音不大，像是一下子没力气了，「你早跟姐说一句没做到，姐还能吃了你？你非要这么一格一格地糊弄姐。」")
     $ assert renpy.showing("shenqing tired"), [t for t in LW_VISUAL_CHAR_TAGS if renpy.showing(t)]
     $ lw_apply_scene_visual("a4_03")
-    $ lw_visual_on_text("「姐这周也累。」她说，「到你这门口，姐本来没想说这个。以前姐总觉着，姐得先把你这头按住了，姐这心里才有底。你要是不好，姐这个当姐的，就像哪儿做错了一样。」")
+    $ lw_visual_on_text("「姐这周也累。」她说，「到你这门口，姐本来没想说这个。以前姐总觉着，得先把你这头按住了，心里才有底。你要是不好，姐就像哪儿做错了一样。」")
     $ assert renpy.showing("shenqing tired")
     $ lw_stop_all_audio()
     return
@@ -4939,7 +4939,7 @@ label lw_test_d089_start:
     $ lw_voice_on_text("走到巷口，她在身后说了一句：「下回来，不用挑有活的时候。来坐也行。铺子里别的没有，板凳有。」")
     $ assert renpy.music.get_playing(channel="voice_ai") == "audio/voice/v_lin_a206_bench.mp3", renpy.music.get_playing(channel="voice_ai")
     $ lw_stop_voice()
-    $ lw_voice_on_text("「谁都有躺在床上起不来的时候。我这儿挂了三天牌，你就当我也歇了三天。歇够了，门就开了。你不用替我把门看着。」")
+    $ lw_voice_on_text("「我也有躺在床上起不来的时候。这三天牌挂着，你就当我也歇了三天。歇够了我自己会开门。不用你替我看门。」")
     $ assert renpy.music.get_playing(channel="voice_ai") == "audio/voice/v_lin_a304_doorwatch.mp3", renpy.music.get_playing(channel="voice_ai")
     $ lw_stop_voice()
     $ lw_voice_on_text("「穿坏了拿回来换。」")
@@ -5109,7 +5109,7 @@ label lw_test_d090_start:
 
     # —— 4. 新增表情 cue 抽检（林秀兰 / 沈青 / 许野 / 老吴）——
     $ lw_apply_scene_visual("a2_09")
-    $ lw_visual_on_text("缝纫机响了一阵，停了。她端起搪瓷缸子喝了口水，从袋子底下翻出一颗掉了漆的铜扣，托在手心里看了看：「这个还结实。旧东西，也有旧东西的用处。」")
+    $ lw_visual_on_text("缝纫机响了一阵，停了。她端起搪瓷缸子喝了口水，从袋子底下翻出一颗掉了漆的铜扣，托在手心里看了看：「这个还结实。擦擦还能用。」")
     $ assert renpy.showing("linxiulan soft"), [t for t in LW_VISUAL_CHAR_TAGS if renpy.showing(t)]
     $ lw_visual_on_text("姐姐笑了一声：「怎么你小姨分到最小的一只。」")
     $ assert renpy.showing("shenqing smile")
@@ -5557,7 +5557,7 @@ label lw_test_d093_start:
     $ _c = LW_VISUAL_TEXT_CUES
     $ assert _c["「你要不要接？」她问。"] == ("show", "linxiulan worried")
     $ assert _c["你站起来说走。林秀兰把你送到门口，说：「路上下雨就躲一躲，别淋着。」"] == ("show", "linxiulan worried")
-    $ assert _c["「一周来三天。上午九点到下午四点。按件算钱，一星期三四十块，多劳多得。先三个月。三个月以后，你要还想干，我们再谈。干不下去，也没什么。」"] == ("show", "linxiulan soft")
+    $ assert _c["「一周来三天。早上九点到下午四点。按件算，一礼拜三四十块，多劳多得。先干三个月，三个月以后你还想干，咱们再谈。干不下去，也没什么。」"] == ("show", "linxiulan soft")
     $ assert _c["「凉了就再倒。」林秀兰说了一句，低头接着捆她的报纸。"] == ("show", "linxiulan calm")
     $ assert _c["林师傅：「今儿铺子开着。路过就进来坐，不路过也没事。」"] == ("show", "linxiulan soft")
     $ assert _c["「我跟他们讲了，台子先别动。」林秀兰抬起眼皮看着你，「你要是想接，我给你留个头。」"] == ("show", "linxiulan stern")
@@ -5899,7 +5899,7 @@ label lw_test_d095_start:
     $ assert _v95["姐姐：「今天不问你。记得吃口饭。」"] == "audio/voice/v_shen_a309_food.mp3"
     $ assert _v95["过了一会儿，姐姐回：「好。风大，外套穿好。」没有问走了多久，没有问和谁，也没有问表。"] == "audio/voice/v_shen_a406_wind.mp3"
     $ assert _v95["林秀兰回得很短：“知道了。扣子放筐里。”"] == "audio/voice/v_lin_a408_buttons.mp3"
-    $ assert LW_AUDIO_MIX_DB["audio/voice/v_shen_a403_nosheet.mp3"] == -1.9
+    $ assert LW_AUDIO_MIX_DB["audio/voice/v_shen_a403_nosheet.mp3"] == -1.1
     $ assert LW_AUDIO_MIX_DB["audio/voice/v_shen_a403_waitmsg.mp3"] == -1.6
     $ lw_stop_voice()
     $ lw_voice_on_text("「来了。」他说。")
@@ -6032,7 +6032,7 @@ label lw_test_d096_start:
     $ assert LW_VISUAL_TEXT_CUES["「嗯！」姐姐应得很快，像怕你反悔，「姐信你。」"] == ("show", "shenqing smile")
     $ assert LW_VISUAL_TEXT_CUES["「中午吃了没？」她问，头也没抬。"] == ("show", "linxiulan soft")
     $ assert LW_VISUAL_TEXT_CUES["「小禾。」她开口了，声音有点哑，「姐问你一句。你打这些勾的时候……是不是想着，只要姐看了高兴，就能消停一点？」"] == ("show", "shenqing hurt")
-    $ assert LW_VISUAL_TEXT_CUES["「你怕姐失望，怕到连一句『没做到』都不敢说。」她低头看着那张表，声音慢下来，「姐这表画得越细，你就越不敢说。姐还当你是在跟姐配合。」"] == ("show", "shenqing tired")
+    $ assert LW_VISUAL_TEXT_CUES["「你怕姐失望，怕到连一句『没做到』都不敢说。」她低头看着那张表，声音慢下来，「表画得越细，你越不敢说。姐还当你是在配合。」"] == ("show", "shenqing tired")
     $ assert LW_VISUAL_TEXT_CUES["「你发‘在’，我回‘嗯’。哪天你发不了，就发‘今天不行’。我也回你一个‘嗯’。别的都不问。」"] == ("show", "xuye firm")
     $ assert LW_VISUAL_TEXT_CUES["「那今天不算。」他说，「从明天开始。十点前。我给你打个样。」"] == ("show", "xuye smile")
     $ assert LW_VISUAL_TEXT_CUES["「不贴了？」她问。"] == ("show", "shenqing worried")
@@ -6058,7 +6058,7 @@ label lw_test_d096_start:
     $ lw_apply_scene_visual("a3_07")
     $ lw_visual_on_text("「小禾。」她开口了，声音有点哑，「姐问你一句。你打这些勾的时候……是不是想着，只要姐看了高兴，就能消停一点？」")
     $ assert renpy.showing("shenqing hurt"), "shenqing hurt"
-    $ lw_visual_on_text("「你怕姐失望，怕到连一句『没做到』都不敢说。」她低头看着那张表，声音慢下来，「姐这表画得越细，你就越不敢说。姐还当你是在跟姐配合。」")
+    $ lw_visual_on_text("「你怕姐失望，怕到连一句『没做到』都不敢说。」她低头看着那张表，声音慢下来，「表画得越细，你越不敢说。姐还当你是在配合。」")
     $ assert renpy.showing("shenqing tired"), "shenqing tired"
     $ lw_apply_scene_visual("a4_02")
     $ lw_visual_on_text("「你发‘在’，我回‘嗯’。哪天你发不了，就发‘今天不行’。我也回你一个‘嗯’。别的都不问。」")
@@ -6553,7 +6553,7 @@ label lw_test_d099_start:
     $ assert LW_VISUAL_TEXT_CUES["「进来。帮我把这筐扣子分了。」"] == ("show", "linxiulan calm")
     $ assert LW_VISUAL_TEXT_CUES["「好不好的，我不也这么过了这些年。」"] == ("show", "linxiulan calm")
     $ assert LW_VISUAL_TEXT_CUES["「我就想，开半天也是开。开半天，下午回去躺着，谁也不欠谁的。」"] == ("show", "linxiulan soft")
-    $ assert LW_VISUAL_TEXT_CUES["「姐不知道该怎么接你这句话。」她说，「姐想了两个月，想的都是怎么把这张表画得再细一点。姐没想到这一层。」"] == ("show", "shenqing hurt")
+    $ assert LW_VISUAL_TEXT_CUES["「姐不知道该怎么接你这句话。」她说，「姐想了两个月，就想着把这张表再画细一点。这一层，姐没想到。」"] == ("show", "shenqing hurt")
     $ assert LW_VISUAL_TEXT_CUES["「你听姐说——」话到嘴边，她自己先顿住了，摆了摆手，「你看，又来了。姐不说了。」"] == ("show", "shenqing worried")
     $ assert LW_VISUAL_TEXT_CUES["「姐就不进去了。」她退后半步，「被单你记得铺上。窗户别老关着，太阳好的时候开一开。」"] == ("show", "shenqing warm")
     $ assert LW_VISUAL_TEXT_CUES["「你不想说就不说。我送你到巷口，到了你上去，我在这儿站一会儿再走。」"] == ("show", "shenqing warm")

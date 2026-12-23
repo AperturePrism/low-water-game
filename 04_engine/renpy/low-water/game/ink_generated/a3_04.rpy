@@ -1,4 +1,4 @@
-# GENERATED FROM 01_narrative/ink/act3/3-04-closed-door.ink sha256=aa0a7806f4888a237a319b6b3b15bc44425117a31b2f47112521ae8b2d3d435a — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
+# GENERATED FROM 01_narrative/ink/act3/3-04-closed-door.ink sha256=904813ff3fed89ef133ca3a9a5142f5249c72f015f5995c08fd23e1d566531b6 — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
 
 label ink_a3_04_scene_start:
     # tags: cw:01
@@ -158,7 +158,7 @@ label ink_a3_04_c_knock_2:
     "「你是怕我也倒了。」"
     "你没应声，握着那只杯子。"
     "「怕就对了。」她扯了扯嘴角，「我又不是铁打的。你也不是。」"
-    "「谁都有躺在床上起不来的时候。我这儿挂了三天牌，你就当我也歇了三天。歇够了，门就开了。你不用替我把门看着。」"
+    "「我也有躺在床上起不来的时候。这三天牌挂着，你就当我也歇了三天。歇够了我自己会开门。不用你替我看门。」"
     "她说完，就不再开口，伸手把桌上那团线头拨到一边。"
     "「扣子呢？」"
     "「带来了。」你从包里把蓝布包取出来，放在桌上。"

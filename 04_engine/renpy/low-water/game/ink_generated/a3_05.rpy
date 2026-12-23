@@ -1,4 +1,4 @@
-# GENERATED FROM 01_narrative/ink/act3/3-05-patrol.ink sha256=fd848e581cb16a4bae9c73ead5cdd262b7451749f5cf6f27b9548d9ce41f2df3 — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
+# GENERATED FROM 01_narrative/ink/act3/3-05-patrol.ink sha256=f2fe32b7ac7145b567d6dc957c88ce2aa763081dd9b0ce1ae6eea42225943827 — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
 
 label ink_a3_05_scene_start:
     # tags: cw:01
@@ -129,7 +129,7 @@ label ink_a3_05_talk:
     "「那就再说。」他抬起头，「到时候你想回来，就回来。想换个地方，就去换个地方。反正不会比眼下更差。」"
     "他说得很慢，像是一边想一边说。"
     if inkv_accuracy_B >= 2:
-        "他顿了一下，自己先摇了摇头：「我知道那不一样。不是换个地方就好了。可我想不出别的办法。」"
+        "他顿了一下，自己先摇了摇头：「我知道不一样。换个地方，也不见得就好了。可我想不出别的办法。」"
     else:
         "「换个地方，说不定能松快一点。」"
     "（你想说“好”。可你知道那不是你的答案。）"

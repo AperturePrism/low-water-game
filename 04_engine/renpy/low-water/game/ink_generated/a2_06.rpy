@@ -1,4 +1,4 @@
-# GENERATED FROM 01_narrative/ink/act2/2-06-chalk-line.ink sha256=bbaa0dbb202f1c297063ff69f1de03175cbf916494770d69af444fc240744f5c — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
+# GENERATED FROM 01_narrative/ink/act2/2-06-chalk-line.ink sha256=5aa44439a7abac8fe13177ed6ff689eded11410e8749fc144645657d09b151ac — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
 
 label ink_a2_06_scene_start:
     # tags: cw:01
@@ -55,7 +55,7 @@ label ink_a2_06_c_asked_later:
     "「后来有一天，我掀开窗帘看了一眼，巷子里有人出摊，有人买菜。我就想，再待下去，人要发霉了。第二天，我把这扇门开了。」"
     "「一天就开两个钟头。有人来就接活，没人来，我就坐在这儿晒太阳。实在起不来，就在门口挂块木牌，写‘今日休息’。谁问起来，就说腰疼。」"
     "她拿起蒲扇，在手里转了一下：「后来发现，待着也是待着，不如把店开着。」"
-    "她低头看了看手里的蒲扇：「没什么好的。就那么过。衣裳破了就补，人又不是衣裳。」"
+    "她低头看了看手里的蒲扇：「没什么好的。就那么过。衣裳破了就补。」"
     "她说完，把蒲扇往你这边扇了扇：「你分你的。黑的归黑的。」"
     jump ink_a2_06_tail
 
