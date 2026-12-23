@@ -1,4 +1,4 @@
-# GENERATED FROM 01_narrative/ink/act1/1-06-sunday-dinner.ink sha256=d6daf4ffd1ddd7e568b0516b433ae8551500956bb9dc4322ac69f477a618659f — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
+# GENERATED FROM 01_narrative/ink/act1/1-06-sunday-dinner.ink sha256=14378c8360b3aa791e868cbe6890c0a03ead999c401efff2d0e2513410596418 — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
 
 label ink_a1_06_scene_start:
     # tags: cw:01 cw:04
@@ -98,7 +98,7 @@ label ink_a1_06_a1_yes:
     "是一张恐龙贴纸。绿色的，背上长着一排刺。"
     "「这个是奖励。」她一本正经地说，「小姨今天有。」"
     "姐姐在旁边看着，笑着叹了口气，声音轻快了些：「看，苗苗都比你上心。」"
-    "赵磊也说：「那表先贴起来，慢慢来嘛。」"
+    "赵磊也说：「先贴上吧。吃饭吃饭。」"
     "你把左手平放在桌上。那张贴纸贴在虎口边，翘着一个角。"
     "其实你已经有点想走了。"
     "「姐，晚上我尽量早睡。」你说。"

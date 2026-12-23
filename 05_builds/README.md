@@ -1,6 +1,6 @@
 # 05_builds · 构建产物与运行说明
 
-版本：`v1.44`（`0.1.0-prototype`；**D-106 文本精修第一轮：12 场景 21 处叙述句去模板化 / 口语化（删解释句与「停了一下 / 顿了顿」类套话，改具体动作与日常物件；不改结构 / 变量 / 门槛 / 结局 / 选项 / 300 条表情换景 cue / 121 条语音 cue）+ ink 35 文件重编译 + 文档同步**；正文汉字 101,844 → **101,756**（−88）；lint EXIT=0（**3,741 dialogue blocks / 4,379 words / 120,580 characters / 143 menus / 82 images / 43 screens**），全量 **84 条用例 84/84 PASSED**（文本变更后截图基线已刷新）；manifest v0.51 verify_assets **453 项**通过 + 外部归档 6 项 / 失败 0；发行包 v1.44：mac + pc zip + APK 重建并校验）。D-099 前置轮见 §27、`00_docs/asset-manifest.md` §1.28 / §1.29；D-073 / D-084 边界不变：不送审、不发布试玩、不回收试玩反馈、未开始替换 AI 素材；第一幕 8 场 + 第二幕 9 场 + 第三幕 9 场 + 第四幕 8 场共 **33 场景 / 101,756 汉字 / 7 结局**｜生成日期：2026-12-22｜对应 `main`：D-106 提交（`git log`）
+版本：`v1.45`（`0.1.0-prototype`；**D-108 文本精修第二轮：7 场景 13 处对白去说明腔 / 过分工整 + 结局解释性旁白收紧（不动 300 条表情换景 cue / 121 条语音 cue；不改结构 / 变量 / 门槛 / 结局 / 选项）+ ink 35 文件重编译 + 文档同步**；正文汉字 101,756 → **101,630**（−126）；lint EXIT=0（**3,741 dialogue blocks / 4,379 words / 120,444 characters / 143 menus / 82 images / 43 screens**），清空截图基线后全量 **84 条用例 84/84 PASSED**；manifest v0.52 verify_assets **453 项**通过 + 外部归档 6 项 / 失败 0；发行包 v1.45：mac + pc zip + APK 重建并校验）。D-106 / D-107 前置轮见 §28、`00_docs/asset-manifest.md` §1.29 / §1.30；D-073 / D-084 边界不变：不送审、不发布试玩、不回收试玩反馈、未开始替换 AI 素材；第一幕 8 场 + 第二幕 9 场 + 第三幕 9 场 + 第四幕 8 场共 **33 场景 / 101,630 汉字 / 7 结局**｜生成日期：2026-12-23｜对应 `main`：D-108 提交（`git log`）
 
 > `05_builds/dist/` 下的 zip 为构建产物，按 `.gitignore` **不入 Git**（仅保留本 README / `.gitkeep`）。换机后按下方“重新构建”一条命令可复现。
 
@@ -8,9 +8,9 @@
 
 | 文件 | 大小（bytes） | SHA-256 | 说明 |
 |---|---|---|---|
-| `low-water-0.1.0-prototype-mac.zip` | 312255955 | `f66fcb1298d7480eac2c9380780028d47f3befbd74ddc98414b1885a14267705` | macOS 应用包 `low-water.app`（显示名「低水位」，应用图标 `icon.icns` + `window_icon.png`，未签名、未公证；**v1.44 由 D-106 文本重建**：1,984 entries，`testzip()` None；含 33 场景全量 + 126 条语音 / 31 条音频草稿 / 28 张立绘 / 52 张背景 PNG / 53 段 WebM 微动背景 / 300 条表情换景 cue，无 `testcases`；`Info.plist` 的 `CFBundleIdentifier` = `com.lowwater.game` / `CFBundleShortVersionString` = `0.1.0-prototype`；未签名，本机会话直接双击仍被 macOS Gatekeeper 拦截，首次打开请按 §2 macOS 第 2 步放行） |
-| `low-water-0.1.0-prototype-pc.zip` | 317252510 | `8ebc9e098a9ad1c83542e3edabcc94d868eed614baaaad2cb5952edc39709e11` | PC 包：Windows（`low-water.exe`，已嵌入 7 个尺寸的 `icon.ico`）+ Linux（`low-water.sh`）；**v1.44 由 D-106 文本重建**：2,000 entries，`testzip()` None；内容同 mac 包（D-106 12 场景新文本已入包；D-099 新增 5 张背景 + 5 段微动 + 6 条语音 + 12 条表情 cue 仍在包内）；未在 Windows / Linux 实机双击（PB-12 保留） |
-| `com.apertureprism.lowwater-0.1-release.apk` | 326714669 | `892314eea7bb0c87e44b6857eda9d66373e405c2532e112fe30327a7207c0ce9` | **Android 包（v1.44 由 D-106 文本重建，D-083 起接入）**：包名 `com.apertureprism.lowwater`、应用名「低水位」、versionName `0.1`、versionCode `1797952454`、minSdk 23 / targetSdk 36；704 entries，`testzip()` None；`apksigner verify` v1+v2+v3 通过；`aapt2 dump badging` 正常；包内 126 条语音 / 31 条音频草稿 / 28 张立绘 / 52 张背景 / 53 段 WebM；真机未测（PB-13，用户「APK 问题后面再测」）；本机调试签名（`CN=Low Water Demo`），未上架、未送审 |
+| `low-water-0.1.0-prototype-mac.zip` | 312254565 | `d3a28ad1636a9aea1fd73bff52e9ceafedebb4e4fb81434f35d68f067b36e8b3` | macOS 应用包 `low-water.app`（显示名「低水位」，应用图标 `icon.icns` + `window_icon.png`，未签名、未公证；**v1.45 由 D-108 文本重建**：1,984 entries，`testzip()` None；含 33 场景全量 + 126 条语音 / 31 条音频草稿 / 28 张立绘 / 52 张背景 PNG / 53 段 WebM 微动背景 / 300 条表情换景 cue，无 `testcases`；`Info.plist` 的 `CFBundleIdentifier` = `com.lowwater.game` / `CFBundleShortVersionString` = `0.1.0-prototype`；未签名，本机会话直接双击仍被 macOS Gatekeeper 拦截，首次打开请按 §2 macOS 第 2 步放行） |
+| `low-water-0.1.0-prototype-pc.zip` | 317251452 | `bffd91ec7ccb861990e6ea19936591fcb7ae7890715dcb9a3dca13749e2bd63b` | PC 包：Windows（`low-water.exe`，已嵌入 7 个尺寸的 `icon.ico`）+ Linux（`low-water.sh`）；**v1.45 由 D-108 文本重建**：2,000 entries，`testzip()` None；内容同 mac 包（D-108 7 场景 13 处新文本已入包；D-099 5 张背景 + 5 段微动 + 6 条语音 + 12 条表情 cue 仍在包内）；未在 Windows / Linux 实机双击（PB-12 保留） |
+| `com.apertureprism.lowwater-0.1-release.apk` | 326713688 | `7ad6d8fcd2fb1b16a88b0f09b6914febc99ce098b981a881d09fab75d05c3ded` | **Android 包（v1.45 由 D-108 文本重建，D-083 起接入）**：包名 `com.apertureprism.lowwater`、应用名「低水位」、versionName `0.1`、versionCode `1798003383`、minSdk 23 / targetSdk 36；704 entries，`testzip()` None；`apksigner verify` v1+v2+v3 通过；`aapt2 dump badging` 正常；包内 126 条语音 / 31 条音频草稿 / 28 张立绘 / 52 张背景 / 53 段 WebM；真机未测（PB-13，用户「APK 问题后面再测」）；本机调试签名（`CN=Low Water Demo`），未上架、未送审 |
 
 校验命令（macOS）：
 
@@ -367,6 +367,19 @@ done
   - `com.apertureprism.lowwater-0.1-release.apk` 326,714,669 B `892314eea7bb0c87e44b6857eda9d66373e405c2532e112fe30327a7207c0ce9`（704 entries，`testzip()` None；versionCode `1797952454`，versionName `0.1`；`apksigner verify` v1+v2+v3 通过；`aapt2 dump badging` 正常）。
 - 边界：不送审、不发布试玩、不回收试玩反馈、未开始替换 AI 素材（D-073 / D-084）；未改 ink 结构 / 变量 / 门槛 / 结局；未新增 / 未替换素材；未做人工听审（V-04 挂起），PB-12 / PB-13 未测。
 
+## 29. v1.45（D-108：文本精修第二轮——7 场景 13 处对白去说明腔 / 去格言化 + 结局解释性旁白收紧 + ink 重编译 + v1.45 三端包）
+
+- 触发：用户「待决定决策和下一轮建议都按你的建议往下做」→ 按 D-107 下一轮建议做文本精修第二轮，重点处理对白里的说明腔 / 过分工整与少量结局段解释性旁白；不改结构 / 变量 / 门槛 / 结局 / 选项，不动 300 条表情换景 cue 与 121 条语音 cue。
+- 文本精修（7 文件 13 处：对白 8 / 叙述 5）：`1-06`（1）/ `2-04`（1）/ `3-03`（1）/ `4-03`（1）/ `4-05`（4）/ `4-06`（2）/ `4-07`（3）；逐条见 `00_docs/decision-log.md` D-108。正文汉字 101,756 → **101,630**（−126）。
+- 编译：`node 04_engine/tools/ink_build.mjs` 35 文件全部通过，重生成对应 JSON / `ink_generated/*.rpy` / `meta.json` / `ink_vars.rpy` / `sources.json`；`ink_check.mjs` 0 失败；lint EXIT=0（3,741 dialogue blocks / 4,379 words / 120,444 characters / 143 menus / 82 images / 43 screens）。
+- 测试 / 校验：清空 `tests/screenshots/` 并重建基线后正常比对模式全量 **84/84 PASSED / 0 失败**（`/tmp/lw_d108_full_results.txt`）；manifest v0.52 更新 25 行 hash/size（§1.30），`verify_assets.py --quiet` **453 项通过 / 外部归档 6 项 / 失败 0**；未新增 / 未替换图像、音频或视频素材。
+- 包（v1.45 三包重建）：
+  - `low-water-0.1.0-prototype-mac.zip` 312,254,565 B `d3a28ad1636a9aea1fd73bff52e9ceafedebb4e4fb81434f35d68f067b36e8b3`（1,984 entries，`testzip()` None）。
+  - `low-water-0.1.0-prototype-pc.zip` 317,251,452 B `bffd91ec7ccb861990e6ea19936591fcb7ae7890715dcb9a3dca13749e2bd63b`（2,000 entries，`testzip()` None）。
+  - `com.apertureprism.lowwater-0.1-release.apk` 326,713,688 B `7ad6d8fcd2fb1b16a88b0f09b6914febc99ce098b981a881d09fab75d05c3ded`（704 entries，`testzip()` None；versionCode `1798003383`，versionName `0.1`；`apksigner verify` v1+v2+v3 通过；`aapt2 dump badging` 正常）。
+- 边界：不送审、不发布试玩、不回收试玩反馈、未开始替换 AI 素材（D-073 / D-084）；未改 ink 结构 / 变量 / 门槛 / 结局；未新增 / 未替换素材；未做人工听审（V-04 挂起），PB-12 / PB-13 未测。
+
+
 | 版本 | 日期 | 变更 |
 |---|---|---|
 | v1.0 | 2026-12-19 | 首版：macOS 与 PC（Windows + Linux）原型包、校验和、运行与重建说明、验收摘要、待确认项 |
@@ -414,3 +427,4 @@ done
 | v1.42 | 2026-12-22 | D-098 素材打磨第十八轮：新增老吴第 7 张表情立绘 `ch_laowu_firm`（立绘 27 → 28，老吴 6 → 7，四角色各 7 张；NA-434）+ 6 条老吴高光语音（1-02 三条 / 3-01 三条，NA-435～NA-440；语音 114 → 120，`LW_VOICE_TEXT_CUES` 109 → 115，`LW_AUDIO_MIX_DB` 145 → 151；120/120 有效峰值 ≤ −0.5 dBFS、有效响度 −20.2～−16.7 LUFS）+ 12 条重点台词表情 cue 与 1 条既有 cue 重挂（`LW_VISUAL_TEXT_CUES` 276 → 288：show 277 / hide 2 / bg 9；3-01[23] `laowu soft` → `laowu firm`）+ 听审清单 `03_audio/voice-listening-checklist-d098.md`（120 条 + P1 29 条）；新增 t83 `lw_t83_d098_polish`（截图 219～224），同步 t72 显示断言；全量 **83/83 PASSED**、lint EXIT=0（3,732 blocks / 4,319 words / 120,324 chars / 77 images）、verify_assets 437 项通过 + 外部归档 6 项 / 0 失败（manifest v0.49）；新校验和（mac `a5c116e6d301…` 295,029,396 B / 1,968 entries，pc `7ffb4ce0dfb6…` 300,027,029 B / 1,984 entries，APK `d2d0c0989d21…` 309,455,786 B / 688 entries，versionCode 1797945436） |
 | v1.43 | 2026-12-22 | D-099 素材打磨第十九轮：5 组高频默认背景专属化（5 张 PNG + 5 段微动 WebM；背景 PNG 47 → 52 / 定义 48 → 53 / WebM 48 → 53；`LW_VISUAL_BG` 5 键换新、唯一背景 27 → 32）+ 6 条语音（语音 120 → 126，`LW_VOICE_TEXT_CUES` 115 → 121，`LW_AUDIO_MIX_DB` 151 → 157）+ 12 条重点台词表情 cue（`LW_VISUAL_TEXT_CUES` 288 → 300：show 289 / hide 2 / bg 9）+ 听审清单 `voice-listening-checklist-d099.md`（126 条 + P1 35）+ 新增 t84（截图 225～234）并适配 t31 / t37 / t45 / t73 / t77 / t79 背景断言；lint EXIT=0（3,742 blocks / 4,379 words / 120,665 chars / 82 images）、全量 **84/84 PASSED**、manifest v0.50 verify_assets 453 项通过 / 0 失败；新校验和（mac `b34d81f8…` 312,255,725 B / 1,984 entries，pc `0b9bfca4…` 317,253,257 B / 2,000 entries，APK `83a2e9e7…` 326,714,787 B / 704 entries，versionCode 1797948298） |
 | v1.44 | 2026-12-22 | D-106 文本精修第一轮：12 场景 21 处叙述句去模板化 / 口语化（不改结构 / 变量 / 门槛 / 结局 / 选项 / 300 条表情换景 cue / 121 条语音 cue）；ink 35 文件重编译，正文汉字 101,844 → 101,756（−88）；lint EXIT=0（3,741 blocks / 4,379 words / 120,580 chars / 82 images）、全量 **84/84 PASSED**（截图基线已刷新）、verify_assets 453 项通过 / 外部归档 6 项 / 0 失败（manifest v0.51）；新校验和（mac `f66fcb12…` 312,255,955 B / 1,984 entries，pc `8ebc9e09…` 317,252,510 B / 2,000 entries，APK `892314ee…` 326,714,669 B / 704 entries，versionCode 1797952454） |
+| v1.45 | 2026-12-23 | D-108 文本精修第二轮：7 场景 13 处改写（对白 8 / 叙述 5：`1-06` / `2-04` / `3-03` / `4-03` / `4-05` ×4 / `4-06` ×2 / `4-07` ×3；不改结构 / 变量 / 门槛 / 结局 / 选项 / 300 条表情换景 cue / 121 条语音 cue）；ink 35 文件重编译，正文汉字 101,756 → 101,630（−126）；lint EXIT=0（3,741 blocks / 4,379 words / 120,444 chars / 82 images）、清空截图基线后全量 **84/84 PASSED**、verify_assets 453 项通过 / 外部归档 6 项 / 0 失败（manifest v0.52）；新校验和（mac `d3a28ad1…` 312,254,565 B / 1,984 entries，pc `bffd91ec…` 317,251,452 B / 2,000 entries，APK `7ad6d8fc…` 326,713,688 B / 704 entries，versionCode 1798003383） |

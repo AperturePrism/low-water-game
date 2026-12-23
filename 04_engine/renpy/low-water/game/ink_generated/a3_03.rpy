@@ -1,4 +1,4 @@
-# GENERATED FROM 01_narrative/ink/act3/3-03-four-days.ink sha256=13b69370e14a2a9bf72f5497d666fdeec8f7541114c33728f4a63bedd9d8be56 — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
+# GENERATED FROM 01_narrative/ink/act3/3-03-four-days.ink sha256=3c4455fd1431162c3b94ddcb658523d08ad12b804ffcb1db2da150e8fc99b8c4 — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
 
 label ink_a3_03_scene_start:
     # tags: cw:01 cw:07
@@ -154,7 +154,7 @@ label ink_a3_03_b_honest_2:
     "他把手柄搁到茶几上，坐起来一点，看了你一会儿。他下巴上是一层青胡茬，眼睛底下有点青。窗帘缝里漏进来的那一条光，落在他半边脸上。"
     "「你怕的不是我这儿。」他说，「你是怕再待下去，窗帘就拉不开了。」"
     "你没有说话。嗓子发紧。"
-    "「我前天晚上就想说这个了。」他挠了挠后脑勺，「又觉得，这话轮不着我说。我自己也在这屋里耗着，说这话，像骂自己。」"
+    "「我前天晚上就想说。」他挠了挠后脑勺，「又觉得轮不着我说。我自己也在这屋里耗着，说这话，像骂自己。」"
     "他站起来，把门后那把伞拿下来，递到你手里。"
     "「回去吧。」他说，「我这儿又不是搬走。面还有，想吃就过来。」"
     "「不用回我消息。」他补了一句，「灯我照旧亮着。」"

@@ -1,4 +1,4 @@
-# GENERATED FROM 01_narrative/ink/act2/2-04-nickname.ink sha256=ca52703239da05f16be07a19e412932e36a12b9287396cbb44c54ee242eb7e22 — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
+# GENERATED FROM 01_narrative/ink/act2/2-04-nickname.ink sha256=4a7183c3fc1c55f278d23c049a0f7640be083b224f67a02712203d32f1493607 — 勿手改本文件；改 ink 后运行 04_engine/tools/ink_build.mjs 重新生成
 
 label ink_a2_04_scene_start:
     # tags: cw:01
@@ -50,7 +50,7 @@ label ink_a2_04_scene_start:
     "「你什么时候……”"
     "「说了三年了。」他自己先笑了，「我知道。去年是去年，前年是前年。」"
     "「那今年呢？」"
-    "「今年算去年的话，明年也算。」他转头看你，「别这么看我。我就是随口一说。」"
+    "「今年？今年还没过完呢。」他转头看你，「别这么看我。我就是随口一说。」"
     "「哦。」"
     "巷子深处，不知谁家的电视还开着，声音混在风里，一会儿有一会儿没有。"
     "又坐了一会儿，你打了个哈欠。他站起来收拾桌上的螺壳："
