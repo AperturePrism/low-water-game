@@ -413,6 +413,22 @@ done
   - `com.apertureprism.lowwater-0.1-release.apk` 334,144,699 B `6693707a97513bbb158ee4bf4485e10e408d86adb528dd1871d2e763fc49c1b5`（712 entries，`testzip()` None；versionCode `1798092338`，versionName `0.1`；`apksigner verify` 通过，证书 `CN=Low Water Demo`；`aapt2 dump badging` 正常，minSdk 23 / targetSdk 36）。
 - 边界：不送审、不发布试玩、不回收试玩反馈、未开始替换 AI 素材（D-073 / D-084）；未改 ink 结构 / 变量 / 门槛 / 结局（前引为零变量场景，不参与结算）；未做人工听审（V-04 挂起），PB-12 / PB-13 未测。
 
+## 32. v1.48（D-111：人物卡语音 4 条 + 1.5 秒推近 + 剧本全文导出 + v1.48 三端包）
+
+- 触发：用户「按你的建议继续往下做 然后把完整故事线和所有对话台词保存出来 我看看现在的对话能怎么优化」→ 落实 D-110 遗留建议的①人物卡语音、②入场推近；同时新增只读导出工具，把 35 段剧本导成可通读的 Markdown，并附一份对话优化工作单。
+- 人物卡语音 4 条（NA-467～NA-470）：沈青「按这个来。别自己乱改。」/ 许野「补好了。」/ 林秀兰「掉了自己钉。别拿别针别着，扎人。」/ 老吴「书放对了就行。」。`audio_to_audio_plus` 沿用各角色既有虚构合成音色（不克隆真人）→ `loudnorm=I=-16:TP=-1.5:LRA=11` + `alimiter=limit=0.79:level=false` → 44.1 kHz 单声道 96 kbps；实测 −16.2 / −18.8 / −16.6 / −16.1 LUFS，真峰值 ≤ −0.7 dBTP；许野 0.59 s 短句补 −2.5 dB。四条并入 `LW_AUDIO_MIX_DB`（157 → 161），受 SET-22 控制；**沈禾第 1 张卡不配音**，避免把「你」客体化。
+- 1.5 秒推近：`cast_intro.rpy` 静物改为 420×525 `viewport`（child 440×550），`lw_cast_push` 用 1.5 s ease 把 `xoffset / yoffset` 推到 −9 / −11；`lw_cast_push_still` 为末帧静帧，`persistent.lw_reduce_motion` 时直接使用。`on "show" / "hide"` 起停 `voice_ai`，翻页按钮同时切语音。
+- 导出：新增 `04_engine/tools/export_script.py`（NA-471，只读 `01_narrative/ink/`），产出 `01_narrative/exports/low-water-full-script-2026-12-24.md`（454,588 B / 6,266 行）：故事线总览 + 35 段场景索引 + 台词全文（`◇` 选项、`〔结算〕`、`〔条件〕`、`▸` 节点）+ 审读用法建议；全量导出 108,447 汉字（含所有分支；正片主文口径 103,434）。
+- 对话优化工作单：`01_narrative/exports/dialogue-review-notes-2026-12-24.md`（3-02 同句三次、`不是……，是……` 11 处留 5 改 6、`停了一下` 39 次的按场景处理、`有点` 113 次的密度控制）；只是建议，未改任何 ink。
+- 测试：`lw_test_d110_data` 增 3 条人物卡语音断言；t85 人物卡截图等待 0.5 → 1.7 s；9 处 `LW_AUDIO_MIX_DB` 断言 157 → 161、4 处语音条目断言 126 → 130。首轮三条历史截图 FAIL（t02 / t03 / t08）经逐像素比对确认是 `Movie` 背景（`bg04_room_night_loop.webm`）跨轮取帧漂移（PSNR 30.5 / 31.7 dB、全画面纹理差异），非本轮代码回归；按项目惯例清空 `tests/screenshots/` 重建基线后全量 **86/86 PASSED / 0 失败**（`/tmp/lw_d111_full3_results.txt`）。跨轮重复比对仍会因视频背景取帧不同而偶发 FAIL，后续自动化应以「清空基线 → 跑一轮」为准，或另立「截图稳定化」任务。
+- 编译 / lint：ink 未改文本（仍 36 文件），lint EXIT=0（**3,814 dialogue blocks / 4,455 words / 122,474 characters / 150 menus / 82 images / 45 screens**）。
+- 校验：manifest v0.55（v0.54 降为历史），`verify_assets.py --quiet` **468 项通过 / 外部归档 6 项 / 失败 0**。
+- 包（v1.48 三包重建）：
+  - `low-water-0.1.0-prototype-mac.zip` 319,812,650 B `773f8131ff9d2a059c602f3d54286c50224fcc5fbde10e7c8173b42edf3ea681`（1,999 entries，`testzip()` None；包内 4 条人物卡语音与 5 张人物卡静物均存在）。
+  - `low-water-0.1.0-prototype-pc.zip` 324,810,124 B `977f79e20f054872281813e58c72ac4610f0585250f43d47d93639e5f570dc2d`（2,015 entries，`testzip()` None）。
+  - `com.apertureprism.lowwater-0.1-release.apk` 334,272,367 B `e91d83cf7b15e9fbe58f86ae04e1ef53a871ccba3ea95a8a7e2e5f94acd0e4b3`（716 entries，`testzip()` None；versionCode `1798113518`，versionName `0.1`；`apksigner verify` v1+v2+v3 通过，证书 `CN=Low Water Demo`；`aapt2 dump badging` 正常，minSdk 23 / targetSdk 36）。
+- 边界：不送审、不发布试玩、不回收试玩反馈、未开始替换 AI 素材（D-073 / D-084）；未改 ink 文本 / 变量 / 门槛 / 结局；四条人物卡语音未做人工听审（V-04 挂起），PB-12 / PB-13 未测。
+
 | 版本 | 日期 | 变更 |
 |---|---|---|
 | v1.0 | 2026-12-19 | 首版：macOS 与 PC（Windows + Linux）原型包、校验和、运行与重建说明、验收摘要、待确认项 |
@@ -463,3 +479,4 @@ done
 | v1.45 | 2026-12-23 | D-108 文本精修第二轮：7 场景 13 处改写（对白 8 / 叙述 5：`1-06` / `2-04` / `3-03` / `4-03` / `4-05` ×4 / `4-06` ×2 / `4-07` ×3；不改结构 / 变量 / 门槛 / 结局 / 选项 / 300 条表情换景 cue / 121 条语音 cue）；ink 35 文件重编译，正文汉字 101,756 → 101,630（−126）；lint EXIT=0（3,741 blocks / 4,379 words / 120,444 chars / 82 images）、清空截图基线后全量 **84/84 PASSED**、verify_assets 453 项通过 / 外部归档 6 项 / 0 失败（manifest v0.52）；新校验和（mac `d3a28ad1…` 312,254,565 B / 1,984 entries，pc `bffd91ec…` 317,251,452 B / 2,000 entries，APK `7ad6d8fc…` 326,713,688 B / 704 entries，versionCode 1798003383） |
 | v1.46 | 2026-12-23 | D-109 文本精修第三轮：8 场景 10 处关键说明腔对白收紧（`2-06` / `2-09` / `3-04` / `3-05` / `3-07` ×2 / `4-02` / `4-03` ×2 / `4-04`；不改结构 / 变量 / 门槛 / 结局 / 选项 / 300 条表情换景 cue，不改语音 cue 数量）；同步 9 条视觉 cue 键 / 5 条语音原文键与增益 / 10 处断言 + 混音断言；5 条语音重生成（NA-276 / NA-285 / NA-306 / NA-309 / NA-355，`03_audio/audio-qa-d109.md`）；ink 35 文件重编译，正文汉字 101,630 → 101,595（−35）；lint EXIT=0（3,741 blocks / 4,379 words / 120,404 chars / 82 images）、清空截图基线后全量 **84/84 PASSED**、verify_assets 453 项通过 / 外部归档 6 项 / 0 失败（manifest v0.53）；新校验和（mac `b8125469…` 312,117,314 B / 1,984 entries，pc `bf927bc6…` 317,113,851 B / 2,000 entries，APK `683f15f0…` 326,565,368 B / 704 entries，versionCode 1798015590）；更正 D-108 语音 cue 口径 |
 | v1.47 | 2026-12-24 | D-110 前引 0-00《四样东西》+ 人物介绍过场：新增零变量前引（1,839 汉字 / 22 knots / 14 choices）与 `systems/cast_intro.rpy`（五人卡 + 前引标题卡 + 水位线动效 + 减少动效静帧）+ 5 张人物卡静物（NA-462～NA-466）+ SET-23 + 主菜单 / 快捷栏「人物」入口；ink **36 文件**重编译，正文汉字 101,595 → 103,434；lint EXIT=0（3,814 blocks / 4,455 words / 122,474 chars / 82 images / 45 screens）；新增 t85 / t86，全量 **86/86 PASSED**（并修 t73–t84 的 `LW_VISUAL_BG` 计数 35 → 36）；verify_assets **463 项**通过 / 外部归档 6 项 / 0 失败（manifest v0.54）；新校验和（mac `79c28de2…` 319,699,760 B / 1,995 entries，pc `2cd115c8…` 324,696,262 B / 2,011 entries，APK `6693707a…` 334,144,699 B / 712 entries，versionCode 1798092338） |
+| v1.48 | 2026-12-24 | D-111 人物卡语音 4 条 + 1.5 秒推近 + 剧本全文导出：语音 126 → 130（`LW_AUDIO_MIX_DB` 157 → 161），人物卡 420×525 视口 + 1.5 s 缓推（减少动效取末帧），`export_script.py` 导出 454,588 B 全文（35 段 / 108,447 汉字）+ 对话优化工作单；t85 截图等待 1.7 s、9 处混音与 4 处语音断言同步；清空基线后全量 86/86 PASSED；verify_assets 468 项通过（manifest v0.55）；v1.48 三端包（mac `773f8131…` 319,812,650 B / pc `977f79e2…` 324,810,124 B / APK `e91d83cf…` 334,272,367 B，versionCode 1798113518） |

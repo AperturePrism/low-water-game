@@ -18,6 +18,7 @@ define LW_CAST = [
         "body": "三点四十会醒。醒了就坐着，等天亮，等闹钟。她记水位：一页一天，画一道横线，横线下面有时候写一句，有时候不写。",
         "quote": "「还好。」",
         "image": "images/cast/cast_04_shen_gauge.png",
+        "voice": None,
     },
     {
         "tag": "姐姐",
@@ -27,6 +28,7 @@ define LW_CAST = [
         "body": "她把担心做成表格：几点起，几点睡，一天走二十分钟。她真的相信，照着做，你就会好起来。她不是不爱你——她只是只有这一种办法。",
         "quote": "「按这个来。别自己乱改。」",
         "image": "images/cast/cast_01_sister_table.png",
+        "voice": "audio/voice/v_shen_cast_table.mp3",
     },
     {
         "tag": "对门",
@@ -36,6 +38,7 @@ define LW_CAST = [
         "body": "一楼，门口常年一地零件。他不问你昨晚几点睡，也不劝你早点睡。你坐在他门口的小板凳上，他就把收音机拧小一点——两个人可以一整晚不说话。",
         "quote": "「补好了。」",
         "image": "images/cast/cast_02_xuye_tube.png",
+        "voice": "audio/voice/v_xu_cast_tube.mp3",
     },
     {
         "tag": "堤下街",
@@ -45,6 +48,7 @@ define LW_CAST = [
         "body": "铺子开了二十六年。她自己的手也抖，抖的时候就停下来，等它不抖了再穿针。她从不劝你想开点，只把要做的活儿说清楚。",
         "quote": "「掉了自己钉。别拿别针别着，扎人。」",
         "image": "images/cast/cast_03_lin_buttons.png",
+        "voice": "audio/voice/v_lin_cast_buttons.mp3",
     },
     {
         "tag": "图书馆",
@@ -54,6 +58,7 @@ define LW_CAST = [
         "body": "考核、检查、加班，他都替你挡在门外。他只要求一件事：书放对。做错了，他说「下回注意」，然后就没有下回了。",
         "quote": "「书放对了就行。」",
         "image": "images/cast/cast_05_wu_cards.png",
+        "voice": "audio/voice/v_wu_cast_cards.mp3",
     },
 ]
 
@@ -70,6 +75,16 @@ transform lw_cast_rule_grow:
 
 transform lw_cast_still:
     alpha 1.0
+
+# D-111：静物 1.5 秒极缓推近（在一个 420×525 的 viewport 内裁切，不越界）
+transform lw_cast_push:
+    xoffset 0
+    yoffset 0
+    ease 1.5 xoffset -9 yoffset -11
+
+transform lw_cast_push_still:
+    xoffset -9
+    yoffset -11
 
 
 init python:
@@ -88,6 +103,26 @@ init python:
 
     def lw_cast_count():
         return len(LW_CAST)
+
+    def lw_cast_push_motion():
+        """推近动效；减少动效开启时直接用末帧静帧。"""
+        if getattr(persistent, "lw_reduce_motion", False):
+            return lw_cast_push_still
+        return lw_cast_push
+
+    def lw_cast_voice_for(i):
+        """翻到第 i 张卡时播放这一句（SET-22 关闭时不播）。"""
+        try:
+            idx = int(i) % len(LW_CAST)
+            lw_play_voice(LW_CAST[idx].get("voice"))
+        except Exception:
+            pass
+
+    def lw_cast_stop_voice():
+        try:
+            renpy.music.stop(channel="voice_ai", fadeout=0.3)
+        except Exception:
+            pass
 
 
 # ---------------------------------------------------------------------------
@@ -135,14 +170,25 @@ screen lw_cast_intro(from_menu=False):
     $ _c = LW_CAST[idx]
     $ _n = len(LW_CAST)
 
+    on "show" action Function(lw_cast_voice_for, 0)
+    on "hide" action Function(lw_cast_stop_voice)
+
     add Solid(LW_WATER_DEEP)
 
     # 右：物件静物（AI 临时素材，见 asset-manifest）
-    add _c["image"]:
+    # 420×525 视口内放 440×550 的图，1.5 秒极缓推近后停住（减少动效时直接末帧）
+    viewport:
         xpos 806
         ypos 64
         xysize (420, 525)
-        at lw_cast_fade()
+        mousewheel False
+        draggable False
+        scrollbars None
+        child_size (440, 550)
+
+        add _c["image"]:
+            xysize (440, 550)
+            at lw_cast_push_motion()
 
     add Solid(LW_WATER_RULE) xpos 806 ypos 64 xsize 420 ysize 1
     add Solid(LW_WATER_RULE) xpos 806 ypos 589 xsize 420 ysize 1
@@ -176,9 +222,9 @@ screen lw_cast_intro(from_menu=False):
         ypos 626
         spacing 16
 
-        textbutton "上一个" action SetScreenVariable("idx", (idx - 1) % _n) style "lw_button" sensitive (idx > 0)
+        textbutton "上一个" action [SetScreenVariable("idx", (idx - 1) % _n), Function(lw_cast_voice_for, (idx - 1) % _n)] style "lw_button" sensitive (idx > 0)
         if idx < _n - 1:
-            textbutton "下一个" action SetScreenVariable("idx", idx + 1) style "lw_button"
+            textbutton "下一个" action [SetScreenVariable("idx", idx + 1), Function(lw_cast_voice_for, idx + 1)] style "lw_button"
         else:
             textbutton "开始" action (Hide("lw_cast_intro") if from_menu else Return("done")) style "lw_button"
 

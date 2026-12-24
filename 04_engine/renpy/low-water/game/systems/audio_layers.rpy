@@ -641,6 +641,11 @@ init 1 python:
     # 实测（ebur128，2026-12-20）与目标：
     #   BGM -23 LUFS（BGM-C 的 L1/L2 保持原有 1.1 dB 层差） / 环境 -25 LUFS / 音效 -22 LUFS / 语音 -17 LUFS
     LW_AUDIO_MIX_DB = {
+        # D-111 人物卡语音（已按 loudnorm+limiter 处理，混音不再加减）
+        "audio/voice/v_shen_cast_table.mp3": 0.0,
+        "audio/voice/v_xu_cast_tube.mp3": 0.0,
+        "audio/voice/v_lin_cast_buttons.mp3": 0.0,
+        "audio/voice/v_wu_cast_cards.mp3": 0.0,
         "audio/drafts/bgm_dike_a_draft.mp3": -2.7,        # -20.3 → -23.0
         "audio/drafts/bgm_rel_b_draft.mp3": -3.1,         # -19.9 → -23.0
         "audio/drafts/bgm_night_low_l1_draft.mp3": 0.9,   # -23.9 → -23.0

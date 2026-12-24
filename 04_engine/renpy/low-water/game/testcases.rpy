@@ -5200,7 +5200,7 @@ label lw_test_d091_start:
     # —— 1. 计数与可加载 ——
     $ assert len(LW_VISUAL_TEXT_CUES) == 300, len(LW_VISUAL_TEXT_CUES)
     $ assert len(LW_VOICE_TEXT_CUES) == 121, len(LW_VOICE_TEXT_CUES)
-    $ assert len(LW_AUDIO_MIX_DB) == 157, len(LW_AUDIO_MIX_DB)
+    $ assert len(LW_AUDIO_MIX_DB) == 161, len(LW_AUDIO_MIX_DB)
     $ assert renpy.loadable("images/chars/ch_linxiulan_tired.png")
     $ assert renpy.loadable("images/chars/ch_xuye_worried.png")
     $ _n = ("v_lin_a401_rested", "v_lin_a404_shop", "v_shen_a106_nottable", "v_xu_a207_notcurtain", "v_xu_a402_guard", "v_xu_a402_dark")
@@ -5352,7 +5352,7 @@ label lw_test_d092_start:
     # —— 1. 计数与可加载 ——
     $ assert len(LW_VISUAL_TEXT_CUES) == 300, len(LW_VISUAL_TEXT_CUES)
     $ assert len(LW_VOICE_TEXT_CUES) == 121, len(LW_VOICE_TEXT_CUES)
-    $ assert len(LW_AUDIO_MIX_DB) == 157, len(LW_AUDIO_MIX_DB)
+    $ assert len(LW_AUDIO_MIX_DB) == 161, len(LW_AUDIO_MIX_DB)
     $ _bg = ("bg_02c_library_rain", "bg_04f_room_overcast", "bg_05f_alley_stall_night", "bg_08j_tailor_dryclean", "bg_08k_tailor_halfempty", "bg_11i_dike_steps_night")
     $ assert all(renpy.loadable("images/bg/" + n + ".png") for n in _bg)
     $ _wm = ("bg02c_library_rain_loop", "bg04f_room_overcast_loop", "bg05f_alley_stall_night_loop", "bg08j_tailor_dryclean_loop", "bg08k_tailor_halfempty_loop", "bg11i_dike_steps_night_loop")
@@ -5546,7 +5546,7 @@ label lw_test_d093_start:
     # —— 1. 计数与可加载 ——
     $ assert len(LW_VISUAL_TEXT_CUES) == 300, len(LW_VISUAL_TEXT_CUES)
     $ assert len(LW_VOICE_TEXT_CUES) == 121, len(LW_VOICE_TEXT_CUES)
-    $ assert len(LW_AUDIO_MIX_DB) == 157, len(LW_AUDIO_MIX_DB)
+    $ assert len(LW_AUDIO_MIX_DB) == 161, len(LW_AUDIO_MIX_DB)
     $ assert renpy.loadable("images/chars/ch_linxiulan_worried.png")
     $ assert renpy.loadable("images/chars/ch_xuye_firm.png")
     $ _n = ("v_lin_a404_close", "v_lin_a404_ask", "v_lin_a404_rain", "v_xu_a402_min", "v_xu_a405_eat", "v_xu_a402_sample")
@@ -5675,7 +5675,7 @@ label lw_test_d094_start:
     $ assert sum(1 for v in LW_VISUAL_TEXT_CUES.values() if v[0] == "bg") == 9
     $ assert all(v[0] in ("show", "hide", "bg") for v in LW_VISUAL_TEXT_CUES.values())
     $ assert len(LW_VOICE_TEXT_CUES) == 121, len(LW_VOICE_TEXT_CUES)
-    $ assert len(LW_AUDIO_MIX_DB) == 157, len(LW_AUDIO_MIX_DB)
+    $ assert len(LW_AUDIO_MIX_DB) == 161, len(LW_AUDIO_MIX_DB)
     $ assert len(LW_VISUAL_BG) == 36 and len(set(LW_VISUAL_BG.values())) == 32
     $ assert LW_VISUAL_BG["a2_03"] == "bg_street_rain" and LW_VISUAL_BG["a3_06"] == "bg_dike_morning_receded"
     $ _n = ("v_xu_a107_view", "v_xu_a107_repair", "v_xu_a204_leave", "v_wu_a203_noon", "v_shen_a203_table", "v_shen_a306_deliver")
@@ -5875,7 +5875,7 @@ label lw_test_d095_start:
     $ assert sum(1 for v in LW_VISUAL_TEXT_CUES.values() if v[0] == "bg") == 9
     $ assert all(v[0] in ("show", "hide", "bg") for v in LW_VISUAL_TEXT_CUES.values())
     $ assert len(LW_VOICE_TEXT_CUES) == 121, len(LW_VOICE_TEXT_CUES)
-    $ assert len(LW_AUDIO_MIX_DB) == 157, len(LW_AUDIO_MIX_DB)
+    $ assert len(LW_AUDIO_MIX_DB) == 161, len(LW_AUDIO_MIX_DB)
     $ assert len(LW_VISUAL_BG) == 36 and len(set(LW_VISUAL_BG.values())) == 32
     $ _n95 = ("v_wu_a101_arrive", "v_shen_a108_sticker", "v_shen_a201_tick", "v_shen_a309_food", "v_shen_a406_wind", "v_lin_a408_buttons")
     $ assert all(renpy.loadable("audio/voice/" + n + ".mp3") for n in _n95)
@@ -6012,8 +6012,8 @@ label lw_test_d096_start:
     $ assert sum(1 for v in LW_VISUAL_TEXT_CUES.values() if v[0] == "hide") == 2
     $ assert sum(1 for v in LW_VISUAL_TEXT_CUES.values() if v[0] == "bg") == 9
     $ assert len(LW_VOICE_TEXT_CUES) == 121, len(LW_VOICE_TEXT_CUES)
-    $ assert len(LW_AUDIO_MIX_DB) == 157, len(LW_AUDIO_MIX_DB)
-    $ assert sum(1 for k in LW_AUDIO_MIX_DB if k.startswith("audio/voice/")) == 126
+    $ assert len(LW_AUDIO_MIX_DB) == 161, len(LW_AUDIO_MIX_DB)
+    $ assert sum(1 for k in LW_AUDIO_MIX_DB if k.startswith("audio/voice/")) == 130
     $ assert len(LW_VISUAL_BG) == 36 and len(set(LW_VISUAL_BG.values())) == 32
     $ assert all(renpy.loadable(n) for n in LW_VOICE_TEXT_CUES.values())
 
@@ -6167,8 +6167,8 @@ label lw_test_d097_start:
     $ assert sum(1 for v in LW_VISUAL_TEXT_CUES.values() if v[0] == "hide") == 2
     $ assert sum(1 for v in LW_VISUAL_TEXT_CUES.values() if v[0] == "bg") == 9
     $ assert len(LW_VOICE_TEXT_CUES) == 121, len(LW_VOICE_TEXT_CUES)
-    $ assert len(LW_AUDIO_MIX_DB) == 157, len(LW_AUDIO_MIX_DB)
-    $ assert sum(1 for k in LW_AUDIO_MIX_DB if k.startswith("audio/voice/")) == 126
+    $ assert len(LW_AUDIO_MIX_DB) == 161, len(LW_AUDIO_MIX_DB)
+    $ assert sum(1 for k in LW_AUDIO_MIX_DB if k.startswith("audio/voice/")) == 130
     $ assert len(LW_VISUAL_BG) == 36 and len(set(LW_VISUAL_BG.values())) == 32
     $ assert all(v[0] in ("show", "hide", "bg") for v in LW_VISUAL_TEXT_CUES.values())
     $ assert all(renpy.loadable("images/chars/" + n + ".png") for n in ("ch_shenqing_stern", "ch_xuye_hurt", "ch_linxiulan_firm"))
@@ -6334,8 +6334,8 @@ label lw_test_d098_start:
     $ assert sum(1 for v in LW_VISUAL_TEXT_CUES.values() if v[0] == "hide") == 2
     $ assert sum(1 for v in LW_VISUAL_TEXT_CUES.values() if v[0] == "bg") == 9
     $ assert len(LW_VOICE_TEXT_CUES) == 121, len(LW_VOICE_TEXT_CUES)
-    $ assert len(LW_AUDIO_MIX_DB) == 157, len(LW_AUDIO_MIX_DB)
-    $ assert sum(1 for k in LW_AUDIO_MIX_DB if k.startswith("audio/voice/")) == 126
+    $ assert len(LW_AUDIO_MIX_DB) == 161, len(LW_AUDIO_MIX_DB)
+    $ assert sum(1 for k in LW_AUDIO_MIX_DB if k.startswith("audio/voice/")) == 130
     $ assert len(LW_VISUAL_BG) == 36 and len(set(LW_VISUAL_BG.values())) == 32
     $ assert renpy.loadable("images/chars/ch_laowu_firm.png")
     $ assert all(renpy.loadable(n) for n in LW_VOICE_TEXT_CUES.values())
@@ -6495,8 +6495,8 @@ label lw_test_d099_start:
     $ assert sum(1 for v in LW_VISUAL_TEXT_CUES.values() if v[0] == "hide") == 2
     $ assert sum(1 for v in LW_VISUAL_TEXT_CUES.values() if v[0] == "bg") == 9
     $ assert len(LW_VOICE_TEXT_CUES) == 121, len(LW_VOICE_TEXT_CUES)
-    $ assert len(LW_AUDIO_MIX_DB) == 157, len(LW_AUDIO_MIX_DB)
-    $ assert sum(1 for k in LW_AUDIO_MIX_DB if k.startswith("audio/voice/")) == 126
+    $ assert len(LW_AUDIO_MIX_DB) == 161, len(LW_AUDIO_MIX_DB)
+    $ assert sum(1 for k in LW_AUDIO_MIX_DB if k.startswith("audio/voice/")) == 130
     $ assert len(LW_VISUAL_BG) == 36 and len(set(LW_VISUAL_BG.values())) == 32
     $ assert LW_VISUAL_BG["a2_01"] == "bg_room_night_table"
     $ assert LW_VISUAL_BG["a2_09"] == "bg_room_night_summer"
@@ -6703,6 +6703,10 @@ label lw_test_d110_data:
     $ assert [c["tag"] for c in LW_CAST] == ["你", "姐姐", "对门", "堤下街", "图书馆"], [c["tag"] for c in LW_CAST]
     $ assert all(c["object"] and c["body"] and c["quote"] for c in LW_CAST)
     $ assert all(renpy.loadable(c["image"]) for c in LW_CAST)
+    # D-111：四张卡各配一句语音（沈禾保持无声：她的声音由玩家念）
+    $ assert LW_CAST[0]["voice"] is None
+    $ assert all(c["voice"] and renpy.loadable(c["voice"]) for c in LW_CAST[1:]), [c["voice"] for c in LW_CAST]
+    $ assert len({c["voice"] for c in LW_CAST[1:]}) == 4
     # 人物卡不出现数值化 / 医学化措辞
     $ assert not any(("好感" in c["body"] or "理智" in c["body"] or "病情" in c["body"] or "症状" in c["body"]) for c in LW_CAST)
     # 0-00 已注册（前引不在 33 场景表内，所以只查 ink 入口与背景映射）
@@ -6771,22 +6775,22 @@ testcase lw_t85_d110_prologue_cast:
     click "摆成一排"
     pause 0.5
     advance until screen "lw_cast_intro" timeout 40
-    pause 0.8
+    pause 1.7
     assert screen "lw_cast_intro"
     $ assert inkv_maintenance == 2 and inkv_exposure_A == 0 and inkv_exposure_B == 0 and inkv_exposure_C == 0
     screenshot "238-t85-cast-1-shen"
     click "下一个"
-    pause 0.5
+    pause 1.7
     screenshot "239-t85-cast-2-shenqing"
     click "下一个"
-    pause 0.5
+    pause 1.7
     $ assert persistent.lw_reduce_motion == False
     screenshot "240-t85-cast-3-xuye"
     click "下一个"
-    pause 0.5
+    pause 1.7
     screenshot "241-t85-cast-4-linxiulan"
     click "下一个"
-    pause 0.5
+    pause 1.7
     screenshot "242-t85-cast-5-laowu"
     $ assert not renpy.get_screen("lw_chapter_card")
     click "开始"
