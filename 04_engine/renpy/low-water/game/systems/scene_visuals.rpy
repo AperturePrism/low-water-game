@@ -746,6 +746,8 @@ define LW_VISUAL_BG = {
     "a4_06": "bg_dike_october",
     "a4_07": "bg_dike_autumn",
     "a4_08": "bg_dike_evening",
+    # 前引 0-00《四样东西》（D-110）：单间·凌晨 → 天发灰 → 第一幕单间·晨
+    "p_00": "bg_room_night",
     # 1-03 示例场景（不在 33 场景表内，从主菜单演示入口进入）
     "s_1_03": "bg_room_night",
     # CW-02 演示占位段落（原型专用）
@@ -806,7 +808,13 @@ init python:
         """
         k = store.lw_current_visual_scene
 
-        if k == "s_1_03":
+        if k == "p_00":
+            # 前引：凌晨（夜单间）→ dawn 段换阴天单间（天开始灰）
+            if label_name in ("ink_p_00_dawn", "ink_p_00_arrange_row", "ink_p_00_arrange_back",
+                              "ink_p_00_end_scene"):
+                lw_swap_bg("bg_room_overcast")
+
+        elif k == "s_1_03":
             # 1-03《九点四十》：洪闸巷 5 号楼 3 楼单间·夜
             if label_name == "ink_sample_scene_entry":
                 lw_swap_bg("bg_room_night")

@@ -51,6 +51,43 @@
       ]
     },
     {
+      "key": "p_00",
+      "ink": "01_narrative/ink/prologue/0-00-prologue.ink",
+      "ink_sha256": "66da7fded06c0b293895c0900d997c109c7ce68e5d4b9caec399e50c0a18d332",
+      "json": "01_narrative/ink/prologue/0-00-prologue.json",
+      "json_sha256": "74f31c28ffe9391ac735b84fa1d6ec739bc0e3141e19e5e401e1ed3f276502a2",
+      "rpy": "04_engine/renpy/low-water/game/ink_generated/p_00.rpy",
+      "rpy_sha256": "6220a6f013fd366381990883b9aec90ebdeac0bd912a25724e093960572ffbe2",
+      "knots": [
+        "scene_start",
+        "obj_wait",
+        "obj_table",
+        "o1",
+        "o1_turn",
+        "o1_leave",
+        "o2",
+        "o2_lift",
+        "o2_leave",
+        "o3",
+        "o3_open",
+        "o3_close",
+        "o4",
+        "o4_read",
+        "o4_leave",
+        "o5",
+        "o5_look",
+        "o5_back",
+        "dawn",
+        "arrange_row",
+        "arrange_back",
+        "end_scene"
+      ],
+      "scene_cw": [
+        "01"
+      ],
+      "cw_segments": []
+    },
+    {
       "key": "a1_01",
       "ink": "01_narrative/ink/act1/1-01-water-gauge.ink",
       "ink_sha256": "e6718c716039abcc5634091a6de589df3b4fe94ab5d76a94d5773fe8ee170276",

@@ -31,6 +31,8 @@ const INKJS_FULL = path.join(INKJS_DIR, 'node_modules/inkjs/dist/ink-full.mjs');
 const SCENES = [
   { ink: '01_narrative/ink/sample-scene.ink', key: 'sample_scene' },
   { ink: '01_narrative/ink/prototype/cw02-stub.ink', key: 'cw02_stub' },
+  // 前引（D-110）：0-00《四样东西》——零变量，只换句子
+  { ink: '01_narrative/ink/prologue/0-00-prologue.ink', key: 'p_00' },
   // 第一幕（Phase 7.2）
   { ink: '01_narrative/ink/act1/1-01-water-gauge.ink', key: 'a1_01' },
   { ink: '01_narrative/ink/act1/1-02-call-number.ink', key: 'a1_02' },

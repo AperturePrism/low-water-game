@@ -331,6 +331,16 @@ label lw_reading_start:
     if _return == "leave":
         return
 
+    # D-110：前引 0-00《四样东西》+ 人物介绍过场（参考《纸房子》：先用“物件 + 场所”建立预期，再进第一幕）
+    #   · 设置 lw_show_cast_intro 关闭时，两段都跳过，直接进章节卡；
+    #   · 前引标题卡上的「跳过前引与人物介绍」也只跳过本次，不改设置、不改任何状态；
+    #   · 0-00 为零变量场景：跳过与播放不产生任何状态差异（只少读一段文本）。
+    if persistent.lw_show_cast_intro:
+        call screen lw_prologue_title
+        if _return != "skip":
+            call lw_reading_play("p_00", "前引 0-00 四样东西", ["01"], "", "")
+            call screen lw_cast_intro
+
     call screen lw_chapter_card("第一幕　低水位日常", "1-01 ～ 1-08")
 
     call lw_reading_play("a1_01", "1-01 水位标尺", ["01"], "", "")

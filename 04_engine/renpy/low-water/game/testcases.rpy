@@ -546,6 +546,7 @@ testcase lw_t15_reading_smoke:
     $ persistent.lw_cw04_mode = "play"
     $ persistent.lw_prompt_cards = True
     $ persistent.lw_timeout_skip = False
+    $ persistent.lw_show_cast_intro = False   # D-110：本用例只验证四幕试读路径，前引与人物卡由 t85 覆盖
     pause 1.5
     click "开始"
     pause 0.8
@@ -4311,6 +4312,7 @@ testcase lw_t68_entry_full_story:
     $ persistent.lw_cw04_mode = "play"
     $ persistent.lw_prompt_cards = True
     $ persistent.lw_timeout_skip = False
+    $ persistent.lw_show_cast_intro = False   # D-110：t68 只验证「开始 → 章节卡 → 1-01」路径
     pause 1.8
     assert screen "main_menu"
     screenshot "146-t68-main-menu"
@@ -4763,7 +4765,7 @@ label lw_test_d088_start:
     # —— 1. 计数与可加载 ——
     $ assert len(LW_VISUAL_TEXT_CUES) == 300, len(LW_VISUAL_TEXT_CUES)
     $ assert len(LW_VOICE_TEXT_CUES) == 121, len(LW_VOICE_TEXT_CUES)
-    $ assert len(LW_VISUAL_BG) == 35, len(LW_VISUAL_BG)
+    $ assert len(LW_VISUAL_BG) == 36, len(LW_VISUAL_BG)
     $ assert len(set(LW_VISUAL_BG.values())) == 32, len(set(LW_VISUAL_BG.values()))
     $ assert all(renpy.loadable("images/bg/" + n + ".png") for n in ("bg_12_lane_market", "bg_13_mudflat_dusk", "bg_08e_tailor_afternoon", "bg_09b_sister_home_noon", "bg_04c_room_autumn", "bg_11f_dike_evening"))
     $ assert all(renpy.loadable("video/" + n + "_loop.webm") for n in ("bg12_lane_market", "bg13_mudflat_dusk", "bg08e_tailor_afternoon", "bg09b_sister_home_noon", "bg04c_room_autumn", "bg11f_dike_evening"))
@@ -4899,7 +4901,7 @@ label lw_test_d089_start:
     # —— 1. 计数与可加载 ——
     $ assert len(LW_VISUAL_TEXT_CUES) == 300, len(LW_VISUAL_TEXT_CUES)
     $ assert len(LW_VOICE_TEXT_CUES) == 121, len(LW_VOICE_TEXT_CUES)
-    $ assert len(LW_VISUAL_BG) == 35, len(LW_VISUAL_BG)
+    $ assert len(LW_VISUAL_BG) == 36, len(LW_VISUAL_BG)
     $ assert len(set(LW_VISUAL_BG.values())) == 32, len(set(LW_VISUAL_BG.values()))
     $ assert all(renpy.loadable("images/bg/" + n + ".png") for n in ("bg_08f_tailor_morning", "bg_09c_sister_sunday", "bg_09d_sister_feast", "bg_05e_courtyard_night", "bg_04d_room_august", "bg_11g_dike_october"))
     $ assert all(renpy.loadable("video/" + n + "_loop.webm") for n in ("bg08f_tailor_morning", "bg09c_sister_sunday", "bg09d_sister_feast", "bg05e_courtyard_night", "bg04d_room_august", "bg11g_dike_october"))
@@ -5049,7 +5051,7 @@ label lw_test_d090_start:
     # —— 1. 计数与可加载 ——
     $ assert len(LW_VISUAL_TEXT_CUES) == 300, len(LW_VISUAL_TEXT_CUES)
     $ assert len(LW_VOICE_TEXT_CUES) == 121, len(LW_VOICE_TEXT_CUES)
-    $ assert len(LW_VISUAL_BG) == 35, len(LW_VISUAL_BG)
+    $ assert len(LW_VISUAL_BG) == 36, len(LW_VISUAL_BG)
     $ assert len(set(LW_VISUAL_BG.values())) == 32, len(set(LW_VISUAL_BG.values()))
     $ assert all(renpy.loadable("images/bg/" + n + ".png") for n in ("bg_08g_tailor_closed_autumn", "bg_08h_tailor_halfopen", "bg_08i_tailor_summer", "bg_09e_sister_home_summer", "bg_11h_dike_late_autumn", "bg_04e_room_winter"))
     $ assert all(renpy.loadable("video/" + n + "_loop.webm") for n in ("bg08g_tailor_closed_autumn", "bg08h_tailor_halfopen", "bg08i_tailor_summer", "bg09e_sister_home_summer", "bg11h_dike_late_autumn", "bg04e_room_winter"))
@@ -5674,7 +5676,7 @@ label lw_test_d094_start:
     $ assert all(v[0] in ("show", "hide", "bg") for v in LW_VISUAL_TEXT_CUES.values())
     $ assert len(LW_VOICE_TEXT_CUES) == 121, len(LW_VOICE_TEXT_CUES)
     $ assert len(LW_AUDIO_MIX_DB) == 157, len(LW_AUDIO_MIX_DB)
-    $ assert len(LW_VISUAL_BG) == 35 and len(set(LW_VISUAL_BG.values())) == 32
+    $ assert len(LW_VISUAL_BG) == 36 and len(set(LW_VISUAL_BG.values())) == 32
     $ assert LW_VISUAL_BG["a2_03"] == "bg_street_rain" and LW_VISUAL_BG["a3_06"] == "bg_dike_morning_receded"
     $ _n = ("v_xu_a107_view", "v_xu_a107_repair", "v_xu_a204_leave", "v_wu_a203_noon", "v_shen_a203_table", "v_shen_a306_deliver")
     $ assert all(renpy.loadable("audio/voice/" + n + ".mp3") for n in _n)
@@ -5874,7 +5876,7 @@ label lw_test_d095_start:
     $ assert all(v[0] in ("show", "hide", "bg") for v in LW_VISUAL_TEXT_CUES.values())
     $ assert len(LW_VOICE_TEXT_CUES) == 121, len(LW_VOICE_TEXT_CUES)
     $ assert len(LW_AUDIO_MIX_DB) == 157, len(LW_AUDIO_MIX_DB)
-    $ assert len(LW_VISUAL_BG) == 35 and len(set(LW_VISUAL_BG.values())) == 32
+    $ assert len(LW_VISUAL_BG) == 36 and len(set(LW_VISUAL_BG.values())) == 32
     $ _n95 = ("v_wu_a101_arrive", "v_shen_a108_sticker", "v_shen_a201_tick", "v_shen_a309_food", "v_shen_a406_wind", "v_lin_a408_buttons")
     $ assert all(renpy.loadable("audio/voice/" + n + ".mp3") for n in _n95)
     $ assert all(("audio/voice/" + n + ".mp3") in LW_AUDIO_MIX_DB for n in _n95)
@@ -6012,7 +6014,7 @@ label lw_test_d096_start:
     $ assert len(LW_VOICE_TEXT_CUES) == 121, len(LW_VOICE_TEXT_CUES)
     $ assert len(LW_AUDIO_MIX_DB) == 157, len(LW_AUDIO_MIX_DB)
     $ assert sum(1 for k in LW_AUDIO_MIX_DB if k.startswith("audio/voice/")) == 126
-    $ assert len(LW_VISUAL_BG) == 35 and len(set(LW_VISUAL_BG.values())) == 32
+    $ assert len(LW_VISUAL_BG) == 36 and len(set(LW_VISUAL_BG.values())) == 32
     $ assert all(renpy.loadable(n) for n in LW_VOICE_TEXT_CUES.values())
 
     # —— 2. D-096 语音收尾 QA 代表值（全量 108 条见 audio-qa-d096.md）——
@@ -6167,7 +6169,7 @@ label lw_test_d097_start:
     $ assert len(LW_VOICE_TEXT_CUES) == 121, len(LW_VOICE_TEXT_CUES)
     $ assert len(LW_AUDIO_MIX_DB) == 157, len(LW_AUDIO_MIX_DB)
     $ assert sum(1 for k in LW_AUDIO_MIX_DB if k.startswith("audio/voice/")) == 126
-    $ assert len(LW_VISUAL_BG) == 35 and len(set(LW_VISUAL_BG.values())) == 32
+    $ assert len(LW_VISUAL_BG) == 36 and len(set(LW_VISUAL_BG.values())) == 32
     $ assert all(v[0] in ("show", "hide", "bg") for v in LW_VISUAL_TEXT_CUES.values())
     $ assert all(renpy.loadable("images/chars/" + n + ".png") for n in ("ch_shenqing_stern", "ch_xuye_hurt", "ch_linxiulan_firm"))
     $ assert all(renpy.loadable(n) for n in LW_VOICE_TEXT_CUES.values())
@@ -6334,7 +6336,7 @@ label lw_test_d098_start:
     $ assert len(LW_VOICE_TEXT_CUES) == 121, len(LW_VOICE_TEXT_CUES)
     $ assert len(LW_AUDIO_MIX_DB) == 157, len(LW_AUDIO_MIX_DB)
     $ assert sum(1 for k in LW_AUDIO_MIX_DB if k.startswith("audio/voice/")) == 126
-    $ assert len(LW_VISUAL_BG) == 35 and len(set(LW_VISUAL_BG.values())) == 32
+    $ assert len(LW_VISUAL_BG) == 36 and len(set(LW_VISUAL_BG.values())) == 32
     $ assert renpy.loadable("images/chars/ch_laowu_firm.png")
     $ assert all(renpy.loadable(n) for n in LW_VOICE_TEXT_CUES.values())
 
@@ -6495,7 +6497,7 @@ label lw_test_d099_start:
     $ assert len(LW_VOICE_TEXT_CUES) == 121, len(LW_VOICE_TEXT_CUES)
     $ assert len(LW_AUDIO_MIX_DB) == 157, len(LW_AUDIO_MIX_DB)
     $ assert sum(1 for k in LW_AUDIO_MIX_DB if k.startswith("audio/voice/")) == 126
-    $ assert len(LW_VISUAL_BG) == 35 and len(set(LW_VISUAL_BG.values())) == 32
+    $ assert len(LW_VISUAL_BG) == 36 and len(set(LW_VISUAL_BG.values())) == 32
     $ assert LW_VISUAL_BG["a2_01"] == "bg_room_night_table"
     $ assert LW_VISUAL_BG["a2_09"] == "bg_room_night_summer"
     $ assert LW_VISUAL_BG["a2_08"] == "bg_room_morning_july"
@@ -6687,3 +6689,146 @@ testcase lw_t84_d099_polish:
     advance until screen "main_menu" timeout 120
     $ persistent.lw_draft_audio = True
     $ persistent.lw_draft_voice = True
+
+
+# ===========================================================================
+# D-110 前引 0-00《四样东西》与人物介绍过场
+#   1) 数据：五个人的卡都在，五张静物可加载；0-00 已注册为阅读场景（零变量）
+#   2) 入口：开始 → L1 总警告 → 前引标题卡 → 前引正文（选项）→ 人物卡（可翻页）→ 章节卡
+#   3) 跳过：设置关闭时，开始 → 总警告 → 章节卡（不出现前引与人物卡）
+# ===========================================================================
+label lw_test_d110_data:
+    $ assert len(LW_CAST) == 5, len(LW_CAST)
+    $ assert [c["name"] for c in LW_CAST] == ["沈禾", "沈青", "许野", "林秀兰", "老吴"], [c["name"] for c in LW_CAST]
+    $ assert [c["tag"] for c in LW_CAST] == ["你", "姐姐", "对门", "堤下街", "图书馆"], [c["tag"] for c in LW_CAST]
+    $ assert all(c["object"] and c["body"] and c["quote"] for c in LW_CAST)
+    $ assert all(renpy.loadable(c["image"]) for c in LW_CAST)
+    # 人物卡不出现数值化 / 医学化措辞
+    $ assert not any(("好感" in c["body"] or "理智" in c["body"] or "病情" in c["body"] or "症状" in c["body"]) for c in LW_CAST)
+    # 0-00 已注册（前引不在 33 场景表内，所以只查 ink 入口与背景映射）
+    $ assert LW_VISUAL_BG["p_00"] == "bg_room_night"
+    $ assert renpy.has_label("ink_p_00_entry")
+    $ assert renpy.has_label("ink_p_00_scene_start")
+    $ assert renpy.has_label("ink_p_00_end_scene")
+    return
+
+testcase lw_t85_d110_prologue_cast:
+    $ _test.transition_timeout = 0.05
+    $ persistent.lw_cw04_mode = "play"
+    $ persistent.lw_prompt_cards = True
+    $ persistent.lw_timeout_skip = False
+    $ persistent.lw_reduce_motion = False
+    $ persistent.lw_show_cast_intro = True
+    $ persistent.lw_draft_audio = True
+    $ persistent.lw_draft_voice = True
+    $ lw_apply_accessibility()
+    run Start("lw_test_d110_data")
+    pause 1.0
+    pause 1.2
+    assert screen "main_menu"
+    click "开始"
+    pause 0.8
+    assert screen "lw_cw_intro"
+    click "我准备好了，开始"
+    pause 0.8
+    assert screen "lw_prologue_title"
+    screenshot "235-t85-prologue-title"
+    click "进入"
+    pause 1.0
+    $ assert not renpy.get_screen("lw_prologue_title")
+    $ assert renpy.showing("bg_room_night")
+    advance
+    pause 0.4
+    screenshot "236-t85-prologue-text"
+    advance until screen "choice" timeout 30
+    pause 0.3
+    $ assert inkv_maintenance == 2 and inkv_exposure_A == 0 and inkv_exposure_B == 0
+    screenshot "237-t85-prologue-choice"
+    click "先摸最近的那样"
+    pause 0.4
+    advance until screen "choice" timeout 30
+    pause 0.3
+    click "翻过来"
+    pause 0.4
+    advance until screen "choice" timeout 30
+    pause 0.3
+    click "把胎拎起来看看"
+    pause 0.4
+    advance until screen "choice" timeout 30
+    pause 0.3
+    click "打开看看"
+    pause 0.4
+    advance until screen "choice" timeout 30
+    pause 0.3
+    click "往前翻"
+    pause 0.4
+    advance until screen "choice" timeout 30
+    pause 0.3
+    click "抽出来"
+    pause 0.4
+    advance until screen "choice" timeout 30
+    pause 0.3
+    click "摆成一排"
+    pause 0.5
+    advance until screen "lw_cast_intro" timeout 40
+    pause 0.8
+    assert screen "lw_cast_intro"
+    $ assert inkv_maintenance == 2 and inkv_exposure_A == 0 and inkv_exposure_B == 0 and inkv_exposure_C == 0
+    screenshot "238-t85-cast-1-shen"
+    click "下一个"
+    pause 0.5
+    screenshot "239-t85-cast-2-shenqing"
+    click "下一个"
+    pause 0.5
+    $ assert persistent.lw_reduce_motion == False
+    screenshot "240-t85-cast-3-xuye"
+    click "下一个"
+    pause 0.5
+    screenshot "241-t85-cast-4-linxiulan"
+    click "下一个"
+    pause 0.5
+    screenshot "242-t85-cast-5-laowu"
+    $ assert not renpy.get_screen("lw_chapter_card")
+    click "开始"
+    pause 0.8
+    assert screen "lw_chapter_card"
+    screenshot "243-t85-chapter-card-after-cast"
+
+
+testcase lw_t86_d110_cast_skip_and_menu:
+    $ _test.transition_timeout = 0.05
+    $ persistent.lw_cw04_mode = "play"
+    $ persistent.lw_prompt_cards = True
+    $ persistent.lw_timeout_skip = False
+    $ persistent.lw_reduce_motion = True
+    $ persistent.lw_show_cast_intro = False
+    $ lw_apply_accessibility()
+    pause 1.5
+    assert screen "main_menu"
+    screenshot "244-t86-main-menu-with-cast-entry"
+    # 1) 主菜单「人物」入口：设置关掉也仍然可以重看；减少动效时用静帧
+    click "人物"
+    pause 0.8
+    $ assert renpy.get_screen("lw_cast_intro")
+    screenshot "245-t86-cast-from-menu"
+    click "下一个"
+    pause 0.4
+    $ assert renpy.get_screen("lw_cast_intro")
+    screenshot "246-t86-cast-from-menu-2"
+    click "关闭"
+    pause 0.6
+    $ assert not renpy.get_screen("lw_cast_intro")
+    # 2) 设置关闭时：开始 → 总警告 → 章节卡（不出现前引与人物卡）
+    click "开始"
+    pause 0.8
+    assert screen "lw_cw_intro"
+    click "我准备好了，开始"
+    pause 1.0
+    $ assert not renpy.get_screen("lw_prologue_title")
+    assert screen "lw_chapter_card"
+    screenshot "247-t86-no-preintro-chapter-card"
+    # 复位
+    $ persistent.lw_show_cast_intro = True
+    $ persistent.lw_reduce_motion = True
+    $ lw_apply_accessibility()
+

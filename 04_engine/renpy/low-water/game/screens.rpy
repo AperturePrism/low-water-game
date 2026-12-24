@@ -297,6 +297,7 @@ screen quick_menu():
                     style "quick_menu_left"
                     textbutton _("我现在需要离开") action [ Function(lw_stop_all_audio), Show("lw_leave") ]
                     textbutton _("阅读与内容") action Show("lw_settings")
+                    textbutton _("人物") action Show("lw_cast_intro", from_menu=True)
 
                 add Solid(LW_WATER_RULE) xsize 1 ysize 18 yalign 0.5
 
@@ -458,6 +459,7 @@ screen main_menu():
         spacing 4
 
         textbutton "开始" action Start()
+        textbutton "人物" action Show("lw_cast_intro", from_menu=True)
         textbutton "读取存档" action ShowMenu("load")
         textbutton "设置" action ShowMenu("preferences")
         textbutton "阅读与内容设置" action Show("lw_settings")

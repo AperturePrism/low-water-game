@@ -396,6 +396,23 @@ done
 
 
 
+## 31. v1.47（D-110：前引 0-00《四样东西》+ 人物介绍过场 + 5 张人物卡静物 + v1.47 三端包）
+
+- 触发：用户玩过《纸房子》后指出「故事线和人物介绍很不错，而且他们是有前引和人物介绍的过场动画的」→ 为 demo 增加前引与人物介绍过场（沿用「待决定决策和下一轮建议都按你的建议往下做」的长期授权自行设计与实现）。
+- 调研取舍：借鉴「静物即记忆场域」（一张书桌 / 四样东西承担全部背景信息）与「简洁给身份」（姓名 + 身份 + 一件东西 + 一句话，不做数值面板、不做解锁图鉴）；不借鉴四人拼贴群像与解锁式信息面板。对照表见 `01_narrative/prologue-and-cast.md`。
+- 前引 `p_00`（`01_narrative/ink/prologue/0-00-prologue.ink`）：1,839 汉字 / 22 knots / 14 choices / `cw:01`；时间五月中旬周一 03:40–05:10，地点洪闸巷 5 号楼 3 楼单间；结尾「闹钟定在七点五十」直接接 1-01 首句「七点五十，闹钟响。」。**零变量**：所有选项只换句子，不改 `maintenance` / `exposure_*` / `accuracy_*` / `weight_*` / 旗标 / 手记。
+- 人物介绍过场（`game/systems/cast_intro.rpy`）：`LW_CAST` 五人（沈禾 / 沈青 / 许野 / 林秀兰 / 老吴），左文右图 4:5 静物，可前后翻 / 跳过 / 从菜单重看（主菜单与快捷栏「人物」）；水位线生长动效，`persistent.lw_reduce_motion` 时切静帧；设置项 SET-23 `lw_show_cast_intro`（默认 True）。前引标题卡 `screen lw_prologue_title` 提供「进入」/「跳过前引与人物介绍」。
+- 接入：`reading_flow.rpy` 在 L1 总警告之后 → 前引标题卡 → `lw_reading_play("p_00", …)` → 人物介绍 → 第一幕章节卡；`scene_visuals.rpy` 增 `p_00 → bg_room_night` 与 4 个 knot 的换景（结尾 `bg_room_overcast`）；`audio_layers.rpy` 增 `p_00` 的 BGM / 环境层；`ink_build.mjs` SCENES 注册 36 文件。
+- 素材：5 张 4:5 人物卡静物（959×1200 PNG，NA-462～NA-466，AI 临时素材 · 需人工重绘；`00_docs/asset-manifest.md` §1.32）。
+- 编译：`node 04_engine/tools/ink_build.mjs` **36 文件**全部通过（原 35 + 前引），重生成 JSON / `ink_generated/*.rpy` / `meta.json` / `ink_vars.rpy` / `sources.json`；`ink_check.mjs` 0 失败；正文汉字 101,595 → **103,434**（+1,839）；lint EXIT=0（**3,814 dialogue blocks / 4,455 words / 122,474 characters / 150 menus / 82 images / 45 screens**）。
+- 测试：新增 t85（`LW_CAST` 五人数据与五张静物可加载、正文不含「好感 / 理智 / 病情 / 症状」、走完前引 7 次选项后 `maintenance` 仍为 2、三条 exposure 仍为 0、截图 235–243）与 t86（`lw_show_cast_intro=False` + `lw_reduce_motion=True`，主菜单「人物」→ 关闭 → 开始 → 总警告 → 章节卡，截图 244–247）；t15 / t68 显式关掉人物介绍。清空截图基线重建后全量 **86/86 PASSED / 0 失败**（`/tmp/lw_d110_full_results.txt`）。首次全量回归时 t73–t84 共 9 条 polish 用例因硬编码 `len(LW_VISUAL_BG) == 35` 失败，已改为 36（去重背景数 32 未变）并逐条复跑通过。
+- 校验：manifest v0.54（v0.53 降为历史），`verify_assets.py --quiet` **463 项通过 / 外部归档 6 项 / 失败 0**。
+- 包（v1.47 三包重建）：
+  - `low-water-0.1.0-prototype-mac.zip` 319,699,760 B `79c28de2f13940bb55ed2a9819eb5509f35743953ae1c74e5ce8db67d2a24263`（1,995 entries，`testzip()` None）。
+  - `low-water-0.1.0-prototype-pc.zip` 324,696,262 B `2cd115c8649bc7c838d4584a018b9c916c29fc16a65deed56fb7e97ab2877eac`（2,011 entries，`testzip()` None）。
+  - `com.apertureprism.lowwater-0.1-release.apk` 334,144,699 B `6693707a97513bbb158ee4bf4485e10e408d86adb528dd1871d2e763fc49c1b5`（712 entries，`testzip()` None；versionCode `1798092338`，versionName `0.1`；`apksigner verify` 通过，证书 `CN=Low Water Demo`；`aapt2 dump badging` 正常，minSdk 23 / targetSdk 36）。
+- 边界：不送审、不发布试玩、不回收试玩反馈、未开始替换 AI 素材（D-073 / D-084）；未改 ink 结构 / 变量 / 门槛 / 结局（前引为零变量场景，不参与结算）；未做人工听审（V-04 挂起），PB-12 / PB-13 未测。
+
 | 版本 | 日期 | 变更 |
 |---|---|---|
 | v1.0 | 2026-12-19 | 首版：macOS 与 PC（Windows + Linux）原型包、校验和、运行与重建说明、验收摘要、待确认项 |
@@ -445,3 +462,4 @@ done
 | v1.44 | 2026-12-22 | D-106 文本精修第一轮：12 场景 21 处叙述句去模板化 / 口语化（不改结构 / 变量 / 门槛 / 结局 / 选项 / 300 条表情换景 cue / 121 条语音 cue）；ink 35 文件重编译，正文汉字 101,844 → 101,756（−88）；lint EXIT=0（3,741 blocks / 4,379 words / 120,580 chars / 82 images）、全量 **84/84 PASSED**（截图基线已刷新）、verify_assets 453 项通过 / 外部归档 6 项 / 0 失败（manifest v0.51）；新校验和（mac `f66fcb12…` 312,255,955 B / 1,984 entries，pc `8ebc9e09…` 317,252,510 B / 2,000 entries，APK `892314ee…` 326,714,669 B / 704 entries，versionCode 1797952454） |
 | v1.45 | 2026-12-23 | D-108 文本精修第二轮：7 场景 13 处改写（对白 8 / 叙述 5：`1-06` / `2-04` / `3-03` / `4-03` / `4-05` ×4 / `4-06` ×2 / `4-07` ×3；不改结构 / 变量 / 门槛 / 结局 / 选项 / 300 条表情换景 cue / 121 条语音 cue）；ink 35 文件重编译，正文汉字 101,756 → 101,630（−126）；lint EXIT=0（3,741 blocks / 4,379 words / 120,444 chars / 82 images）、清空截图基线后全量 **84/84 PASSED**、verify_assets 453 项通过 / 外部归档 6 项 / 0 失败（manifest v0.52）；新校验和（mac `d3a28ad1…` 312,254,565 B / 1,984 entries，pc `bffd91ec…` 317,251,452 B / 2,000 entries，APK `7ad6d8fc…` 326,713,688 B / 704 entries，versionCode 1798003383） |
 | v1.46 | 2026-12-23 | D-109 文本精修第三轮：8 场景 10 处关键说明腔对白收紧（`2-06` / `2-09` / `3-04` / `3-05` / `3-07` ×2 / `4-02` / `4-03` ×2 / `4-04`；不改结构 / 变量 / 门槛 / 结局 / 选项 / 300 条表情换景 cue，不改语音 cue 数量）；同步 9 条视觉 cue 键 / 5 条语音原文键与增益 / 10 处断言 + 混音断言；5 条语音重生成（NA-276 / NA-285 / NA-306 / NA-309 / NA-355，`03_audio/audio-qa-d109.md`）；ink 35 文件重编译，正文汉字 101,630 → 101,595（−35）；lint EXIT=0（3,741 blocks / 4,379 words / 120,404 chars / 82 images）、清空截图基线后全量 **84/84 PASSED**、verify_assets 453 项通过 / 外部归档 6 项 / 0 失败（manifest v0.53）；新校验和（mac `b8125469…` 312,117,314 B / 1,984 entries，pc `bf927bc6…` 317,113,851 B / 2,000 entries，APK `683f15f0…` 326,565,368 B / 704 entries，versionCode 1798015590）；更正 D-108 语音 cue 口径 |
+| v1.47 | 2026-12-24 | D-110 前引 0-00《四样东西》+ 人物介绍过场：新增零变量前引（1,839 汉字 / 22 knots / 14 choices）与 `systems/cast_intro.rpy`（五人卡 + 前引标题卡 + 水位线动效 + 减少动效静帧）+ 5 张人物卡静物（NA-462～NA-466）+ SET-23 + 主菜单 / 快捷栏「人物」入口；ink **36 文件**重编译，正文汉字 101,595 → 103,434；lint EXIT=0（3,814 blocks / 4,455 words / 122,474 chars / 82 images / 45 screens）；新增 t85 / t86，全量 **86/86 PASSED**（并修 t73–t84 的 `LW_VISUAL_BG` 计数 35 → 36）；verify_assets **463 项**通过 / 外部归档 6 项 / 0 失败（manifest v0.54）；新校验和（mac `79c28de2…` 319,699,760 B / 1,995 entries，pc `2cd115c8…` 324,696,262 B / 2,011 entries，APK `6693707a…` 334,144,699 B / 712 entries，versionCode 1798092338） |

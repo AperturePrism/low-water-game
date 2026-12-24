@@ -17,6 +17,7 @@ init -5 python:
         "lw_prompt_cards": True,     # SET-14 场景前提示卡（CW-04 等；CW-02 不可关）
         "lw_timeout_skip": False,    # SET-15 提示卡 15 秒超时自动跳过（默认关）
         "lw_note_auto": True,        # SET-20「此刻手记」词条变化时自动翻开 1.6 秒（D-045；可关）
+        "lw_show_cast_intro": True,  # SET-23 开始前播放前引《四样东西》与人物介绍（D-110；可关，主菜单仍可重看）
         "lw_draft_audio": True,      # SET-21 音乐/环境/音效草稿（AI 生成 · 临时资产，D-055 / D-060 / D-069）：开 / 关（全程可无声）
         "lw_draft_voice": True,      # SET-22 角色语音草稿（AI 合成音色 · 临时资产，D-069）：开 / 关（关闭不影响字幕）
         "lw_dev_panel": False,       # F9 调试面板开关（仅开发版可用）
@@ -185,6 +186,7 @@ screen lw_settings():
                     use lw_opt_row("自动推进", [("关", 0), ("慢", 1), ("中", 2), ("快", 3)], "lw_auto_forward")
                     use lw_opt_row("跳过已读文本", [("开", True), ("关", False)], "lw_skip_enabled")
                     use lw_opt_row("「此刻」手记自动翻开", [("开", True), ("关", False)], "lw_note_auto")
+                    use lw_opt_row("开始前播放前引与人物介绍", [("开", True), ("关", False)], "lw_show_cast_intro")
 
                     text "画面与声音" size 26 color LW_ACCENT
 

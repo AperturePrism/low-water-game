@@ -199,6 +199,7 @@ init 1 python:
         "a4_06": "bgm_night_low",
         "a4_07": "bgm_night_low",
         "a4_08": "bgm_night_low",
+        "p_00": "bgm_night_low",   # 前引（D-110）：凌晨单间
     }
 
     # 场景 → 环境草稿（每个场景至多一条；雨 > 巷夜 > 裁缝铺 > 江堤 > 夜晚；D-081 起 33 场景 + 1-03 + CW-02 全覆盖）
@@ -210,6 +211,7 @@ init 1 python:
         "a1_06": "amb_sister_home",
         "a1_07": "amb_dike_wind",
         "a1_08": "amb_dike_wind",
+        "p_00": "amb_night_low",   # 前引（D-110）
         "a2_01": "amb_night_low",
         "a2_02": "amb_tailor",
         "a2_03": "amb_rain",
