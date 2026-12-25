@@ -6714,6 +6714,12 @@ label lw_test_d110_data:
     $ assert renpy.has_label("ink_p_00_entry")
     $ assert renpy.has_label("ink_p_00_scene_start")
     $ assert renpy.has_label("ink_p_00_end_scene")
+    # D-112：逐物件的“看 / 不看”微选项已删除，只保留结尾一个二选一
+    $ assert not renpy.has_label("ink_p_00_o1_turn")
+    $ assert not renpy.has_label("ink_p_00_o1_leave")
+    $ assert not renpy.has_label("ink_p_00_o4_read")
+    $ assert renpy.has_label("ink_p_00_arrange_row")
+    $ assert renpy.has_label("ink_p_00_arrange_back")
     return
 
 testcase lw_t85_d110_prologue_cast:
@@ -6744,34 +6750,11 @@ testcase lw_t85_d110_prologue_cast:
     advance
     pause 0.4
     screenshot "236-t85-prologue-text"
-    advance until screen "choice" timeout 30
+    # D-112：整段前引只在结尾出现一个二选一
+    advance until screen "choice" timeout 60
     pause 0.3
     $ assert inkv_maintenance == 2 and inkv_exposure_A == 0 and inkv_exposure_B == 0
     screenshot "237-t85-prologue-choice"
-    click "先摸最近的那样"
-    pause 0.4
-    advance until screen "choice" timeout 30
-    pause 0.3
-    click "翻过来"
-    pause 0.4
-    advance until screen "choice" timeout 30
-    pause 0.3
-    click "把胎拎起来看看"
-    pause 0.4
-    advance until screen "choice" timeout 30
-    pause 0.3
-    click "打开看看"
-    pause 0.4
-    advance until screen "choice" timeout 30
-    pause 0.3
-    click "往前翻"
-    pause 0.4
-    advance until screen "choice" timeout 30
-    pause 0.3
-    click "抽出来"
-    pause 0.4
-    advance until screen "choice" timeout 30
-    pause 0.3
     click "摆成一排"
     pause 0.5
     advance until screen "lw_cast_intro" timeout 40

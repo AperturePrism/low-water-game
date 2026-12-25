@@ -429,6 +429,22 @@ done
   - `com.apertureprism.lowwater-0.1-release.apk` 334,272,367 B `e91d83cf7b15e9fbe58f86ae04e1ef53a871ccba3ea95a8a7e2e5f94acd0e4b3`（716 entries，`testzip()` None；versionCode `1798113518`，versionName `0.1`；`apksigner verify` v1+v2+v3 通过，证书 `CN=Low Water Demo`；`aapt2 dump badging` 正常，minSdk 23 / targetSdk 36）。
 - 边界：不送审、不发布试玩、不回收试玩反馈、未开始替换 AI 素材（D-073 / D-084）；未改 ink 文本 / 变量 / 门槛 / 结局；四条人物卡语音未做人工听审（V-04 挂起），PB-12 / PB-13 未测。
 
+## 33. v1.49（D-112：《纸房子》全量拆解 + 前引 / 人物卡去解释重写 + v1.49 三端包）
+
+- 触发：用户「其实我觉得你要不先完整读取一遍纸房子的内容 再考虑针对性的下一步开发」→ 本机 Steam 版《纸房子》22 个中文脚本全量提取（清理后 176,399 汉字），写成 `06_reference/zhifangzi-teardown.md`，再按拆解结论改前引与人物卡。
+- 拆解关键数：对话 90,757 字（54.3%）/ 叙述 76,486 字（45.7%）/ 79 个选项（4.5 个/万字）；最后一章 S12_4 17,409 字、0 选项；前引 7,216 字、0 选项。对照《低水位》：106,494 字，对话 15,021 字（14.1%），317 个选项（29.8 个/万字），第四幕 176 个选项。结论：我们写的是“带选项的散文”，不是“有对话的场面”；主角太干净、太正确，是“AI 味”最隐蔽的来源。
+- 前引重写（NA-457～NA-461）：`0-00-prologue.ink` 由 1,839 汉字 / 22 knots / 14 choices → **2,943 汉字 / 10 knots / 1 choice**。删逐物件“看 / 不看”微选项，只留结尾“摆成一排 / 放回原来的地方”；补姐姐厨房（排骨汤、伞、药、苗苗看动画片、折四折的表）、许野门口（化油器、收音机、交通台、螺丝叮叮、补胎写“补好”）、林秀兰给客人改裤脚（手抖、别针掉地、等不抖再穿）、堤上挖螺老头、图书馆追公交卡初中生、窗边看水尺的清晨；给沈禾两处“不体面”：想推远汤碗；心里回老吴“知道了，你说过了”。
+- 人物卡（NA-461）：五段“她怎么对你”全部改成“一件具体的事”——沈禾“一页一天一道横线，最近三页只有日期和横线”；沈青“表折四折，红笔圈‘下雨也去’，每周日重画，橡皮屑拢进手心”；许野“车胎瘪了没说，第二天门口多了一只补好的内胎，胶皮写‘补好’”；林秀兰“穿针手抖，抖了就停，等不抖再穿；给你一盒扣子，说‘白的放白的’”；老吴“只管书有没有放对，做错了说‘下回注意’，然后就没有下回了”。
+- 同步：ink → JSON → `p_00.rpy` → `p_00.meta.json` → `sources.json`；正文主文 103,434 → **104,538 汉字**（导出计数 109,602，含分支）；`01_narrative/prologue-and-cast.md`、`06_reference/competitor-analysis.md`、`00_docs/decision-log.md`、根 `README.md` 同步。
+- 测试：t85 改为“整段前引只在结尾一个二选一”，删除旧微选项 label 断言，新增 `ink_p_00_arrange_row` / `arrange_back` 与旧 label 不存在断言；t85 / t86 / t68 PASSED；t15 首次因 1-01 背景 `Movie` 帧漂移像素差 394,651 失败，重建基线后 PASSED。本轮只跑前引相关 t85 / t86 / t68 / t15（全 PASSED）；全量 86 用例留待 D-113 改完 3-07 后统一回归，避免两轮重复。
+- 编译 / lint：ink 36 文件重编译，EXIT=0（**3,844 dialogue blocks / 4,485 words / 123,933 characters / 144 menus / 82 images / 45 screens**；menus 150 → 144）。
+- 校验：manifest v0.56（v0.55 降为历史；8 行大小 / hash 更新：NA-457～NA-461、NA-471 与 `sources.json` / `testcases.rpy`），`verify_assets.py --quiet` **468 项通过 / 外部归档 6 项 / 失败 0**。
+- 包（v1.49 三包重建）：
+  - `low-water-0.1.0-prototype-mac.zip` 319,818,652 B `a862330ed9b350ffedd67ae6312da06731efd891d984759e6d46b6eddf8ad85a`（1,999 entries，`testzip()` None）。
+  - `low-water-0.1.0-prototype-pc.zip` 324,815,843 B `4c45528987dad3366b1d0a5ec5a19ed1c0c195be752198590978fd9c67edf511`（2,015 entries，`testzip()` None）。
+  - `com.apertureprism.lowwater-0.1-release.apk` 334,276,997 B `021a51fb385057f694c019476c97a8d6880d02a69271403d224ca7fb3672abb6`（716 entries，`testzip()` None；versionCode `1798232281`，versionName `0.1`；`apksigner verify` v1+v2+v3 通过，证书 `CN=Low Water Demo`；`aapt2 dump badging` 正常，minSdk 23 / targetSdk 36）。
+- 边界：不送审、不发布试玩、不回收试玩反馈、未开始替换 AI 素材（D-073 / D-084）；不改剧情走向 / 变量 / 门槛 / 结局；四条人物卡语音未做人工听审（V-04 挂起），PB-12 / PB-13 未测。
+
 | 版本 | 日期 | 变更 |
 |---|---|---|
 | v1.0 | 2026-12-19 | 首版：macOS 与 PC（Windows + Linux）原型包、校验和、运行与重建说明、验收摘要、待确认项 |
@@ -480,3 +496,5 @@ done
 | v1.46 | 2026-12-23 | D-109 文本精修第三轮：8 场景 10 处关键说明腔对白收紧（`2-06` / `2-09` / `3-04` / `3-05` / `3-07` ×2 / `4-02` / `4-03` ×2 / `4-04`；不改结构 / 变量 / 门槛 / 结局 / 选项 / 300 条表情换景 cue，不改语音 cue 数量）；同步 9 条视觉 cue 键 / 5 条语音原文键与增益 / 10 处断言 + 混音断言；5 条语音重生成（NA-276 / NA-285 / NA-306 / NA-309 / NA-355，`03_audio/audio-qa-d109.md`）；ink 35 文件重编译，正文汉字 101,630 → 101,595（−35）；lint EXIT=0（3,741 blocks / 4,379 words / 120,404 chars / 82 images）、清空截图基线后全量 **84/84 PASSED**、verify_assets 453 项通过 / 外部归档 6 项 / 0 失败（manifest v0.53）；新校验和（mac `b8125469…` 312,117,314 B / 1,984 entries，pc `bf927bc6…` 317,113,851 B / 2,000 entries，APK `683f15f0…` 326,565,368 B / 704 entries，versionCode 1798015590）；更正 D-108 语音 cue 口径 |
 | v1.47 | 2026-12-24 | D-110 前引 0-00《四样东西》+ 人物介绍过场：新增零变量前引（1,839 汉字 / 22 knots / 14 choices）与 `systems/cast_intro.rpy`（五人卡 + 前引标题卡 + 水位线动效 + 减少动效静帧）+ 5 张人物卡静物（NA-462～NA-466）+ SET-23 + 主菜单 / 快捷栏「人物」入口；ink **36 文件**重编译，正文汉字 101,595 → 103,434；lint EXIT=0（3,814 blocks / 4,455 words / 122,474 chars / 82 images / 45 screens）；新增 t85 / t86，全量 **86/86 PASSED**（并修 t73–t84 的 `LW_VISUAL_BG` 计数 35 → 36）；verify_assets **463 项**通过 / 外部归档 6 项 / 0 失败（manifest v0.54）；新校验和（mac `79c28de2…` 319,699,760 B / 1,995 entries，pc `2cd115c8…` 324,696,262 B / 2,011 entries，APK `6693707a…` 334,144,699 B / 712 entries，versionCode 1798092338） |
 | v1.48 | 2026-12-24 | D-111 人物卡语音 4 条 + 1.5 秒推近 + 剧本全文导出：语音 126 → 130（`LW_AUDIO_MIX_DB` 157 → 161），人物卡 420×525 视口 + 1.5 s 缓推（减少动效取末帧），`export_script.py` 导出 454,588 B 全文（35 段 / 108,447 汉字）+ 对话优化工作单；t85 截图等待 1.7 s、9 处混音与 4 处语音断言同步；清空基线后全量 86/86 PASSED；verify_assets 468 项通过（manifest v0.55）；v1.48 三端包（mac `773f8131…` 319,812,650 B / pc `977f79e2…` 324,810,124 B / APK `e91d83cf…` 334,272,367 B，versionCode 1798113518） |
+| v1.49 | 2026-12-25 | D-112《纸房子》全量拆解 + 前引 / 人物卡去解释重写：22 个中文脚本 176,399 汉字（对话 54.3% / 79 选项）；前引 0-00 1,839 字 / 14 选项 → **2,943 字 / 1 选项 / 10 knots**；人物卡五段改“一件具体的事”；正文 103,434 → **104,538 汉字**；lint EXIT=0（3,844 blocks / 144 menus）；verify_assets 468 项通过 / 0 失败（manifest v0.56）；v1.49 三端包（mac `a862330e…` 319,818,652 B / pc `4c455289…` 324,815,843 B / APK `021a51fb…` 334,276,997 B，versionCode 1798232281） |
+

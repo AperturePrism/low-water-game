@@ -239,9 +239,9 @@ def main():
     doc = []
     doc.append("# 《低水位》完整故事线与台词全文")
     doc.append("")
-    doc.append("> 版本：v1.48（D-111）｜导出日期：%s｜来源：`01_narrative/ink/`（唯一事实来源，脚本自动导出，勿手改本文件）" % args.date)
+    doc.append("> 版本：v1.49（D-112）｜导出日期：%s｜来源：`01_narrative/ink/`（唯一事实来源，脚本自动导出，勿手改本文件）" % args.date)
     doc.append(">")
-    doc.append("> 体量：%d 个场景脚本，正文约 %s 汉字（全量导出计数，含所有分支与变体；正片主文口径为 103,434 汉字）。文中 `◇` 为选项，`〔结算〕` 为状态变化，`〔条件〕` 为分支或叙述变体，`▸` 为 ink 节点。" % (len(parts), format(total_han, ",")))
+    doc.append("> 体量：%d 个场景脚本，正文约 %s 汉字（全量导出计数，含所有分支与变体；正片主文口径为 104,538 汉字）。文中 `◇` 为选项，`〔结算〕` 为状态变化，`〔条件〕` 为分支或叙述变体，`▸` 为 ink 节点。" % (len(parts), format(total_han, ",")))
     doc.append("")
     doc.append("## 一、故事线总览")
     doc.append("")
