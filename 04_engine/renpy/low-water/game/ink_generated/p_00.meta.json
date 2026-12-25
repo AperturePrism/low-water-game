@@ -1,7 +1,7 @@
 {
   "key": "p_00",
   "source": "01_narrative/ink/prologue/0-00-prologue.ink",
-  "sha256": "6a97f84e693516c8a1828d8a4bbb2714a9b5ba34bab95e886f3e5ff633a3836a",
+  "sha256": "cf668cab9ec6c053ba28f95e276fcca9f40e781c09e51ab26f4f2170cfd78be8",
   "entry": "scene_start",
   "knots": [
     "scene_start",

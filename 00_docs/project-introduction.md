@@ -2,7 +2,7 @@
 
 | 字段 | 内容 |
 |---|---|
-| 版本 | v1.5（2026-12-24，对应内部 Alpha v1.48 / D-111；人物介绍过场加入 4 条人物卡语音与 1.5 秒推近，新增剧本全文导出供审读；同步体量 10.34 万字 / 86 条用例 / 468 项资产校验） |
+| 版本 | v1.6（2026-12-26，对应内部 Alpha v1.50 / D-112～D-113；《纸房子》全量拆解后重写前引与人物卡，并把 3-07《空白的表》改成第一场真对话：选项 16→6、对话占比 16.9%→35.0%；同步体量 10.50 万字 / 86 条用例 / 468 项资产校验） |
 | 用途 | 官网文案、知识库条目、团队对外介绍与媒体资料 |
 | 项目团队 | 光圈棱镜（AperturePrism） |
 | 项目代号 | `low-water` |
@@ -94,7 +94,7 @@
 
 ### 8. 当前状态
 
-- **阶段**：内部 Alpha / 可试玩技术验证（v1.48）。已具备前引 + 人物介绍过场（人物卡语音 + 1.5 秒推近）、完整四幕主线、七个结局、完整 UI/存档/回滚/内容警告与可跳过机制。
+- **阶段**：内部 Alpha / 可试玩技术验证（v1.49）。已具备前引 + 人物介绍过场（人物卡语音 + 1.5 秒推近）、完整四幕主线、七个结局、完整 UI/存档/回滚/内容警告与可跳过机制。
 - **平台**：macOS、Windows / Linux、Android（本地测试包）；iOS / Web 尚未构建。macOS 包未签名、未公证，首次打开需按运行说明放行；Android 包为本地调试签名，真机测试待进行。
 - **边界**：当前**不送审、不发布试玩、不回收试玩反馈、尚未开始替换 AI 素材**；不提供公开下载或公开发行版本。
 - **体量**：前引 1 场 + 33 个正式场景 + 示例场景 1-03，全篇约 10.3 万字（103,434 汉字）；7 个结局（3 条关系线各 2 个位置 + 1 个跨线重心结局）；86 条自动化用例、468 项资产校验。
@@ -112,7 +112,7 @@
 | 叙事脚本 | ink（`01_narrative/ink/` 为唯一文本源，编译后接入 Ren'Py） |
 | 语言 | 简体中文 |
 | 建议受众 | 18 岁以上，喜欢文学化、慢节奏、关系驱动叙事的读者型玩家 |
-| 版本 | 内部 Alpha v1.48（`0.1.0-prototype`；Android versionName `0.1` / versionCode 见 `05_builds/README.md` §32） |
+| 版本 | 内部 Alpha v1.50（`0.1.0-prototype`；Android versionName `0.1` / versionCode `1798233134`） |
 | 仓库 | `low-water-game` |
 
 ---
@@ -138,10 +138,10 @@
 | 关系线角色 | 沈青（A 善意修理者）、许野（B 共谋沉没者）、林秀兰（C 示范另一种可能的人） |
 | 四幕结构 | 低水位日常 / 关系产生代价 / 维持策略失效 / 学会在低水位里站立 |
 | 结局数 | 7 个（E-A1、E-A2、E-B1、E-B2、E-C1、E-C2、E-0） |
-| 当前体量 | 33 个正式场景 + 示例场景 1-03；全篇约 101,595 汉字（lint 统计 120,404 字符、3,741 dialogue blocks、143 menus、82 images、43 screens） |
+| 当前体量 | 33 个正式场景 + 示例场景 1-03；全篇约 **104,960 汉字**（D-113 后；lint 与全量回归结果见 `05_builds/README.md` §34） |
 | 引擎 / 语言 | Ren'Py 8.6.2 / ink（叙事唯一来源）；Twine 仅作叙事沙盒 |
 | 平台 | macOS、Windows、Linux、Android（本地构建包）；iOS / Web 未构建 |
-| 当前版本 | 内部 Alpha v1.48（`0.1.0-prototype`；APK versionName `0.1` / versionCode 见 `05_builds/README.md` §32） |
+| 当前版本 | 内部 Alpha v1.50（`0.1.0-prototype`；APK versionName `0.1` / versionCode `1798233134`） |
 | 素材口径 | 全 AI 临时素材与 AI 制作（D-060 / D-069 / D-072），后续逐步替换；不设人工画师、配音、混音 |
 | 当前阶段 | 内部打磨（Phase 7 完成后的持续迭代）；未送审、未发布试玩、未回收反馈、未开始替换 AI 素材 |
 | 核心文档 | `00_docs/project-charter.md`、`00_docs/ethics-guidelines.md`、`00_docs/content-warning-plan.md`、`00_docs/mechanism-spec.md`、`01_narrative/`、`00_docs/decision-log.md` |
@@ -323,7 +323,7 @@
 | 静态检查 | `renpy lint` EXIT=0：3,741 dialogue blocks / 4,379 words / 120,404 characters / 143 menus / 82 images / 43 screens |
 | 资产校验 | `verify_assets.py`：**453 项通过 / 外部归档 6 项 / 失败 0**；`00_docs/asset-manifest.md` v0.53（§1.31；D-109 文本精修第三轮同步 29 行 ink / JSON / 生成 rpy / meta / sources.json / scene_visuals / audio_layers / testcases + 5 条语音行） |
 | 版本控制 | Git + Git LFS（`.gitattributes` 覆盖 png/jpg/psd/tga/wav/mp3/ogg/mp4/mov/m4a/aac/webm/字体/图标）；`.gitignore` 排除 `cache/`、`saves/` 与构建产物；`main` 为唯一主干 |
-| 构建包 | `05_builds/dist/`：macOS zip 312,117,314 B（1,984 entries）；PC zip 317,113,851 B（2,000 entries）；Android APK 326,565,368 B（704 entries，versionCode 1798015590，targetSdk 36，v1+v2+v3 本地调试签名通过） |
+| 构建包 | `05_builds/dist/`：macOS zip 319,826,120 B（1,999 entries）；PC zip 324,821,588 B（2,015 entries）；Android APK 334,281,895 B（716 entries，versionCode 1798232281，targetSdk 36，v1+v2+v3 本地调试签名通过） |
 | 已验证 | 三包 `testzip()` 无错误；mac `Info.plist`（`com.lowwater.game` / `低水位` / `0.1.0-prototype`）与图标逐字节一致；D-109 新文本与 5 条新语音已入 mac / pc 包（`a4_04.rpy` 与 `v_lin_a206_later.mp3` 核验一致）与 APK（新语音字节数一致）；APK `apksigner` v1+v2+v3 通过、`aapt2 dump badging` 正常 |
 | 未验证 | Windows / Linux 实机双击（PB-12）、Android 真机（PB-13，用户「APK 问题后面再测」）、macOS 签名与公证、人工语音听审、有亲身经历的叙事顾问审读（V-04）、送审 / 发布 / 试玩反馈回收（D-073 / D-084 挂起） |
 
@@ -350,7 +350,7 @@
 - 引擎规格：`00_docs/engine-spec.md`
 - 制作计划：`00_docs/production-plan.md`
 - 资产清单：`00_docs/asset-manifest.md`（v0.54）
-- 决策日志：`00_docs/decision-log.md`（当前最新 D-110；本介绍文档初版记录为 D-105，v1.2 随 D-108 同步，v1.3 随 D-109 同步，v1.4 随 D-110 同步）
+- 决策日志：`00_docs/decision-log.md`（当前最新 D-113；本介绍文档初版记录为 D-105，v1.2 随 D-108 同步，v1.3 随 D-109 同步，v1.4 随 D-110 同步，v1.5 随 D-111 同步，v1.6 随 D-112～D-113 同步）
 - 前引与人物介绍设计：`01_narrative/prologue-and-cast.md`
 - 世界观 / 角色 / 关系线 / 四幕 / 分支 / 结局：`01_narrative/world-bible.md`、`characters.md`、`relationship-lines.md`、`four-act-outline.md`、`branch-map.md`、`endings.md`
 - 运行与构建：`05_builds/README.md`

@@ -53,11 +53,11 @@
     {
       "key": "p_00",
       "ink": "01_narrative/ink/prologue/0-00-prologue.ink",
-      "ink_sha256": "6a97f84e693516c8a1828d8a4bbb2714a9b5ba34bab95e886f3e5ff633a3836a",
+      "ink_sha256": "cf668cab9ec6c053ba28f95e276fcca9f40e781c09e51ab26f4f2170cfd78be8",
       "json": "01_narrative/ink/prologue/0-00-prologue.json",
-      "json_sha256": "0a0679116e5616e439d5582642810fbe95d0b20b9a6a445a017acfc4bb348bfb",
+      "json_sha256": "b82703e6e1f13d69684788c60d90f9978782d526b48d86972b86012f10ec8244",
       "rpy": "04_engine/renpy/low-water/game/ink_generated/p_00.rpy",
-      "rpy_sha256": "7ff569e817674688d33a8c65cf974349fcc5bdcfa7d7c94b3de1ab7329f4f0b0",
+      "rpy_sha256": "1b5d55feb0b9fae8f6c4f4eb348d547a9c485bebe622170b1624a098ba5b274e",
       "knots": [
         "scene_start",
         "o1",
@@ -593,11 +593,11 @@
     {
       "key": "a3_07",
       "ink": "01_narrative/ink/act3/3-07-blank-table.ink",
-      "ink_sha256": "ea5e92edb5f7f5b4052b9618f2ed24da2d4ee58dad0005e2bff48d5a35e6ddcf",
+      "ink_sha256": "38ed0817f7576880e1ee3ebaeef3a5dfacbbc652e85cde8d1a43c3efbf48b8a2",
       "json": "01_narrative/ink/act3/3-07-blank-table.json",
-      "json_sha256": "8e56b236b3d99bc317bfae60d58e208b5e9ed9d572078c707aadaf7dcdd6b886",
+      "json_sha256": "4d32fcf44b33997c35fdd6226c71936d8b5a9ec27642b0039d867b4ba594a177",
       "rpy": "04_engine/renpy/low-water/game/ink_generated/a3_07.rpy",
-      "rpy_sha256": "027e7854b3ee5c83c658c205d628aa5c48dc21ec8f299c504dd02227afef9cb3",
+      "rpy_sha256": "926971cbf1cddf17ab32f26a81318916ea9e71f6ff302851db27dbac293231ba",
       "knots": [
         "scene_start",
         "door",

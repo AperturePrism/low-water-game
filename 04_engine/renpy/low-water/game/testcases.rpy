@@ -1295,22 +1295,7 @@ testcase lw_t27_act3_blank_table_yes:
     $ assert lw_note_lines() == ["周六中午", "电梯里有饭味", "澜庭六号楼"]
     advance until screen "choice" timeout 60
     pause 0.2
-    click "（挑了一串青提，让老板娘称了。）"
-    advance until screen "choice" timeout 60
-    pause 0.2
-    click "（换鞋的时候，抬眼看了看冰箱门。）"
-    advance until screen "choice" timeout 60
-    pause 0.2
-    click "（低头把那块没刺的鱼肉吃了。）"
-    advance until screen "choice" timeout 60
-    pause 0.2
-    click "（把面前的空碗摞起来，端去厨房。）"
-    advance until screen "choice" timeout 60
-    pause 0.2
     $ assert lw_note_lines() == ["表从冰箱上取下来了", "姐的手压在纸上", "鱼还剩半条"]
-    click "（低下头，顺着格子一格一格看过去。）"
-    advance until screen "choice" timeout 60
-    pause 0.3
     screenshot "64-t27-3-07-choice"
     click "「是。」"
     pause 0.3
@@ -1359,22 +1344,7 @@ testcase lw_t28_act3_blank_table_motive:
     pause 1.0
     advance until screen "choice" timeout 60
     pause 0.2
-    click "（想起电话里那句“你别买东西”，空手上楼。）"
-    advance until screen "choice" timeout 60
-    pause 0.2
-    click "（弯腰换拖鞋，把自己的鞋摆正。）"
-    advance until screen "choice" timeout 60
-    pause 0.2
-    click "（把鱼肉拨到碗边，先夹了一筷子青菜。）"
-    advance until screen "choice" timeout 60
-    pause 0.2
-    click "（坐在椅子上没动。）"
-    advance until screen "choice" timeout 60
-    pause 0.2
     assert screen "choice"
-    click "（没有看表，抬眼看姐姐的手。）"
-    advance until screen "choice" timeout 60
-    pause 0.3
     screenshot "66-t28-3-07-choice-motive"
     click "「我不是故意的。」"
     pause 0.3
@@ -1419,21 +1389,6 @@ testcase lw_t29_act3_blank_table_deny:
     pause 1.5
     run Start("lw_test_act3_blank_table_deny_start")
     pause 1.0
-    advance until screen "choice" timeout 60
-    pause 0.2
-    click "（挑了一串青提，让老板娘称了。）"
-    advance until screen "choice" timeout 60
-    pause 0.2
-    click "（换鞋的时候，抬眼看了看冰箱门。）"
-    advance until screen "choice" timeout 60
-    pause 0.2
-    click "（低头把那块没刺的鱼肉吃了。）"
-    advance until screen "choice" timeout 60
-    pause 0.2
-    click "（把面前的空碗摞起来，端去厨房。）"
-    advance until screen "choice" timeout 60
-    pause 0.2
-    click "（低下头，顺着格子一格一格看过去。）"
     advance until screen "choice" timeout 60
     pause 0.3
     click "「我没有。」"
